@@ -1,0 +1,49 @@
+{
+  "note": "Hand mappings of Shadgentic changes the transplant reports for a Radix file (packages/upstream/scripts/radix.ts): each swap acts on the one line carrying the class `in`; `covers` lists the reported changes they replace (by their start).",
+  "files": {
+    "drawer.tsx": {
+      "covers": [
+        "\"relative z-10 flex shrink-0 cursor-grab",
+        "\"group/drawer-popup pointer-events-auto"
+      ],
+      "swaps": [
+        {
+          "in": "w-[100px]",
+          "from": "bg-muted",
+          "to": "bg-drawer-handle"
+        },
+        {
+          "in": "group/drawer-content",
+          "from": "text-sm",
+          "to": "text-drawer-text-sm leading-5"
+        },
+        {
+          "in": "group/drawer-content",
+          "from": "data-[vaul-drawer-direction=bottom]:border-t",
+          "to": "data-[vaul-drawer-direction=bottom]:border-t-drawer-border-width"
+        },
+        {
+          "in": "group/drawer-content",
+          "from": "data-[vaul-drawer-direction=top]:border-b",
+          "to": "data-[vaul-drawer-direction=top]:border-b-drawer-border-width"
+        },
+        {
+          "in": "group/drawer-content",
+          "add": "border-drawer-border"
+        }
+      ]
+    },
+    "navigation-menu.tsx": {
+      "covers": [
+        "<NavigationMenuPrimitive.Popup className=\"data-[ending-style]"
+      ],
+      "swaps": [
+        {
+          "in": "origin-top-center",
+          "from": "rounded-lg",
+          "to": "rounded-navigation-menu-popup-radius"
+        }
+      ]
+    }
+  }
+}

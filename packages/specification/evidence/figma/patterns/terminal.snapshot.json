@@ -1,0 +1,1781 @@
+{
+  "snapshotVersion": 1,
+  "snapshotKind": "composition",
+  "capturedAt": "2026-12-08T19:49:23Z",
+  "source": {
+    "tool": "figma-console-mcp",
+    "method": "Desktop Bridge plugin, read-only traversal of the Terminal component set (Step 6g-1): visible nodes only; each instance with its main component's set and variant, its text property and, for icon instances, the swapped icon's name. Hidden layers are not drawn and are omitted.",
+    "rawCaptureSha256": "5a38346e480e69e491a4b610ba96a1a7cf66262d209f68395015fc2a1ca8b85f"
+  },
+  "completeness": {
+    "variants": 12,
+    "expected": 12,
+    "cartesian": true
+  },
+  "componentSet": {
+    "name": "Terminal",
+    "description": "Terminal (AI Elements) has no component of its own in code: Trace > TraceCollapsible per command. The trigger TraceLine has the terminal icon and reads \"Running pnpm build\" (status running), \"Ran pnpm build\" (exit 0) or \"pnpm lint exited with code 1\" (status error). TraceCollapsibleContent is a slot holding a CodeBlock size sm with CodeBlockContent wrap max-h-64 for the output. Open the line once the first output arrives.",
+    "defaultVariant": "status=done, open=true, dir=ltr",
+    "properties": {
+      "status": {
+        "type": "VARIANT",
+        "defaultValue": "done",
+        "variantOptions": [
+          "done",
+          "running",
+          "error"
+        ]
+      },
+      "open": {
+        "type": "VARIANT",
+        "defaultValue": "true",
+        "variantOptions": [
+          "true",
+          "false"
+        ]
+      },
+      "dir": {
+        "type": "VARIANT",
+        "defaultValue": "ltr",
+        "variantOptions": [
+          "ltr",
+          "rtl"
+        ]
+      }
+    },
+    "private": {
+      "nodeId": "684:6350",
+      "key": "bf6232c3e8e7699f95976b654cf83438f9fc63f7"
+    }
+  },
+  "variants": [
+    {
+      "props": {
+        "status": "done",
+        "open": "true",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "684:6351"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=true, dir=ltr",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=true, dir=ltr",
+              "children": [
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=default, dir=ltr",
+                  "children": [
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                          "icon": "terminal"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=ltr",
+                      "text": "Ran pnpm build",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "TraceCollapsibleContent",
+              "set": "TraceCollapsibleContent",
+              "children": [
+                {
+                  "name": "inner",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "CodeBlock",
+                          "set": "CodeBlock",
+                          "variant": "variant=default, size=sm, header=false, dir=ltr",
+                          "children": [
+                            {
+                              "name": "CodeBlockContent",
+                              "set": "CodeBlockContent",
+                              "variant": "size=sm, header=false",
+                              "children": [
+                                {
+                                  "name": "children",
+                                  "type": "SLOT",
+                                  "children": [
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "> acme-chat@0.1.0 build",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "> next build",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": " ",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "   ▲ Next.js 16.3.0",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "   Creating an optimized production build ...",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": " ✓ Compiled successfully in 4.2s",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": " ✓ Generating static pages (12/12)",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": " ",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "Route (app)                Size  First Load JS",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "┌ ○ /                     1.9 kB       112 kB",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "└ ƒ /api/chat              141 B       102 kB",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "status": "done",
+        "open": "true",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "684:6353"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=true, dir=rtl",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=true, dir=rtl",
+              "children": [
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=default, dir=rtl",
+                  "children": [
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=rtl",
+                      "text": "شغّل pnpm build",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                          "icon": "terminal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "TraceCollapsibleContent",
+              "set": "TraceCollapsibleContent",
+              "children": [
+                {
+                  "name": "inner",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "CodeBlock",
+                          "set": "CodeBlock",
+                          "variant": "variant=default, size=sm, header=false, dir=ltr",
+                          "children": [
+                            {
+                              "name": "CodeBlockContent",
+                              "set": "CodeBlockContent",
+                              "variant": "size=sm, header=false",
+                              "children": [
+                                {
+                                  "name": "children",
+                                  "type": "SLOT",
+                                  "children": [
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "> acme-chat@0.1.0 build",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "> next build",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": " ",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "   ▲ Next.js 16.3.0",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "   Creating an optimized production build ...",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": " ✓ Compiled successfully in 4.2s",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": " ✓ Generating static pages (12/12)",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": " ",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "Route (app)                Size  First Load JS",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "┌ ○ /                     1.9 kB       112 kB",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "└ ƒ /api/chat              141 B       102 kB",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "status": "done",
+        "open": "false",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "684:6355"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=false, dir=ltr",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=false, dir=ltr",
+              "children": [
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=default, dir=ltr",
+                  "children": [
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                          "icon": "terminal"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=ltr",
+                      "text": "Ran pnpm build",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "status": "done",
+        "open": "false",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "684:6357"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=false, dir=rtl",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=false, dir=rtl",
+              "children": [
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=default, dir=rtl",
+                  "children": [
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=rtl",
+                      "text": "شغّل pnpm build",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                          "icon": "terminal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "status": "running",
+        "open": "true",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "684:6359"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=true, dir=ltr",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=true, dir=ltr",
+              "children": [
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=running, dir=ltr",
+                  "children": [
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                          "icon": "terminal"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=ltr",
+                      "text": "Running pnpm build",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "TraceCollapsibleContent",
+              "set": "TraceCollapsibleContent",
+              "children": [
+                {
+                  "name": "inner",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "CodeBlock",
+                          "set": "CodeBlock",
+                          "variant": "variant=default, size=sm, header=false, dir=ltr",
+                          "children": [
+                            {
+                              "name": "CodeBlockContent",
+                              "set": "CodeBlockContent",
+                              "variant": "size=sm, header=false",
+                              "children": [
+                                {
+                                  "name": "children",
+                                  "type": "SLOT",
+                                  "children": [
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "> acme-chat@0.1.0 build",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "> next build",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": " ",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "   ▲ Next.js 16.3.0",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "   Creating an optimized production build ...",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "status": "running",
+        "open": "true",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "684:6361"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=true, dir=rtl",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=true, dir=rtl",
+              "children": [
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=running, dir=rtl",
+                  "children": [
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=rtl",
+                      "text": "يشغّل pnpm build",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                          "icon": "terminal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "TraceCollapsibleContent",
+              "set": "TraceCollapsibleContent",
+              "children": [
+                {
+                  "name": "inner",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "CodeBlock",
+                          "set": "CodeBlock",
+                          "variant": "variant=default, size=sm, header=false, dir=ltr",
+                          "children": [
+                            {
+                              "name": "CodeBlockContent",
+                              "set": "CodeBlockContent",
+                              "variant": "size=sm, header=false",
+                              "children": [
+                                {
+                                  "name": "children",
+                                  "type": "SLOT",
+                                  "children": [
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "> acme-chat@0.1.0 build",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "> next build",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": " ",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "   ▲ Next.js 16.3.0",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "   Creating an optimized production build ...",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "status": "running",
+        "open": "false",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "684:6363"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=false, dir=ltr",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=false, dir=ltr",
+              "children": [
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=running, dir=ltr",
+                  "children": [
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                          "icon": "terminal"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=ltr",
+                      "text": "Running pnpm build",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "status": "running",
+        "open": "false",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "684:6365"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=false, dir=rtl",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=false, dir=rtl",
+              "children": [
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=running, dir=rtl",
+                  "children": [
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=rtl",
+                      "text": "يشغّل pnpm build",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                          "icon": "terminal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "status": "error",
+        "open": "true",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "684:6367"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=true, dir=ltr",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=true, dir=ltr",
+              "children": [
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=error, dir=ltr",
+                  "children": [
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=destructive",
+                          "icon": "terminal"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=ltr",
+                      "text": "pnpm lint exited with code 1",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "TraceCollapsibleContent",
+              "set": "TraceCollapsibleContent",
+              "children": [
+                {
+                  "name": "inner",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "CodeBlock",
+                          "set": "CodeBlock",
+                          "variant": "variant=default, size=sm, header=false, dir=ltr",
+                          "children": [
+                            {
+                              "name": "CodeBlockContent",
+                              "set": "CodeBlockContent",
+                              "variant": "size=sm, header=false",
+                              "children": [
+                                {
+                                  "name": "children",
+                                  "type": "SLOT",
+                                  "children": [
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "> acme-chat@0.1.0 lint",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "> eslint .",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": " ",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "app/api/chat/route.ts",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "  14:7  error  'model' is assigned a value but never used  no-unused-vars",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": " ",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "components/chat.tsx",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "  42:5  error  React Hook useEffect has a missing dependency: 'messages'  react-hooks/exhaustive-deps",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": " ",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "✖ 2 problems (2 errors, 0 warnings)",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": " ",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": " ELIFECYCLE  Command failed with exit code 1.",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "status": "error",
+        "open": "true",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "684:6369"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=true, dir=rtl",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=true, dir=rtl",
+              "children": [
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=error, dir=rtl",
+                  "children": [
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=rtl",
+                      "text": "انتهى pnpm lint بالرمز 1",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=destructive",
+                          "icon": "terminal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "TraceCollapsibleContent",
+              "set": "TraceCollapsibleContent",
+              "children": [
+                {
+                  "name": "inner",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "CodeBlock",
+                          "set": "CodeBlock",
+                          "variant": "variant=default, size=sm, header=false, dir=ltr",
+                          "children": [
+                            {
+                              "name": "CodeBlockContent",
+                              "set": "CodeBlockContent",
+                              "variant": "size=sm, header=false",
+                              "children": [
+                                {
+                                  "name": "children",
+                                  "type": "SLOT",
+                                  "children": [
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "> acme-chat@0.1.0 lint",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "> eslint .",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": " ",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "app/api/chat/route.ts",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "  14:7  error  'model' is assigned a value but never used  no-unused-vars",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": " ",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "components/chat.tsx",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "  42:5  error  React Hook useEffect has a missing dependency: 'messages'  react-hooks/exhaustive-deps",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": " ",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "✖ 2 problems (2 errors, 0 warnings)",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": " ",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": " ELIFECYCLE  Command failed with exit code 1.",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "status": "error",
+        "open": "false",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "684:6371"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=false, dir=ltr",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=false, dir=ltr",
+              "children": [
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=error, dir=ltr",
+                  "children": [
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=destructive",
+                          "icon": "terminal"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=ltr",
+                      "text": "pnpm lint exited with code 1",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "status": "error",
+        "open": "false",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "684:6373"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=false, dir=rtl",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=false, dir=rtl",
+              "children": [
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=error, dir=rtl",
+                  "children": [
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=rtl",
+                      "text": "انتهى pnpm lint بالرمز 1",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=destructive",
+                          "icon": "terminal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

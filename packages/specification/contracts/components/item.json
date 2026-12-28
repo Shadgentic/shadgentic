@@ -1,0 +1,637 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.item",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Item",
+  "description": "Displays one entry of a list or a collection: optional media, content (a title and a description), actions, and a header and footer spanning the item. Canonical behavior follows the pinned shadcn/ui base-nova Item (Base UI useRender: a div by default, replaceable through the render prop). ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions, ItemHeader and ItemFooter are parts. ItemGroup (a list container) and ItemSeparator (the Separator component, horizontal) are composition: ItemSeparator reuses the sg.component.separator contract and adds no requirement of its own. An Item is not interactive by default; its variants are visual only. Focus and hover styling applies only when the consumer renders it as an interactive element.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/item.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "item",
+    "docs": "https://ui.shadcn.com/docs/components/item"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.variant",
+      "title": "Variant",
+      "origin": "upstream",
+      "type": "enum",
+      "values": [
+        "default",
+        "outline",
+        "muted"
+      ],
+      "default": "default",
+      "description": "Visual treatment: default (no border or fill), outline (a border), muted (a muted fill). Visual only; never interaction semantics."
+    },
+    {
+      "id": "prop.size",
+      "title": "Size",
+      "origin": "upstream",
+      "type": "enum",
+      "values": [
+        "default",
+        "sm",
+        "xs"
+      ],
+      "default": "default",
+      "description": "Spacing and media size. default and sm share padding and gap; sm reduces image media; xs reduces padding, gaps and description text."
+    },
+    {
+      "id": "prop.media-variant",
+      "title": "Media variant",
+      "origin": "upstream",
+      "type": "enum",
+      "values": [
+        "default",
+        "icon",
+        "image"
+      ],
+      "default": "default",
+      "description": "ItemMedia's variant prop: default (content-sized), icon (sizes an icon), image (a fixed square sized by the item size)."
+    },
+    {
+      "id": "prop.render",
+      "title": "Render",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Base UI render prop: replaces the default div, for example with a link or a button, which makes the item interactive."
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The composed parts and consumer content."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The item: a wrapping flex row with a border (transparent unless outline) and the variant's fill."
+    },
+    {
+      "id": "part.media",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "ItemMedia: an icon, an image or other media; it aligns to the top when a description is present."
+    },
+    {
+      "id": "part.icon",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "An icon in the media (an svg without a size class)."
+    },
+    {
+      "id": "part.content",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "ItemContent: the column holding the title and description."
+    },
+    {
+      "id": "part.title",
+      "role": "content",
+      "cardinality": "0..1",
+      "description": "ItemTitle: one line, clamped. Its color is inherited."
+    },
+    {
+      "id": "part.description",
+      "role": "content",
+      "cardinality": "0..1",
+      "description": "ItemDescription: up to two lines, clamped; may contain links (consumer content)."
+    },
+    {
+      "id": "part.actions",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "ItemActions: consumer controls in a row."
+    },
+    {
+      "id": "part.header",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "ItemHeader: a full-width row above the item's content."
+    },
+    {
+      "id": "part.footer",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "ItemFooter: a full-width row below the item's content."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.bg",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.bg-muted",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 10,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "muted"
+        ]
+      },
+      "token": "sg.token.semantic.alpha.muted.50"
+    },
+    {
+      "id": "binding.border-color",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.border-color-outline",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 10,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "outline"
+        ]
+      },
+      "token": "sg.token.component.item.border"
+    },
+    {
+      "id": "binding.border-width",
+      "part": "part.root",
+      "property": "border-width",
+      "priority": 0,
+      "token": "sg.token.component.item.border-width"
+    },
+    {
+      "id": "binding.radius",
+      "part": "part.root",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.item.radius"
+    },
+    {
+      "id": "binding.padding-start",
+      "part": "part.root",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.item.padding-start"
+    },
+    {
+      "id": "binding.padding-start-sm",
+      "part": "part.root",
+      "property": "padding-inline-start",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.component.item.sm.padding-start"
+    },
+    {
+      "id": "binding.padding-start-xs",
+      "part": "part.root",
+      "property": "padding-inline-start",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "xs"
+        ]
+      },
+      "token": "sg.token.component.item.xs.padding-x"
+    },
+    {
+      "id": "binding.padding-end",
+      "part": "part.root",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.item.padding-end"
+    },
+    {
+      "id": "binding.padding-end-sm",
+      "part": "part.root",
+      "property": "padding-inline-end",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.component.item.sm.padding-end"
+    },
+    {
+      "id": "binding.padding-end-xs",
+      "part": "part.root",
+      "property": "padding-inline-end",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "xs"
+        ]
+      },
+      "token": "sg.token.component.item.xs.padding-x"
+    },
+    {
+      "id": "binding.padding-block",
+      "part": "part.root",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.item.padding-y"
+    },
+    {
+      "id": "binding.padding-block-sm",
+      "part": "part.root",
+      "property": "padding-block",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.component.item.sm.padding-block"
+    },
+    {
+      "id": "binding.padding-block-xs",
+      "part": "part.root",
+      "property": "padding-block",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "xs"
+        ]
+      },
+      "token": "sg.token.component.item.xs.padding-y"
+    },
+    {
+      "id": "binding.gap",
+      "part": "part.root",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.item.gap"
+    },
+    {
+      "id": "binding.gap-sm",
+      "part": "part.root",
+      "property": "gap",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.component.item.sm.gap"
+    },
+    {
+      "id": "binding.gap-xs",
+      "part": "part.root",
+      "property": "gap",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "xs"
+        ]
+      },
+      "token": "sg.token.component.item.xs.gap"
+    },
+    {
+      "id": "binding.media-gap",
+      "part": "part.media",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.base.spacing.2"
+    },
+    {
+      "id": "binding.media-width-image",
+      "part": "part.media",
+      "property": "width",
+      "priority": 10,
+      "when": {
+        "prop": "prop.media-variant",
+        "in": [
+          "image"
+        ]
+      },
+      "token": "sg.token.component.item.media-width-image"
+    },
+    {
+      "id": "binding.media-width-image-sm",
+      "part": "part.media",
+      "property": "width",
+      "priority": 20,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.media-variant",
+            "in": [
+              "image"
+            ]
+          },
+          {
+            "prop": "prop.size",
+            "in": [
+              "sm"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.base.spacing.8"
+    },
+    {
+      "id": "binding.media-width-image-xs",
+      "part": "part.media",
+      "property": "width",
+      "priority": 20,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.media-variant",
+            "in": [
+              "image"
+            ]
+          },
+          {
+            "prop": "prop.size",
+            "in": [
+              "xs"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.base.spacing.6"
+    },
+    {
+      "id": "binding.media-height-image",
+      "part": "part.media",
+      "property": "height",
+      "priority": 10,
+      "when": {
+        "prop": "prop.media-variant",
+        "in": [
+          "image"
+        ]
+      },
+      "token": "sg.token.component.item.media-height-image"
+    },
+    {
+      "id": "binding.media-height-image-sm",
+      "part": "part.media",
+      "property": "height",
+      "priority": 20,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.media-variant",
+            "in": [
+              "image"
+            ]
+          },
+          {
+            "prop": "prop.size",
+            "in": [
+              "sm"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.base.spacing.8"
+    },
+    {
+      "id": "binding.media-height-image-xs",
+      "part": "part.media",
+      "property": "height",
+      "priority": 20,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.media-variant",
+            "in": [
+              "image"
+            ]
+          },
+          {
+            "prop": "prop.size",
+            "in": [
+              "xs"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.base.spacing.6"
+    },
+    {
+      "id": "binding.media-radius-image",
+      "part": "part.media",
+      "property": "radius",
+      "priority": 10,
+      "when": {
+        "prop": "prop.media-variant",
+        "in": [
+          "image"
+        ]
+      },
+      "token": "sg.token.component.item.media-radius-image"
+    },
+    {
+      "id": "binding.icon-size",
+      "part": "part.icon",
+      "property": "icon-size",
+      "priority": 10,
+      "when": {
+        "prop": "prop.media-variant",
+        "in": [
+          "icon"
+        ]
+      },
+      "token": "sg.token.base.spacing.4"
+    },
+    {
+      "id": "binding.content-gap",
+      "part": "part.content",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.base.spacing.1"
+    },
+    {
+      "id": "binding.content-gap-xs",
+      "part": "part.content",
+      "property": "gap",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "xs"
+        ]
+      },
+      "token": "sg.token.component.item.content-gap-xs"
+    },
+    {
+      "id": "binding.title-font-size",
+      "part": "part.title",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.item.font-size"
+    },
+    {
+      "id": "binding.title-font-weight",
+      "part": "part.title",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.component.item.title-font-weight"
+    },
+    {
+      "id": "binding.description-fg",
+      "part": "part.description",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.item.desc-fg"
+    },
+    {
+      "id": "binding.description-font-size",
+      "part": "part.description",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.item.description-font-size"
+    },
+    {
+      "id": "binding.description-font-size-xs",
+      "part": "part.description",
+      "property": "font-size",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "xs"
+        ]
+      },
+      "token": "sg.token.component.item.xs.desc-font-size"
+    },
+    {
+      "id": "binding.actions-gap",
+      "part": "part.actions",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.base.spacing.2"
+    },
+    {
+      "id": "binding.header-gap",
+      "part": "part.header",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.base.spacing.2"
+    },
+    {
+      "id": "binding.footer-gap",
+      "part": "part.footer",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.base.spacing.2"
+    },
+    {
+      "id": "binding.title-line-height",
+      "part": "part.title",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.base.leading.snug"
+    },
+    {
+      "id": "binding.description-line-height",
+      "part": "part.description",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.component.item.description-line-height"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.root",
+      "property": "radius"
+    },
+    {
+      "part": "part.root",
+      "property": "border-width"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.not-interactive",
+      "requirement": "An Item rendered as the default div is not interactive. Make it interactive only by rendering a native link or button (render prop), which provides its role, name and keyboard behavior; never add click handlers to the div alone.",
+      "source": "shadgentic",
+      "wcag": [
+        "2.1.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.focus",
+      "requirement": "An interactive rendering shows the focus-visible ring the root defines.",
+      "source": "upstream",
+      "wcag": [
+        "2.4.7"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.list",
+      "requirement": "ItemGroup has role=list, but Item has no listitem role: a group of items needs role=listitem on each item (or a native list) for valid list semantics.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.media",
+      "requirement": "Decorative media is hidden from assistive technology; informative media needs a text alternative.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.1.1"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.outline",
+    "example.with-image",
+    "example.group",
+    "example.link"
+  ]
+}

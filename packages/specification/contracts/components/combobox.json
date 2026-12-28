@@ -1,0 +1,1111 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.combobox",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Combobox",
+  "description": "A text input with a filtered list of suggestions to choose one value, or several with multiple (shown as chips). Canonical behavior follows the pinned shadcn/ui base-nova Combobox on Base UI Combobox: Combobox is the Root (no element; it renders a hidden input for forms); ComboboxInput renders an Input Group (sg.component.input-group) with the input and an addon holding the trigger or the clear button; ComboboxChips, ComboboxChip and ComboboxChipsInput render the multiple-selection input; ComboboxContent renders a Portal, a Positioner and the Popup with ComboboxList, items, groups, labels, separators and the empty message. ComboboxValue and ComboboxCollection render their children only (no element). Filtering (built in, or consumer-supplied through filter and filteredItems), highlighting, selection, positioning and dismissal are Base UI runtime; the evaluator only reads the declared styles. Distinct from Select, Native Select and Command.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/combobox.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "combobox",
+    "docs": "https://ui.shadcn.com/docs/components/combobox"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.value",
+      "title": "Value",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The selected value when controlled (Root value): any consumer-defined item, or an array with multiple; null when nothing is selected. Arbitrary application data."
+    },
+    {
+      "id": "prop.default-value",
+      "title": "Default value",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The initial selected value when uncontrolled (Root defaultValue)."
+    },
+    {
+      "id": "prop.multiple",
+      "title": "Multiple",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Allow several selected items (Root multiple); the value is an array, usually shown as chips.",
+      "default": false
+    },
+    {
+      "id": "prop.items",
+      "title": "Items",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The items to filter and render (Root items; plain items or groups), consumer-defined; ComboboxList and ComboboxCollection render them through a function child."
+    },
+    {
+      "id": "prop.input-value",
+      "title": "Input value",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The input's text when controlled (Root inputValue, with defaultInputValue and onInputValueChange): the query, distinct from the selected value."
+    },
+    {
+      "id": "prop.filter",
+      "title": "Filter",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The filter function matching items against the query (Root filter); null disables the built-in filtering for external or asynchronous filtering, with filteredItems supplying the result. Consumer-defined."
+    },
+    {
+      "id": "prop.item-to-string",
+      "title": "Item to string",
+      "origin": "upstream",
+      "type": "content",
+      "description": "How an item becomes its label and form value and how items compare (Root itemToStringLabel, itemToStringValue, isItemEqualToValue); consumer-defined."
+    },
+    {
+      "id": "prop.auto-highlight",
+      "title": "Auto highlight",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Highlight the first matching item while filtering (Root autoHighlight).",
+      "default": false
+    },
+    {
+      "id": "prop.open",
+      "title": "Open",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Controlled open state (Root open)."
+    },
+    {
+      "id": "prop.default-open",
+      "title": "Default open",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Initial open state when uncontrolled (Root defaultOpen).",
+      "default": false
+    },
+    {
+      "id": "prop.open-on-input-click",
+      "title": "Open on input click",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Open the popup when the input is clicked (Root openOnInputClick).",
+      "default": true
+    },
+    {
+      "id": "prop.modal",
+      "title": "Modal",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "While open, page scroll is locked and outside pointer interaction is blocked (Root modal).",
+      "default": false
+    },
+    {
+      "id": "prop.disabled",
+      "title": "Disabled",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Disable the whole combobox (Root disabled): the input, trigger and chip controls are disabled; ComboboxInput also takes disabled for its input, trigger and clear.",
+      "default": false
+    },
+    {
+      "id": "prop.read-only",
+      "title": "Read only",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "The value cannot be changed (Root readOnly).",
+      "default": false
+    },
+    {
+      "id": "prop.required",
+      "title": "Required",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "A value is required to submit the form (Root required).",
+      "default": false
+    },
+    {
+      "id": "prop.name",
+      "title": "Name",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The form field name of the hidden input that submits the value (Root name)."
+    },
+    {
+      "id": "prop.placeholder",
+      "title": "Placeholder",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The input's placeholder text (ComboboxInput or ComboboxChipsInput placeholder): not an accessible name."
+    },
+    {
+      "id": "prop.show-trigger",
+      "title": "Show trigger",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Render the chevron trigger in ComboboxInput's addon (ComboboxInput showTrigger); hidden while the clear button is present.",
+      "default": true
+    },
+    {
+      "id": "prop.show-clear",
+      "title": "Show clear",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Render the clear button in ComboboxInput's addon (ComboboxInput showClear).",
+      "default": false
+    },
+    {
+      "id": "prop.show-remove",
+      "title": "Show remove",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Render a chip's remove button (ComboboxChip showRemove).",
+      "default": true
+    },
+    {
+      "id": "prop.side",
+      "title": "Side",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The requested side of the popup (Content side); Base UI resolves the actual side at runtime.",
+      "values": [
+        "top",
+        "bottom",
+        "left",
+        "right",
+        "inline-start",
+        "inline-end"
+      ],
+      "default": "bottom"
+    },
+    {
+      "id": "prop.side-offset",
+      "title": "Side offset",
+      "origin": "upstream",
+      "type": "number",
+      "description": "Distance from the anchor in px (Content sideOffset).",
+      "default": 6
+    },
+    {
+      "id": "prop.align",
+      "title": "Align",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The requested alignment along the side (Content align).",
+      "values": [
+        "start",
+        "center",
+        "end"
+      ],
+      "default": "start"
+    },
+    {
+      "id": "prop.align-offset",
+      "title": "Align offset",
+      "origin": "upstream",
+      "type": "number",
+      "description": "Offset along the alignment axis in px (Content alignOffset).",
+      "default": 0
+    },
+    {
+      "id": "prop.anchor",
+      "title": "Anchor",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The element the popup is positioned against (Content anchor; useComboboxAnchor for the chips container); sets data-chips on the popup."
+    },
+    {
+      "id": "prop.item-value",
+      "title": "Item value",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Each item's consumer-defined value (ComboboxItem value)."
+    },
+    {
+      "id": "prop.item-disabled",
+      "title": "Item disabled",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Disable one item (ComboboxItem disabled; data-disabled): it cannot be selected and is dimmed.",
+      "default": false
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Consumer-composed content: the input or chips, the popup's list with items, groups, labels, separators and the empty message; any number of each."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.open",
+      "kind": "semantic",
+      "description": "The combobox is open: the input and trigger have aria-expanded=true, data-popup-open and data-pressed, and the popup data-open; while closing the popup carries data-closed until its exit transition ends."
+    },
+    {
+      "id": "state.focus-visible",
+      "kind": "interaction",
+      "description": "The input (or chips input) has keyboard focus: the Input Group shows its focus ring; the chips container's focus-within ring."
+    },
+    {
+      "id": "state.invalid",
+      "kind": "semantic",
+      "description": "The consumer marks the input invalid (aria-invalid): the Input Group and the chips container show the invalid border and ring."
+    },
+    {
+      "id": "state.disabled",
+      "kind": "derived",
+      "description": "The combobox is disabled: the inputs and trigger are disabled, chips carry data-disabled and their remove buttons aria-disabled.",
+      "derivedFrom": {
+        "prop": "prop.disabled",
+        "in": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "state.hover",
+      "kind": "interaction",
+      "description": "Pointer hover (the trigger's ghost hover and the chip remove button's hover opacity)."
+    },
+    {
+      "id": "state.highlighted",
+      "kind": "interaction",
+      "description": "An item is highlighted (data-highlighted); the input keeps focus (aria-activedescendant), so the styles key on data-highlighted."
+    },
+    {
+      "id": "state.selected",
+      "kind": "semantic",
+      "description": "An item is selected (data-selected, aria-selected=true): its indicator is mounted."
+    },
+    {
+      "id": "state.item-disabled",
+      "kind": "derived",
+      "description": "An item is disabled (data-disabled): it cannot be selected and is dimmed.",
+      "derivedFrom": {
+        "prop": "prop.item-disabled",
+        "in": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "state.empty",
+      "kind": "semantic",
+      "description": "No item matches the query: the popup and list carry data-empty, the empty message is displayed and the list drops its padding."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.input-group",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "ComboboxInput: an Input Group (sg.component.input-group, w-auto) holding the input (InputGroupInput, role=combobox, aria-autocomplete=list) and an inline-end addon with the trigger or the clear button.",
+      "accepts": [
+        "sg.component.input-group"
+      ]
+    },
+    {
+      "id": "part.trigger",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "ComboboxTrigger: opens the popup (Base UI Combobox.Trigger, role=combobox, aria-haspopup=dialog; data-popup-open, data-pressed, data-placeholder). Inside ComboboxInput it renders as an InputGroupButton (ghost, icon-xs; data-slot=input-group-button, data-pressed:bg-transparent); standalone it keeps data-slot=combobox-trigger."
+    },
+    {
+      "id": "part.trigger-icon",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "The trigger's ChevronDownIcon svg."
+    },
+    {
+      "id": "part.clear",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "The clear button (Base UI Combobox.Clear rendered as an InputGroupButton, ghost, icon-xs; data-slot=combobox-clear, data-visible while a value is set); rendered by ComboboxInput with showClear, and hides the trigger.",
+      "accepts": [
+        "sg.component.button"
+      ]
+    },
+    {
+      "id": "part.chips",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "ComboboxChips (data-slot=combobox-chips): the multiple-selection container (Base UI Combobox.Chips, role=toolbar) holding chips and the chips input."
+    },
+    {
+      "id": "part.chip",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "ComboboxChip (data-slot=combobox-chip): one selected value with consumer-defined content (Base UI Combobox.Chip; data-disabled with the root)."
+    },
+    {
+      "id": "part.chip-remove",
+      "role": "slot",
+      "cardinality": "0..n",
+      "description": "A chip's remove button (Base UI Combobox.ChipRemove rendered as a Button, ghost, icon-xs; data-slot=combobox-chip-remove; aria-disabled with the root).",
+      "accepts": [
+        "sg.component.button"
+      ]
+    },
+    {
+      "id": "part.chip-input",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "ComboboxChipsInput (data-slot=combobox-chip-input): the text input inside the chips (Base UI Combobox.Input, role=combobox)."
+    },
+    {
+      "id": "part.positioner",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The Positioner (isolate z-50): places the popup with runtime geometry (side bottom, sideOffset 6, align start, alignOffset 0; against the input or the anchor). Rendered through a portal at the end of the document body: a logical child of the combobox, never a DOM descendant of the input."
+    },
+    {
+      "id": "part.popup",
+      "role": "element",
+      "cardinality": "1",
+      "description": "ComboboxContent's Popup (data-slot=combobox-content, data-chips with an anchor): the suggestions surface, at least the anchor's width and at most the available height and width; data-empty when no item matches. Rendered through a portal at the end of the document body: a logical child of the combobox, never a DOM descendant of the input."
+    },
+    {
+      "id": "part.list",
+      "role": "element",
+      "cardinality": "1",
+      "description": "ComboboxList (data-slot=combobox-list): the listbox (Base UI Combobox.List, role=listbox) scrolling vertically; data-empty when no item matches."
+    },
+    {
+      "id": "part.empty",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "ComboboxEmpty (data-slot=combobox-empty): the consumer's no-results message, displayed only while the popup is data-empty."
+    },
+    {
+      "id": "part.group",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "ComboboxGroup (data-slot=combobox-group): groups items (role=group); no styles of its own."
+    },
+    {
+      "id": "part.label",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "ComboboxLabel (data-slot=combobox-label): a group label (Base UI Combobox.GroupLabel)."
+    },
+    {
+      "id": "part.item",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "ComboboxItem (data-slot=combobox-item): an option (role=option, aria-selected; data-selected, data-highlighted, data-disabled) with consumer-defined content and value."
+    },
+    {
+      "id": "part.item-indicator",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The selected item's check (Base UI Combobox.ItemIndicator rendered as a span with the lucide CheckIcon, at the item's end): mounted only while the item is selected."
+    },
+    {
+      "id": "part.separator",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "ComboboxSeparator (data-slot=combobox-separator): a 1 px rule (role=separator)."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.trigger-icon-size",
+      "part": "part.trigger-icon",
+      "property": "icon-size",
+      "priority": 0,
+      "token": "sg.token.component.combobox.trigger-icon-size"
+    },
+    {
+      "id": "binding.trigger-icon-fg",
+      "part": "part.trigger-icon",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.input-group.muted-fg"
+    },
+    {
+      "id": "binding.chips-radius",
+      "part": "part.chips",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.input-group.radius"
+    },
+    {
+      "id": "binding.chips-border-width",
+      "part": "part.chips",
+      "property": "border-width",
+      "priority": 0,
+      "token": "sg.token.component.input-group.border-width"
+    },
+    {
+      "id": "binding.chips-border",
+      "part": "part.chips",
+      "property": "border-color",
+      "priority": 0,
+      "token": "sg.token.component.input.border"
+    },
+    {
+      "id": "binding.chips-border-focus",
+      "part": "part.chips",
+      "property": "border-color",
+      "priority": 10,
+      "token": "sg.token.component.input.border-focus",
+      "when": {
+        "state": "state.focus-visible"
+      }
+    },
+    {
+      "id": "binding.chips-border-invalid",
+      "part": "part.chips",
+      "property": "border-color",
+      "priority": 20,
+      "token": "sg.token.component.input.field-border-invalid",
+      "when": {
+        "state": "state.invalid"
+      }
+    },
+    {
+      "id": "binding.chips-border-invalid-dark",
+      "part": "part.chips",
+      "property": "border-color",
+      "priority": 30,
+      "token": "sg.token.component.input.field-border-invalid",
+      "when": {
+        "all": [
+          {
+            "state": "state.invalid"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.chips-bg",
+      "part": "part.chips",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.chips-bg-dark",
+      "part": "part.chips",
+      "property": "background-color",
+      "priority": 10,
+      "token": "sg.token.semantic.alpha.input.30",
+      "when": {
+        "context": "sg.config.axis.color-mode",
+        "in": [
+          "sg.config.color-mode.dark"
+        ]
+      }
+    },
+    {
+      "id": "binding.chips-ring-width-focus",
+      "part": "part.chips",
+      "property": "ring-width",
+      "priority": 10,
+      "token": "sg.token.base.ring-width.3",
+      "when": {
+        "state": "state.focus-visible"
+      }
+    },
+    {
+      "id": "binding.chips-ring-focus",
+      "part": "part.chips",
+      "property": "ring-color",
+      "priority": 10,
+      "token": "sg.token.semantic.alpha.ring.50",
+      "when": {
+        "state": "state.focus-visible"
+      }
+    },
+    {
+      "id": "binding.chips-ring-width-invalid",
+      "part": "part.chips",
+      "property": "ring-width",
+      "priority": 20,
+      "token": "sg.token.base.ring-width.3",
+      "when": {
+        "state": "state.invalid"
+      }
+    },
+    {
+      "id": "binding.chips-ring-invalid",
+      "part": "part.chips",
+      "property": "ring-color",
+      "priority": 20,
+      "token": "sg.token.semantic.alpha.destructive.20",
+      "when": {
+        "state": "state.invalid"
+      }
+    },
+    {
+      "id": "binding.chips-ring-invalid-dark",
+      "part": "part.chips",
+      "property": "ring-color",
+      "priority": 30,
+      "token": "sg.token.semantic.alpha.destructive.40",
+      "when": {
+        "all": [
+          {
+            "state": "state.invalid"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.chips-padding-start",
+      "part": "part.chips",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.combobox.chips-padding-start"
+    },
+    {
+      "id": "binding.chips-padding-end",
+      "part": "part.chips",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.combobox.chips-padding-end"
+    },
+    {
+      "id": "binding.chips-padding-start-chip",
+      "part": "part.chips",
+      "property": "padding-inline-start",
+      "priority": 10,
+      "token": "sg.token.component.combobox.chips-padding-start-chip",
+      "when": {
+        "part": "part.chip",
+        "present": true
+      }
+    },
+    {
+      "id": "binding.chips-padding-end-chip",
+      "part": "part.chips",
+      "property": "padding-inline-end",
+      "priority": 10,
+      "token": "sg.token.component.combobox.chips-padding-end-chip",
+      "when": {
+        "part": "part.chip",
+        "present": true
+      }
+    },
+    {
+      "id": "binding.chips-padding-block",
+      "part": "part.chips",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.combobox.chips-padding-block"
+    },
+    {
+      "id": "binding.chip-bg",
+      "part": "part.chip",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.combobox.chip-bg"
+    },
+    {
+      "id": "binding.chip-fg",
+      "part": "part.chip",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.combobox.chip-fg"
+    },
+    {
+      "id": "binding.chip-radius",
+      "part": "part.chip",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.combobox.chip-radius"
+    },
+    {
+      "id": "binding.chip-font-size",
+      "part": "part.chip",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.base.font-size.xs"
+    },
+    {
+      "id": "binding.chip-font-weight",
+      "part": "part.chip",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.base.font-weight.medium"
+    },
+    {
+      "id": "binding.chip-gap",
+      "part": "part.chip",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.base.spacing.1"
+    },
+    {
+      "id": "binding.chip-padding-start",
+      "part": "part.chip",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.base.spacing.1-5"
+    },
+    {
+      "id": "binding.chip-padding-end",
+      "part": "part.chip",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.combobox.chip-padding-end"
+    },
+    {
+      "id": "binding.chip-padding-end-remove",
+      "part": "part.chip",
+      "property": "padding-inline-end",
+      "priority": 10,
+      "token": "sg.token.base.spacing.0",
+      "when": {
+        "part": "part.chip-remove",
+        "present": true
+      }
+    },
+    {
+      "id": "binding.chip-opacity-disabled",
+      "part": "part.chip",
+      "property": "opacity",
+      "priority": 10,
+      "token": "sg.token.base.opacity.50",
+      "when": {
+        "state": "state.disabled"
+      }
+    },
+    {
+      "id": "binding.chip-remove-opacity",
+      "part": "part.chip-remove",
+      "property": "opacity",
+      "priority": 0,
+      "token": "sg.token.base.opacity.50"
+    },
+    {
+      "id": "binding.chip-remove-opacity-hover",
+      "part": "part.chip-remove",
+      "property": "opacity",
+      "priority": 10,
+      "token": "sg.token.base.opacity.100",
+      "when": {
+        "state": "state.hover"
+      }
+    },
+    {
+      "id": "binding.popup-bg",
+      "part": "part.popup",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.combobox.content-bg"
+    },
+    {
+      "id": "binding.popup-fg",
+      "part": "part.popup",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.combobox.content-fg"
+    },
+    {
+      "id": "binding.popup-radius",
+      "part": "part.popup",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.combobox.content-radius"
+    },
+    {
+      "id": "binding.popup-ring-width",
+      "part": "part.popup",
+      "property": "ring-width",
+      "priority": 0,
+      "token": "sg.token.base.border-width.1"
+    },
+    {
+      "id": "binding.popup-ring-color",
+      "part": "part.popup",
+      "property": "ring-color",
+      "priority": 0,
+      "token": "sg.token.menu.ring"
+    },
+    {
+      "id": "binding.list-padding-start",
+      "part": "part.list",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.combobox.list-padding-start"
+    },
+    {
+      "id": "binding.list-padding-end",
+      "part": "part.list",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.combobox.list-padding-end"
+    },
+    {
+      "id": "binding.list-padding-block",
+      "part": "part.list",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.combobox.list-padding-block"
+    },
+    {
+      "id": "binding.list-padding-start-empty",
+      "part": "part.list",
+      "property": "padding-inline-start",
+      "priority": 10,
+      "token": "sg.token.base.spacing.0",
+      "when": {
+        "state": "state.empty"
+      }
+    },
+    {
+      "id": "binding.list-padding-end-empty",
+      "part": "part.list",
+      "property": "padding-inline-end",
+      "priority": 10,
+      "token": "sg.token.base.spacing.0",
+      "when": {
+        "state": "state.empty"
+      }
+    },
+    {
+      "id": "binding.list-padding-block-empty",
+      "part": "part.list",
+      "property": "padding-block",
+      "priority": 10,
+      "token": "sg.token.base.spacing.0",
+      "when": {
+        "state": "state.empty"
+      }
+    },
+    {
+      "id": "binding.empty-fg",
+      "part": "part.empty",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.combobox.empty-fg"
+    },
+    {
+      "id": "binding.empty-font-size",
+      "part": "part.empty",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.combobox.text.sm"
+    },
+    {
+      "id": "binding.empty-padding-block",
+      "part": "part.empty",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.base.spacing.2"
+    },
+    {
+      "id": "binding.label-fg",
+      "part": "part.label",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.combobox.label-fg"
+    },
+    {
+      "id": "binding.label-font-size",
+      "part": "part.label",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.base.font-size.xs"
+    },
+    {
+      "id": "binding.label-padding-start",
+      "part": "part.label",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.combobox.label-padding-start"
+    },
+    {
+      "id": "binding.label-padding-end",
+      "part": "part.label",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.combobox.label-padding-end"
+    },
+    {
+      "id": "binding.label-padding-block",
+      "part": "part.label",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.combobox.label-padding-block"
+    },
+    {
+      "id": "binding.item-font-size",
+      "part": "part.item",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.combobox.text.sm"
+    },
+    {
+      "id": "binding.item-padding-start",
+      "part": "part.item",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.base.spacing.1-5"
+    },
+    {
+      "id": "binding.item-padding-end",
+      "part": "part.item",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.base.spacing.8"
+    },
+    {
+      "id": "binding.item-padding-block",
+      "part": "part.item",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.combobox.item-padding-block"
+    },
+    {
+      "id": "binding.item-gap",
+      "part": "part.item",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.combobox.item-gap"
+    },
+    {
+      "id": "binding.item-radius",
+      "part": "part.item",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.combobox.item-radius"
+    },
+    {
+      "id": "binding.item-bg",
+      "part": "part.item",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.item-bg-highlighted",
+      "part": "part.item",
+      "property": "background-color",
+      "priority": 10,
+      "token": "sg.token.component.combobox.item-highlight-bg",
+      "when": {
+        "state": "state.highlighted"
+      }
+    },
+    {
+      "id": "binding.item-fg",
+      "part": "part.item",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.combobox.item-fg"
+    },
+    {
+      "id": "binding.item-fg-highlighted",
+      "part": "part.item",
+      "property": "foreground-color",
+      "priority": 10,
+      "token": "sg.token.component.combobox.item-highlight-fg",
+      "when": {
+        "state": "state.highlighted"
+      }
+    },
+    {
+      "id": "binding.item-opacity-disabled",
+      "part": "part.item",
+      "property": "opacity",
+      "priority": 10,
+      "token": "sg.token.base.opacity.50",
+      "when": {
+        "state": "state.item-disabled"
+      }
+    },
+    {
+      "id": "binding.indicator-fg",
+      "part": "part.item-indicator",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.combobox.item-fg"
+    },
+    {
+      "id": "binding.indicator-fg-highlighted",
+      "part": "part.item-indicator",
+      "property": "foreground-color",
+      "priority": 10,
+      "token": "sg.token.component.combobox.item-highlight-fg",
+      "when": {
+        "state": "state.highlighted"
+      }
+    },
+    {
+      "id": "binding.separator-bg",
+      "part": "part.separator",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.combobox.separator"
+    },
+    {
+      "id": "binding.separator-height",
+      "part": "part.separator",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.base.border-width.1"
+    }
+  ],
+  "required": [],
+  "accessibility": [
+    {
+      "id": "a11y.roles",
+      "requirement": "The input is a combobox (role=combobox, aria-autocomplete=list, aria-expanded, aria-controls while open) whose options are a listbox (role=listbox) of options (role=option, aria-selected) with groups (role=group) and separators; the trigger is a second element with role=combobox (aria-haspopup=dialog); chips form a toolbar (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.name",
+      "requirement": "Give the input an accessible name (a Field label, a label element or aria-label); the placeholder and the chips are not a name.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.1",
+        "2.4.6",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.active-descendant",
+      "requirement": "Focus stays in the input while arrow keys move the highlight; the highlighted option is exposed through aria-activedescendant (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.keyboard",
+      "requirement": "Typing filters the options; ArrowDown and ArrowUp open the popup and move the highlight, Home and End move within the text or the list, Enter selects the highlighted option, Escape closes the popup (and may clear the input), and Backspace in an empty chips input removes the last chip (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1",
+        "2.4.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.selection",
+      "requirement": "Selecting sets the value and, for a single selection, fills the input with its label; with multiple, selection toggles items and adds or removes chips; the clear button and chip remove buttons clear values (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.announcements",
+      "requirement": "The number of results and an empty result should be announced (Base UI Status, not rendered by the upstream wrapper; the consumer's ComboboxEmpty content); runtime, Step 7.",
+      "source": "shadgentic",
+      "wcag": [
+        "4.1.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.disabled",
+      "requirement": "A disabled combobox cannot be focused or changed; a disabled option cannot be selected and is exposed with aria-disabled (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "4.1.2",
+        "2.1.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.ime",
+      "requirement": "Text composition (IME) must not filter or select prematurely; composition events and right-to-left text input are runtime (Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "3.3.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.form",
+      "requirement": "A hidden input carries the serialized value, name, required and disabled for form submission and constraint validation (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "3.3.1",
+        "3.3.2",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.groups",
+    "example.empty",
+    "example.disabled-item",
+    "example.multiple",
+    "example.clear"
+  ],
+  "rules": [
+    {
+      "id": "rule.indicator-rendered",
+      "when": {
+        "state": "state.selected"
+      },
+      "require": {
+        "partPresent": "part.item-indicator"
+      },
+      "description": "Base UI mounts the item indicator while the item is selected."
+    },
+    {
+      "id": "rule.indicator-unmounted",
+      "when": {
+        "not": {
+          "state": "state.selected"
+        }
+      },
+      "require": {
+        "partAbsent": "part.item-indicator"
+      },
+      "description": "The indicator is unmounted otherwise."
+    }
+  ]
+}

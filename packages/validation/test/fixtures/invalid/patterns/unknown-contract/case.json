@@ -1,0 +1,20 @@
+{
+  "base": "component-library",
+  "files": {
+    "field.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/uses/0/contract",
+          "value": "sg.component.missing"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-N001",
+      "SG-N003"
+    ]
+  }
+}

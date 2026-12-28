@@ -1,0 +1,101 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.skeleton",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Skeleton",
+  "description": "A placeholder shown while content loads. Canonical behavior follows the pinned shadcn/ui base-nova Skeleton (a div). Its width and height are the consumer's, sized to the content it stands in for.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/skeleton.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "skeleton",
+    "docs": "https://ui.shadcn.com/docs/components/skeleton"
+  },
+  "apiPolicy": "preserve-upstream",
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The placeholder block; the consumer sets its dimensions and composition."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.bg",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.skeleton.bg"
+    },
+    {
+      "id": "binding.radius",
+      "part": "part.root",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.skeleton.radius"
+    },
+    {
+      "id": "binding.animation",
+      "part": "part.root",
+      "property": "animation-name",
+      "priority": 0,
+      "keyword": "pulse"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.root",
+      "property": "background-color"
+    },
+    {
+      "part": "part.root",
+      "property": "radius"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.decorative",
+      "requirement": "The skeleton is a visual placeholder with no role or accessible name; the loading state is conveyed by the surrounding region (for example aria-busy), not by the skeleton.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.reduced-motion",
+      "requirement": "The pulse animation should stop or reduce when the user prefers reduced motion. The pinned implementation has no reduced-motion rule (DSC-019); runtime behavior is verified in Step 7.",
+      "source": "shadgentic",
+      "wcag": [
+        "2.3.3"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.card"
+  ]
+}

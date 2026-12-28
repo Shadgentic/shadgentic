@@ -1,0 +1,1183 @@
+{
+ "snapshotVersion": 1,
+ "capturedAt": "2026-12-17T15:10:00Z",
+ "source": {
+  "tool": "figma-console-mcp",
+  "method": "Desktop Bridge plugin, read-only traversal of the CarouselPrevious component set",
+  "rawCaptureSha256": "f9b5812084e90668650d987e5096311c5c9db599374f2ef9e3091b6c63839d69",
+  "variableSnapshot": "evidence/figma/variables.snapshot.json"
+ },
+ "completeness": {
+  "variants": 6,
+  "expected": 8,
+  "cartesian": false,
+  "unresolvedVariables": 0,
+  "missing": [
+   "vertical|enabled|rtl",
+   "vertical|disabled|rtl"
+  ]
+ },
+ "componentSet": {
+  "name": "CarouselPrevious",
+  "description": "CarouselPrevious — outline icon Button, size-8 rounded-full, absolute outside the viewport (-left-12 / -right-12; vertical: -top-12 / -bottom-12). state=disabled when Embla cannot scroll that way. RTL mirrors the arrow.",
+  "documentationLinks": [],
+  "defaultVariant": "orientation=horizontal, state=enabled, dir=ltr",
+  "properties": {
+   "orientation": {
+    "type": "VARIANT",
+    "defaultValue": "horizontal",
+    "variantOptions": [
+     "horizontal",
+     "vertical"
+    ]
+   },
+   "state": {
+    "type": "VARIANT",
+    "defaultValue": "enabled",
+    "variantOptions": [
+     "enabled",
+     "disabled"
+    ]
+   },
+   "dir": {
+    "type": "VARIANT",
+    "defaultValue": "ltr",
+    "variantOptions": [
+     "ltr",
+     "rtl"
+    ]
+   }
+  },
+  "private": {
+   "nodeId": "314:353",
+   "key": "39a2570c5ff4f9bf711529b9226e121ae7633de9"
+  }
+ },
+ "variants": [
+  {
+   "props": {
+    "orientation": "horizontal",
+    "state": "enabled",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 32,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "height": [
+      "Primitives/spacing/8"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "Button",
+     "type": "INSTANCE",
+     "width": 32,
+     "height": 32,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      9999,
+      9999,
+      9999,
+      9999
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "variable": "Style/button/outline/bg"
+      }
+     ],
+     "strokes": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.8980392217636108,
+        0.8980392217636108,
+        0.8980392217636108,
+        1
+       ],
+       "variable": "Style/button/outline/border"
+      }
+     ],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "strokeTopWeight": [
+       "Style/button/border-width"
+      ],
+      "strokeBottomWeight": [
+       "Style/button/border-width"
+      ],
+      "strokeLeftWeight": [
+       "Style/button/border-width"
+      ],
+      "strokeRightWeight": [
+       "Style/button/border-width"
+      ],
+      "fills": [
+       "Style/button/outline/bg"
+      ],
+      "strokes": [
+       "Style/button/outline/border"
+      ]
+     },
+     "propertyRefs": {},
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "width": [
+        "Style/button/icon-size/default"
+       ],
+       "height": [
+        "Style/button/icon-size/default"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "size=16, strokeWidth=2, color=foreground",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Mode/foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/foreground"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "314:292"
+   }
+  },
+  {
+   "props": {
+    "orientation": "horizontal",
+    "state": "enabled",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 32,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "height": [
+      "Primitives/spacing/8"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "Button",
+     "type": "INSTANCE",
+     "width": 32,
+     "height": 32,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      9999,
+      9999,
+      9999,
+      9999
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "variable": "Style/button/outline/bg"
+      }
+     ],
+     "strokes": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.8980392217636108,
+        0.8980392217636108,
+        0.8980392217636108,
+        1
+       ],
+       "variable": "Style/button/outline/border"
+      }
+     ],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "strokeTopWeight": [
+       "Style/button/border-width"
+      ],
+      "strokeBottomWeight": [
+       "Style/button/border-width"
+      ],
+      "strokeLeftWeight": [
+       "Style/button/border-width"
+      ],
+      "strokeRightWeight": [
+       "Style/button/border-width"
+      ],
+      "fills": [
+       "Style/button/outline/bg"
+      ],
+      "strokes": [
+       "Style/button/outline/border"
+      ]
+     },
+     "propertyRefs": {},
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "width": [
+        "Style/button/icon-size/default"
+       ],
+       "height": [
+        "Style/button/icon-size/default"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "size=16, strokeWidth=2, color=foreground",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Mode/foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/foreground"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "314:297"
+   }
+  },
+  {
+   "props": {
+    "orientation": "horizontal",
+    "state": "disabled",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 32,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "height": [
+      "Primitives/spacing/8"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "Button",
+     "type": "INSTANCE",
+     "width": 32,
+     "height": 32,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      9999,
+      9999,
+      9999,
+      9999
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 0.5,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "variable": "Style/button/outline/bg"
+      }
+     ],
+     "strokes": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.8980392217636108,
+        0.8980392217636108,
+        0.8980392217636108,
+        1
+       ],
+       "variable": "Style/button/outline/border"
+      }
+     ],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "strokeTopWeight": [
+       "Style/button/border-width"
+      ],
+      "strokeBottomWeight": [
+       "Style/button/border-width"
+      ],
+      "strokeLeftWeight": [
+       "Style/button/border-width"
+      ],
+      "strokeRightWeight": [
+       "Style/button/border-width"
+      ],
+      "opacity": [
+       "Primitives/opacity/50"
+      ],
+      "fills": [
+       "Style/button/outline/bg"
+      ],
+      "strokes": [
+       "Style/button/outline/border"
+      ]
+     },
+     "propertyRefs": {},
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "width": [
+        "Style/button/icon-size/default"
+       ],
+       "height": [
+        "Style/button/icon-size/default"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "size=16, strokeWidth=2, color=foreground",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Mode/foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/foreground"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "314:302"
+   }
+  },
+  {
+   "props": {
+    "orientation": "horizontal",
+    "state": "disabled",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 32,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "height": [
+      "Primitives/spacing/8"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "Button",
+     "type": "INSTANCE",
+     "width": 32,
+     "height": 32,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      9999,
+      9999,
+      9999,
+      9999
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 0.5,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "variable": "Style/button/outline/bg"
+      }
+     ],
+     "strokes": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.8980392217636108,
+        0.8980392217636108,
+        0.8980392217636108,
+        1
+       ],
+       "variable": "Style/button/outline/border"
+      }
+     ],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "strokeTopWeight": [
+       "Style/button/border-width"
+      ],
+      "strokeBottomWeight": [
+       "Style/button/border-width"
+      ],
+      "strokeLeftWeight": [
+       "Style/button/border-width"
+      ],
+      "strokeRightWeight": [
+       "Style/button/border-width"
+      ],
+      "opacity": [
+       "Primitives/opacity/50"
+      ],
+      "fills": [
+       "Style/button/outline/bg"
+      ],
+      "strokes": [
+       "Style/button/outline/border"
+      ]
+     },
+     "propertyRefs": {},
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "width": [
+        "Style/button/icon-size/default"
+       ],
+       "height": [
+        "Style/button/icon-size/default"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "size=16, strokeWidth=2, color=foreground",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Mode/foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/foreground"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "314:308"
+   }
+  },
+  {
+   "props": {
+    "orientation": "vertical",
+    "state": "enabled",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 32,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "height": [
+      "Primitives/spacing/8"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "Button",
+     "type": "INSTANCE",
+     "width": 32,
+     "height": 32,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      9999,
+      9999,
+      9999,
+      9999
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "variable": "Style/button/outline/bg"
+      }
+     ],
+     "strokes": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.8980392217636108,
+        0.8980392217636108,
+        0.8980392217636108,
+        1
+       ],
+       "variable": "Style/button/outline/border"
+      }
+     ],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "strokeTopWeight": [
+       "Style/button/border-width"
+      ],
+      "strokeBottomWeight": [
+       "Style/button/border-width"
+      ],
+      "strokeLeftWeight": [
+       "Style/button/border-width"
+      ],
+      "strokeRightWeight": [
+       "Style/button/border-width"
+      ],
+      "fills": [
+       "Style/button/outline/bg"
+      ],
+      "strokes": [
+       "Style/button/outline/border"
+      ]
+     },
+     "propertyRefs": {},
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "width": [
+        "Style/button/icon-size/default"
+       ],
+       "height": [
+        "Style/button/icon-size/default"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "size=16, strokeWidth=2, color=foreground",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Mode/foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/foreground"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "314:313"
+   }
+  },
+  {
+   "props": {
+    "orientation": "vertical",
+    "state": "disabled",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 32,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "height": [
+      "Primitives/spacing/8"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "Button",
+     "type": "INSTANCE",
+     "width": 32,
+     "height": 32,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      9999,
+      9999,
+      9999,
+      9999
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 0.5,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "variable": "Style/button/outline/bg"
+      }
+     ],
+     "strokes": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.8980392217636108,
+        0.8980392217636108,
+        0.8980392217636108,
+        1
+       ],
+       "variable": "Style/button/outline/border"
+      }
+     ],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "strokeTopWeight": [
+       "Style/button/border-width"
+      ],
+      "strokeBottomWeight": [
+       "Style/button/border-width"
+      ],
+      "strokeLeftWeight": [
+       "Style/button/border-width"
+      ],
+      "strokeRightWeight": [
+       "Style/button/border-width"
+      ],
+      "opacity": [
+       "Primitives/opacity/50"
+      ],
+      "fills": [
+       "Style/button/outline/bg"
+      ],
+      "strokes": [
+       "Style/button/outline/border"
+      ]
+     },
+     "propertyRefs": {},
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "width": [
+        "Style/button/icon-size/default"
+       ],
+       "height": [
+        "Style/button/icon-size/default"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "size=16, strokeWidth=2, color=foreground",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Mode/foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/foreground"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "314:318"
+   }
+  }
+ ]
+}

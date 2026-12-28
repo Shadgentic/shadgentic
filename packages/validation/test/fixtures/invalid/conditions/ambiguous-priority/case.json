@@ -1,0 +1,19 @@
+{
+  "base": "component-library",
+  "files": {
+    "button.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/tokenBindings/3/priority",
+          "value": 0
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-P004"
+    ]
+  }
+}

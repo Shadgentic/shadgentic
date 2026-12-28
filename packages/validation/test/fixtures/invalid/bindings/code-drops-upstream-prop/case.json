@@ -1,0 +1,26 @@
+{
+  "base": "bindings",
+  "files": {
+    "binding-code.json": {
+      "patch": [
+        {
+          "op": "remove",
+          "path": "/components/0/props/3"
+        },
+        {
+          "op": "add",
+          "path": "/components/0/notRepresented/-",
+          "value": {
+            "ref": "prop.children",
+            "reason": "not-applicable"
+          }
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-B016"
+    ]
+  }
+}

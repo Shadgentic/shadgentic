@@ -1,0 +1,88 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.direction",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Direction",
+  "description": "A context provider that supplies the reading direction to the Base UI components it contains. Canonical behavior follows the pinned shadcn/ui base-nova direction, which re-exports Base UI 1.9.0's DirectionProvider and useDirection: the provider's direction prop realizes the existing direction context (sg.config.axis.direction: ltr or rtl, ltr when omitted) for its subtree; the nearest provider wins and, with none, useDirection returns ltr. Base UI reads it for behavior: arrow-key navigation in composite widgets, popup positioning, Slider, Scroll Area, Select, Menu, Combobox, Navigation Menu and the OTP field. The provider renders no element and sets no dir attribute: text direction and every direction-dependent style come from the document's dir attribute, which the consumer sets alongside it. It has no visual properties, tokens or states.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/direction.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API and behavior preserved from upstream (apiPolicy preserve-upstream): Base UI 1.9.0's DirectionProvider and useDirection, re-exported unchanged."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "direction",
+    "docs": "https://ui.shadcn.com/docs/components/base/direction"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The subtree that receives the direction."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.content",
+      "role": "content",
+      "cardinality": "0..1",
+      "description": "The provided subtree. The provider renders no element of its own: its children are rendered as they are."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [],
+  "required": [],
+  "accessibility": [
+    {
+      "id": "a11y.document-direction",
+      "requirement": "The provider sets no dir attribute. The document or the provided container carries dir with the same value, so text, bidirectional ordering, logical styles and assistive technologies follow it; the provider alone changes only Base UI's behavior.",
+      "source": "upstream",
+      "wcag": [
+        "1.3.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.keyboard-direction",
+      "requirement": "In right-to-left content, horizontal arrow keys move through Base UI's composite widgets, sliders and menus in the reading direction.",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.language",
+      "requirement": "Direction is not language: the consumer sets lang on the document or on the passage in another language.",
+      "source": "shadgentic",
+      "wcag": [
+        "3.1.1",
+        "3.1.2"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.nested",
+    "example.use-direction"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "@shadgentic/sync",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Token change proposals between Figma, the canonical contracts and code: detection, application with conflict checks, review and governed CSS output. Pure; no GitHub or network code.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "bin": {
+    "shadgentic-sync": "./scripts/cli.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "sync": "node scripts/cli.ts",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@shadgentic/contracts": "workspace:*",
+    "@shadgentic/tokens": "workspace:*",
+    "@shadgentic/validation": "workspace:*"
+  },
+  "devDependencies": {
+    "@shadgentic/specification": "workspace:*",
+    "@types/node": "26.6.6",
+    "typescript": "5.9.3",
+    "vitest": "5.1.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "bin": {}
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "base": "bindings",
+  "files": {
+    "binding-figma.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/components/0/properties/2/transform/params/precedence",
+          "value": [
+            "state.disabled",
+            "state.hover"
+          ]
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-B008"
+    ]
+  }
+}

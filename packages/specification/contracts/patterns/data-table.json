@@ -1,0 +1,185 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/pattern.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "pattern",
+  "id": "sg.pattern.data-table",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Data Table",
+  "description": "Shows tabular data with sorting, filtering, column visibility, row selection and pagination. A composition of Table (sg.component.table) with Button, Checkbox, Badge, Input, Separator, Dropdown Menu, Command, Popover and Select, with no component, styling or state of its own: a toolbar with a search Input, faceted filters (a Popover whose trigger is an outline Button showing the selected values as Badges, and whose content is a Command with checkable options), a Reset Button when filtered, column visibility in a Dropdown Menu and the consumer's actions; the Table, with a selection Checkbox column, sortable column headers (a ghost Button opening a Dropdown Menu), the consumer's cells and row actions in a Dropdown Menu; and pagination with the selected-row count, a page-size Select and page navigation Buttons. The data, the columns, and the sorting, filtering, visibility, selection and pagination state are the consumer's, computed by TanStack Table (@tanstack/react-table) in the consumer's code; the pattern neither stores nor fetches data. Table semantics, keyboard behavior and accessibility are the composed components', unchanged.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/examples/base/data-table-demo.tsx",
+        "license": "MIT"
+      },
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/app/(app)/examples/tasks/components/data-table.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "Structure from the Shadgentic library's Data Table page, which follows shadcn/ui's tasks example set for set; composition and behavior from shadcn/ui's data table docs example and tasks example at the pinned commit, both on TanStack Table v9 (ADR S6-95). No upstream UI file exists (DSC-002); the examples are a reference, not locked. The website's examples compose the house components (Base UI) where the tasks example uses the new-york-v4 (Radix) registry."
+  },
+  "uses": [
+    {
+      "contract": "sg.component.table",
+      "range": "~0.1.0"
+    },
+    {
+      "contract": "sg.component.button",
+      "range": "~0.1.0"
+    },
+    {
+      "contract": "sg.component.checkbox",
+      "range": "~0.1.0"
+    },
+    {
+      "contract": "sg.component.badge",
+      "range": "~0.1.0"
+    },
+    {
+      "contract": "sg.component.input",
+      "range": "~0.1.0"
+    },
+    {
+      "contract": "sg.component.separator",
+      "range": "~0.1.0"
+    },
+    {
+      "contract": "sg.component.dropdown-menu",
+      "range": "~0.1.0"
+    },
+    {
+      "contract": "sg.component.command",
+      "range": "~0.1.0"
+    },
+    {
+      "contract": "sg.component.popover",
+      "range": "~0.1.0"
+    },
+    {
+      "contract": "sg.component.select",
+      "range": "~0.1.0"
+    }
+  ],
+  "regions": [
+    {
+      "id": "region.search",
+      "title": "Search",
+      "cardinality": "0..1",
+      "accepts": [
+        "sg.component.input"
+      ]
+    },
+    {
+      "id": "region.filters",
+      "title": "Filters",
+      "cardinality": "0..n",
+      "accepts": [
+        "sg.component.button"
+      ]
+    },
+    {
+      "id": "region.filter-values",
+      "title": "Filter values",
+      "cardinality": "0..n",
+      "accepts": [
+        "sg.component.badge",
+        "sg.component.separator"
+      ]
+    },
+    {
+      "id": "region.filter-options",
+      "title": "Filter options",
+      "cardinality": "0..1",
+      "accepts": [
+        "sg.component.command"
+      ]
+    },
+    {
+      "id": "region.reset",
+      "title": "Reset",
+      "cardinality": "0..1",
+      "accepts": [
+        "sg.component.button"
+      ]
+    },
+    {
+      "id": "region.actions",
+      "title": "Actions",
+      "cardinality": "0..n",
+      "accepts": [
+        "sg.component.button"
+      ]
+    },
+    {
+      "id": "region.table",
+      "title": "Table",
+      "cardinality": "1",
+      "accepts": [
+        "sg.component.table"
+      ]
+    },
+    {
+      "id": "region.selection",
+      "title": "Row selection",
+      "cardinality": "0..n",
+      "accepts": [
+        "sg.component.checkbox"
+      ]
+    },
+    {
+      "id": "region.column-header",
+      "title": "Column header",
+      "cardinality": "0..n",
+      "accepts": [
+        "sg.component.button"
+      ]
+    },
+    {
+      "id": "region.row-actions",
+      "title": "Row actions",
+      "cardinality": "0..n",
+      "accepts": [
+        "sg.component.button"
+      ]
+    },
+    {
+      "id": "region.menu",
+      "title": "Menu",
+      "cardinality": "0..1",
+      "accepts": [
+        "sg.component.dropdown-menu"
+      ]
+    },
+    {
+      "id": "region.page-size",
+      "title": "Page size",
+      "cardinality": "0..1",
+      "accepts": [
+        "sg.component.select"
+      ]
+    },
+    {
+      "id": "region.page-navigation",
+      "title": "Page navigation",
+      "cardinality": "0..n",
+      "accepts": [
+        "sg.component.button"
+      ]
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [],
+  "required": []
+}

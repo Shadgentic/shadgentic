@@ -1,0 +1,6907 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/token-set.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "token-set",
+  "id": "sg.tokenset.mode",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Semantic tokens",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+        "license": "MIT"
+      }
+    ],
+    "notes": "Imported from the Shadgentic Figma library (bootstrap). The collection mirrors a shadcn/ui configuration option; per-token derivation is verified only where the parity report records it."
+  },
+  "tokens": [
+    {
+      "id": "sg.token.semantic.accent",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.menu-accent.light.accent"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.menu-accent.dark.accent"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.accent-foreground",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.menu-accent.light.accent-foreground"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.menu-accent.dark.accent-foreground"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.alpha.background.10",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.background"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.10"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.background"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.10"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.background.20",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.background"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.20"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.background"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.20"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.background.80",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.background"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.80"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.background"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.80"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.border.50",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.border"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.50"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.border"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.50"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.destructive.10",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.destructive"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.10"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.destructive"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.10"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.destructive.15",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.destructive"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.15"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.destructive"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.15"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.destructive.20",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.destructive"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.20"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.destructive"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.20"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.destructive.30",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.destructive"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.30"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.destructive"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.30"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.destructive.40",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.destructive"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.40"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.destructive"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.40"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.destructive.5",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.destructive"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.5"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.destructive"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.5"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.destructive.50",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.destructive"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.50"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.destructive"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.50"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.destructive.70",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.destructive"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.70"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.destructive"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.70"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.destructive.90",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.destructive"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.90"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.destructive"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.90"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.foreground.10",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.foreground"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.10"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.foreground"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.10"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.foreground.30",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.foreground"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.30"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.foreground"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.30"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.foreground.5",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.foreground"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.5"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.foreground"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.5"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.foreground.60",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.foreground"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.60"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.foreground"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.60"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.foreground.70",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.foreground"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.70"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.foreground"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.70"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.input.20",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.input"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.20"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.input"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.20"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.input.30",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.input"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.30"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.input"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.30"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.input.40",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.input"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.40"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.input"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.40"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.input.50",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.input"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.50"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.input"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.50"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.input.60",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.input"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.60"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.input"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.60"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.input.80",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.input"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.80"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.input"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.80"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.input.90",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.input"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.90"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.input"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.90"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.muted-foreground.10",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.muted-foreground"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.10"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.muted-foreground"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.10"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.muted.20",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.muted"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.20"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.muted"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.20"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.muted.30",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.muted"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.30"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.muted"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.30"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.muted.50",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.muted"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.50"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.muted"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.50"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.popover.70",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.popover"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.70"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.popover"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.70"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.primary.10",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.primary"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.10"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.primary"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.10"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.primary.20",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.primary"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.20"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.primary"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.20"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.primary.30",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.primary"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.30"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.primary"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.30"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.primary.40",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.primary"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.40"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.primary"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.40"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.primary.5",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.primary"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.5"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.primary"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.5"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.primary.80",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.primary"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.80"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.primary"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.80"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.ring.30",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.ring"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.30"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.ring"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.30"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.ring.50",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.ring"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.50"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.ring"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.50"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.secondary.80",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.secondary"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.80"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.secondary"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.80"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.alpha.sidebar-foreground.70",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.base-color.light.alpha.sidebar-foreground.70"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.alpha.sidebar-foreground.70"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.background",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.base-color.light.background"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.background"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.border",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.base-color.light.border"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.border"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.card",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.base-color.light.card"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.card"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.card-foreground",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.base-color.light.card-foreground"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.card-foreground"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.chart-1",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.theme.light.chart-1"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.theme.dark.chart-1"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.chart-2",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.theme.light.chart-2"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.theme.dark.chart-2"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.chart-3",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.theme.light.chart-3"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.theme.dark.chart-3"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.chart-4",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.theme.light.chart-4"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.theme.dark.chart-4"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.chart-5",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.theme.light.chart-5"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.theme.dark.chart-5"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.component.alert-dialog.media-destructive-bg",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "literal": {
+              "color": {
+                "space": "srgb",
+                "components": [
+                  0.9058823585510254,
+                  0,
+                  0.04313725605607033
+                ],
+                "alpha": 0.10000000149011612
+              }
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "literal": {
+              "color": {
+                "space": "srgb",
+                "components": [
+                  1,
+                  0.3921568691730499,
+                  0.40392157435417175
+                ],
+                "alpha": 0.20000000298023224
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.alert.description-destructive",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.90"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.90"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.attachment.error-border",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "literal": {
+              "color": {
+                "space": "srgb",
+                "components": [
+                  0.9058823585510254,
+                  0,
+                  0.04313725605607033
+                ],
+                "alpha": 0.30000001192092896
+              }
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "literal": {
+              "color": {
+                "space": "srgb",
+                "components": [
+                  1,
+                  0.3921568691730499,
+                  0.40392157435417175
+                ],
+                "alpha": 0.30000001192092896
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.attachment.error-desc-fg",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "literal": {
+              "color": {
+                "space": "srgb",
+                "components": [
+                  0.9058823585510254,
+                  0,
+                  0.04313725605607033
+                ],
+                "alpha": 0.800000011920929
+              }
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "literal": {
+              "color": {
+                "space": "srgb",
+                "components": [
+                  1,
+                  0.3921568691730499,
+                  0.40392157435417175
+                ],
+                "alpha": 0.800000011920929
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.attachment.error-media-bg",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "literal": {
+              "color": {
+                "space": "srgb",
+                "components": [
+                  0.9058823585510254,
+                  0,
+                  0.04313725605607033
+                ],
+                "alpha": 0.10000000149011612
+              }
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "literal": {
+              "color": {
+                "space": "srgb",
+                "components": [
+                  1,
+                  0.3921568691730499,
+                  0.40392157435417175
+                ],
+                "alpha": 0.10000000149011612
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.badge.destructive.bg",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.10"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.20"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.bubble.destructive-bg",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.10"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.20"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.bubble.tinted-bg",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.theme.light.bubble-tinted-bg"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.theme.dark.bubble-tinted-bg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.bubble.tinted-bg-hover",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.theme.light.bubble-tinted-bg-hover"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.theme.dark.bubble-tinted-bg-hover"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.button.default.bg-hover",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.primary.80"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.primary.80"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.button.destructive.bg",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.10"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.20"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.button.destructive.bg-hover",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.20"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.30"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.button.destructive.focus-border",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.40"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.40"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.button.destructive.focus-ring",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.20"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.40"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.button.focus.ring",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.ring.50"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.ring.50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.button.ghost.bg-hover",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart. Added 2026-12-12: follows the code in light and dark."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.muted"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.muted.50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.button.invalid.border",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.destructive"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.button.outline.bg",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart. Added 2026-12-12: follows the code in light and dark."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.background"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.input.30"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.button.outline.bg-hover",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.muted"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.input.50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.button.outline.border",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.border"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.input"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.button.outline.focus-border",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token: the outline button's focused border. In light mode focus-visible:border-ring applies; in dark mode dark:border-input comes later in the stylesheet and keeps the outline border (founder decision, 2026-12-17)."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.ring"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.component.button.outline.border"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.button.secondary.bg-hover",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "color-mix",
+              "space": "oklch",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.secondary"
+                },
+                {
+                  "ref": "sg.token.semantic.foreground"
+                },
+                {
+                  "number": 0.95
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "color-mix",
+              "space": "oklch",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.secondary"
+                },
+                {
+                  "ref": "sg.token.semantic.foreground"
+                },
+                {
+                  "number": 0.95
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.card.footer-bg",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.muted.50"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.muted.50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.card.ring",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.foreground.10"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.foreground.10"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.checkbox.ring",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.ring.50"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.ring.50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.checkbox.ring-invalid",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.20"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.40"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.choice.bg",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token: Questionnaire choice: bg-transparent dark:bg-input/20. One Figma variable carries both color modes, as the code does (Figma audit, 2026-12-17)."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "literal": {
+              "color": {
+                "space": "srgb",
+                "components": [
+                  0,
+                  0,
+                  0
+                ],
+                "alpha": 0
+              }
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.input.20"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.choice.bg-hover",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token: Questionnaire choice on hover: hover:bg-muted/50 in light mode; dark:bg-input/20 in dark mode. One Figma variable carries both color modes, as the code does (Figma audit, 2026-12-17)."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.muted.50"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.input.20"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.code-block.border-destructive",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token: Destructive Code Block border: border-destructive/30 dark:border-destructive/40. One Figma variable carries both color modes, as the code does (Figma audit, 2026-12-17)."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.30"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.40"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.command.input-bg",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.input.30"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "literal": {
+              "color": {
+                "space": "srgb",
+                "components": [
+                  0.250980406999588,
+                  0.250980406999588,
+                  0.250980406999588
+                ],
+                "alpha": 0.30000001192092896
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.command.input-border",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.input.30"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "literal": {
+              "color": {
+                "space": "srgb",
+                "components": [
+                  0.250980406999588,
+                  0.250980406999588,
+                  0.250980406999588
+                ],
+                "alpha": 0.30000001192092896
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.dialog.footer-bg",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.muted.50"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.muted.50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.field.bg",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token: Form controls (Input, Input Group, Textarea, Select, Native Select, Input OTP, Checkbox, Radio Group): bg-transparent dark:bg-input/30. One Figma variable carries both color modes, as the code does (Figma audit, 2026-12-17)."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "literal": {
+              "color": {
+                "space": "srgb",
+                "components": [
+                  0,
+                  0,
+                  0
+                ],
+                "alpha": 0
+              }
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.input.30"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.field.bg-disabled",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token: Disabled form controls: disabled:bg-input/50 dark:disabled:bg-input/80. One Figma variable carries both color modes, as the code does (Figma audit, 2026-12-17)."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.input.50"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.input.80"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.field.border-checked-invalid",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token: Checked and invalid Checkbox and Radio Group item: the checked border in light mode; dark:aria-invalid:border-destructive/50 in dark mode. One Figma variable carries both color modes, as the code does (Figma audit, 2026-12-17)."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.primary"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.field.border-invalid",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token: Invalid Checkbox and Radio Group item: aria-invalid:border-destructive dark:aria-invalid:border-destructive/50. One Figma variable carries both color modes, as the code does (Figma audit, 2026-12-17)."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.destructive"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.field.ring-invalid",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token: Invalid form controls: aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40. One Figma variable carries both color modes, as the code does (Figma audit, 2026-12-17)."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.20"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.40"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.input.bg",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.background"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "literal": {
+              "color": {
+                "space": "srgb",
+                "components": [
+                  1,
+                  1,
+                  1
+                ],
+                "alpha": 0.3
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.input.bg-disabled",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.input.50"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "literal": {
+              "color": {
+                "space": "srgb",
+                "components": [
+                  1,
+                  1,
+                  1
+                ],
+                "alpha": 0.8
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.input.border-invalid",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart. Added 2026-12-13: follows the code in light and dark."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.destructive"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.input.ring",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.ring.50"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.ring.50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.input.ring-invalid",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "literal": {
+              "color": {
+                "space": "srgb",
+                "components": [
+                  0.9058823585510254,
+                  0,
+                  0.04313725605607033
+                ],
+                "alpha": 0.4
+              }
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "literal": {
+              "color": {
+                "space": "srgb",
+                "components": [
+                  1,
+                  0.3921568691730499,
+                  0.40392157435417175
+                ],
+                "alpha": 0.4
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.menu.item-bg-destructive-focus",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.10"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.20"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.message-scroller.button-hover-bg",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.muted"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "literal": {
+              "color": {
+                "space": "srgb",
+                "components": [
+                  1,
+                  1,
+                  1
+                ],
+                "alpha": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.message-scroller.content-gap",
+      "type": "dimension",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.base.spacing.8"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.base.spacing.0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.popover.ring",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.foreground.10"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.foreground.10"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.radio.bg",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "literal": {
+              "color": {
+                "space": "srgb",
+                "components": [
+                  1,
+                  1,
+                  1
+                ],
+                "alpha": 0
+              }
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "literal": {
+              "color": {
+                "space": "srgb",
+                "components": [
+                  0.250980406999588,
+                  0.250980406999588,
+                  0.250980406999588
+                ],
+                "alpha": 0.30000001192092896
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.radio.ring",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.ring.50"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "literal": {
+              "color": {
+                "space": "srgb",
+                "components": [
+                  0.5098039507865906,
+                  0.5098039507865906,
+                  0.5098039507865906
+                ],
+                "alpha": 0.5
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.radio.ring-invalid",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "literal": {
+              "color": {
+                "space": "srgb",
+                "components": [
+                  0.9372549057006836,
+                  0.2666666805744171,
+                  0.2666666805744171
+                ],
+                "alpha": 0.20000000298023224
+              }
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "literal": {
+              "color": {
+                "space": "srgb",
+                "components": [
+                  0.9372549057006836,
+                  0.2666666805744171,
+                  0.2666666805744171
+                ],
+                "alpha": 0.4000000059604645
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.select.ring",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.ring.50"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.ring.50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.select.ring-invalid",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.20"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.40"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.select.trigger.border-invalid",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart. Added 2026-12-12: follows the code in light and dark."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.destructive"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.sidebar.input-bg",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart. Added 2026-12-12: follows the code in light and dark."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.background"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.input.30"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.sidebar.label-fg",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.foreground.70"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.foreground.70"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.switch.border-invalid",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart. Added 2026-12-12: follows the code in light and dark."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.destructive"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.switch.ring",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.ring.50"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.ring.50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.switch.ring-invalid",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.20"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.40"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.switch.thumb",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart. Added 2026-12-13: follows the code in light and dark."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.background"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.foreground"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.switch.thumb-on",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart. Added 2026-12-13: follows the code in light and dark."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.background"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.primary-foreground"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.switch.track-off",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart. Added 2026-12-12: follows the code in light and dark."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.input"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.input.80"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.table.footer-bg",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.muted.50"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.muted.50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.table.row-hover-bg",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.muted.50"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.muted.50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.tabs.trigger-active-bg",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart. Added 2026-12-12: follows the code in light and dark."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.background"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.input.30"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.tabs.trigger-border-active",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token: Active Tabs trigger border: transparent in light mode; dark:data-active:border-input in dark mode. One Figma variable carries both color modes, as the code does (Figma audit, 2026-12-17)."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "literal": {
+              "color": {
+                "space": "srgb",
+                "components": [
+                  0,
+                  0,
+                  0
+                ],
+                "alpha": 0
+              }
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.input"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.tabs.trigger-fg",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.foreground.60"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.muted-foreground"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.textarea.border-invalid",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart. Added 2026-12-12: follows the code in light and dark."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.destructive"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.textarea.ring",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.ring.50"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.ring.50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.textarea.ring-invalid",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.20"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.destructive.40"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.toggle.ring",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.ring.50"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "literal": {
+              "color": {
+                "space": "srgb",
+                "components": [
+                  0.5098039507865906,
+                  0.5098039507865906,
+                  0.5098039507865906
+                ],
+                "alpha": 0.5
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.component.tooltip.kbd.bg",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "literal": {
+              "color": {
+                "space": "srgb",
+                "components": [
+                  1,
+                  1,
+                  1
+                ],
+                "alpha": 0.20000000298023224
+              }
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.background.10"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.destructive",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.base-color.light.destructive"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.destructive"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.destructive-foreground",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.base.color.neutral.50"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.base.color.neutral.50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.foreground",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.base-color.light.foreground"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.foreground"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.input",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.base-color.light.input"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.input"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.inverse.accent",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.menu-accent.dark.accent"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.menu-accent.dark.accent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.inverse.accent-foreground",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.menu-accent.dark.accent-foreground"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.menu-accent.dark.accent-foreground"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.inverse.alpha.border.50",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.inverse.border"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.50"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.inverse.border"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.50"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.inverse.alpha.foreground.10",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.inverse.foreground"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.10"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.inverse.foreground"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.10"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.inverse.alpha.foreground.5",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.inverse.foreground"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.5"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.inverse.foreground"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.5"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.inverse.alpha.popover.70",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.inverse.popover"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.70"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "derive": {
+              "op": "alpha",
+              "args": [
+                {
+                  "ref": "sg.token.semantic.inverse.popover"
+                },
+                {
+                  "op": "multiply",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.opacity.70"
+                    },
+                    {
+                      "number": 0.01
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.inverse.border",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.border"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.border"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.inverse.component.menu.item-bg-destructive-focus",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.alpha.destructive.20"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.alpha.destructive.20"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.inverse.destructive",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.destructive"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.destructive"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.inverse.foreground",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.foreground"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.foreground"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.inverse.muted-foreground",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.muted-foreground"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.muted-foreground"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.inverse.popover",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.popover"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.popover"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.inverse.popover-foreground",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.popover-foreground"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.popover-foreground"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.inverse.primary",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.theme.dark.primary"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.theme.dark.primary"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.inverse.primary-foreground",
+      "type": "color",
+      "tier": "semantic",
+      "provenance": {
+        "class": "original",
+        "notes": "Shadgentic derived semantic token (D6); no upstream counterpart."
+      },
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.theme.dark.primary-foreground"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.theme.dark.primary-foreground"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.semantic.muted",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.base-color.light.muted"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.muted"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.muted-foreground",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.base-color.light.muted-foreground"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.muted-foreground"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.popover",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.base-color.light.popover"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.popover"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.popover-foreground",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.base-color.light.popover-foreground"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.popover-foreground"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.primary",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.theme.light.primary"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.theme.dark.primary"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.primary-foreground",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.theme.light.primary-foreground"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.theme.dark.primary-foreground"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.radius",
+      "type": "dimension",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.radius.lg"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.radius.lg"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.ring",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.base-color.light.ring"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.ring"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.secondary",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.theme.light.secondary"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.theme.dark.secondary"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.secondary-foreground",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.theme.light.secondary-foreground"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.theme.dark.secondary-foreground"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.sidebar.accent",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.base-color.light.sidebar-accent"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.sidebar-accent"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.sidebar.accent-foreground",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.base-color.light.sidebar-accent-foreground"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.sidebar-accent-foreground"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.sidebar.background",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.base-color.light.sidebar"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.theme.dark.sidebar"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.sidebar.border",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.base-color.light.sidebar-border"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.sidebar-border"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.sidebar.foreground",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.base-color.light.sidebar-foreground"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.sidebar-foreground"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.sidebar.primary",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.theme.light.sidebar-primary"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.theme.dark.sidebar-primary"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.sidebar.primary-foreground",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.theme.light.sidebar-primary-foreground"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.theme.dark.sidebar-primary-foreground"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    },
+    {
+      "id": "sg.token.semantic.sidebar.ring",
+      "type": "color",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.color-mode"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.light"
+          },
+          "value": {
+            "alias": "sg.token.base-color.light.sidebar-ring"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.color-mode": "sg.config.color-mode.dark"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.sidebar-ring"
+          }
+        }
+      ],
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Value verified against globals.css (shadcn base-nova, Neutral) in light and dark."
+      },
+      "license": {
+        "spdx": "MIT"
+      }
+    }
+  ]
+}

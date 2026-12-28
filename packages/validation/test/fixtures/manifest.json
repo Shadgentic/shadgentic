@@ -1,0 +1,2244 @@
+{
+  "description": "SHA-256 of every fixture file and the expected codes, recorded from the literal fixtures before the shared-base migration. Materialized cases must reproduce these bytes exactly.",
+  "source": "main@1c78e18",
+  "cases": {
+    "invalid/bindings/ambiguous-mapping": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "41771dc399dfe4354b4acd0d74bc69417f3d48cef4b592bdb110615938914eb8",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-B012"
+      ]
+    },
+    "invalid/bindings/approval-is-not-verification": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "a25d04479a1b10c9fbf3668430be005d6300a9e16515de34caf4b3d8ac05d835",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-S001"
+      ]
+    },
+    "invalid/bindings/approved-without-approval": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "61fbd3b1d0286b42c8de831246d5f7ff17a310fbd8e747fec220d47cc5ef61fd",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-S001"
+      ]
+    },
+    "invalid/bindings/approximation-without-deviation": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "634f70696fed42525f21f4add6faac23f4e18b0a68e6c0b07d1031fb9a90ec75",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-D001"
+      ]
+    },
+    "invalid/bindings/cardinality-mismatch": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "0a9392af39bdc1a5c9a63e9c5b96b98f1b312e9568ae608c1d3add2cc5e61fae",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-B005"
+      ]
+    },
+    "invalid/bindings/code-drops-upstream-prop": {
+      "files": {
+        "binding-code.json": "ef2becea0bb8b348c9cbca6d4033d94d506f3b8df4da1432b701507e2839f522",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "14c27f79d53936aee092687ea7e64316fb1ca06af427252fae209ee42a67ea41",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-B016"
+      ]
+    },
+    "invalid/bindings/css-ratio-unknown-per": {
+      "files": {
+        "binding-code.json": "65db41aabfc95da14bb33c8c75d1d3fdf84cefcf003add26dea4e5e3c0cd7d5f",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "14c27f79d53936aee092687ea7e64316fb1ca06af427252fae209ee42a67ea41",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-B014"
+      ]
+    },
+    "invalid/bindings/deviation-unknown-ref": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "31482cc5518cd594fd2c70bc897c0177a9a2d574546e3bd083cd45ccb49f66be",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-D002"
+      ]
+    },
+    "invalid/bindings/duplicate-binding": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "66d3f4cbfe5f1e033f40ef3db34c95144056f8d6c1a51468885c0c906663eeb4",
+        "binding-figma.json": "14c27f79d53936aee092687ea7e64316fb1ca06af427252fae209ee42a67ea41",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-B013"
+      ]
+    },
+    "invalid/bindings/duplicate-component-set": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "b025da1f7db40cad88523b2443103838ffa9e0df96965a8653dc5e83784cc37e",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-B013"
+      ]
+    },
+    "invalid/bindings/duplicate-property-name": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "404399c6f98243eb07e81e261059324894648943c8abc2a98eda700d430d0f33",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-B013"
+      ]
+    },
+    "invalid/bindings/export-scoped-prop-old-schema": {
+      "files": {
+        "binding-code.json": "4c5bebf6e149509c9e8b84706603d54a8f48b493abdc5aa8fba47ee393afc2a1",
+        "binding-figma-acme.json": "5d2e48e26eee9d39e68847ca9cd14b7066d50b58f412d762fe5c9503454e3bde",
+        "binding-figma.json": "1f79c662fd4f78bb1f2b874f9d9186588fa3beec33247f4a29af0870ee2d6087",
+        "button.json": "18f40eede5445a63783797aa1e8a3135cc113ba8e006185adb607778c65eb69a",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-S001"
+      ]
+    },
+    "invalid/bindings/export-scoped-prop-unknown-export": {
+      "files": {
+        "binding-code.json": "ce640fe9b660c0c65bc1762015cdde013fc5037ed4a5366269dbcba477f215ff",
+        "binding-figma-acme.json": "5d2e48e26eee9d39e68847ca9cd14b7066d50b58f412d762fe5c9503454e3bde",
+        "binding-figma.json": "1f79c662fd4f78bb1f2b874f9d9186588fa3beec33247f4a29af0870ee2d6087",
+        "button.json": "18f40eede5445a63783797aa1e8a3135cc113ba8e006185adb607778c65eb69a",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-B016"
+      ]
+    },
+    "invalid/bindings/incomplete-precedence": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "407b7a6e757123f9a5ed659ff4b7586ea43c950027de72714b19945e6489b237",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-B008"
+      ]
+    },
+    "invalid/bindings/lossy-bidirectional": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "f0c1c2d2c39607a0affd9034be68dc173a5c2e578d956e566a56df003b33faec",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-B007"
+      ]
+    },
+    "invalid/bindings/many-to-many": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "7b6afa0375ed24b12343e5b1fe837efd255d3621e545e6a8629f46078d547348",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-B005"
+      ]
+    },
+    "invalid/bindings/missing-preferred": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "0a62e318cc5ee3e0ed07d515e02053113856a0fca468e2a1560cb557c92ff034",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-B007"
+      ]
+    },
+    "invalid/bindings/mode-incomplete": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "3d3dec6bcc330908a19796a6a09be35b1cb01be6043b11b887f54aceb6eae954",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-B015"
+      ]
+    },
+    "invalid/bindings/numeric-canonical-old-schema": {
+      "files": {
+        "binding-code.json": "e8f2ca3e0cba8695025b5d7f3786bb2fd88e5c77c7594dd94ce8856b6e92ef9a",
+        "binding-figma-acme.json": "e713e2146e094c1fc511a4b66fa72cf4e5c70b9470776a476955f00f04a05768",
+        "binding-figma.json": "633fafd2835d4bd0ab3515257dd640bccb5cea9d927fe2dc5b2595ad31563db6",
+        "button.json": "c507a224955940b1ade2ded3621c79bfc3e866929188575081865b06ea5031bd",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-S001"
+      ]
+    },
+    "invalid/bindings/numeric-canonical-type-mismatch": {
+      "files": {
+        "binding-code.json": "e8f2ca3e0cba8695025b5d7f3786bb2fd88e5c77c7594dd94ce8856b6e92ef9a",
+        "binding-figma-acme.json": "e713e2146e094c1fc511a4b66fa72cf4e5c70b9470776a476955f00f04a05768",
+        "binding-figma.json": "f761acfea93a17be7a8d5421f7f61693fe95bfe7cb3145826e8b689b4d07d016",
+        "button.json": "c507a224955940b1ade2ded3621c79bfc3e866929188575081865b06ea5031bd",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-B003"
+      ]
+    },
+    "invalid/bindings/platform-value-not-option": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "0618f8ef3e79b6ad42fca0f71beccafa4a831b28ebcee3ea71c20539ae488ecd",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-B004",
+        "SG-B011"
+      ]
+    },
+    "invalid/bindings/private-identifier-in-public-field": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "99ce48e6445fc121589f8cf0060c94d657db8cb19f74ca097c8d5bdada1a2333",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-V001"
+      ]
+    },
+    "invalid/bindings/private-in-code-binding": {
+      "files": {
+        "binding-code.json": "654e1a9244f60d20e2947c61a3d6e655a78504e21250d7e7930c39931d9a37fa",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "14c27f79d53936aee092687ea7e64316fb1ca06af427252fae209ee42a67ea41",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-S001"
+      ]
+    },
+    "invalid/bindings/reversibility-mismatch": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "11e9645989cfb2ff6a7710cd18b0ebedf008be913c15a570e59008cfc1910c3d",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-B006"
+      ]
+    },
+    "invalid/bindings/srgb-clip-non-color": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "97b96fdae6374161e431f3e967e49176b827a00a9631a909a0dc4c67774badb2",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-B009",
+        "SG-B013"
+      ]
+    },
+    "invalid/bindings/styling-api-unknown-prop": {
+      "files": {
+        "binding-code.json": "2d78308e3497747cd32bf9cc0f208c809ca3d5256eefa8cd9deaf747ad6a0537",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "14c27f79d53936aee092687ea7e64316fb1ca06af427252fae209ee42a67ea41",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-B016"
+      ]
+    },
+    "invalid/bindings/token-set-uncovered": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "f392369ece3f22d51a053355c1a119850995c20b84b0be7741df6d324f40637a",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-B014"
+      ]
+    },
+    "invalid/bindings/transform-newer-than-vocabulary": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "7f12a8d185b69d833490271fb3c8ccee163fbd95f232f9678a7c29cdc0f8ad88",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-B009"
+      ]
+    },
+    "invalid/bindings/transform-wrong-platform": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "0ad4c2bdcba2ae63b333752d7d8f97b3fb7430e22c82ee7b6985ac59e96a99e3",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-B009"
+      ]
+    },
+    "invalid/bindings/transform-wrong-property-type": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "40be88bd17603008f6efdfb429ea1ebfc09723b2918188cd7d76dfacd96c7fcf",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-B009"
+      ]
+    },
+    "invalid/bindings/unapproved-deviation": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "1ca6d9adcff3682250483690d0ccec6f83631767e47319fbfed1384f8157d1d8",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-D001"
+      ]
+    },
+    "invalid/bindings/uncovered-member": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "fc5b9e3330bf47f5c3d156f52fefb02e7821b9e5a9202c680b80712521037d00",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-B010"
+      ]
+    },
+    "invalid/bindings/uncovered-option": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "26493a3b69683ac1d32ebd9bcbd2b9a286afc56b92ec4594301767d10daa6255",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-B011",
+        "SG-D003"
+      ]
+    },
+    "invalid/bindings/uncovered-value": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "7ffcd2838d90f8a0fcd8fb8a42a09255798ad2d4ed7f148c8861396bd89e55e7",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-B010"
+      ]
+    },
+    "invalid/bindings/unknown-canonical-value": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "48227757d06d875134331ac2378f110ca16ef14a47bbbb0bc8d15ee5c6a61b41",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-B003"
+      ]
+    },
+    "invalid/bindings/unknown-contract": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "67392a12f159fb5746ddb9c5ce09394bfe40f33945f48ab8cd0eccef0366f098",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-B001"
+      ]
+    },
+    "invalid/bindings/unknown-deviation": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "6622c1f0211b2245c0d8979682faefb7e4dc6e44a6decee9d5ba087305105e76",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-D002",
+        "SG-D003"
+      ]
+    },
+    "invalid/bindings/unknown-target": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "bad0d9740512bd8c8f7c10764b0f9466a6ae00796fd212baa1c2b403817ddf24",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-B002",
+        "SG-B010"
+      ]
+    },
+    "invalid/bindings/unsupported-vocabulary": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "bcacf52c47db680748505c70f87a93c1f1dbd33f20553a6a41a6862c29051754",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-B009"
+      ]
+    },
+    "invalid/bindings/verified-without-evidence": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "9feb15396e1245bdd597ad06718fef08c306e3be913c6fca0541d949370c6367",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-S001"
+      ]
+    },
+    "invalid/bindings/version-out-of-range": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "6068b809ac9e94154b30d351204281f50d7be0d763b35e653d4662b1afa15128",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-B001"
+      ]
+    },
+    "invalid/components/child-id-not-prefixed": {
+      "files": {
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "5a0e8ffc827fd5ef53e1343edfa52451d7d3e5efaa9ca1d1a7a76137612462d8",
+        "card.json": "aaa974be1176b0598ce5eb6f7f69919b519becab7241633f09c402bea31e1914",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-C007"
+      ]
+    },
+    "invalid/components/derived-state-bad-value": {
+      "files": {
+        "button.json": "0754adf30868372b652c37e66943987586e3e80f34832f5e5e6657b703e87d03",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-C011"
+      ]
+    },
+    "invalid/components/duplicate-local-id": {
+      "files": {
+        "button.json": "9d867744b75d562c69408a2a6f813db8092be1b4daabbf6fc08e7ebe77d057e1",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-C001"
+      ]
+    },
+    "invalid/components/extension-without-approval": {
+      "files": {
+        "button.json": "11e567276111525a8f0efabcf47918933194c69958bd11f3eafdc23415886815",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-C003"
+      ]
+    },
+    "invalid/components/implementation-axis-as-context": {
+      "files": {
+        "button.json": "b42f646a29fa6588635372b2e912936fb6a5d3db4fd1e921a90fb3cdfa5de61e",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-C012"
+      ]
+    },
+    "invalid/components/invalid-default": {
+      "files": {
+        "button.json": "bfb8eede1b574c3847e8ebcfe6ce607b998d886ab411d960ae363a157ed920b7",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-C002"
+      ]
+    },
+    "invalid/components/keyword-on-color-property": {
+      "files": {
+        "button.json": "2602c008d162524af2ea0b6235775551f773503faa250b157a9d167cbd19b272",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-C009"
+      ]
+    },
+    "invalid/components/namespace-mismatch": {
+      "files": {
+        "button.json": "8289bbfc3fd3f47dd9e8e597f80ba4183f63e0b81573fc2426252d217582e1c0",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-R002"
+      ]
+    },
+    "invalid/components/parent-does-not-list-child": {
+      "files": {
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "2d1e0d5bc4c7f2029d5da190799ec4170bec44cc2f293a536b1039c033d44a8b",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-C006"
+      ]
+    },
+    "invalid/components/token-type-mismatch": {
+      "files": {
+        "button.json": "929e9b4d6ad31780b6eaaf06661d3f5addb13704ec91a8c878743d7cb600d828",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-C009"
+      ]
+    },
+    "invalid/components/unknown-accepted-component": {
+      "files": {
+        "button.json": "3f6c6b765293a21924c0e32ef821b5ed4c6565e56bbc7696ae74f9d73d54d9c1",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-C005"
+      ]
+    },
+    "invalid/components/unknown-part": {
+      "files": {
+        "button.json": "eb0a81f7736135b0830c70a8da50515e2c21a969a17c7370d73df83f7d18343f",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-C004"
+      ]
+    },
+    "invalid/components/unknown-style-property": {
+      "files": {
+        "button.json": "b5da3d016bb9d86da4569401a41e6a88d6b953959656890bb7ac94169d1e5566",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-C008"
+      ]
+    },
+    "invalid/components/unknown-token": {
+      "files": {
+        "button.json": "95205c3717a2c5e0fc0396794b8355dbfa552dcabbce511c69b2ecf36c216904",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-C010"
+      ]
+    },
+    "invalid/conditions/ambiguous-priority": {
+      "files": {
+        "button.json": "09aa4faddddf63dc9d4394200c66301745f578cc6bce380cd795e491d0b56d88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-P004"
+      ]
+    },
+    "invalid/conditions/clause-limit": {
+      "files": {
+        "button.json": "28062af748e46a106d5e7d9b3389dbdc2a06bbdc2575505cd1a8a414300273a5",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-P003"
+      ]
+    },
+    "invalid/conditions/combination-limit": {
+      "files": {
+        "button.json": "06f9c98ea7bb9fb7bb596faf0d384bee8f4b29ed9c148223bf9b2e1c1243aef3",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-P007"
+      ]
+    },
+    "invalid/conditions/content-prop-in-condition": {
+      "files": {
+        "button.json": "cf42c26bed433356432f43ebcd74950de99999517296f547b76ad3380d14e7a2",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-P002"
+      ]
+    },
+    "invalid/conditions/pattern-prop-condition": {
+      "files": {
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "bcdd160b0718d8147c7c64b3c8a6ded120a93fa1720e5f9d99bc978fac15e3ab",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-P001"
+      ]
+    },
+    "invalid/conditions/uncovered-required": {
+      "files": {
+        "button.json": "75d0822b4a3743693bfb073a2c3f844f37fc01a26c6c54fe102ad6540e32b8ea",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-P006"
+      ]
+    },
+    "invalid/conditions/unknown-state": {
+      "files": {
+        "button.json": "dbb4ed200e1e93599bcdd63e212107fae3445c2c5d315e7513ebda9e36ad4325",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-P001"
+      ]
+    },
+    "invalid/conditions/value-outside-domain": {
+      "files": {
+        "button.json": "f64903ff4c27d693f581e6c5f2b42ea44856c1366d70456513966863a8f48915",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-P002"
+      ]
+    },
+    "invalid/configuration/default-not-in-values": {
+      "files": {
+        "configuration.json": "f25a6c1df395f561f4d78624eaa5f25751213c01d738fb54309c9574425b11e3"
+      },
+      "codes": [
+        "SG-K001"
+      ]
+    },
+    "invalid/configuration/extends-cycle": {
+      "files": {
+        "configuration.json": "62ffc9b955bba213ef31da4a778953f8be9ac4d5c174bc168210b0555ac05172"
+      },
+      "codes": [
+        "SG-K006"
+      ]
+    },
+    "invalid/configuration/extends-unknown": {
+      "files": {
+        "configuration.json": "d99c80dc20a8a855cd6efa0ad370efa3d46b50c799c7c21571147a328b552c30"
+      },
+      "codes": [
+        "SG-K005"
+      ]
+    },
+    "invalid/configuration/select-runtime-axis": {
+      "files": {
+        "configuration.json": "be4dd6bdbfb46eb2d3e5159ca058cacc18104f8e8b4b7c53e2b34c0b1050414a"
+      },
+      "codes": [
+        "SG-K004"
+      ]
+    },
+    "invalid/configuration/unknown-axis": {
+      "files": {
+        "configuration.json": "5ec18dadd758acd2d999ab885d33eca1df8136300784de6285687e65f30dea0d"
+      },
+      "codes": [
+        "SG-K002"
+      ]
+    },
+    "invalid/configuration/unresolved-axis": {
+      "files": {
+        "configuration.json": "9a2d9be617c5bf12bc91e0c7e3f3dc30884d2ac889cea454927929f3cab351cc"
+      },
+      "codes": [
+        "SG-K007"
+      ]
+    },
+    "invalid/configuration/value-of-other-axis": {
+      "files": {
+        "configuration.json": "dcd93019917d65eb3d23f210e32d2db46b652af2a5f04806c4ab121bbfed94b4"
+      },
+      "codes": [
+        "SG-K003"
+      ]
+    },
+    "invalid/expressions/fraction-out-of-range": {
+      "files": {
+        "configuration.json": "06a676f25bc413731dc532566250f490bd057d1ddf4807dc159d930e869e6ec7",
+        "tokens.json": "b8a85160b97b5d7986e09a47ad00e09b59dfd88acd68f2059bf008ba77595ebb"
+      },
+      "codes": [
+        "SG-X005"
+      ]
+    },
+    "invalid/expressions/incompatible-units": {
+      "files": {
+        "configuration.json": "06a676f25bc413731dc532566250f490bd057d1ddf4807dc159d930e869e6ec7",
+        "tokens.json": "311a725eaab76ef6dbe9b38be5395c78624cf9a8bcc4878c19fc3d86d50b08d4"
+      },
+      "codes": [
+        "SG-X004"
+      ]
+    },
+    "invalid/expressions/result-type-mismatch": {
+      "files": {
+        "configuration.json": "06a676f25bc413731dc532566250f490bd057d1ddf4807dc159d930e869e6ec7",
+        "tokens.json": "e1f386ecbc96a15ad3057b970b976ee361fae11aa044da17a6e2420a22c494ec"
+      },
+      "codes": [
+        "SG-X003"
+      ]
+    },
+    "invalid/expressions/wrong-arity": {
+      "files": {
+        "configuration.json": "06a676f25bc413731dc532566250f490bd057d1ddf4807dc159d930e869e6ec7",
+        "tokens.json": "11e8912136bf3580c017dbc7473560c69ff8a949649e69ee0b518fe8b1efc426"
+      },
+      "codes": [
+        "SG-X001"
+      ]
+    },
+    "invalid/expressions/wrong-operand-type": {
+      "files": {
+        "configuration.json": "06a676f25bc413731dc532566250f490bd057d1ddf4807dc159d930e869e6ec7",
+        "tokens.json": "28adb3b74b7e986c71f92a810cb996ab0b39e402477de0f5d0762710f24ebadc"
+      },
+      "codes": [
+        "SG-X002"
+      ]
+    },
+    "invalid/governance/approved-but-invalid": {
+      "files": {
+        "configuration.json": "06a676f25bc413731dc532566250f490bd057d1ddf4807dc159d930e869e6ec7",
+        "tokens.json": "084d41649f5776af6cd1a2ac2aa68bcd9c5c0e1a8584cfb136607e356f70924d"
+      },
+      "codes": [
+        "SG-A001",
+        "SG-T001"
+      ]
+    },
+    "invalid/governance/figma-url": {
+      "files": {
+        "configuration.json": "be8434a643b215e72e2446fec45c3b01793592446c60cf92969f8355b53a4a57"
+      },
+      "codes": [
+        "SG-V001"
+      ]
+    },
+    "invalid/governance/private-identifier": {
+      "files": {
+        "configuration.json": "06a676f25bc413731dc532566250f490bd057d1ddf4807dc159d930e869e6ec7",
+        "tokens.json": "ad05ef22e9601479ef00355b9e6fc3a840cc31b38fda94561f929631f5afe798"
+      },
+      "codes": [
+        "SG-V001"
+      ]
+    },
+    "invalid/governance/published-unapproved-license": {
+      "files": {
+        "configuration.json": "2520e981508162d4f0468ee5fbe444941c6895001216dca18fa1329a8145ba8e"
+      },
+      "codes": [
+        "SG-A001",
+        "SG-L001"
+      ]
+    },
+    "invalid/governance/token-license-mismatch": {
+      "files": {
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "tokens.json": "f999cbb271826271d3c1a459ca5bac8c70ab809fbe414020408d9f5a1062be70"
+      },
+      "codes": [
+        "SG-L003"
+      ]
+    },
+    "invalid/identity/duplicate-token-across-files": {
+      "files": {
+        "a.json": "bd383943d058ac95cc947619c26b40ccd39d1f4433ce670b61ea7f84dd10d30f",
+        "b.json": "2112a36af56fafc498e751a69438f712791de5d12fc01672ba18934f62da6fbf",
+        "configuration.json": "06a676f25bc413731dc532566250f490bd057d1ddf4807dc159d930e869e6ec7"
+      },
+      "codes": [
+        "SG-R001"
+      ]
+    },
+    "invalid/identity/namespace-mismatch": {
+      "files": {
+        "configuration.json": "06a676f25bc413731dc532566250f490bd057d1ddf4807dc159d930e869e6ec7",
+        "tokens.json": "2bca61929c03cafef8fdb8e5a6574a30cd3f5a3d1e5c37d8adc9620faad1dc55"
+      },
+      "codes": [
+        "SG-R002"
+      ]
+    },
+    "invalid/json/bom": {
+      "files": {
+        "configuration.json": "277f9893cc31c87f3630235ce88f9ee61a674db2221072c295eb05d113cad237"
+      },
+      "codes": [
+        "SG-J003"
+      ]
+    },
+    "invalid/json/duplicate-selection-key": {
+      "files": {
+        "configuration.json": "8c7da6b57493acacd1ef16d6f37a5c5f8eb692af6b2cf6e48578f7181d96b893"
+      },
+      "codes": [
+        "SG-J002"
+      ]
+    },
+    "invalid/json/lone-surrogate": {
+      "files": {
+        "configuration.json": "45ee3d3a3c42f32ac202b9be6d514304039756f33771c37c98ae4ab60bad9981"
+      },
+      "codes": [
+        "SG-J004"
+      ]
+    },
+    "invalid/json/syntax": {
+      "files": {
+        "broken.json": "1ef87c542fe1dd66cd5f17b45122c424fc2397526b0c696d1e649fd4327c8b55"
+      },
+      "codes": [
+        "SG-J001"
+      ]
+    },
+    "invalid/pattern-parts/component-token": {
+      "files": {
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "d13111519b0146d2cbf07267649d24746eb25a42361c02ed9c993072903ad9ac",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-N006"
+      ]
+    },
+    "invalid/pattern-parts/content-parent": {
+      "files": {
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "32b4f83a937733c8843fd8cd3a96305ee2500f57ee29d094aa5e8eb85d4a820d",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-N004"
+      ]
+    },
+    "invalid/pattern-parts/cycle": {
+      "files": {
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "bca18905060beaa468b862334b0c576b453e1fc60dd01e42a82ef6f016d4e688",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-N004"
+      ]
+    },
+    "invalid/pattern-parts/depicts-unused": {
+      "files": {
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "88949c5de96c565570684e47e6ba4fd3b9e43557e7203f4794a54ef52c49ea8e",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-N005"
+      ]
+    },
+    "invalid/pattern-parts/duplicate-id": {
+      "files": {
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "99e2a2cd5d1cdcf5f7287106ae7a8a4c29e846691c4f7a4caf1bc07fd32342f1",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-C001"
+      ]
+    },
+    "invalid/pattern-parts/invalid-cardinality": {
+      "files": {
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "34d4609f1e113c7ac53d56c3059f94e41258b01befa5dde4ada1a27552f45658",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-S001"
+      ]
+    },
+    "invalid/pattern-parts/invalid-overflow": {
+      "files": {
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "c748201c620ffd1238eaa56973a5562140766b82e3b05ef17d407aa3952ed23d",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-S001"
+      ]
+    },
+    "invalid/pattern-parts/region-parent-region": {
+      "files": {
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "67df912fb199da904f5cd9dc6318c8fba05496b89ca502fd3e8a59376b35ccb8",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-N004"
+      ]
+    },
+    "invalid/pattern-parts/schema-version": {
+      "files": {
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "1680130bb54407d32607ed0d22a12185e233d9316069055a96b1c53dd969f7e9",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-S001"
+      ]
+    },
+    "invalid/pattern-parts/token-on-depicting-part": {
+      "files": {
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "e716483e306f0f84233341ace796ab3a127f1f198ad487b37dc1c54c77d8671d",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-N006"
+      ]
+    },
+    "invalid/pattern-parts/token-on-region": {
+      "files": {
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "eb37033ae37c89d5746d84d4f28277e886ee0746a088b29a2849d8847a70eb01",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-N006"
+      ]
+    },
+    "invalid/pattern-parts/unknown-parent": {
+      "files": {
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "aad0bcc4bc1b62d500146c7feae7c669b3f902ea0f8683e67693571df7ad50a3",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-N004"
+      ]
+    },
+    "invalid/pattern-parts/unknown-role": {
+      "files": {
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "3d9f795399ba24ce4b0c610804f5e61b33988c9ea8bf666cea73b4ada3177cc7",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-S001"
+      ]
+    },
+    "invalid/pattern-parts/unknown-token": {
+      "files": {
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "ed52ddb7aacfc29c6af4774f1602ef09ecd941f9ffa2403618ab65241c9e46b3",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-C010"
+      ]
+    },
+    "invalid/pattern-parts/unsupported-property": {
+      "files": {
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "69c841397d32c13d0a4970524980a88d779ad8be439f46fc5cc42d5e01388591",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-C008"
+      ]
+    },
+    "invalid/patterns/region-accepts-undeclared": {
+      "files": {
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "1d9325f93b2110db57dc4cdf34b9369e9c06ad3e154818ad01967ec4a92f7f2c",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-N003"
+      ]
+    },
+    "invalid/patterns/unknown-contract": {
+      "files": {
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "9d9a454b103c9ad20ed49dc1385fcdeebf59206104dfff3a4182ae2ee159272d",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-N001",
+        "SG-N003"
+      ]
+    },
+    "invalid/patterns/unknown-region": {
+      "files": {
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "f1cbb404157f80fbc1a4c5489e6798bafe9c84ad7211fa27fb7234a1e5e5def1",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-C004"
+      ]
+    },
+    "invalid/patterns/version-out-of-range": {
+      "files": {
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "36ae20124e9f65d74eb645182c0c98ab1b069546a04a6d5dadc7653e8da0d141",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-N002"
+      ]
+    },
+    "invalid/publication/cross-document-leak": {
+      "files": {
+        "binding-code.json": "1dd83918147a2beb546198af7f48d19c25a9355556ae9237fa2668463228d578",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "14c27f79d53936aee092687ea7e64316fb1ca06af427252fae209ee42a67ea41",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-V004"
+      ]
+    },
+    "invalid/structural/bad-id": {
+      "files": {
+        "configuration.json": "12634b6912f8d852bece201a8cfa55e6f13c337051471bb8a20ccb337e973ddc"
+      },
+      "codes": [
+        "SG-S001"
+      ]
+    },
+    "invalid/structural/bad-semver": {
+      "files": {
+        "configuration.json": "c763a9a476972f805ae534d376bb67285464d0510529dbb3fc4768866608d035"
+      },
+      "codes": [
+        "SG-S001"
+      ]
+    },
+    "invalid/structural/color-mix-without-space": {
+      "files": {
+        "configuration.json": "06a676f25bc413731dc532566250f490bd057d1ddf4807dc159d930e869e6ec7",
+        "tokens.json": "2e393aa0b0efd000efac0ff3b3b08b6f93bb1b1329e4d097114984c3534bc2ad"
+      },
+      "codes": [
+        "SG-S001"
+      ]
+    },
+    "invalid/structural/missing-license": {
+      "files": {
+        "configuration.json": "40069dbc7be37b5d960ce509b526e2e2c4826e7aebe99c33dce4aeb0a68fb753"
+      },
+      "codes": [
+        "SG-S001"
+      ]
+    },
+    "invalid/structural/schema-url-mismatch": {
+      "files": {
+        "configuration.json": "f37c51f29137f90473ad60714a762e0d6bae207e0d359190efe6d4fdc65892de"
+      },
+      "codes": [
+        "SG-S004"
+      ]
+    },
+    "invalid/structural/unknown-field": {
+      "files": {
+        "configuration.json": "06a676f25bc413731dc532566250f490bd057d1ddf4807dc159d930e869e6ec7",
+        "tokens.json": "a198d0a6295d8f33a6d9e8ac0708ad9b92d4569a6067d85ff5a55c6e07547ee9"
+      },
+      "codes": [
+        "SG-S001"
+      ]
+    },
+    "invalid/structural/unknown-kind": {
+      "files": {
+        "widget.json": "1298b0d3b9547d327f5bc4953fa2d9f577fac791ed05e26663083f12b2dad40e"
+      },
+      "codes": [
+        "SG-S002"
+      ]
+    },
+    "invalid/structural/unsupported-schema-version": {
+      "files": {
+        "configuration.json": "4a54277e756ac49da2abcf4efd09e5ac9e589cb780311b90d0586cab5c14b71d"
+      },
+      "codes": [
+        "SG-S003"
+      ]
+    },
+    "invalid/structural/upstream-without-sources": {
+      "files": {
+        "configuration.json": "acc0a3544122598e9687ef0c199b19b24ccb7ddbd4c70371de5f5784dbab0736"
+      },
+      "codes": [
+        "SG-S001"
+      ]
+    },
+    "invalid/structural/values-and-value": {
+      "files": {
+        "configuration.json": "06a676f25bc413731dc532566250f490bd057d1ddf4807dc159d930e869e6ec7",
+        "tokens.json": "56ede350dc880fa64d5153fabf04e31e4b85acbbc6b859e0542422d62d5c6f3d"
+      },
+      "codes": [
+        "SG-S001"
+      ]
+    },
+    "invalid/tokens/alias-cycle": {
+      "files": {
+        "configuration.json": "06a676f25bc413731dc532566250f490bd057d1ddf4807dc159d930e869e6ec7",
+        "tokens.json": "da298818c09f8fbe12830c4cf6b46cb63596d951dff25d090c051a32e408c7cc"
+      },
+      "codes": [
+        "SG-T002"
+      ]
+    },
+    "invalid/tokens/alias-type-mismatch": {
+      "files": {
+        "configuration.json": "06a676f25bc413731dc532566250f490bd057d1ddf4807dc159d930e869e6ec7",
+        "tokens.json": "f923298d8e89ac7d08c0d2f84f27ea15f67b9b06aaec700d9592f40af1d8fb1c"
+      },
+      "codes": [
+        "SG-T003"
+      ]
+    },
+    "invalid/tokens/context-axis": {
+      "files": {
+        "configuration.json": "06a676f25bc413731dc532566250f490bd057d1ddf4807dc159d930e869e6ec7",
+        "tokens.json": "03ef7a005faf129f6e8cf23a54b70ba9a23017ddaced8dbc020a7dea6e7882f8"
+      },
+      "codes": [
+        "SG-T005"
+      ]
+    },
+    "invalid/tokens/duplicate-coverage": {
+      "files": {
+        "configuration.json": "06a676f25bc413731dc532566250f490bd057d1ddf4807dc159d930e869e6ec7",
+        "tokens.json": "2f99a88bc37520d0274a2aacb19df5afdcad2f32d7833f85d93b93af7fabc272"
+      },
+      "codes": [
+        "SG-T008"
+      ]
+    },
+    "invalid/tokens/literal-kind-mismatch": {
+      "files": {
+        "configuration.json": "06a676f25bc413731dc532566250f490bd057d1ddf4807dc159d930e869e6ec7",
+        "tokens.json": "f281f9c2c93ba6b32c7b26746d729b2693ffe532b57fe45a6385d407973e91e4"
+      },
+      "codes": [
+        "SG-T010"
+      ]
+    },
+    "invalid/tokens/missing-coverage": {
+      "files": {
+        "configuration.json": "06a676f25bc413731dc532566250f490bd057d1ddf4807dc159d930e869e6ec7",
+        "tokens.json": "b944b43aefebb3601cf100523581edae680b397c51064713ae3c3cd04bf99045"
+      },
+      "codes": [
+        "SG-T007"
+      ]
+    },
+    "invalid/tokens/multi-axis": {
+      "files": {
+        "configuration.json": "06a676f25bc413731dc532566250f490bd057d1ddf4807dc159d930e869e6ec7",
+        "tokens.json": "1f2a1a2768ed5b86a526fcb4562c2228aa5997f56047945cb3f0746586e54ca9"
+      },
+      "codes": [
+        "SG-T009"
+      ]
+    },
+    "invalid/tokens/selection-wrong-axis": {
+      "files": {
+        "configuration.json": "06a676f25bc413731dc532566250f490bd057d1ddf4807dc159d930e869e6ec7",
+        "tokens.json": "1c42cca65308135dfdaf44407c039e8a2c21526533d1ab818647cabfac4b453f"
+      },
+      "codes": [
+        "SG-T006",
+        "SG-T007"
+      ]
+    },
+    "invalid/tokens/single-value-with-axes": {
+      "files": {
+        "configuration.json": "06a676f25bc413731dc532566250f490bd057d1ddf4807dc159d930e869e6ec7",
+        "tokens.json": "eaab238601e8a489b409ef81ea7f151c86a395555c29f3017aacfcc3cd30327a"
+      },
+      "codes": [
+        "SG-T012"
+      ]
+    },
+    "invalid/tokens/srgb-out-of-range": {
+      "files": {
+        "configuration.json": "06a676f25bc413731dc532566250f490bd057d1ddf4807dc159d930e869e6ec7",
+        "tokens.json": "d48a3b2ecc42add2898290c8620ddf3681576f591b2311943755214310e9ee85"
+      },
+      "codes": [
+        "SG-T011"
+      ]
+    },
+    "invalid/tokens/unknown-alias": {
+      "files": {
+        "configuration.json": "06a676f25bc413731dc532566250f490bd057d1ddf4807dc159d930e869e6ec7",
+        "tokens.json": "4d06094f1568e8422c9b5f5e61bae24cda38b0a67a139b50a396fc76ec536057"
+      },
+      "codes": [
+        "SG-T001"
+      ]
+    },
+    "invalid/tokens/unknown-axis": {
+      "files": {
+        "configuration.json": "06a676f25bc413731dc532566250f490bd057d1ddf4807dc159d930e869e6ec7",
+        "tokens.json": "4fb89d2b011453e94d14367b134266e3749ae49c3ad88f6018481126b4369f1d"
+      },
+      "codes": [
+        "SG-T004"
+      ]
+    },
+    "invalid/tokens/unknown-ref-in-expression": {
+      "files": {
+        "configuration.json": "06a676f25bc413731dc532566250f490bd057d1ddf4807dc159d930e869e6ec7",
+        "tokens.json": "de51f507503716ae05959ad8fe155f6dd8f7110df975f40e2c8bacff7361027b"
+      },
+      "codes": [
+        "SG-T001"
+      ]
+    },
+    "invalid/typography-vocabulary/font-family-dimension-token": {
+      "files": {
+        "button.json": "5c5ed2e10bec228a925a20cdff5b06ccf3d58b92d1eecbcfe35c9c8512a53634",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "ad4caa25a8e52e3982c022e21ee080da304be35e9bd3375426803fd718aa3733"
+      },
+      "codes": [
+        "SG-C009"
+      ]
+    },
+    "invalid/typography-vocabulary/font-family-keyword-normal": {
+      "files": {
+        "button.json": "bb8b104a4bb1ef56cb55ed4f5841ce2fbf2348fb7802b2d251ac567d8b03dca3",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "ad4caa25a8e52e3982c022e21ee080da304be35e9bd3375426803fd718aa3733"
+      },
+      "codes": [
+        "SG-C009"
+      ]
+    },
+    "invalid/typography-vocabulary/letter-spacing-color-token": {
+      "files": {
+        "button.json": "8db5d5185c8096af9824f0c57e7a3d6fb586de77d16a564ede1f024fd756711d",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "ad4caa25a8e52e3982c022e21ee080da304be35e9bd3375426803fd718aa3733"
+      },
+      "codes": [
+        "SG-C009"
+      ]
+    },
+    "invalid/typography-vocabulary/letter-spacing-font-family-token": {
+      "files": {
+        "button.json": "440ebc3425b98529bd22aa2c1afe09f95e3b48235d1365a0252798c09ed698b4",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "ad4caa25a8e52e3982c022e21ee080da304be35e9bd3375426803fd718aa3733"
+      },
+      "codes": [
+        "SG-C009"
+      ]
+    },
+    "invalid/typography-vocabulary/letter-spacing-keyword-bold": {
+      "files": {
+        "button.json": "18dce01e6d9aace7125d00fddd9eb58af5e4e6b71a9de068a4edf4821608e556",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "ad4caa25a8e52e3982c022e21ee080da304be35e9bd3375426803fd718aa3733"
+      },
+      "codes": [
+        "SG-C009"
+      ]
+    },
+    "invalid/typography-vocabulary/pattern-part-component-font-family": {
+      "files": {
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "555c480eeacbd549c1ebe1a11e5d0d18b44c23d145beffc7cf9ecbabd727aa28",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "ad4caa25a8e52e3982c022e21ee080da304be35e9bd3375426803fd718aa3733"
+      },
+      "codes": [
+        "SG-N006"
+      ]
+    },
+    "invalid/typography-vocabulary/property-font-family-camel": {
+      "files": {
+        "button.json": "d5f617d317fb404aeb8a2f4631778c6ab7f1c25c5de89a1a207205ff94b1b4e6",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "ad4caa25a8e52e3982c022e21ee080da304be35e9bd3375426803fd718aa3733"
+      },
+      "codes": [
+        "SG-S001"
+      ]
+    },
+    "invalid/typography-vocabulary/property-tracking": {
+      "files": {
+        "button.json": "8ada161fb42114590b3dbc4598ee5db0764697f4072408bf10acf2a23448e62e",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "ad4caa25a8e52e3982c022e21ee080da304be35e9bd3375426803fd718aa3733"
+      },
+      "codes": [
+        "SG-C008"
+      ]
+    },
+    "valid/approved-original-proprietary": {
+      "files": {
+        "configuration.json": "f29ed99194611081387ee1b3724c4a0d0dde262109b15d9fb8a66d705a97b07b"
+      },
+      "codes": []
+    },
+    "valid/bindings": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "14c27f79d53936aee092687ea7e64316fb1ca06af427252fae209ee42a67ea41",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": []
+    },
+    "valid/bindings-unused-deviation-warning": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "a3a24a7de1cf2129e4fd525e4f4dafb3110b48ab37dfd121b2341aad5e313e2f",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-D003"
+      ]
+    },
+    "valid/complete": {
+      "files": {
+        "configuration.json": "cf1c78d79ae3c64d5db833bf38adef068a637a87fc6f1cef0a5f2fc120c68183",
+        "tokens.json": "166bdccfd8d9eb63754f5b6bd0a629f9c70657dd4939e5f3360ea3faa33de7ec"
+      },
+      "codes": []
+    },
+    "valid/component-library": {
+      "files": {
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": []
+    },
+    "valid/css-ratio": {
+      "files": {
+        "binding-code.json": "da1babafee205cb8f6518b12e4de07e0fa2bbd5c900699c2142e2c1e7738a2ed",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "14c27f79d53936aee092687ea7e64316fb1ca06af427252fae209ee42a67ea41",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": []
+    },
+    "valid/declared-color-keyword": {
+      "files": {
+        "button.json": "850cdb32f9582e128b379b221fa150a1b7e43b59e97567b0bbba1f596b417387",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": []
+    },
+    "valid/export-scoped-prop": {
+      "files": {
+        "binding-code.json": "a73d73d1c17a052cc5dc877d730240cb15ab8376f721cf2f7a0a7dcba6c86ea9",
+        "binding-figma-acme.json": "5d2e48e26eee9d39e68847ca9cd14b7066d50b58f412d762fe5c9503454e3bde",
+        "binding-figma.json": "1f79c662fd4f78bb1f2b874f9d9186588fa3beec33247f4a29af0870ee2d6087",
+        "button.json": "18f40eede5445a63783797aa1e8a3135cc113ba8e006185adb607778c65eb69a",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": []
+    },
+    "valid/figma-multi-set": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "c561089d247dfa2fa7471a18ce11b54e3eda0f412a4c838e78834e165156ad13",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": []
+    },
+    "valid/numeric-canonical-values": {
+      "files": {
+        "binding-code.json": "e8f2ca3e0cba8695025b5d7f3786bb2fd88e5c77c7594dd94ce8856b6e92ef9a",
+        "binding-figma-acme.json": "e713e2146e094c1fc511a4b66fa72cf4e5c70b9470776a476955f00f04a05768",
+        "binding-figma.json": "b34c18ebc3cae4330adfee077cf780e481b5ea493f21137a457177e1ea2809c1",
+        "button.json": "c507a224955940b1ade2ded3621c79bfc3e866929188575081865b06ea5031bd",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": []
+    },
+    "valid/pattern-parts": {
+      "files": {
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "e061526f6571e4c6defaef7cef0ce2dd9f0c906dde5583f8c9a7bc47504b1acc",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": []
+    },
+    "valid/precedence-warnings": {
+      "files": {
+        "button.json": "d5a3dd249af5c5ea70caf449fbef26e0f4204150b961394abb8adb65f35ed6ed",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-P005",
+        "SG-P008"
+      ]
+    },
+    "valid/srgb-clip-approximation": {
+      "files": {
+        "binding-code.json": "60c4bcce6ea75b70627b9cf5b16bf44982dc9c629bf77b4d1fa7568c9fc58d74",
+        "binding-figma-acme.json": "da416e3403ba8c5690f0bcc804bc7da40e4c3fdbc2e2ee724374efc04f7e6c79",
+        "binding-figma.json": "b7ed5549c7bfdb83b8a5264e1a624f17e0692592b3c1bcbdced29e8ab49ceff0",
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": []
+    },
+    "valid/token-provenance-and-unconfigured": {
+      "files": {
+        "configuration.json": "f8b98d84f488a57745d6aa724bdb9ffde6eaf84d0eb7755cb08900c196d5f401",
+        "tokens.json": "b87128bcd4da15a104b21dd20e0ab6b1a802f0fd484cd049c15cfdd6cb4c9697"
+      },
+      "codes": []
+    },
+    "valid/typography-vocabulary": {
+      "files": {
+        "button.json": "99efc07156a523889a37d3d02d4f42a533011a66b1c9bec80de74be722fe68d7",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "ad4caa25a8e52e3982c022e21ee080da304be35e9bd3375426803fd718aa3733"
+      },
+      "codes": []
+    },
+    "valid/typography-vocabulary-pattern-part": {
+      "files": {
+        "button.json": "fd4ab5392141093ca3628cbfb265020eb3753eb1fd74e06a2085ffcbdae1fb88",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "0c5edf2aae72820b1ce1785a7c0c3e2e365bb1f598848567e700df171bc1a577",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "ad4caa25a8e52e3982c022e21ee080da304be35e9bd3375426803fd718aa3733"
+      },
+      "codes": []
+    },
+    "valid/unverified-exclusion-warning": {
+      "files": {
+        "button.json": "d621052ba333975d768455947e94df9668a63f5700499041f0e038d55dd315e0",
+        "card-header.json": "2463a9014d6292ca153cc4b8026e45a55f878cd5ee4fcac0e189c50cc33ca5fc",
+        "card.json": "c9a107b2ccbdd8e28efadc302960100485af5b2656436e80ece8b234713160ad",
+        "configuration.json": "769518b8a1babc6c856183fa6538f952c36d57c8a90ef54aa927cb3ec7472291",
+        "field.json": "a82a4a1a19b4f6f7332da52727b3ceda932d582a9c84e295fee8947125724488",
+        "icon.json": "38af67fa4d0436d7120ff21c84b9a765c0ed02b321b786985b51444f7c6006fd",
+        "input.json": "c5094bba741e44a38fc1c7a1d874f1c031c2594dd042f3fe7a4a67faf149d6d7",
+        "label.json": "90a81ec4fdba544b395f1cd12811f1d44201de41fe834096cbcf1f6c6984cbb9",
+        "tokens.json": "55d36e55d0a51014f51dd551ebc5c5f8a5a8565e0623b2baa19a0b9ab2a15009"
+      },
+      "codes": [
+        "SG-C014"
+      ]
+    },
+    "valid/upstream-derived-review-warning": {
+      "files": {
+        "configuration.json": "5387ce77bd7a1cf81515fb53f44b8ade64dbff8be76457be2fa3a25302667c9b"
+      },
+      "codes": [
+        "SG-L002"
+      ]
+    }
+  }
+}

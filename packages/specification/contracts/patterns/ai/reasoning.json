@@ -1,0 +1,54 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/pattern.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "pattern",
+  "id": "sg.pattern.ai.reasoning",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Reasoning",
+  "description": "Shows a model's reasoning text, collapsed behind a line that says whether it is still thinking. A composition of Trace (sg.component.trace), with no component of its own: a TraceCollapsible whose trigger is a TraceLine reading \"Thinking\" (a running line) while the model reasons and \"Thought\" when it is done, optionally with its duration, and whose content holds the reasoning text as consumer content. The text is untrusted model output, rendered by the consumer. Expansion, status presentation, keyboard behavior and accessibility are Trace's and Collapsible's, unchanged; the pattern adds no state, token or styling.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "vercel/ai-elements",
+        "revision": "ca8be600bfd01b3131f9bf6134b51602a71f4374",
+        "path": "packages/elements/src/reasoning.tsx",
+        "license": "Apache-2.0"
+      }
+    ],
+    "notes": "Purpose and content from AI Elements' Reasoning; structure from the Shadgentic library's Reasoning page, a Trace composition (ADR S6-95). No AI Elements code is used."
+  },
+  "uses": [
+    {
+      "contract": "sg.component.trace",
+      "range": "~0.1.0"
+    }
+  ],
+  "regions": [
+    {
+      "id": "region.trigger",
+      "title": "Trigger",
+      "cardinality": "1",
+      "accepts": [
+        "sg.component.trace"
+      ]
+    },
+    {
+      "id": "region.content",
+      "title": "Content",
+      "cardinality": "1",
+      "accepts": [
+        "sg.component.trace"
+      ]
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [],
+  "required": []
+}

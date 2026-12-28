@@ -1,0 +1,323 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.resizable",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Resizable",
+  "description": "Panels that the user resizes with handles between them. Canonical behavior follows the pinned shadcn/ui base-nova Resizable on react-resizable-panels 4.5.8: ResizablePanelGroup renders the library's Group, ResizablePanel its Panel and ResizableHandle its Separator with an optional grip. Panel sizes, constraints, collapsing, layout persistence, pointer and keyboard resizing are the library's; the evaluator computes no geometry. Panels and handles are repeated parts of variable cardinality.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/resizable.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "resizable",
+    "docs": "https://ui.shadcn.com/docs/components/resizable"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.orientation",
+      "title": "Orientation",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The direction panels are laid out and resized in (Group orientation).",
+      "values": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal"
+    },
+    {
+      "id": "prop.with-handle",
+      "title": "With handle",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Draw a grip on the handle (ResizableHandle withHandle).",
+      "default": false
+    },
+    {
+      "id": "prop.disabled",
+      "title": "Disabled",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Disable resizing for the group (Group disabled).",
+      "default": false
+    },
+    {
+      "id": "prop.disable-cursor",
+      "title": "Disable cursor",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Do not set resize cursors (Group disableCursor).",
+      "default": false
+    },
+    {
+      "id": "prop.default-layout",
+      "title": "Default layout",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Initial panel sizes by panel id (Group defaultLayout, consumer data)."
+    },
+    {
+      "id": "prop.default-size",
+      "title": "Default size",
+      "origin": "upstream",
+      "type": "content",
+      "description": "A panel's initial size: a percentage number, or a string with a unit (Panel defaultSize)."
+    },
+    {
+      "id": "prop.min-size",
+      "title": "Minimum size",
+      "origin": "upstream",
+      "type": "content",
+      "description": "A panel's minimum size (Panel minSize; default 0%)."
+    },
+    {
+      "id": "prop.max-size",
+      "title": "Maximum size",
+      "origin": "upstream",
+      "type": "content",
+      "description": "A panel's maximum size (Panel maxSize; default 100%)."
+    },
+    {
+      "id": "prop.collapsible",
+      "title": "Collapsible",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "The panel can collapse (Panel collapsible).",
+      "default": false
+    },
+    {
+      "id": "prop.collapsed-size",
+      "title": "Collapsed size",
+      "origin": "upstream",
+      "type": "content",
+      "description": "A collapsible panel's size when collapsed (Panel collapsedSize; default 0%)."
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Panels and handles, and each panel's content."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.focus-visible",
+      "kind": "interaction",
+      "description": "The handle has keyboard focus."
+    },
+    {
+      "id": "state.hover",
+      "kind": "interaction",
+      "description": "The pointer is over the handle (data-separator=hover)."
+    },
+    {
+      "id": "state.active",
+      "kind": "interaction",
+      "description": "The handle is being dragged (data-separator=active)."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "ResizablePanelGroup (data-slot=resizable-panel-group): the Group; its inline flex direction lays the panels out."
+    },
+    {
+      "id": "part.panel",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "ResizablePanel (data-slot=resizable-panel): a Panel; its size is the library's inline flex-grow."
+    },
+    {
+      "id": "part.handle",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "ResizableHandle (data-slot=resizable-handle): a Separator between two panels, a 1 px line with a wider hit area."
+    },
+    {
+      "id": "part.grip",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The handle's grip (withHandle)."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.handle-bg",
+      "part": "part.handle",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.resizable.handle"
+    },
+    {
+      "id": "binding.handle-width",
+      "part": "part.handle",
+      "property": "width",
+      "priority": 10,
+      "when": {
+        "prop": "prop.orientation",
+        "in": [
+          "horizontal"
+        ]
+      },
+      "token": "sg.token.component.resizable.border-width"
+    },
+    {
+      "id": "binding.handle-height",
+      "part": "part.handle",
+      "property": "height",
+      "priority": 10,
+      "when": {
+        "prop": "prop.orientation",
+        "in": [
+          "vertical"
+        ]
+      },
+      "token": "sg.token.component.resizable.border-width"
+    },
+    {
+      "id": "binding.handle-ring-width",
+      "part": "part.handle",
+      "property": "ring-width",
+      "priority": 10,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.base.ring-width.1"
+    },
+    {
+      "id": "binding.handle-ring-color",
+      "part": "part.handle",
+      "property": "ring-color",
+      "priority": 10,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.component.resizable.ring"
+    },
+    {
+      "id": "binding.grip-bg",
+      "part": "part.grip",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.resizable.handle-icon"
+    },
+    {
+      "id": "binding.grip-width",
+      "part": "part.grip",
+      "property": "width",
+      "priority": 0,
+      "token": "sg.token.base.spacing.1"
+    },
+    {
+      "id": "binding.grip-height",
+      "part": "part.grip",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.base.spacing.6"
+    },
+    {
+      "id": "binding.grip-radius",
+      "part": "part.grip",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.radius.lg"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.handle",
+      "property": "background-color"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.separator",
+      "requirement": "Each handle is a focusable separator (role=separator) with aria-orientation perpendicular to the group, aria-controls and aria-valuenow, aria-valuemin and aria-valuemax for the panel it resizes (react-resizable-panels; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.keyboard",
+      "requirement": "Arrow keys resize from a focused handle, Home and End move to the limits, Enter collapses and expands a collapsible panel (react-resizable-panels; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.focus",
+      "requirement": "The focused handle shows a ring (focus-visible:ring-1).",
+      "source": "shadgentic",
+      "wcag": [
+        "2.4.7"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.target",
+      "requirement": "The handle's hit area is wider than its 1 px line (an after: element and the library's minimum target size); confirm it is usable on touch devices.",
+      "source": "shadgentic",
+      "wcag": [
+        "2.5.8"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.content",
+      "requirement": "Panel content must stay usable at every size the constraints allow; set minimum sizes accordingly.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.4.10"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.horizontal",
+    "example.vertical",
+    "example.handle",
+    "example.nested",
+    "example.constraints"
+  ],
+  "exclusions": [
+    {
+      "states": [
+        "state.hover",
+        "state.active"
+      ],
+      "evidence": {
+        "source": "upstream-behavior",
+        "reference": "react-resizable-panels 4.5.8: data-separator takes one value (inactive, hover or active)",
+        "verification": "verified"
+      }
+    }
+  ]
+}

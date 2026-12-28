@@ -1,0 +1,1031 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.context-menu",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Context Menu",
+  "description": "A menu of actions for an area, opened at the pointer by a secondary click or a long press. Canonical behavior follows the pinned shadcn/ui base-nova Context Menu on Base UI ContextMenu, which owns its Root, Trigger and Positioner and reuses Base UI Menu's Popup, items, groups, indicators and submenu parts. ContextMenuTrigger is the consumer's area (select-none); ContextMenuContent renders a Portal, a Positioner anchored at the pointer and the Popup. Items, selection items, separators, shortcuts and submenus are consumer-composed. Invocation, highlighting, focus, typeahead, selection, submenu navigation, positioning and dismissal are Base UI runtime; the evaluator only reads the declared styles.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/context-menu.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "context-menu",
+    "docs": "https://ui.shadcn.com/docs/components/context-menu"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.open",
+      "title": "Open",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Controlled open state (Root open)."
+    },
+    {
+      "id": "prop.default-open",
+      "title": "Default open",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Initial open state when uncontrolled (Root defaultOpen).",
+      "default": false
+    },
+    {
+      "id": "prop.side",
+      "title": "Side",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The requested side of the popup (Content side); Base UI resolves the actual side at runtime with collision avoidance.",
+      "values": [
+        "top",
+        "bottom",
+        "left",
+        "right",
+        "inline-start",
+        "inline-end"
+      ],
+      "default": "right"
+    },
+    {
+      "id": "prop.side-offset",
+      "title": "Side offset",
+      "origin": "upstream",
+      "type": "number",
+      "description": "Distance from the anchor in px (Content sideOffset).",
+      "default": 0
+    },
+    {
+      "id": "prop.align",
+      "title": "Align",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The requested alignment along the side (Content align).",
+      "values": [
+        "start",
+        "center",
+        "end"
+      ],
+      "default": "start"
+    },
+    {
+      "id": "prop.align-offset",
+      "title": "Align offset",
+      "origin": "upstream",
+      "type": "number",
+      "description": "Offset along the alignment axis in px (Content alignOffset).",
+      "default": 4
+    },
+    {
+      "id": "prop.variant",
+      "title": "Item variant",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "DropdownMenuItem / ContextMenuItem variant: default or destructive (data-variant).",
+      "values": [
+        "default",
+        "destructive"
+      ],
+      "default": "default"
+    },
+    {
+      "id": "prop.inset",
+      "title": "Inset",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Indent a label or item to align with items that show an icon or indicator (data-inset, pl-7).",
+      "default": false
+    },
+    {
+      "id": "prop.disabled",
+      "title": "Item disabled",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Disable an item, checkbox item, radio item or sub-trigger (Base UI disabled).",
+      "default": false
+    },
+    {
+      "id": "prop.checked",
+      "title": "Checked",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "A checkbox item's controlled checked state (with defaultChecked and onCheckedChange)."
+    },
+    {
+      "id": "prop.radio-value",
+      "title": "Radio value",
+      "origin": "upstream",
+      "type": "content",
+      "description": "A radio group's consumer-defined value and each radio item's value; arbitrary application data."
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Consumer-composed menu content: groups, labels, items, selection items, separators and submenus with application actions."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.open",
+      "kind": "semantic",
+      "description": "The menu is open (data-open on positioner and popup); while closing it carries data-closed until its exit transition ends."
+    },
+    {
+      "id": "state.highlighted",
+      "kind": "interaction",
+      "description": "An item is highlighted (data-highlighted) and focused: Base UI moves focus to the highlighted item, and the styles key on :focus. Applies to every item kind."
+    },
+    {
+      "id": "state.disabled",
+      "kind": "derived",
+      "description": "An item is disabled (data-disabled): it is not activated and is dimmed.",
+      "derivedFrom": {
+        "prop": "prop.disabled",
+        "in": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "state.checked",
+      "kind": "semantic",
+      "description": "A checkbox or radio item is checked (data-checked; aria-checked); its indicator is rendered."
+    },
+    {
+      "id": "state.submenu-open",
+      "kind": "semantic",
+      "description": "A submenu is open: its trigger carries data-popup-open and its popup data-open."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.trigger",
+      "role": "element",
+      "cardinality": "1",
+      "description": "ContextMenuTrigger (data-slot=context-menu-trigger, select-none): the consumer's area; a secondary click or a long press opens the menu at the pointer (Base UI ContextMenu.Trigger); its data-popup-open follows the menu."
+    },
+    {
+      "id": "part.positioner",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The Positioner (isolate z-50): places the popup with runtime geometry (anchored at the pointer: side right, sideOffset 0, align start, alignOffset 4). Rendered through a portal at the end of the document body: a logical child of the menu, never a DOM descendant of the trigger."
+    },
+    {
+      "id": "part.popup",
+      "role": "element",
+      "cardinality": "1",
+      "description": "ContextMenuContent's Popup (data-slot=context-menu-content): the menu surface (role=menu), with data-side and data-align. Rendered through a portal at the end of the document body: a logical child of the menu, never a DOM descendant of the trigger."
+    },
+    {
+      "id": "part.group",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "ContextMenuGroup (data-slot=context-menu-group): groups items; no styles of its own."
+    },
+    {
+      "id": "part.label",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "ContextMenuLabel (data-slot=context-menu-label): a group label (Base UI GroupLabel); inset aligns it with indented items."
+    },
+    {
+      "id": "part.item",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "ContextMenuItem (data-slot=context-menu-item): an action item (role=menuitem), variant default or destructive, optionally inset."
+    },
+    {
+      "id": "part.item-icon",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "An svg icon inside an item, sized by the item's svg rules."
+    },
+    {
+      "id": "part.shortcut",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "ContextMenuShortcut (data-slot=context-menu-shortcut): a keyboard hint at the item's end; presentational only."
+    },
+    {
+      "id": "part.separator",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "ContextMenuSeparator (data-slot=context-menu-separator): a 1 px rule between groups (role=separator)."
+    },
+    {
+      "id": "part.checkbox-item",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "ContextMenuCheckboxItem (data-slot=context-menu-checkbox-item): a toggle item (role=menuitemcheckbox) with its indicator at the end."
+    },
+    {
+      "id": "part.checkbox-indicator",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The checkbox item's check icon (Base UI CheckboxItemIndicator, rendered while checked)."
+    },
+    {
+      "id": "part.radio-group",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "ContextMenuRadioGroup (data-slot=context-menu-radio-group): one consumer-defined value among its radio items; no styles of its own."
+    },
+    {
+      "id": "part.radio-item",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "ContextMenuRadioItem (data-slot=context-menu-radio-item): an exclusive choice (role=menuitemradio) with its indicator at the end."
+    },
+    {
+      "id": "part.radio-indicator",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The radio item's check icon (Base UI RadioItemIndicator, rendered while checked)."
+    },
+    {
+      "id": "part.sub-trigger",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "ContextMenuSubTrigger (data-slot=context-menu-sub-trigger): an item that opens a submenu, with a trailing chevron."
+    },
+    {
+      "id": "part.sub-chevron",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The sub-trigger's trailing chevron icon."
+    },
+    {
+      "id": "part.sub-popup",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "ContextMenuSubContent's Popup (data-slot=context-menu-sub-content): the submenu surface, in its own portal and positioner. Rendered through a portal at the end of the document body: a logical child of the menu, never a DOM descendant of the trigger."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.popup-bg",
+      "part": "part.popup",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.menu.content-bg"
+    },
+    {
+      "id": "binding.popup-fg",
+      "part": "part.popup",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.menu.item-fg"
+    },
+    {
+      "id": "binding.popup-radius",
+      "part": "part.popup",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.menu.content-radius"
+    },
+    {
+      "id": "binding.popup-padding-start",
+      "part": "part.popup",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.menu.content-padding"
+    },
+    {
+      "id": "binding.popup-padding-end",
+      "part": "part.popup",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.menu.content-padding"
+    },
+    {
+      "id": "binding.popup-padding-block",
+      "part": "part.popup",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.menu.content-padding"
+    },
+    {
+      "id": "binding.popup-ring-width",
+      "part": "part.popup",
+      "property": "ring-width",
+      "priority": 0,
+      "token": "sg.token.component.menu.border-width"
+    },
+    {
+      "id": "binding.popup-ring-color",
+      "part": "part.popup",
+      "property": "ring-color",
+      "priority": 0,
+      "token": "sg.token.menu.ring"
+    },
+    {
+      "id": "binding.label-font-size",
+      "part": "part.label",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.menu.text.xs"
+    },
+    {
+      "id": "binding.label-font-weight",
+      "part": "part.label",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.component.context-menu.label-font-weight"
+    },
+    {
+      "id": "binding.label-fg",
+      "part": "part.label",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.menu.label-fg"
+    },
+    {
+      "id": "binding.label-padding-start",
+      "part": "part.label",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.context-menu.label-padding-start"
+    },
+    {
+      "id": "binding.label-padding-end",
+      "part": "part.label",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.context-menu.label-padding-end"
+    },
+    {
+      "id": "binding.label-padding-block",
+      "part": "part.label",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.context-menu.label-padding-block"
+    },
+    {
+      "id": "binding.separator-bg",
+      "part": "part.separator",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.menu.separator"
+    },
+    {
+      "id": "binding.separator-height",
+      "part": "part.separator",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.component.menu.border-width"
+    },
+    {
+      "id": "binding.shortcut-font-size",
+      "part": "part.shortcut",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.menu.text.xs"
+    },
+    {
+      "id": "binding.shortcut-fg",
+      "part": "part.shortcut",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.menu.shortcut-fg"
+    },
+    {
+      "id": "binding.shortcut-fg-highlighted",
+      "part": "part.shortcut",
+      "property": "foreground-color",
+      "priority": 1,
+      "token": "sg.token.component.menu.item-fg-focus",
+      "when": {
+        "state": "state.highlighted"
+      }
+    },
+    {
+      "id": "binding.item-icon-size",
+      "part": "part.item-icon",
+      "property": "icon-size",
+      "priority": 0,
+      "token": "sg.token.component.menu.icon-size"
+    },
+    {
+      "id": "binding.sub-chevron-size",
+      "part": "part.sub-chevron",
+      "property": "icon-size",
+      "priority": 0,
+      "token": "sg.token.component.menu.icon-size"
+    },
+    {
+      "id": "binding.item-font-size",
+      "part": "part.item",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.context-menu.item-font-size"
+    },
+    {
+      "id": "binding.item-padding-start",
+      "part": "part.item",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.context-menu.item-padding-start"
+    },
+    {
+      "id": "binding.item-padding-end",
+      "part": "part.item",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.context-menu.item-padding-end"
+    },
+    {
+      "id": "binding.item-padding-block",
+      "part": "part.item",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.context-menu.item-padding-block"
+    },
+    {
+      "id": "binding.item-gap",
+      "part": "part.item",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.menu.item-gap"
+    },
+    {
+      "id": "binding.item-radius",
+      "part": "part.item",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.menu.item-radius"
+    },
+    {
+      "id": "binding.item-bg",
+      "part": "part.item",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.item-fg",
+      "part": "part.item",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.menu.item-fg"
+    },
+    {
+      "id": "binding.item-bg-highlighted",
+      "part": "part.item",
+      "property": "background-color",
+      "priority": 1,
+      "token": "sg.token.component.menu.item-bg-focus",
+      "when": {
+        "all": [
+          {
+            "state": "state.highlighted"
+          },
+          {
+            "not": {
+              "prop": "prop.variant",
+              "in": [
+                "destructive"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.item-fg-highlighted",
+      "part": "part.item",
+      "property": "foreground-color",
+      "priority": 1,
+      "token": "sg.token.component.menu.item-fg-focus",
+      "when": {
+        "all": [
+          {
+            "state": "state.highlighted"
+          },
+          {
+            "not": {
+              "prop": "prop.variant",
+              "in": [
+                "destructive"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.item-fg-destructive",
+      "part": "part.item",
+      "property": "foreground-color",
+      "priority": 1,
+      "token": "sg.token.component.menu.item-destructive",
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "destructive"
+        ]
+      }
+    },
+    {
+      "id": "binding.item-bg-destructive-highlighted",
+      "part": "part.item",
+      "property": "background-color",
+      "priority": 1,
+      "token": "sg.token.component.menu.item-bg-destructive-focus",
+      "when": {
+        "all": [
+          {
+            "state": "state.highlighted"
+          },
+          {
+            "prop": "prop.variant",
+            "in": [
+              "destructive"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.item-opacity-disabled",
+      "part": "part.item",
+      "property": "opacity",
+      "priority": 0,
+      "token": "sg.token.base.opacity.50",
+      "when": {
+        "state": "state.disabled"
+      }
+    },
+    {
+      "id": "binding.checkbox-item-font-size",
+      "part": "part.checkbox-item",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.context-menu.checkbox-item-font-size"
+    },
+    {
+      "id": "binding.checkbox-item-padding-start",
+      "part": "part.checkbox-item",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.context-menu.checkbox-item-padding-start"
+    },
+    {
+      "id": "binding.checkbox-item-padding-end",
+      "part": "part.checkbox-item",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.menu.item-padding-r-indicator"
+    },
+    {
+      "id": "binding.checkbox-item-padding-block",
+      "part": "part.checkbox-item",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.menu.item-padding-y"
+    },
+    {
+      "id": "binding.checkbox-item-gap",
+      "part": "part.checkbox-item",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.context-menu.checkbox-item-gap"
+    },
+    {
+      "id": "binding.checkbox-item-radius",
+      "part": "part.checkbox-item",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.menu.item-radius"
+    },
+    {
+      "id": "binding.checkbox-item-bg",
+      "part": "part.checkbox-item",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.checkbox-item-fg",
+      "part": "part.checkbox-item",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.menu.item-fg"
+    },
+    {
+      "id": "binding.checkbox-item-bg-highlighted",
+      "part": "part.checkbox-item",
+      "property": "background-color",
+      "priority": 1,
+      "token": "sg.token.component.menu.item-bg-focus",
+      "when": {
+        "state": "state.highlighted"
+      }
+    },
+    {
+      "id": "binding.checkbox-item-fg-highlighted",
+      "part": "part.checkbox-item",
+      "property": "foreground-color",
+      "priority": 1,
+      "token": "sg.token.component.menu.item-fg-focus",
+      "when": {
+        "state": "state.highlighted"
+      }
+    },
+    {
+      "id": "binding.checkbox-item-opacity-disabled",
+      "part": "part.checkbox-item",
+      "property": "opacity",
+      "priority": 0,
+      "token": "sg.token.base.opacity.50",
+      "when": {
+        "state": "state.disabled"
+      }
+    },
+    {
+      "id": "binding.radio-item-font-size",
+      "part": "part.radio-item",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.context-menu.radio-item-font-size"
+    },
+    {
+      "id": "binding.radio-item-padding-start",
+      "part": "part.radio-item",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.context-menu.radio-item-padding-start"
+    },
+    {
+      "id": "binding.radio-item-padding-end",
+      "part": "part.radio-item",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.menu.item-padding-r-indicator"
+    },
+    {
+      "id": "binding.radio-item-padding-block",
+      "part": "part.radio-item",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.menu.item-padding-y"
+    },
+    {
+      "id": "binding.radio-item-gap",
+      "part": "part.radio-item",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.context-menu.radio-item-gap"
+    },
+    {
+      "id": "binding.radio-item-radius",
+      "part": "part.radio-item",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.menu.item-radius"
+    },
+    {
+      "id": "binding.radio-item-bg",
+      "part": "part.radio-item",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.radio-item-fg",
+      "part": "part.radio-item",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.menu.item-fg"
+    },
+    {
+      "id": "binding.radio-item-bg-highlighted",
+      "part": "part.radio-item",
+      "property": "background-color",
+      "priority": 1,
+      "token": "sg.token.component.menu.item-bg-focus",
+      "when": {
+        "state": "state.highlighted"
+      }
+    },
+    {
+      "id": "binding.radio-item-fg-highlighted",
+      "part": "part.radio-item",
+      "property": "foreground-color",
+      "priority": 1,
+      "token": "sg.token.component.menu.item-fg-focus",
+      "when": {
+        "state": "state.highlighted"
+      }
+    },
+    {
+      "id": "binding.radio-item-opacity-disabled",
+      "part": "part.radio-item",
+      "property": "opacity",
+      "priority": 0,
+      "token": "sg.token.base.opacity.50",
+      "when": {
+        "state": "state.disabled"
+      }
+    },
+    {
+      "id": "binding.sub-trigger-font-size",
+      "part": "part.sub-trigger",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.context-menu.sub-trigger-font-size"
+    },
+    {
+      "id": "binding.sub-trigger-padding-start",
+      "part": "part.sub-trigger",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.context-menu.sub-trigger-padding-start"
+    },
+    {
+      "id": "binding.sub-trigger-padding-end",
+      "part": "part.sub-trigger",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.context-menu.sub-trigger-padding-end"
+    },
+    {
+      "id": "binding.sub-trigger-padding-block",
+      "part": "part.sub-trigger",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.context-menu.sub-trigger-padding-block"
+    },
+    {
+      "id": "binding.sub-trigger-gap",
+      "part": "part.sub-trigger",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.menu.item-gap"
+    },
+    {
+      "id": "binding.sub-trigger-radius",
+      "part": "part.sub-trigger",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.menu.item-radius"
+    },
+    {
+      "id": "binding.sub-trigger-bg",
+      "part": "part.sub-trigger",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.sub-trigger-fg",
+      "part": "part.sub-trigger",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.menu.item-fg"
+    },
+    {
+      "id": "binding.sub-trigger-bg-highlighted",
+      "part": "part.sub-trigger",
+      "property": "background-color",
+      "priority": 1,
+      "token": "sg.token.component.menu.item-bg-focus",
+      "when": {
+        "state": "state.highlighted"
+      }
+    },
+    {
+      "id": "binding.sub-trigger-fg-highlighted",
+      "part": "part.sub-trigger",
+      "property": "foreground-color",
+      "priority": 1,
+      "token": "sg.token.component.menu.item-fg-focus",
+      "when": {
+        "state": "state.highlighted"
+      }
+    },
+    {
+      "id": "binding.sub-trigger-bg-open",
+      "part": "part.sub-trigger",
+      "property": "background-color",
+      "priority": 2,
+      "token": "sg.token.component.menu.item-bg-focus",
+      "when": {
+        "state": "state.submenu-open"
+      }
+    },
+    {
+      "id": "binding.sub-trigger-fg-open",
+      "part": "part.sub-trigger",
+      "property": "foreground-color",
+      "priority": 2,
+      "token": "sg.token.component.menu.item-fg-focus",
+      "when": {
+        "state": "state.submenu-open"
+      }
+    },
+    {
+      "id": "binding.checkbox-indicator-fg",
+      "part": "part.checkbox-indicator",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.menu.indicator"
+    },
+    {
+      "id": "binding.checkbox-indicator-fg-highlighted",
+      "part": "part.checkbox-indicator",
+      "property": "foreground-color",
+      "priority": 1,
+      "token": "sg.token.component.menu.item-fg-focus",
+      "when": {
+        "state": "state.highlighted"
+      }
+    },
+    {
+      "id": "binding.radio-indicator-fg",
+      "part": "part.radio-indicator",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.menu.indicator"
+    },
+    {
+      "id": "binding.radio-indicator-fg-highlighted",
+      "part": "part.radio-indicator",
+      "property": "foreground-color",
+      "priority": 1,
+      "token": "sg.token.component.menu.item-fg-focus",
+      "when": {
+        "state": "state.highlighted"
+      }
+    },
+    {
+      "id": "binding.sub-popup-bg",
+      "part": "part.sub-popup",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.menu.content-bg"
+    },
+    {
+      "id": "binding.sub-popup-fg",
+      "part": "part.sub-popup",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.menu.item-fg"
+    },
+    {
+      "id": "binding.sub-popup-radius",
+      "part": "part.sub-popup",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.menu.content-radius"
+    },
+    {
+      "id": "binding.sub-popup-padding-start",
+      "part": "part.sub-popup",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.menu.content-padding"
+    },
+    {
+      "id": "binding.sub-popup-padding-end",
+      "part": "part.sub-popup",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.menu.content-padding"
+    },
+    {
+      "id": "binding.sub-popup-padding-block",
+      "part": "part.sub-popup",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.menu.content-padding"
+    },
+    {
+      "id": "binding.sub-popup-ring-width",
+      "part": "part.sub-popup",
+      "property": "ring-width",
+      "priority": 0,
+      "token": "sg.token.component.menu.border-width"
+    },
+    {
+      "id": "binding.sub-popup-ring-color",
+      "part": "part.sub-popup",
+      "property": "ring-color",
+      "priority": 0,
+      "token": "sg.token.menu.ring"
+    }
+  ],
+  "required": [],
+  "accessibility": [
+    {
+      "id": "a11y.roles",
+      "requirement": "The popup is a menu (role=menu); items are menuitem, menuitemcheckbox or menuitemradio with aria-checked for selection items; separators are role=separator and group labels label their group (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.keyboard",
+      "requirement": "Arrow keys move the highlight (looping by default), Home and End jump to the first and last item, typeahead highlights matching items, Enter and Space activate, and Escape closes the menu (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1",
+        "2.4.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.submenu",
+      "requirement": "A submenu opens from its trigger with the inline-end arrow key (ArrowRight in left-to-right documents, ArrowLeft in right-to-left ones) or Enter and Space, and closes with the opposite arrow key, returning the highlight to its trigger (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.selection",
+      "requirement": "A checkbox item toggles its own checked state; radio items within a radio group select exactly one consumer-defined value; selection is announced through aria-checked (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.disabled",
+      "requirement": "Disabled items cannot be activated and are exposed with aria-disabled; they are dimmed (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.focus",
+      "requirement": "Opening moves focus into the menu and closing returns it to the trigger; the highlighted item holds focus (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.4.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.label",
+      "requirement": "Icon-only items need an accessible name; shortcuts are hints only and do not register key bindings.",
+      "source": "shadgentic",
+      "wcag": [
+        "2.4.6",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.invocation",
+      "requirement": "The menu opens on the contextmenu event (secondary click, the keyboard context-menu key or Shift+F10 where the platform dispatches it) and on a long press on touch devices, positioned at the pointer (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1",
+        "2.5.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.discoverable",
+      "requirement": "Offer the context menu's actions through another visible control as well: a context menu is not discoverable on its own.",
+      "source": "shadgentic",
+      "wcag": [
+        "2.1.1",
+        "3.3.5"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.checkboxes",
+    "example.radio-group",
+    "example.submenu"
+  ]
+}

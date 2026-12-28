@@ -1,0 +1,167 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/pattern.schema.json",
+  "schemaVersion": "0.1.1",
+  "kind": "pattern",
+  "id": "sg.pattern.ai.inline-citation",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Inline Citation",
+  "description": "Cites a source next to the sentence it supports, with the source's details on hover. A composition of Hover Card (sg.component.hover-card) and Button (sg.component.button), with parts of its own: the Hover Card's trigger is a secondary extra-small Button with the source's hostname, and its content is the source: a title, an optional description and the hostname as a link that opens in a new tab. The source's title, description and URL are untrusted content, rendered as text, and the link is safe to follow only after the consumer checks it. Opening, keyboard behavior and accessibility are Hover Card's and Button's, unchanged; the pattern adds no state.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "vercel/ai-elements",
+        "revision": "ca8be600bfd01b3131f9bf6134b51602a71f4374",
+        "path": "packages/elements/src/inline-citation.tsx",
+        "license": "Apache-2.0"
+      }
+    ],
+    "notes": "Purpose and content from AI Elements' Inline Citation; structure from the Shadgentic library's Inline Citation page (ADR S6-95, S6-101). AI Elements uses a Badge trigger and a Carousel of sources; the library cites one source per citation with a Button trigger. No AI Elements code is used."
+  },
+  "uses": [
+    {
+      "contract": "sg.component.hover-card",
+      "range": "~0.1.0"
+    },
+    {
+      "contract": "sg.component.button",
+      "range": "~0.1.0"
+    }
+  ],
+  "regions": [
+    {
+      "id": "region.trigger",
+      "title": "Trigger",
+      "cardinality": "1",
+      "accepts": [
+        "sg.component.hover-card"
+      ]
+    },
+    {
+      "id": "region.citation",
+      "title": "Citation",
+      "cardinality": "1",
+      "accepts": [
+        "sg.component.button"
+      ]
+    },
+    {
+      "id": "region.content",
+      "title": "Content",
+      "cardinality": "0..1",
+      "accepts": [
+        "sg.component.hover-card"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.source",
+      "title": "Source",
+      "role": "element",
+      "cardinality": "1",
+      "parent": "region.content"
+    },
+    {
+      "id": "part.title",
+      "title": "Title",
+      "role": "content",
+      "cardinality": "1",
+      "parent": "part.source"
+    },
+    {
+      "id": "part.description",
+      "title": "Description",
+      "role": "content",
+      "cardinality": "0..1",
+      "parent": "part.source"
+    },
+    {
+      "id": "part.link",
+      "title": "Link",
+      "role": "content",
+      "cardinality": "1",
+      "parent": "part.source"
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.source-gap",
+      "part": "part.source",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.base.spacing.1"
+    },
+    {
+      "id": "binding.title-foreground-color",
+      "part": "part.title",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.semantic.foreground"
+    },
+    {
+      "id": "binding.title-font-size",
+      "part": "part.title",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.base.font-size.sm"
+    },
+    {
+      "id": "binding.title-font-weight",
+      "part": "part.title",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.font.weight.medium"
+    },
+    {
+      "id": "binding.description-foreground-color",
+      "part": "part.description",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.semantic.muted-foreground"
+    },
+    {
+      "id": "binding.description-font-size",
+      "part": "part.description",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.base.font-size.sm"
+    },
+    {
+      "id": "binding.description-font-weight",
+      "part": "part.description",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.font.weight.normal"
+    },
+    {
+      "id": "binding.link-foreground-color",
+      "part": "part.link",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.semantic.muted-foreground"
+    },
+    {
+      "id": "binding.link-font-size",
+      "part": "part.link",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.base.font-size.xs"
+    },
+    {
+      "id": "binding.link-font-weight",
+      "part": "part.link",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.font.weight.normal"
+    }
+  ],
+  "required": []
+}

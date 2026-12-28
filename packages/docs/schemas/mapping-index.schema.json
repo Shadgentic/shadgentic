@@ -1,0 +1,305 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shadgentic.com/schemas/docs/1/mapping-index.schema.json",
+  "title": "Shadgentic mapping index",
+  "description": "Deterministic index of platform mappings for one binding owner, built from validated public projections (@shadgentic/validation). The digest covers the canonical index without the digest field.",
+  "type": "object",
+  "properties": {
+    "indexVersion": {
+      "type": "string"
+    },
+    "audience": {
+      "enum": [
+        "public",
+        "internal"
+      ]
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "^(shadgentic|organization):[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "transformVocabulary": {
+      "type": "string"
+    },
+    "contracts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^sg(\\.[a-z0-9]+(-[a-z0-9]+)*)+$"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "canonicalDigest": {
+            "$ref": "#/$defs/digest"
+          },
+          "publicDigest": {
+            "$ref": "#/$defs/digest"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "version",
+          "canonicalDigest",
+          "publicDigest"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^sg(\\.[a-z0-9]+(-[a-z0-9]+)*)+$"
+          },
+          "kind": {
+            "enum": [
+              "binding.figma",
+              "binding.code"
+            ]
+          },
+          "version": {
+            "type": "string"
+          },
+          "publicDigest": {
+            "$ref": "#/$defs/digest"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "version",
+          "publicDigest"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    },
+    "notRepresented": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "binding": {
+            "type": "string",
+            "pattern": "^sg(\\.[a-z0-9]+(-[a-z0-9]+)*)+$"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "ref": {
+            "type": "string"
+          },
+          "value": {},
+          "reason": {
+            "enum": [
+              "runtime-only",
+              "not-applicable",
+              "unsupported"
+            ]
+          }
+        },
+        "required": [
+          "binding",
+          "scope",
+          "ref",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "platformOnly": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "binding": {
+            "type": "string",
+            "pattern": "^sg(\\.[a-z0-9]+(-[a-z0-9]+)*)+$"
+          },
+          "contract": {
+            "type": "string",
+            "pattern": "^sg(\\.[a-z0-9]+(-[a-z0-9]+)*)+$"
+          },
+          "property": {
+            "type": "string"
+          },
+          "option": {
+            "type": "string"
+          },
+          "deviation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "binding",
+          "contract",
+          "property"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "digest": {
+      "$ref": "#/$defs/digest"
+    }
+  },
+  "required": [
+    "indexVersion",
+    "audience",
+    "owner",
+    "transformVocabulary",
+    "contracts",
+    "bindings",
+    "entries",
+    "notRepresented",
+    "platformOnly",
+    "digest"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "entry": {
+      "type": "object",
+      "properties": {
+        "refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "binding": {
+          "type": "string",
+          "pattern": "^sg(\\.[a-z0-9]+(-[a-z0-9]+)*)+$"
+        },
+        "owner": {
+          "type": "string"
+        },
+        "platform": {
+          "enum": [
+            "figma",
+            "code"
+          ]
+        },
+        "platformName": {
+          "type": "string"
+        },
+        "platformProperty": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        "target": {
+          "type": "object"
+        },
+        "transform": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "params": {}
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        "values": {
+          "type": "array"
+        },
+        "cardinality": {
+          "enum": [
+            "one-to-one",
+            "one-to-many",
+            "many-to-one"
+          ]
+        },
+        "direction": {
+          "enum": [
+            "bidirectional",
+            "to-platform",
+            "from-platform"
+          ]
+        },
+        "reversibility": {
+          "enum": [
+            "reversible",
+            "contextual",
+            "lossy"
+          ]
+        },
+        "priority": {
+          "type": "integer"
+        },
+        "when": {},
+        "fidelity": {
+          "enum": [
+            "exact",
+            "equivalent",
+            "approximation"
+          ]
+        },
+        "deviation": {
+          "type": "string"
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "verification": {
+          "enum": [
+            "verified",
+            "pending",
+            "unverified"
+          ]
+        }
+      },
+      "required": [
+        "refs",
+        "binding",
+        "owner",
+        "platform",
+        "platformName",
+        "target",
+        "transform",
+        "requires",
+        "verification"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

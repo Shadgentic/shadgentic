@@ -1,0 +1,62 @@
+--- a/apps/website/src/components/ui/empty.tsx
++++ b/apps/website/src/components/ui/empty.tsx
+@@ -1,12 +1,12 @@
+ import { cva, type VariantProps } from "class-variance-authority"
+-import { cn } from "cn"
++import { cn } from "@/lib/cn"
+ 
+ function Empty({ className, ...props }: React.ComponentProps<"div">) {
+   return (
+     <div
+       data-slot="empty"
+       className={cn(
+-        "flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-xl border-dashed p-6 text-center text-balance",
++        "flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-empty-radius border-dashed ps-empty-padding-start pe-empty-padding-end py-empty-padding-block text-center text-balance",
+         className
+       )}
+       {...props}
+@@ -18,7 +18,7 @@
+   return (
+     <div
+       data-slot="empty-header"
+-      className={cn("flex max-w-sm flex-col items-center gap-2", className)}
++      className={cn("flex max-w-sm flex-col items-center gap-empty-header-gap", className)}
+       {...props}
+     />
+   )
+@@ -30,7 +30,7 @@
+     variants: {
+       variant: {
+         default: "bg-transparent",
+-        icon: "flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground [&_svg:not([class*='size-'])]:size-4",
++        icon: "flex w-empty-media-width-icon h-empty-media-height-icon shrink-0 items-center justify-center rounded-empty-media-radius bg-empty-media-bg text-empty-fg [&_svg:not([class*='size-'])]:size-empty-icon-size",
+       },
+     },
+     defaultVariants: {
+@@ -59,7 +59,7 @@
+     <div
+       data-slot="empty-title"
+       className={cn(
+-        "text-sm font-medium tracking-tight",
++        "text-empty-title-font-size leading-empty-leading-sm font-empty-title-font-weight tracking-tight",
+         className
+       )}
+       {...props}
+@@ -72,7 +72,7 @@
+     <div
+       data-slot="empty-description"
+       className={cn(
+-        "text-sm/relaxed text-muted-foreground [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
++        "text-empty-text-sm leading-empty-leading-sm-22-75 text-empty-muted-fg [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
+         className
+       )}
+       {...props}
+@@ -85,7 +85,7 @@
+     <div
+       data-slot="empty-content"
+       className={cn(
+-        "flex w-full max-w-sm min-w-0 flex-col items-center gap-2.5 text-sm text-balance",
++        "flex w-full max-w-sm min-w-0 flex-col items-center gap-empty-content-gap text-empty-text-sm leading-5 text-balance",
+         className
+       )}
+       {...props}

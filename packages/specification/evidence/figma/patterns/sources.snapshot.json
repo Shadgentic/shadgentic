@@ -1,0 +1,564 @@
+{
+  "snapshotVersion": 1,
+  "snapshotKind": "composition",
+  "capturedAt": "2026-12-08T18:46:37Z",
+  "source": {
+    "tool": "figma-console-mcp",
+    "method": "Desktop Bridge plugin, read-only traversal of the Sources component set: visible nodes only; each instance with its main component's set and variant, its text property and, for icon instances, the swapped icon's name. Hidden layers (the description, the unused leading or trailing icon, and the collapsed content with its default slot placeholder) are not drawn and are omitted.",
+    "rawCaptureSha256": "a14ad3ce2d82abb3dbe0b70f4e2276093ffc629253942960b995cafa3e9f1445"
+  },
+  "completeness": {
+    "variants": 4,
+    "expected": 4,
+    "cartesian": true
+  },
+  "componentSet": {
+    "name": "Sources",
+    "description": "Sources (AI Elements) has no component of its own in code: Trace > TraceCollapsible. The trigger TraceLine shows a globe icon and \"Used N sources\". TraceCollapsibleContent is a slot holding a Trace with one link per source: a TraceLine with the source title (or hostname) and a trailing arrow-up-right icon. Links open in a new tab.",
+    "defaultVariant": "open=true, dir=ltr",
+    "properties": {
+      "open": {
+        "type": "VARIANT",
+        "defaultValue": "true",
+        "variantOptions": [
+          "true",
+          "false"
+        ]
+      },
+      "dir": {
+        "type": "VARIANT",
+        "defaultValue": "ltr",
+        "variantOptions": [
+          "ltr",
+          "rtl"
+        ]
+      }
+    },
+    "private": {
+      "nodeId": "669:5630",
+      "key": "3bca4dd2d9231fc1130898a9ec4c871d8fe84966"
+    }
+  },
+  "variants": [
+    {
+      "props": {
+        "open": "true",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "669:5631"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=true, dir=ltr",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=true, dir=ltr",
+              "children": [
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=default, dir=ltr",
+                  "children": [
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                          "icon": "globe"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=ltr",
+                      "text": "Used 3 sources",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "TraceCollapsibleContent",
+              "set": "TraceCollapsibleContent",
+              "children": [
+                {
+                  "name": "inner",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "Trace",
+                          "set": "Trace",
+                          "variant": "dir=ltr",
+                          "children": [
+                            {
+                              "name": "children",
+                              "type": "SLOT",
+                              "children": [
+                                {
+                                  "name": "TraceLine",
+                                  "set": "TraceLine",
+                                  "variant": "status=default, dir=ltr",
+                                  "children": [
+                                    {
+                                      "name": "TraceTitle",
+                                      "set": "TraceTitle",
+                                      "variant": "dir=ltr",
+                                      "text": "Install Astro | docs.astro.build",
+                                      "children": [
+                                        {
+                                          "name": "text",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "TraceIcon trailing",
+                                      "set": "TraceIcon",
+                                      "children": [
+                                        {
+                                          "name": "Icon",
+                                          "set": "Icon",
+                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                          "icon": "arrow-up-right"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TraceLine",
+                                  "set": "TraceLine",
+                                  "variant": "status=default, dir=ltr",
+                                  "children": [
+                                    {
+                                      "name": "TraceTitle",
+                                      "set": "TraceTitle",
+                                      "variant": "dir=ltr",
+                                      "text": "create-astro | npmjs.com",
+                                      "children": [
+                                        {
+                                          "name": "text",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "TraceIcon trailing",
+                                      "set": "TraceIcon",
+                                      "children": [
+                                        {
+                                          "name": "Icon",
+                                          "set": "Icon",
+                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                          "icon": "arrow-up-right"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TraceLine",
+                                  "set": "TraceLine",
+                                  "variant": "status=default, dir=ltr",
+                                  "children": [
+                                    {
+                                      "name": "TraceTitle",
+                                      "set": "TraceTitle",
+                                      "variant": "dir=ltr",
+                                      "text": "pnpm create | pnpm.io",
+                                      "children": [
+                                        {
+                                          "name": "text",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "TraceIcon trailing",
+                                      "set": "TraceIcon",
+                                      "children": [
+                                        {
+                                          "name": "Icon",
+                                          "set": "Icon",
+                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                          "icon": "arrow-up-right"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "open": "true",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "669:5633"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=true, dir=rtl",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=true, dir=rtl",
+              "children": [
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=default, dir=rtl",
+                  "children": [
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=rtl",
+                      "text": "استُخدمت 3 مصادر",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                          "icon": "globe"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "TraceCollapsibleContent",
+              "set": "TraceCollapsibleContent",
+              "children": [
+                {
+                  "name": "inner",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "Trace",
+                          "set": "Trace",
+                          "variant": "dir=rtl",
+                          "children": [
+                            {
+                              "name": "children",
+                              "type": "SLOT",
+                              "children": [
+                                {
+                                  "name": "TraceLine",
+                                  "set": "TraceLine",
+                                  "variant": "status=default, dir=rtl",
+                                  "children": [
+                                    {
+                                      "name": "TraceIcon trailing",
+                                      "set": "TraceIcon",
+                                      "children": [
+                                        {
+                                          "name": "Icon",
+                                          "set": "Icon",
+                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                          "icon": "arrow-up-right"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "TraceTitle",
+                                      "set": "TraceTitle",
+                                      "variant": "dir=rtl",
+                                      "text": "Install Astro | docs.astro.build",
+                                      "children": [
+                                        {
+                                          "name": "text",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TraceLine",
+                                  "set": "TraceLine",
+                                  "variant": "status=default, dir=rtl",
+                                  "children": [
+                                    {
+                                      "name": "TraceIcon trailing",
+                                      "set": "TraceIcon",
+                                      "children": [
+                                        {
+                                          "name": "Icon",
+                                          "set": "Icon",
+                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                          "icon": "arrow-up-right"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "TraceTitle",
+                                      "set": "TraceTitle",
+                                      "variant": "dir=rtl",
+                                      "text": "create-astro | npmjs.com",
+                                      "children": [
+                                        {
+                                          "name": "text",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TraceLine",
+                                  "set": "TraceLine",
+                                  "variant": "status=default, dir=rtl",
+                                  "children": [
+                                    {
+                                      "name": "TraceIcon trailing",
+                                      "set": "TraceIcon",
+                                      "children": [
+                                        {
+                                          "name": "Icon",
+                                          "set": "Icon",
+                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                          "icon": "arrow-up-right"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "TraceTitle",
+                                      "set": "TraceTitle",
+                                      "variant": "dir=rtl",
+                                      "text": "pnpm create | pnpm.io",
+                                      "children": [
+                                        {
+                                          "name": "text",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "open": "false",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "669:5635"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=false, dir=ltr",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=false, dir=ltr",
+              "children": [
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=default, dir=ltr",
+                  "children": [
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                          "icon": "globe"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=ltr",
+                      "text": "Used 3 sources",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "open": "false",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "669:5637"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=false, dir=rtl",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=false, dir=rtl",
+              "children": [
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=default, dir=rtl",
+                  "children": [
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=rtl",
+                      "text": "استُخدمت 3 مصادر",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                          "icon": "globe"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

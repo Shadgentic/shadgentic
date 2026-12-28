@@ -1,0 +1,404 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.textarea",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Textarea",
+  "description": "A multi-line text field. Canonical behavior follows the pinned shadcn/ui base-nova Textarea (a native textarea that sizes to its content, field-sizing: content, from a 64 px minimum). Rows, dimensions, resizing and text are consumer-controlled; there are no size or content variants. The font size is text-base below the md breakpoint and text-sm from it (evaluated at md and up).",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/textarea.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "textarea",
+    "docs": "https://ui.shadcn.com/docs/components/textarea"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.value",
+      "title": "Value",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Controlled value (consumer data)."
+    },
+    {
+      "id": "prop.default-value",
+      "title": "Default value",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Uncontrolled initial value."
+    },
+    {
+      "id": "prop.placeholder",
+      "title": "Placeholder",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Hint text shown while the value is empty."
+    },
+    {
+      "id": "prop.rows",
+      "title": "Rows",
+      "origin": "upstream",
+      "type": "number",
+      "description": "The native rows attribute; consumer-controlled, not enumerated."
+    },
+    {
+      "id": "prop.disabled",
+      "title": "Disabled",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "The native disabled attribute.",
+      "default": false
+    }
+  ],
+  "states": [
+    {
+      "id": "state.focus-visible",
+      "kind": "interaction",
+      "description": "Keyboard focus (:focus-visible)."
+    },
+    {
+      "id": "state.disabled",
+      "kind": "derived",
+      "derivedFrom": {
+        "prop": "prop.disabled",
+        "in": [
+          true
+        ]
+      },
+      "description": "The native disabled attribute (:disabled)."
+    },
+    {
+      "id": "state.invalid",
+      "kind": "semantic",
+      "description": "External form state: aria-invalid is set by the consumer or a form library."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The textarea element."
+    },
+    {
+      "id": "part.placeholder",
+      "role": "content",
+      "cardinality": "0..1",
+      "description": "The ::placeholder text, shown while the value is empty."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.bg",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.bg-dark",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 10,
+      "when": {
+        "context": "sg.config.axis.color-mode",
+        "in": [
+          "sg.config.color-mode.dark"
+        ]
+      },
+      "token": "sg.token.semantic.alpha.input.30"
+    },
+    {
+      "id": "binding.bg-disabled",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 20,
+      "when": {
+        "state": "state.disabled"
+      },
+      "token": "sg.token.semantic.alpha.input.50"
+    },
+    {
+      "id": "binding.bg-disabled-dark",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "state": "state.disabled"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.semantic.alpha.input.80"
+    },
+    {
+      "id": "binding.border-color",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 0,
+      "token": "sg.token.component.textarea.border"
+    },
+    {
+      "id": "binding.border-focus",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 10,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.component.textarea.border-focus"
+    },
+    {
+      "id": "binding.border-invalid",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 20,
+      "when": {
+        "state": "state.invalid"
+      },
+      "token": "sg.token.component.textarea.border-invalid"
+    },
+    {
+      "id": "binding.border-invalid-dark",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "state": "state.invalid"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.component.textarea.border-invalid"
+    },
+    {
+      "id": "binding.border-width",
+      "part": "part.root",
+      "property": "border-width",
+      "priority": 0,
+      "token": "sg.token.component.textarea.border-width"
+    },
+    {
+      "id": "binding.radius",
+      "part": "part.root",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.textarea.radius"
+    },
+    {
+      "id": "binding.padding-start",
+      "part": "part.root",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.textarea.padding-x"
+    },
+    {
+      "id": "binding.padding-end",
+      "part": "part.root",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.textarea.padding-x"
+    },
+    {
+      "id": "binding.padding-block",
+      "part": "part.root",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.textarea.padding-y"
+    },
+    {
+      "id": "binding.font-size",
+      "part": "part.root",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.textarea.font-size"
+    },
+    {
+      "id": "binding.line-height",
+      "part": "part.root",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.component.textarea.leading.sm"
+    },
+    {
+      "id": "binding.focus-ring-width",
+      "part": "part.root",
+      "property": "ring-width",
+      "priority": 10,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.component.textarea.focus-ring-width"
+    },
+    {
+      "id": "binding.focus-ring-color",
+      "part": "part.root",
+      "property": "ring-color",
+      "priority": 10,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.semantic.alpha.ring.50"
+    },
+    {
+      "id": "binding.invalid-ring-width",
+      "part": "part.root",
+      "property": "ring-width",
+      "priority": 20,
+      "when": {
+        "state": "state.invalid"
+      },
+      "token": "sg.token.component.textarea.invalid-ring-width"
+    },
+    {
+      "id": "binding.invalid-ring-color",
+      "part": "part.root",
+      "property": "ring-color",
+      "priority": 20,
+      "when": {
+        "state": "state.invalid"
+      },
+      "token": "sg.token.semantic.alpha.destructive.20"
+    },
+    {
+      "id": "binding.invalid-ring-color-dark",
+      "part": "part.root",
+      "property": "ring-color",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "state": "state.invalid"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.semantic.alpha.destructive.40"
+    },
+    {
+      "id": "binding.disabled-opacity",
+      "part": "part.root",
+      "property": "opacity",
+      "priority": 10,
+      "when": {
+        "state": "state.disabled"
+      },
+      "token": "sg.token.base.opacity.50"
+    },
+    {
+      "id": "binding.placeholder-fg",
+      "part": "part.placeholder",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.textarea.placeholder"
+    },
+    {
+      "id": "binding.min-height",
+      "part": "part.root",
+      "property": "min-height",
+      "priority": 0,
+      "token": "sg.token.component.textarea.min-height"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.root",
+      "property": "border-color"
+    },
+    {
+      "part": "part.root",
+      "property": "border-width"
+    },
+    {
+      "part": "part.root",
+      "property": "radius"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.label",
+      "requirement": "Every textarea has an accessible name, normally a visible associated label (Label with htmlFor, or a wrapping label); a placeholder is never the only label.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.1",
+        "2.5.3",
+        "3.3.2",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.invalid",
+      "requirement": "An invalid value sets aria-invalid and is described by an error message (aria-describedby); color is not the only signal.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.4.1",
+        "3.3.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.focus",
+      "requirement": "The focus-visible ring and border are shown for keyboard focus; text entry and focus behavior are native and verified at runtime (Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.4.7"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.contrast",
+      "requirement": "Placeholder text is a hint, not content; its contrast is verified at runtime.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.4.3"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.disabled",
+    "example.invalid",
+    "example.with-label"
+  ]
+}

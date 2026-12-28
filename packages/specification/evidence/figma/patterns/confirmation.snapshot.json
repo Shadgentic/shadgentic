@@ -1,0 +1,279 @@
+{
+  "snapshotVersion": 1,
+  "snapshotKind": "composition",
+  "capturedAt": "2026-12-09T14:13:45Z",
+  "source": {
+    "tool": "figma-console-mcp",
+    "method": "Desktop Bridge plugin, read-only traversal of the Confirmation component set (Step 6g-3a): visible nodes only; each instance with its main component's set and variant, its text property and, for icon instances, the swapped icon's name; for each node drawn outside an instance, and for the variant root, the variables its visible fills and strokes are bound to (paints). Hidden layers are not drawn and are omitted.",
+    "rawCaptureSha256": "6b988f839b5f6dbf83fc57739f830e105c5ca87175e11de5a60b5c3baf5e3a4e"
+  },
+  "completeness": {
+    "variants": 2,
+    "expected": 2,
+    "cartesian": true
+  },
+  "componentSet": {
+    "name": "Confirmation",
+    "description": "Confirmation: an outline sm Item that asks before a tool runs. Slot children holds ItemMedia (terminal icon), ItemContent and ItemActions with Deny and Approve Buttons.",
+    "defaultVariant": "dir=ltr",
+    "properties": {
+      "children#642:3": {
+        "type": "SLOT"
+      },
+      "dir": {
+        "type": "VARIANT",
+        "defaultValue": "ltr",
+        "variantOptions": [
+          "ltr",
+          "rtl"
+        ]
+      }
+    },
+    "private": {
+      "nodeId": "642:682",
+      "key": "1549c60f1f6f98eef329fcde13a92832e3571f4c"
+    }
+  },
+  "variants": [
+    {
+      "props": {
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "642:668"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 1,
+        "radius": 10,
+        "paints": [
+          "item/border"
+        ]
+      },
+      "children": [
+        {
+          "name": "children",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "ItemMedia",
+              "set": "ItemMedia",
+              "variant": "variant=icon, size=sm",
+              "children": [
+                {
+                  "name": "Icon",
+                  "set": "Icon",
+                  "variant": "size=16, strokeWidth=2, color=foreground",
+                  "icon": "terminal"
+                }
+              ]
+            },
+            {
+              "name": "ItemContent",
+              "set": "ItemContent",
+              "variant": "size=default, dir=ltr",
+              "children": [
+                {
+                  "name": "ItemTitle",
+                  "set": "ItemTitle",
+                  "variant": "dir=ltr",
+                  "text": "Run rm -rf dist?",
+                  "children": [
+                    {
+                      "name": "title",
+                      "type": "TEXT"
+                    }
+                  ]
+                },
+                {
+                  "name": "ItemDescription",
+                  "set": "ItemDescription",
+                  "variant": "size=default, dir=ltr",
+                  "text": "The command runs in this project.",
+                  "children": [
+                    {
+                      "name": "description",
+                      "type": "TEXT"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "ItemActions",
+              "set": "ItemActions",
+              "children": [
+                {
+                  "name": "children",
+                  "type": "SLOT",
+                  "children": [
+                    {
+                      "name": "Button (deny)",
+                      "set": "Button",
+                      "variant": "variant=outline, size=sm, state=enabled, dir=ltr",
+                      "text": "Deny",
+                      "children": [
+                        {
+                          "name": "label",
+                          "type": "FRAME",
+                          "children": [
+                            {
+                              "name": "text",
+                              "type": "TEXT",
+                              "characters": "Deny"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Button (approve)",
+                      "set": "Button",
+                      "variant": "variant=default, size=sm, state=enabled, dir=ltr",
+                      "text": "Approve",
+                      "children": [
+                        {
+                          "name": "label",
+                          "type": "FRAME",
+                          "children": [
+                            {
+                              "name": "text",
+                              "type": "TEXT",
+                              "characters": "Approve"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "642:675"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 1,
+        "radius": 10,
+        "paints": [
+          "item/border"
+        ]
+      },
+      "children": [
+        {
+          "name": "children",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "ItemActions",
+              "set": "ItemActions",
+              "children": [
+                {
+                  "name": "children",
+                  "type": "SLOT",
+                  "children": [
+                    {
+                      "name": "Button (approve)",
+                      "set": "Button",
+                      "variant": "variant=default, size=sm, state=enabled, dir=rtl",
+                      "text": "موافقة",
+                      "children": [
+                        {
+                          "name": "label",
+                          "type": "FRAME",
+                          "children": [
+                            {
+                              "name": "text",
+                              "type": "TEXT",
+                              "characters": "موافقة"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Button (deny)",
+                      "set": "Button",
+                      "variant": "variant=outline, size=sm, state=enabled, dir=rtl",
+                      "text": "رفض",
+                      "children": [
+                        {
+                          "name": "label",
+                          "type": "FRAME",
+                          "children": [
+                            {
+                              "name": "text",
+                              "type": "TEXT",
+                              "characters": "رفض"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "ItemContent",
+              "set": "ItemContent",
+              "variant": "size=default, dir=rtl",
+              "children": [
+                {
+                  "name": "ItemTitle",
+                  "set": "ItemTitle",
+                  "variant": "dir=rtl",
+                  "text": "تشغيل rm -rf dist؟",
+                  "children": [
+                    {
+                      "name": "title",
+                      "type": "TEXT"
+                    }
+                  ]
+                },
+                {
+                  "name": "ItemDescription",
+                  "set": "ItemDescription",
+                  "variant": "size=default, dir=rtl",
+                  "text": "يعمل الأمر داخل هذا المشروع.",
+                  "children": [
+                    {
+                      "name": "description",
+                      "type": "TEXT"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "ItemMedia",
+              "set": "ItemMedia",
+              "variant": "variant=icon, size=sm",
+              "children": [
+                {
+                  "name": "Icon",
+                  "set": "Icon",
+                  "variant": "size=16, strokeWidth=2, color=foreground",
+                  "icon": "terminal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

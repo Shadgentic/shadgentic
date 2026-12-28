@@ -1,0 +1,556 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.bubble",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Bubble",
+  "description": "The surface of a message: a rounded box of text or other content in one of seven variants, aligned to the start or the end, with optional reactions overlapping its edge. Canonical behavior follows the pinned shadcn/ui base-nova Bubble (Base UI useRender for BubbleContent: a div by default, replaceable through the render prop). BubbleContent and BubbleReactions are parts; BubbleGroup stacks consecutive bubbles from one sender (composition: a column with a gap, checked in representative scenarios). The variant styles the content from the root (child selectors), so the content is the bubble's surface. Usually placed inside Message's content, composed, not owned.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/bubble.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "bubble",
+    "docs": "https://ui.shadcn.com/docs/components/base/bubble"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.variant",
+      "title": "Variant",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The bubble's surface (Bubble variant; data-variant), drawn on its content: default (primary), secondary, muted, tinted (a light tint of the primary color), outline, ghost (no surface or padding) and destructive.",
+      "values": [
+        "default",
+        "secondary",
+        "muted",
+        "tinted",
+        "outline",
+        "ghost",
+        "destructive"
+      ],
+      "default": "default"
+    },
+    {
+      "id": "prop.align",
+      "title": "Align",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The side the bubble sits on (Bubble align; data-align): end places it, and its content, at the end. Inside an end-aligned Message the bubble also moves to the end.",
+      "values": [
+        "start",
+        "end"
+      ],
+      "default": "start"
+    },
+    {
+      "id": "prop.reactions-side",
+      "title": "Reactions side",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The edge the reactions overlap (BubbleReactions side; data-side).",
+      "values": [
+        "top",
+        "bottom"
+      ],
+      "default": "bottom"
+    },
+    {
+      "id": "prop.reactions-align",
+      "title": "Reactions align",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The end of that edge the reactions sit at (BubbleReactions align; data-align).",
+      "values": [
+        "start",
+        "end"
+      ],
+      "default": "end"
+    },
+    {
+      "id": "prop.render",
+      "title": "Render",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Base UI render prop of BubbleContent: replaces the default div, for example with a button or a link, which makes the bubble's content interactive (hover and focus styles apply then)."
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Consumer content of the bubble's content: text, links, attachments or other components."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "Bubble (data-slot=bubble, data-variant, data-align): a column at most 80 % of its container wide (the full width when ghost) holding the content and the reactions."
+    },
+    {
+      "id": "part.content",
+      "role": "element",
+      "cardinality": "1",
+      "description": "BubbleContent (data-slot=bubble-content; Base UI useRender, a div by default): the surface the variant draws (fill, text color, a 1 px border transparent unless outline, a 14 px radius, padding), text-sm with relaxed leading; long words wrap."
+    },
+    {
+      "id": "part.reactions",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "BubbleReactions (data-slot=bubble-reactions, data-side, data-align): a muted, round pill of reactions overlapping the top or bottom edge near the start or the end, ringed in the card color so it stands out from the bubble."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.root-gap",
+      "part": "part.root",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.base.spacing.1"
+    },
+    {
+      "id": "binding.content-bg",
+      "part": "part.content",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.bubble.default-bg"
+    },
+    {
+      "id": "binding.content-bg-secondary",
+      "part": "part.content",
+      "property": "background-color",
+      "priority": 10,
+      "token": "sg.token.component.bubble.secondary-bg",
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "secondary"
+        ]
+      }
+    },
+    {
+      "id": "binding.content-bg-muted",
+      "part": "part.content",
+      "property": "background-color",
+      "priority": 10,
+      "token": "sg.token.component.bubble.muted-bg",
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "muted"
+        ]
+      }
+    },
+    {
+      "id": "binding.content-bg-tinted",
+      "part": "part.content",
+      "property": "background-color",
+      "priority": 10,
+      "token": "sg.token.component.bubble.tinted-bg",
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "tinted"
+        ]
+      }
+    },
+    {
+      "id": "binding.content-bg-outline",
+      "part": "part.content",
+      "property": "background-color",
+      "priority": 10,
+      "token": "sg.token.component.bubble.outline-bg",
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "outline"
+        ]
+      }
+    },
+    {
+      "id": "binding.content-bg-ghost",
+      "part": "part.content",
+      "property": "background-color",
+      "priority": 10,
+      "keyword": "transparent",
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "ghost"
+        ]
+      }
+    },
+    {
+      "id": "binding.content-bg-destructive",
+      "part": "part.content",
+      "property": "background-color",
+      "priority": 10,
+      "token": "sg.token.component.bubble.destructive-bg",
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "destructive"
+        ]
+      }
+    },
+    {
+      "id": "binding.content-fg",
+      "part": "part.content",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.bubble.default-fg"
+    },
+    {
+      "id": "binding.content-fg-secondary",
+      "part": "part.content",
+      "property": "foreground-color",
+      "priority": 10,
+      "token": "sg.token.component.bubble.secondary-fg",
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "secondary"
+        ]
+      }
+    },
+    {
+      "id": "binding.content-fg-inherit",
+      "part": "part.content",
+      "property": "foreground-color",
+      "priority": 10,
+      "keyword": "inherit",
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "muted",
+          "outline",
+          "ghost"
+        ]
+      }
+    },
+    {
+      "id": "binding.content-fg-tinted",
+      "part": "part.content",
+      "property": "foreground-color",
+      "priority": 10,
+      "token": "sg.token.component.bubble.tinted-fg",
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "tinted"
+        ]
+      }
+    },
+    {
+      "id": "binding.content-fg-destructive",
+      "part": "part.content",
+      "property": "foreground-color",
+      "priority": 10,
+      "token": "sg.token.component.bubble.destructive-fg",
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "destructive"
+        ]
+      }
+    },
+    {
+      "id": "binding.content-border-width",
+      "part": "part.content",
+      "property": "border-width",
+      "priority": 0,
+      "token": "sg.token.base.border-width.1"
+    },
+    {
+      "id": "binding.content-border-color",
+      "part": "part.content",
+      "property": "border-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.content-border-color-outline",
+      "part": "part.content",
+      "property": "border-color",
+      "priority": 10,
+      "token": "sg.token.component.bubble.outline-border",
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "outline"
+        ]
+      }
+    },
+    {
+      "id": "binding.content-radius",
+      "part": "part.content",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.bubble.radius"
+    },
+    {
+      "id": "binding.content-radius-ghost",
+      "part": "part.content",
+      "property": "radius",
+      "priority": 10,
+      "token": "sg.token.radius.none",
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "ghost"
+        ]
+      }
+    },
+    {
+      "id": "binding.content-padding-start",
+      "part": "part.content",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.bubble.content-padding-start"
+    },
+    {
+      "id": "binding.content-padding-start-ghost",
+      "part": "part.content",
+      "property": "padding-inline-start",
+      "priority": 10,
+      "token": "sg.token.base.spacing.0",
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "ghost"
+        ]
+      }
+    },
+    {
+      "id": "binding.content-padding-end",
+      "part": "part.content",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.bubble.content-padding-end"
+    },
+    {
+      "id": "binding.content-padding-end-ghost",
+      "part": "part.content",
+      "property": "padding-inline-end",
+      "priority": 10,
+      "token": "sg.token.base.spacing.0",
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "ghost"
+        ]
+      }
+    },
+    {
+      "id": "binding.content-padding-block",
+      "part": "part.content",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.bubble.content-padding-block"
+    },
+    {
+      "id": "binding.content-padding-block-ghost",
+      "part": "part.content",
+      "property": "padding-block",
+      "priority": 10,
+      "token": "sg.token.base.spacing.0",
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "ghost"
+        ]
+      }
+    },
+    {
+      "id": "binding.content-font-size",
+      "part": "part.content",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.bubble.text.sm"
+    },
+    {
+      "id": "binding.reactions-bg",
+      "part": "part.reactions",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.bubble.reactions-bg"
+    },
+    {
+      "id": "binding.reactions-radius",
+      "part": "part.reactions",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.radius.full"
+    },
+    {
+      "id": "binding.reactions-padding-start",
+      "part": "part.reactions",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.bubble.reactions-padding-start"
+    },
+    {
+      "id": "binding.reactions-padding-end",
+      "part": "part.reactions",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.bubble.reactions-padding-end"
+    },
+    {
+      "id": "binding.reactions-padding-block",
+      "part": "part.reactions",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.base.spacing.0-5"
+    },
+    {
+      "id": "binding.reactions-gap",
+      "part": "part.reactions",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.base.spacing.1"
+    },
+    {
+      "id": "binding.reactions-font-size",
+      "part": "part.reactions",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.bubble.text.sm"
+    },
+    {
+      "id": "binding.reactions-line-height",
+      "part": "part.reactions",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.component.bubble.leading.sm"
+    },
+    {
+      "id": "binding.reactions-ring-width",
+      "part": "part.reactions",
+      "property": "ring-width",
+      "priority": 0,
+      "token": "sg.token.component.bubble.reactions-ring-width"
+    },
+    {
+      "id": "binding.reactions-ring-color",
+      "part": "part.reactions",
+      "property": "ring-color",
+      "priority": 0,
+      "token": "sg.token.component.bubble.reactions-ring"
+    },
+    {
+      "id": "binding.content-line-height",
+      "part": "part.content",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.base.leading.relaxed"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.content",
+      "property": "radius"
+    },
+    {
+      "part": "part.content",
+      "property": "background-color"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.not-interactive",
+      "requirement": "BubbleContent rendered as the default div is not interactive. Make it interactive only by rendering a native button or link (render prop), which provides its role, name and keyboard behavior; never add click handlers to the div alone.",
+      "source": "shadgentic",
+      "wcag": [
+        "2.1.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.focus",
+      "requirement": "An interactive content (a button or a link) shows a 3 px ring and a ring-colored border when focused with the keyboard.",
+      "source": "upstream",
+      "wcag": [
+        "2.4.7",
+        "1.4.11"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.meaning",
+      "requirement": "The variant's color must not be the only way to convey meaning (for example an error or the sender): state it in text.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.4.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.reactions",
+      "requirement": "Reactions shown as emoji need a text alternative that names each reaction and its count; reaction buttons need accessible names.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.1.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.text",
+      "requirement": "Bubble text stays selectable and wraps long words (wrap-break-word); a bubble is at most 80 % of its container wide, and its content must not be truncated or hidden by the reactions (runtime, Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "1.4.10",
+        "1.4.12"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.contrast",
+      "requirement": "The variants' text and fill colors, including the tinted (a relative color computed from the primary) and destructive fills, have unverified contrast (Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "1.4.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.announcements",
+      "requirement": "A bubble is not a live region; announcing new or streamed messages is the application's conversation-level decision.",
+      "source": "shadgentic",
+      "wcag": [
+        "4.1.3"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.variants",
+    "example.aligned",
+    "example.reactions",
+    "example.group"
+  ]
+}

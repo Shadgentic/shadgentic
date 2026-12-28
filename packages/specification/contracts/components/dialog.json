@@ -1,0 +1,406 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.dialog",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Dialog",
+  "description": "A window over the page for focused content or a short task. Canonical behavior follows the pinned shadcn/ui base-nova Dialog on Base UI Dialog: Dialog is the Root (no element), DialogTrigger the trigger, and DialogContent renders a Portal, the Backdrop (DialogOverlay) and the Popup with an optional close button (the Button component, ghost icon-sm). DialogHeader, DialogTitle, DialogDescription and DialogFooter structure consumer content. Opening, focus management, inertness, scroll locking and dismissal are Base UI runtime; the evaluator only reads the declared styles.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/dialog.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "dialog",
+    "docs": "https://ui.shadcn.com/docs/components/dialog"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.open",
+      "title": "Open",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Controlled open state (Root open)."
+    },
+    {
+      "id": "prop.default-open",
+      "title": "Default open",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Initial open state when uncontrolled (Root defaultOpen).",
+      "default": false
+    },
+    {
+      "id": "prop.modal",
+      "title": "Modal",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "Whether the dialog traps focus and makes the rest of the page inert (Root modal: true, false or trap-focus).",
+      "values": [
+        "true",
+        "false",
+        "trap-focus"
+      ],
+      "default": "true"
+    },
+    {
+      "id": "prop.disable-pointer-dismissal",
+      "title": "Disable pointer dismissal",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "An outside pointer press does not close it (Root disablePointerDismissal).",
+      "default": false
+    },
+    {
+      "id": "prop.show-close-button",
+      "title": "Show close button",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Render the close button in the corner (DialogContent showCloseButton).",
+      "default": true
+    },
+    {
+      "id": "prop.footer-show-close-button",
+      "title": "Footer close button",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Render an outline Close button in the footer (DialogFooter showCloseButton).",
+      "default": false
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Consumer content and actions."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.open",
+      "kind": "semantic",
+      "description": "The popup is open (data-open); while it closes it carries data-closed until its exit transition ends, then it unmounts."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.trigger",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The trigger (a button by default); its data-popup-open follows the popup."
+    },
+    {
+      "id": "part.backdrop",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The Backdrop: a fixed full-screen overlay behind the popup. Rendered through a portal at the end of the document body: a logical child of the component, never a DOM descendant of the trigger."
+    },
+    {
+      "id": "part.popup",
+      "role": "element",
+      "cardinality": "1",
+      "description": "DialogContent's Popup (data-slot=dialog-content): the dialog surface, centered. Rendered through a portal at the end of the document body: a logical child of the component, never a DOM descendant of the trigger."
+    },
+    {
+      "id": "part.close",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "The corner close button: the Button component (ghost, icon-sm) rendered by Close.",
+      "accepts": [
+        "sg.component.button"
+      ]
+    },
+    {
+      "id": "part.header",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "DialogHeader: groups the title and description."
+    },
+    {
+      "id": "part.title",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "DialogTitle: names the popup (aria-labelledby)."
+    },
+    {
+      "id": "part.description",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "DialogDescription: describes the popup (aria-describedby)."
+    },
+    {
+      "id": "part.footer",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "DialogFooter: the actions. Bleeds to the popup's edges with a top border and a muted background."
+    },
+    {
+      "id": "part.footer-close",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "The footer's Close button (the Button component, outline).",
+      "accepts": [
+        "sg.component.button"
+      ]
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.backdrop-bg",
+      "part": "part.backdrop",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.dialog.overlay"
+    },
+    {
+      "id": "binding.popup-bg",
+      "part": "part.popup",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.dialog.bg"
+    },
+    {
+      "id": "binding.popup-fg",
+      "part": "part.popup",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.dialog.fg"
+    },
+    {
+      "id": "binding.popup-font-size",
+      "part": "part.popup",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.dialog.text.sm"
+    },
+    {
+      "id": "binding.popup-radius",
+      "part": "part.popup",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.dialog.radius"
+    },
+    {
+      "id": "binding.popup-padding-start",
+      "part": "part.popup",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.dialog.padding"
+    },
+    {
+      "id": "binding.popup-padding-end",
+      "part": "part.popup",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.dialog.padding"
+    },
+    {
+      "id": "binding.popup-padding-block",
+      "part": "part.popup",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.dialog.padding"
+    },
+    {
+      "id": "binding.popup-gap",
+      "part": "part.popup",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.dialog.gap"
+    },
+    {
+      "id": "binding.popup-ring-width",
+      "part": "part.popup",
+      "property": "ring-width",
+      "priority": 0,
+      "token": "sg.token.base.ring-width.1"
+    },
+    {
+      "id": "binding.popup-ring-color",
+      "part": "part.popup",
+      "property": "ring-color",
+      "priority": 0,
+      "token": "sg.token.semantic.alpha.foreground.10"
+    },
+    {
+      "id": "binding.header-gap",
+      "part": "part.header",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.dialog.header-gap"
+    },
+    {
+      "id": "binding.title-font-size",
+      "part": "part.title",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.dialog.text.base"
+    },
+    {
+      "id": "binding.title-font-weight",
+      "part": "part.title",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.component.dialog.title-font-weight"
+    },
+    {
+      "id": "binding.title-fg",
+      "part": "part.title",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.dialog.title"
+    },
+    {
+      "id": "binding.title-line-height",
+      "part": "part.title",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.component.dialog.leading.base-16"
+    },
+    {
+      "id": "binding.description-fg",
+      "part": "part.description",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.dialog.description"
+    },
+    {
+      "id": "binding.description-font-size",
+      "part": "part.description",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.dialog.text.sm"
+    },
+    {
+      "id": "binding.footer-bg",
+      "part": "part.footer",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.dialog.footer-bg"
+    },
+    {
+      "id": "binding.footer-padding-start",
+      "part": "part.footer",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.dialog.padding"
+    },
+    {
+      "id": "binding.footer-padding-end",
+      "part": "part.footer",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.dialog.padding"
+    },
+    {
+      "id": "binding.footer-padding-block",
+      "part": "part.footer",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.dialog.padding"
+    },
+    {
+      "id": "binding.footer-gap",
+      "part": "part.footer",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.base.spacing.2"
+    },
+    {
+      "id": "binding.footer-border-top",
+      "part": "part.footer",
+      "property": "border-block-start-width",
+      "priority": 0,
+      "token": "sg.token.component.dialog.border-width"
+    },
+    {
+      "id": "binding.footer-border-color",
+      "part": "part.footer",
+      "property": "border-color",
+      "priority": 0,
+      "token": "sg.token.component.dialog.border"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.popup",
+      "property": "background-color"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.dialog",
+      "requirement": "The popup is a dialog (role=dialog, aria-modal when modal) labelled by its title and described by its description (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.focus",
+      "requirement": "Opening moves focus into the popup and closing returns it to the trigger; a modal dialog traps focus, makes the rest of the page inert and locks scrolling (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.4.3",
+        "2.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.title",
+      "requirement": "Every dialog needs a title, visible or visually hidden.",
+      "source": "shadgentic",
+      "wcag": [
+        "2.4.6",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.dismiss",
+      "requirement": "Escape and, unless disablePointerDismissal is set, an outside press close the dialog (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.close",
+      "requirement": "The close button carries a visually hidden label (Close).",
+      "source": "upstream",
+      "wcag": [
+        "2.4.6",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.footer",
+    "example.no-close",
+    "example.scrollable",
+    "example.non-modal"
+  ]
+}

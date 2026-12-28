@@ -1,0 +1,1205 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.questionnaire",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Questionnaire",
+  "description": "Asks a sequence of questions one at a time: a form with a progress indicator, items (each a fieldset with a title, an optional description, single- or multiple-choice answers with optional descriptions and shortcut keys, an optional freeform input and an error) and navigation actions (previous, skip, next, submit). Canonical behavior follows the pinned shadcn/ui base-nova Questionnaire and its primitive, @shadcn/react's Questionnaire 0.3.1, which owns the active item, selection, status, validation, navigation, keyboard handling and focus. The action buttons are styled by Button's buttonVariants. Questions and answers are arbitrary consumer content; branching, persistence, submission and schema validation are the application's.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/questionnaire.tsx",
+        "license": "MIT"
+      },
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "packages/react/src/questionnaire",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream). The primitive is the published @shadcn/react 0.3.1, byte-identical to a build of its release commit (63c1308d); its Questionnaire source is unchanged at the pin."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "questionnaire",
+    "docs": "https://ui.shadcn.com/docs/components/base/questionnaire"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.items",
+      "title": "Items",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Questionnaire items: optional definitions of the items (name, required, disabled and choices) in order (Questionnaire items). Without them the order is the rendered order; with them the server renders the active item, the progress and the actions."
+    },
+    {
+      "id": "prop.default-item",
+      "title": "Default item",
+      "origin": "upstream",
+      "type": "string",
+      "description": "The item shown first, uncontrolled (Questionnaire defaultItem); the first enabled item when omitted."
+    },
+    {
+      "id": "prop.item",
+      "title": "Item",
+      "origin": "upstream",
+      "type": "string",
+      "description": "The current item, controlled (Questionnaire item, with onItemChange)."
+    },
+    {
+      "id": "prop.shortcuts",
+      "title": "Shortcuts",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "Keyboard shortcuts for the answers (Questionnaire shortcuts; data-shortcuts): letters (A to Z) or numbers (1 to 9), shown in each choice's shortcut key; none when omitted.",
+      "values": [
+        "letters",
+        "numbers"
+      ]
+    },
+    {
+      "id": "prop.no-validate",
+      "title": "No validate",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Whether the form skips native constraint validation (Questionnaire noValidate; the primitive's own answered-or-skipped validation always applies).",
+      "default": true
+    },
+    {
+      "id": "prop.name",
+      "title": "Name",
+      "origin": "upstream",
+      "type": "string",
+      "description": "The item's field name (QuestionnaireItem name), the key of its answers in the form data."
+    },
+    {
+      "id": "prop.multiple",
+      "title": "Multiple",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Whether the item accepts several answers (QuestionnaireItem multiple; data-multiple): its choices are checkboxes instead of radios (data-type).",
+      "default": false
+    },
+    {
+      "id": "prop.required",
+      "title": "Required",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Whether the item must be answered (QuestionnaireItem required; data-required): it cannot be skipped.",
+      "default": false
+    },
+    {
+      "id": "prop.disabled",
+      "title": "Disabled",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Whether the item, a choice or the input is disabled (QuestionnaireItem, QuestionnaireChoice and QuestionnaireInput disabled; data-disabled).",
+      "default": false
+    },
+    {
+      "id": "prop.invalid",
+      "title": "Invalid",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Marks the item invalid from outside, for example after server validation (QuestionnaireItem invalid; data-invalid), in addition to the primitive's own validation.",
+      "default": false
+    },
+    {
+      "id": "prop.value",
+      "title": "Value",
+      "origin": "upstream",
+      "type": "string",
+      "description": "A choice's value (QuestionnaireChoice value), or the input's controlled text (QuestionnaireInput value)."
+    },
+    {
+      "id": "prop.checked",
+      "title": "Checked",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Whether a choice is selected, controlled (QuestionnaireChoice checked, or defaultChecked uncontrolled)."
+    },
+    {
+      "id": "prop.input-type",
+      "title": "Input type",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The freeform input's type (QuestionnaireInput type).",
+      "values": [
+        "text",
+        "email",
+        "number",
+        "date",
+        "datetime-local",
+        "month",
+        "password",
+        "search",
+        "tel",
+        "time",
+        "url",
+        "week"
+      ],
+      "default": "text"
+    },
+    {
+      "id": "prop.variant",
+      "title": "Action variant",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "An action button's variant (QuestionnairePrevious, QuestionnaireSkip, QuestionnaireNext and QuestionnaireSubmit variant; Button's variants through buttonVariants): outline for Previous and Skip, default for Next and Submit by default.",
+      "values": [
+        "default",
+        "outline",
+        "secondary",
+        "ghost",
+        "destructive",
+        "link"
+      ]
+    },
+    {
+      "id": "prop.size",
+      "title": "Action size",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "An action button's size (the four action buttons' size; Button's sizes through buttonVariants).",
+      "values": [
+        "default",
+        "xs",
+        "sm",
+        "lg",
+        "icon",
+        "icon-xs",
+        "icon-sm",
+        "icon-lg"
+      ],
+      "default": "default"
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Consumer content: the items with their titles, descriptions, choices (labels and descriptions), freeform inputs and errors, the progress text and the action labels. Questions and answers are arbitrary consumer content; branching (recomputing items' disabled from earlier answers), persistence (restored through the default props), submission, transport and schema validation are the application's."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.multiple",
+      "kind": "derived",
+      "description": "The item accepts several answers: its choices are checkboxes (data-type=checkbox) with a square indicator and a check icon; otherwise radios with a round indicator and a dot.",
+      "derivedFrom": {
+        "prop": "prop.multiple",
+        "in": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "state.checked",
+      "kind": "semantic",
+      "description": "A choice is selected (data-checked): a muted background, a primary border at 40 % and a filled indicator."
+    },
+    {
+      "id": "state.invalid",
+      "kind": "semantic",
+      "description": "The item is invalid (data-invalid on the item and its choices, aria-invalid on its inputs): a destructive choice border and input ring; the error is shown as an alert."
+    },
+    {
+      "id": "state.disabled",
+      "kind": "derived",
+      "description": "The item or the choice is disabled (data-disabled; disabled inputs): half opacity, no pointer events.",
+      "derivedFrom": {
+        "prop": "prop.disabled",
+        "in": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "state.focus-visible",
+      "kind": "interaction",
+      "description": "The choice's input has keyboard focus (has-[>input:focus-visible]): a ring-colored border and a 3 px ring on the choice."
+    },
+    {
+      "id": "state.hover",
+      "kind": "interaction",
+      "description": "The pointer is over the choice: a translucent muted background."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "Questionnaire (data-slot=questionnaire): a form holding the progress, the items and the actions in a column; data-current, data-total, data-first and data-last describe the position.",
+      "ariaRole": "form"
+    },
+    {
+      "id": "part.progress",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "QuestionnaireProgress (data-slot=questionnaire-progress): a progressbar announcing the position (Question n of total), in small muted text with tabular numbers.",
+      "ariaRole": "progressbar"
+    },
+    {
+      "id": "part.item",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "QuestionnaireItem (data-slot=questionnaire-item): one question as a fieldset; only the active item is shown (the others are hidden and inert); data-active, data-status, data-multiple, data-required, data-disabled and data-invalid.",
+      "ariaRole": "group"
+    },
+    {
+      "id": "part.title",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "QuestionnaireTitle (data-slot=questionnaire-title): the question, the fieldset's legend, in the heading font and medium weight."
+    },
+    {
+      "id": "part.description",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "QuestionnaireDescription (data-slot=questionnaire-description): muted help text describing the item (aria-describedby)."
+    },
+    {
+      "id": "part.choices",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "QuestionnaireChoices (data-slot=questionnaire-choices): the answers in a column."
+    },
+    {
+      "id": "part.choice",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "QuestionnaireChoice (data-slot=questionnaire-choice): one answer as a bordered label over a native radio or checkbox (data-type), data-checked, data-disabled, data-invalid and data-shortcut."
+    },
+    {
+      "id": "part.choice-input",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The choice's native input (data-slot=questionnaire-choice-input): a radio or checkbox covering the choice, transparent; it carries the selection, the name, focus and keyboard behavior."
+    },
+    {
+      "id": "part.indicator",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The choice's indicator (data-slot=questionnaire-choice-indicator, aria-hidden): a 16 px square, round for radios, filled with the primary color when checked."
+    },
+    {
+      "id": "part.indicator-dot",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The radio indicator's dot (data-slot=questionnaire-choice-indicator-dot): shown for a checked radio."
+    },
+    {
+      "id": "part.indicator-check",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The checkbox indicator's check icon (data-slot=questionnaire-choice-indicator-check): shown for a checked checkbox."
+    },
+    {
+      "id": "part.choice-label",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The choice's label (data-slot=questionnaire-choice-label): the answer text and its description in a column."
+    },
+    {
+      "id": "part.choice-description",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "QuestionnaireChoiceDescription (data-slot=questionnaire-choice-description): muted text under an answer."
+    },
+    {
+      "id": "part.shortcut",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The choice's shortcut key (data-slot=questionnaire-choice-shortcut, aria-hidden): a small bordered key at the end, shown when the questionnaire has shortcuts."
+    },
+    {
+      "id": "part.input",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "QuestionnaireInput (data-slot=questionnaire-input, in a wrapper): a freeform answer, a native input counted as one answer of the item."
+    },
+    {
+      "id": "part.error",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "QuestionnaireError (data-slot=questionnaire-error): the validation message, hidden unless the item is invalid, then an alert referenced by the item's aria-describedby."
+    },
+    {
+      "id": "part.actions",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "QuestionnaireActions (data-slot=questionnaire-actions): a three-column grid of the navigation buttons."
+    },
+    {
+      "id": "part.previous",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "QuestionnairePrevious (data-slot=questionnaire-previous): a button styled by Button's buttonVariants (outline by default), shown after the first item."
+    },
+    {
+      "id": "part.skip",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "QuestionnaireSkip (data-slot=questionnaire-skip): a button styled by buttonVariants (outline by default), shown for optional items."
+    },
+    {
+      "id": "part.next",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "QuestionnaireNext (data-slot=questionnaire-next): a button styled by buttonVariants (default), shown before the last item; it validates, then moves on."
+    },
+    {
+      "id": "part.submit",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "QuestionnaireSubmit (data-slot=questionnaire-submit): the submit button styled by buttonVariants (default), shown on the last item in Next's place."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.root-gap",
+      "part": "part.root",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.gap"
+    },
+    {
+      "id": "binding.progress-fg",
+      "part": "part.progress",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.progress-fg"
+    },
+    {
+      "id": "binding.progress-font-size",
+      "part": "part.progress",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.text.xs"
+    },
+    {
+      "id": "binding.progress-line-height",
+      "part": "part.progress",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.leading.xs"
+    },
+    {
+      "id": "binding.progress-font-weight",
+      "part": "part.progress",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.base.font-weight.medium"
+    },
+    {
+      "id": "binding.item-gap",
+      "part": "part.item",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.item-gap"
+    },
+    {
+      "id": "binding.title-font-size",
+      "part": "part.title",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.text.base"
+    },
+    {
+      "id": "binding.title-font-weight",
+      "part": "part.title",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.title-font-weight"
+    },
+    {
+      "id": "binding.description-fg",
+      "part": "part.description",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.description-fg"
+    },
+    {
+      "id": "binding.description-font-size",
+      "part": "part.description",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.text.sm"
+    },
+    {
+      "id": "binding.description-line-height",
+      "part": "part.description",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.leading.sm"
+    },
+    {
+      "id": "binding.choices-gap",
+      "part": "part.choices",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.choices-gap"
+    },
+    {
+      "id": "binding.choice-bg",
+      "part": "part.choice",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.choice-bg-dark",
+      "part": "part.choice",
+      "property": "background-color",
+      "priority": 10,
+      "token": "sg.token.semantic.alpha.input.20",
+      "when": {
+        "context": "sg.config.axis.color-mode",
+        "in": [
+          "sg.config.color-mode.dark"
+        ]
+      }
+    },
+    {
+      "id": "binding.choice-bg-hover",
+      "part": "part.choice",
+      "property": "background-color",
+      "priority": 30,
+      "token": "sg.token.semantic.alpha.muted.50",
+      "when": {
+        "all": [
+          {
+            "state": "state.hover"
+          },
+          {
+            "not": {
+              "context": "sg.config.axis.color-mode",
+              "in": [
+                "sg.config.color-mode.dark"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.choice-bg-checked",
+      "part": "part.choice",
+      "property": "background-color",
+      "priority": 20,
+      "token": "sg.token.component.questionnaire.choice.checked-bg",
+      "when": {
+        "state": "state.checked"
+      }
+    },
+    {
+      "id": "binding.choice-border-color",
+      "part": "part.choice",
+      "property": "border-color",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.choice.border"
+    },
+    {
+      "id": "binding.choice-border-color-focus",
+      "part": "part.choice",
+      "property": "border-color",
+      "priority": 30,
+      "token": "sg.token.semantic.ring",
+      "when": {
+        "state": "state.focus-visible"
+      }
+    },
+    {
+      "id": "binding.choice-border-color-invalid",
+      "part": "part.choice",
+      "property": "border-color",
+      "priority": 20,
+      "token": "sg.token.component.questionnaire.choice.invalid-border",
+      "when": {
+        "state": "state.invalid"
+      }
+    },
+    {
+      "id": "binding.choice-border-color-checked",
+      "part": "part.choice",
+      "property": "border-color",
+      "priority": 10,
+      "token": "sg.token.semantic.alpha.primary.40",
+      "when": {
+        "state": "state.checked"
+      }
+    },
+    {
+      "id": "binding.choice-border-width",
+      "part": "part.choice",
+      "property": "border-width",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.choice.border-width"
+    },
+    {
+      "id": "binding.choice-radius",
+      "part": "part.choice",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.choice.radius"
+    },
+    {
+      "id": "binding.choice-padding-start",
+      "part": "part.choice",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.choice.padding-x"
+    },
+    {
+      "id": "binding.choice-padding-end",
+      "part": "part.choice",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.choice.padding-x"
+    },
+    {
+      "id": "binding.choice-padding-block",
+      "part": "part.choice",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.choice.padding-y"
+    },
+    {
+      "id": "binding.choice-gap",
+      "part": "part.choice",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.choice.gap"
+    },
+    {
+      "id": "binding.choice-font-size",
+      "part": "part.choice",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.text.sm"
+    },
+    {
+      "id": "binding.choice-ring-width",
+      "part": "part.choice",
+      "property": "ring-width",
+      "priority": 10,
+      "token": "sg.token.component.questionnaire.choice-ring-width",
+      "when": {
+        "state": "state.focus-visible"
+      }
+    },
+    {
+      "id": "binding.choice-ring-color",
+      "part": "part.choice",
+      "property": "ring-color",
+      "priority": 10,
+      "token": "sg.token.semantic.alpha.ring.50",
+      "when": {
+        "state": "state.focus-visible"
+      }
+    },
+    {
+      "id": "binding.choice-opacity-disabled",
+      "part": "part.choice",
+      "property": "opacity",
+      "priority": 10,
+      "token": "sg.token.base.opacity.50",
+      "when": {
+        "state": "state.disabled"
+      }
+    },
+    {
+      "id": "binding.indicator-width",
+      "part": "part.indicator",
+      "property": "width",
+      "priority": 0,
+      "token": "sg.token.base.spacing.4"
+    },
+    {
+      "id": "binding.indicator-height",
+      "part": "part.indicator",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.base.spacing.4"
+    },
+    {
+      "id": "binding.indicator-radius",
+      "part": "part.indicator",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.indicator-radius"
+    },
+    {
+      "id": "binding.indicator-radius-radio",
+      "part": "part.indicator",
+      "property": "radius",
+      "priority": 10,
+      "token": "sg.token.base.radius.full",
+      "when": {
+        "not": {
+          "state": "state.multiple"
+        }
+      }
+    },
+    {
+      "id": "binding.indicator-border-width",
+      "part": "part.indicator",
+      "property": "border-width",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.indicator.border-width"
+    },
+    {
+      "id": "binding.indicator-border-color",
+      "part": "part.indicator",
+      "property": "border-color",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.indicator.border"
+    },
+    {
+      "id": "binding.indicator-border-color-checked",
+      "part": "part.indicator",
+      "property": "border-color",
+      "priority": 10,
+      "token": "sg.token.component.questionnaire.indicator.checked-border",
+      "when": {
+        "state": "state.checked"
+      }
+    },
+    {
+      "id": "binding.indicator-bg",
+      "part": "part.indicator",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.indicator-bg-dark",
+      "part": "part.indicator",
+      "property": "background-color",
+      "priority": 10,
+      "token": "sg.token.semantic.alpha.input.30",
+      "when": {
+        "context": "sg.config.axis.color-mode",
+        "in": [
+          "sg.config.color-mode.dark"
+        ]
+      }
+    },
+    {
+      "id": "binding.indicator-bg-checked",
+      "part": "part.indicator",
+      "property": "background-color",
+      "priority": 20,
+      "token": "sg.token.component.questionnaire.indicator.checked-bg",
+      "when": {
+        "state": "state.checked"
+      }
+    },
+    {
+      "id": "binding.indicator-fg-checked",
+      "part": "part.indicator",
+      "property": "foreground-color",
+      "priority": 10,
+      "token": "sg.token.component.questionnaire.indicator.fg",
+      "when": {
+        "state": "state.checked"
+      }
+    },
+    {
+      "id": "binding.dot-size-width",
+      "part": "part.indicator-dot",
+      "property": "width",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.dot-size-width"
+    },
+    {
+      "id": "binding.dot-size-height",
+      "part": "part.indicator-dot",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.dot-size-height"
+    },
+    {
+      "id": "binding.dot-radius",
+      "part": "part.indicator-dot",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.base.radius.full"
+    },
+    {
+      "id": "binding.dot-bg",
+      "part": "part.indicator-dot",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.indicator.fg"
+    },
+    {
+      "id": "binding.check-icon-size",
+      "part": "part.indicator-check",
+      "property": "icon-size",
+      "priority": 0,
+      "token": "sg.token.base.spacing.3-5"
+    },
+    {
+      "id": "binding.choice-label-gap",
+      "part": "part.choice-label",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.choice.content-gap"
+    },
+    {
+      "id": "binding.choice-description-fg",
+      "part": "part.choice-description",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.choice.desc-fg"
+    },
+    {
+      "id": "binding.shortcut-width",
+      "part": "part.shortcut",
+      "property": "width",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.shortcut-width"
+    },
+    {
+      "id": "binding.shortcut-height",
+      "part": "part.shortcut",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.shortcut-height"
+    },
+    {
+      "id": "binding.shortcut-radius",
+      "part": "part.shortcut",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.shortcut.radius"
+    },
+    {
+      "id": "binding.shortcut-border-width",
+      "part": "part.shortcut",
+      "property": "border-width",
+      "priority": 0,
+      "token": "sg.token.base.border-width.1"
+    },
+    {
+      "id": "binding.shortcut-border-color",
+      "part": "part.shortcut",
+      "property": "border-color",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.shortcut.border"
+    },
+    {
+      "id": "binding.shortcut-bg",
+      "part": "part.shortcut",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.shortcut.bg"
+    },
+    {
+      "id": "binding.shortcut-fg",
+      "part": "part.shortcut",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.shortcut.fg"
+    },
+    {
+      "id": "binding.shortcut-font-size",
+      "part": "part.shortcut",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.text.2xs"
+    },
+    {
+      "id": "binding.shortcut-font-weight",
+      "part": "part.shortcut",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.base.font-weight.medium"
+    },
+    {
+      "id": "binding.input-height",
+      "part": "part.input",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.input-height"
+    },
+    {
+      "id": "binding.input-bg",
+      "part": "part.input",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.input-bg-dark",
+      "part": "part.input",
+      "property": "background-color",
+      "priority": 10,
+      "token": "sg.token.semantic.alpha.input.30",
+      "when": {
+        "context": "sg.config.axis.color-mode",
+        "in": [
+          "sg.config.color-mode.dark"
+        ]
+      }
+    },
+    {
+      "id": "binding.input-bg-disabled",
+      "part": "part.input",
+      "property": "background-color",
+      "priority": 20,
+      "token": "sg.token.semantic.alpha.input.50",
+      "when": {
+        "state": "state.disabled"
+      }
+    },
+    {
+      "id": "binding.input-bg-disabled-dark",
+      "part": "part.input",
+      "property": "background-color",
+      "priority": 30,
+      "token": "sg.token.semantic.alpha.input.80",
+      "when": {
+        "all": [
+          {
+            "state": "state.disabled"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.input-border-color",
+      "part": "part.input",
+      "property": "border-color",
+      "priority": 0,
+      "token": "sg.token.semantic.input"
+    },
+    {
+      "id": "binding.input-border-color-invalid",
+      "part": "part.input",
+      "property": "border-color",
+      "priority": 20,
+      "token": "sg.token.component.input.field-border-invalid",
+      "when": {
+        "state": "state.invalid"
+      }
+    },
+    {
+      "id": "binding.input-border-color-invalid-dark",
+      "part": "part.input",
+      "property": "border-color",
+      "priority": 30,
+      "token": "sg.token.component.input.field-border-invalid",
+      "when": {
+        "all": [
+          {
+            "state": "state.invalid"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.input-border-width",
+      "part": "part.input",
+      "property": "border-width",
+      "priority": 0,
+      "token": "sg.token.base.border-width.1"
+    },
+    {
+      "id": "binding.input-radius",
+      "part": "part.input",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.input-radius"
+    },
+    {
+      "id": "binding.input-padding-start",
+      "part": "part.input",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.input-padding-start"
+    },
+    {
+      "id": "binding.input-padding-end",
+      "part": "part.input",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.input-padding-end"
+    },
+    {
+      "id": "binding.input-padding-block",
+      "part": "part.input",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.input-padding-block"
+    },
+    {
+      "id": "binding.input-font-size",
+      "part": "part.input",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.input-font-size"
+    },
+    {
+      "id": "binding.input-ring-width-invalid",
+      "part": "part.input",
+      "property": "ring-width",
+      "priority": 20,
+      "token": "sg.token.component.questionnaire.input-ring-width-invalid",
+      "when": {
+        "state": "state.invalid"
+      }
+    },
+    {
+      "id": "binding.input-ring-color-invalid",
+      "part": "part.input",
+      "property": "ring-color",
+      "priority": 20,
+      "token": "sg.token.semantic.alpha.destructive.20",
+      "when": {
+        "state": "state.invalid"
+      }
+    },
+    {
+      "id": "binding.input-ring-color-invalid-dark",
+      "part": "part.input",
+      "property": "ring-color",
+      "priority": 30,
+      "token": "sg.token.semantic.alpha.destructive.40",
+      "when": {
+        "all": [
+          {
+            "state": "state.invalid"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.input-opacity-disabled",
+      "part": "part.input",
+      "property": "opacity",
+      "priority": 10,
+      "token": "sg.token.base.opacity.50",
+      "when": {
+        "state": "state.disabled"
+      }
+    },
+    {
+      "id": "binding.error-fg",
+      "part": "part.error",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.semantic.destructive"
+    },
+    {
+      "id": "binding.error-font-size",
+      "part": "part.error",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.text.sm"
+    },
+    {
+      "id": "binding.error-line-height",
+      "part": "part.error",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.leading.sm"
+    },
+    {
+      "id": "binding.actions-gap",
+      "part": "part.actions",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.questionnaire.actions-gap"
+    },
+    {
+      "id": "binding.title-line-height",
+      "part": "part.title",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.base.leading.snug"
+    },
+    {
+      "id": "binding.choice-label-line-height",
+      "part": "part.choice-label",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.base.leading.snug"
+    },
+    {
+      "id": "binding.shortcut-line-height",
+      "part": "part.shortcut",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.base.leading.none"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.choice",
+      "property": "border-width"
+    },
+    {
+      "part": "part.choice",
+      "property": "radius"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.form",
+      "requirement": "The questionnaire is a form; each item is a fieldset whose legend (the title) names its answers as a group, and whose description and error are referenced by aria-describedby.",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.choices",
+      "requirement": "Each answer is a native radio or checkbox labeled by its choice, so selection, grouping and checked state are announced natively; the visual indicator and the shortcut key are hidden from assistive technology.",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.keyboard",
+      "requirement": "Every answer and action is reachable with the keyboard: arrow keys move between answers, Left and Right move between items, Enter confirms, Ctrl or Cmd with Enter validates and moves on or submits, and letter or number shortcuts select answers outside text entry (runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.focus",
+      "requirement": "Keyboard focus is visible on choices (a ring on the choice while its input is focused) and on the input; moving to an item focuses it, and a failed validation focuses the first invalid answer (runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.4.7",
+        "2.4.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.validation",
+      "requirement": "An invalid item marks its inputs aria-invalid and shows its error as an alert referenced by aria-describedby; invalid choices are not distinguished by color alone (the message).",
+      "source": "upstream",
+      "wcag": [
+        "3.3.1",
+        "1.4.1",
+        "4.1.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.progress",
+      "requirement": "The progress is a progressbar with its value and a text value (Question n of total), announced politely as items change.",
+      "source": "upstream",
+      "wcag": [
+        "4.1.2",
+        "4.1.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.hidden-items",
+      "requirement": "Inactive items stay in the document hidden and inert, and hidden navigation buttons are inert and removed from the tab order, so only the active item can be reached.",
+      "source": "upstream",
+      "wcag": [
+        "2.4.3",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.disabled",
+      "requirement": "Disabled items and choices are conveyed by native disabled inputs, not by opacity alone.",
+      "source": "shadgentic",
+      "wcag": [
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.target-size",
+      "requirement": "Choices, the input and the action buttons are at least 44 px tall below the small breakpoint (min-h-11) for touch targets.",
+      "source": "upstream",
+      "wcag": [
+        "2.5.8"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.direction",
+      "requirement": "Choices, shortcut keys and actions follow the document's direction (logical start and end).",
+      "source": "upstream",
+      "wcag": [
+        "1.3.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.workflow",
+      "requirement": "Branching, persistence, submission and schema validation are the application's; it must keep labels, errors and the questionnaire's progress consistent with the items it enables.",
+      "source": "shadgentic",
+      "wcag": [
+        "3.3.1",
+        "3.3.2"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.demo",
+    "example.card",
+    "example.multiple",
+    "example.freeform",
+    "example.skip",
+    "example.progress",
+    "example.shortcuts",
+    "example.controlled",
+    "example.navigation-state",
+    "example.conditional",
+    "example.resume",
+    "example.dialog",
+    "example.animated"
+  ]
+}

@@ -1,0 +1,337 @@
+{
+  "snapshotVersion": 1,
+  "snapshotKind": "composition",
+  "capturedAt": "2026-12-09T14:13:45Z",
+  "source": {
+    "tool": "figma-console-mcp",
+    "method": "Desktop Bridge plugin, read-only traversal of the Checkpoint component set (Step 6g-3a): visible nodes only; each instance with its main component's set and variant, its text property and, for icon instances, the swapped icon's name; for each node drawn outside an instance, and for the variant root, the variables its visible fills and strokes are bound to (paints). Hidden layers are not drawn and are omitted.",
+    "rawCaptureSha256": "6b988f839b5f6dbf83fc57739f830e105c5ca87175e11de5a60b5c3baf5e3a4e"
+  },
+  "completeness": {
+    "variants": 4,
+    "expected": 4,
+    "cartesian": true
+  },
+  "componentSet": {
+    "name": "Checkpoint",
+    "description": "Checkpoint: a separator Marker after a turn. Slot children holds MarkerContent (label) and the Restore Button (xs outline).",
+    "defaultVariant": "restorable=true, dir=ltr",
+    "properties": {
+      "Show Icon#639:2": {
+        "type": "BOOLEAN",
+        "defaultValue": false
+      },
+      "children#639:7": {
+        "type": "SLOT"
+      },
+      "restorable": {
+        "type": "VARIANT",
+        "defaultValue": "true",
+        "variantOptions": [
+          "true",
+          "false"
+        ]
+      },
+      "dir": {
+        "type": "VARIANT",
+        "defaultValue": "ltr",
+        "variantOptions": [
+          "ltr",
+          "rtl"
+        ]
+      }
+    },
+    "private": {
+      "nodeId": "639:5958",
+      "key": "e84a5afa9dc8e612a670c3b9b7091737e378a1a7"
+    }
+  },
+  "variants": [
+    {
+      "props": {
+        "restorable": "true",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "639:5930"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "HORIZONTAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0
+      },
+      "children": [
+        {
+          "name": "before",
+          "type": "FRAME",
+          "children": [
+            {
+              "name": "line",
+              "type": "FRAME",
+              "paints": [
+                "marker/line"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "children",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "MarkerContent",
+              "set": "MarkerContent",
+              "variant": "style=default, dir=ltr",
+              "text": "Button renamed",
+              "children": [
+                {
+                  "name": "text",
+                  "type": "TEXT"
+                }
+              ]
+            },
+            {
+              "name": "Button (restore)",
+              "set": "Button",
+              "variant": "variant=outline, size=xs, state=enabled, dir=ltr",
+              "text": "Restore",
+              "children": [
+                {
+                  "name": "label",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "text",
+                      "type": "TEXT",
+                      "characters": "Restore"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "after",
+          "type": "FRAME",
+          "children": [
+            {
+              "name": "line",
+              "type": "FRAME",
+              "paints": [
+                "marker/line"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "restorable": "false",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "639:5937"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "HORIZONTAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0
+      },
+      "children": [
+        {
+          "name": "before",
+          "type": "FRAME",
+          "children": [
+            {
+              "name": "line",
+              "type": "FRAME",
+              "paints": [
+                "marker/line"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "children",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "MarkerContent",
+              "set": "MarkerContent",
+              "variant": "style=default, dir=ltr",
+              "text": "Button renamed",
+              "children": [
+                {
+                  "name": "text",
+                  "type": "TEXT"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "after",
+          "type": "FRAME",
+          "children": [
+            {
+              "name": "line",
+              "type": "FRAME",
+              "paints": [
+                "marker/line"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "restorable": "true",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "639:5944"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "HORIZONTAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0
+      },
+      "children": [
+        {
+          "name": "after",
+          "type": "FRAME",
+          "children": [
+            {
+              "name": "line",
+              "type": "FRAME",
+              "paints": [
+                "marker/line"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "children",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "Button (restore)",
+              "set": "Button",
+              "variant": "variant=outline, size=xs, state=enabled, dir=rtl",
+              "text": "استعادة",
+              "children": [
+                {
+                  "name": "label",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "text",
+                      "type": "TEXT",
+                      "characters": "استعادة"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "MarkerContent",
+              "set": "MarkerContent",
+              "variant": "style=default, dir=rtl",
+              "text": "تمت إعادة تسمية الزر",
+              "children": [
+                {
+                  "name": "text",
+                  "type": "TEXT"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "before",
+          "type": "FRAME",
+          "children": [
+            {
+              "name": "line",
+              "type": "FRAME",
+              "paints": [
+                "marker/line"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "restorable": "false",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "639:5951"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "HORIZONTAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0
+      },
+      "children": [
+        {
+          "name": "after",
+          "type": "FRAME",
+          "children": [
+            {
+              "name": "line",
+              "type": "FRAME",
+              "paints": [
+                "marker/line"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "children",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "MarkerContent",
+              "set": "MarkerContent",
+              "variant": "style=default, dir=rtl",
+              "text": "تمت إعادة تسمية الزر",
+              "children": [
+                {
+                  "name": "text",
+                  "type": "TEXT"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "before",
+          "type": "FRAME",
+          "children": [
+            {
+              "name": "line",
+              "type": "FRAME",
+              "paints": [
+                "marker/line"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

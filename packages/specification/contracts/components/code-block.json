@@ -1,0 +1,1055 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.code-block",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Code Block",
+  "description": "Presents code: an optional header with a title and actions (copy and others), the content as lines with optional numbers, wrapping and per-line emphasis (highlighted, added, removed), and an optional footer, in two variants and two sizes. Canonical behavior follows the pinned shadcn/ui base-nova Code Block; CodeBlockHeader, CodeBlockTitle, CodeBlockActions, CodeBlockCopyButton (the Button component), CodeBlockContent, CodeBlockLine and CodeBlockFooter are parts. The code is arbitrary consumer text rendered as text; syntax highlighting is the upstream useHighlightedCode hook's (Shiki, lazily loaded grammars and the GitHub themes), whose colors are not design tokens. Execution, editing, parsing, language detection and streaming are the application's.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/code-block.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream). Distinct from AI Elements' Code Block, a separate identity (DSC-009)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "code-block",
+    "docs": "https://ui.shadcn.com/docs/components/base/code-block"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.variant",
+      "title": "Variant",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The block's variant (CodeBlock variant; data-variant): default (an input-colored border; a translucent input background in dark mode) or destructive (a destructive border and text, for failing output).",
+      "values": [
+        "default",
+        "destructive"
+      ],
+      "default": "default"
+    },
+    {
+      "id": "prop.size",
+      "title": "Size",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The block's size (CodeBlock size; data-size): default (text-sm, 12 px padding) or sm (text-xs, 10 px padding).",
+      "values": [
+        "default",
+        "sm"
+      ],
+      "default": "default"
+    },
+    {
+      "id": "prop.line-numbers",
+      "title": "Line numbers",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Whether the content numbers its lines (CodeBlockContent lineNumbers; data-numbered). A string child is split into CodeBlockLine elements; each line's number is generated content (a CSS counter in ::before).",
+      "default": false
+    },
+    {
+      "id": "prop.start-line",
+      "title": "Start line",
+      "origin": "upstream",
+      "type": "number",
+      "description": "The first line's number (CodeBlockContent startLine; counter-reset line startLine - 1).",
+      "default": 1
+    },
+    {
+      "id": "prop.wrap",
+      "title": "Wrap",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Whether long lines wrap instead of scrolling horizontally (CodeBlockContent wrap; data-wrap: whitespace-pre-wrap and wrap-break-word).",
+      "default": false
+    },
+    {
+      "id": "prop.line-variant",
+      "title": "Line variant",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "A line's emphasis (CodeBlockLine variant; data-variant): default, highlighted (a muted background), added (a muted background and a + marker) or removed (a destructive background at 10 % and a − marker).",
+      "values": [
+        "default",
+        "highlighted",
+        "added",
+        "removed"
+      ],
+      "default": "default"
+    },
+    {
+      "id": "prop.value",
+      "title": "Value",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The text CodeBlockCopyButton writes to the clipboard."
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Consumer content: the header with a title (a file name or language label, optionally an icon) and actions, the content (a string, or CodeBlockLine elements, for example the lines returned by useHighlightedCode), and the footer. Code is arbitrary consumer text; highlighting is useHighlightedCode's (Shiki), not the component's."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.focus-visible",
+      "kind": "interaction",
+      "description": "The content has keyboard focus (the root's has-[>[data-slot=code-block-content]:focus-visible] ring)."
+    },
+    {
+      "id": "state.copied",
+      "kind": "semantic",
+      "description": "The copy button has just copied its value (data-copied, about 2 seconds): the check icon and the Copied label."
+    },
+    {
+      "id": "state.numbered",
+      "kind": "semantic",
+      "description": "The content numbers its lines (lineNumbers; data-numbered): each line is a grid of its number and its code."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "CodeBlock (data-slot=code-block, data-variant, data-size): a rounded, bordered column that clips its content; a focus ring while its content has keyboard focus."
+    },
+    {
+      "id": "part.header",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "CodeBlockHeader (data-slot=code-block-header): a row of muted text above the content holding the title and the actions."
+    },
+    {
+      "id": "part.title",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "CodeBlockTitle (data-slot=code-block-title): a truncated label in medium weight, such as a file name or the language."
+    },
+    {
+      "id": "part.icon",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "The title's icon (an svg), 14 px unless sized."
+    },
+    {
+      "id": "part.actions",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "CodeBlockActions (data-slot=code-block-actions): a row of icon buttons at the end of the header, or, placed directly in the block (no header), floating at the top end corner, hidden until the block is hovered or holds focus (always shown for coarse pointers)."
+    },
+    {
+      "id": "part.copy-button",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "CodeBlockCopyButton (data-slot=code-block-copy-button): the Button component (ghost, icon-xs by default) that copies its value, labeled Copy or Copied, with a polite live region; floating, it is drawn on the background with a 1 px ring."
+    },
+    {
+      "id": "part.content",
+      "role": "element",
+      "cardinality": "1",
+      "description": "CodeBlockContent (data-slot=code-block-content): a left-to-right, keyboard-focusable pre in the monospace font that scrolls horizontally (or wraps), padded by size and by the header and footer it sits between; it holds a code element."
+    },
+    {
+      "id": "part.line",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "CodeBlockLine (data-slot=code-block-line, data-variant): one line of code, its background by variant; with line numbers, a grid of the number and the code."
+    },
+    {
+      "id": "part.line-number",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "A line's number: generated content of the line's ::before (a CSS counter), right-aligned and muted, present only with line numbers."
+    },
+    {
+      "id": "part.line-marker",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "An added or removed line's marker: generated content of the line's ::after (+ or −) at the inline start, muted or destructive."
+    },
+    {
+      "id": "part.footer",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "CodeBlockFooter (data-slot=code-block-footer): a row of muted text below the content."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.root-border-width",
+      "part": "part.root",
+      "property": "border-width",
+      "priority": 0,
+      "token": "sg.token.base.border-width.1"
+    },
+    {
+      "id": "binding.root-border-color",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 0,
+      "token": "sg.token.semantic.input"
+    },
+    {
+      "id": "binding.root-border-color-focus",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 20,
+      "token": "sg.token.semantic.ring",
+      "when": {
+        "all": [
+          {
+            "state": "state.focus-visible"
+          },
+          {
+            "not": {
+              "prop": "prop.variant",
+              "in": [
+                "destructive"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.root-border-color-destructive",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 10,
+      "token": "sg.token.semantic.alpha.destructive.30",
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "destructive"
+        ]
+      }
+    },
+    {
+      "id": "binding.root-border-color-destructive-dark",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 30,
+      "token": "sg.token.semantic.alpha.destructive.40",
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "destructive"
+            ]
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.root-bg",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.root-bg-dark",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 10,
+      "token": "sg.token.semantic.alpha.input.30",
+      "when": {
+        "all": [
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          },
+          {
+            "not": {
+              "prop": "prop.variant",
+              "in": [
+                "destructive"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.root-fg",
+      "part": "part.root",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.semantic.foreground"
+    },
+    {
+      "id": "binding.root-fg-destructive",
+      "part": "part.root",
+      "property": "foreground-color",
+      "priority": 10,
+      "token": "sg.token.semantic.destructive",
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "destructive"
+        ]
+      }
+    },
+    {
+      "id": "binding.root-radius",
+      "part": "part.root",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.code-block.root-radius"
+    },
+    {
+      "id": "binding.root-font-size",
+      "part": "part.root",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.base.font-size.sm"
+    },
+    {
+      "id": "binding.root-font-size-sm",
+      "part": "part.root",
+      "property": "font-size",
+      "priority": 10,
+      "token": "sg.token.base.font-size.xs",
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      }
+    },
+    {
+      "id": "binding.root-ring-width",
+      "part": "part.root",
+      "property": "ring-width",
+      "priority": 10,
+      "token": "sg.token.component.code-block.root-ring-width",
+      "when": {
+        "state": "state.focus-visible"
+      }
+    },
+    {
+      "id": "binding.root-ring-color",
+      "part": "part.root",
+      "property": "ring-color",
+      "priority": 10,
+      "token": "sg.token.semantic.alpha.ring.50",
+      "when": {
+        "state": "state.focus-visible"
+      }
+    },
+    {
+      "id": "binding.header-fg",
+      "part": "part.header",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.semantic.muted-foreground"
+    },
+    {
+      "id": "binding.header-fg-destructive",
+      "part": "part.header",
+      "property": "foreground-color",
+      "priority": 10,
+      "token": "sg.token.semantic.destructive",
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "destructive"
+        ]
+      }
+    },
+    {
+      "id": "binding.header-gap",
+      "part": "part.header",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.base.spacing.2"
+    },
+    {
+      "id": "binding.header-padding-start",
+      "part": "part.header",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.code-block.header-padding-start"
+    },
+    {
+      "id": "binding.header-padding-start-sm",
+      "part": "part.header",
+      "property": "padding-inline-start",
+      "priority": 10,
+      "token": "sg.token.component.code-block.header-padding-start-sm",
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      }
+    },
+    {
+      "id": "binding.header-padding-end",
+      "part": "part.header",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.code-block.header-padding-end"
+    },
+    {
+      "id": "binding.header-padding-end-sm",
+      "part": "part.header",
+      "property": "padding-inline-end",
+      "priority": 10,
+      "token": "sg.token.component.code-block.header-padding-end-sm",
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      }
+    },
+    {
+      "id": "binding.header-padding-top",
+      "part": "part.header",
+      "property": "padding-block-start",
+      "priority": 0,
+      "token": "sg.token.component.code-block.header-padding-top"
+    },
+    {
+      "id": "binding.header-padding-top-sm",
+      "part": "part.header",
+      "property": "padding-block-start",
+      "priority": 10,
+      "token": "sg.token.component.code-block.header-padding-top-sm",
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      }
+    },
+    {
+      "id": "binding.title-fg",
+      "part": "part.title",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.semantic.foreground"
+    },
+    {
+      "id": "binding.title-fg-destructive",
+      "part": "part.title",
+      "property": "foreground-color",
+      "priority": 10,
+      "token": "sg.token.semantic.destructive",
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "destructive"
+        ]
+      }
+    },
+    {
+      "id": "binding.title-font-size",
+      "part": "part.title",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.code-block.title-font-size"
+    },
+    {
+      "id": "binding.title-font-size-sm",
+      "part": "part.title",
+      "property": "font-size",
+      "priority": 10,
+      "token": "sg.token.base.font-size.xs",
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      }
+    },
+    {
+      "id": "binding.title-font-weight",
+      "part": "part.title",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.base.font-weight.medium"
+    },
+    {
+      "id": "binding.icon-size",
+      "part": "part.icon",
+      "property": "icon-size",
+      "priority": 0,
+      "token": "sg.token.component.code-block.icon-size"
+    },
+    {
+      "id": "binding.icon-size-sm",
+      "part": "part.icon",
+      "property": "icon-size",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.component.code-block.sm.icon-size"
+    },
+    {
+      "id": "binding.actions-gap",
+      "part": "part.actions",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.base.spacing.1"
+    },
+    {
+      "id": "binding.actions-opacity-floating",
+      "part": "part.actions",
+      "property": "opacity",
+      "priority": 10,
+      "token": "sg.token.base.opacity.0",
+      "when": {
+        "all": [
+          {
+            "part": "part.actions",
+            "present": true
+          },
+          {
+            "not": {
+              "part": "part.header",
+              "present": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.actions-opacity-floating-focus",
+      "part": "part.actions",
+      "property": "opacity",
+      "priority": 20,
+      "token": "sg.token.base.opacity.100",
+      "when": {
+        "all": [
+          {
+            "part": "part.actions",
+            "present": true
+          },
+          {
+            "not": {
+              "part": "part.header",
+              "present": true
+            }
+          },
+          {
+            "state": "state.focus-visible"
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.copy-bg-floating",
+      "part": "part.copy-button",
+      "property": "background-color",
+      "priority": 10,
+      "token": "sg.token.semantic.background",
+      "when": {
+        "all": [
+          {
+            "part": "part.actions",
+            "present": true
+          },
+          {
+            "not": {
+              "part": "part.header",
+              "present": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.copy-ring-width-floating",
+      "part": "part.copy-button",
+      "property": "ring-width",
+      "priority": 10,
+      "token": "sg.token.base.ring-width.1",
+      "when": {
+        "all": [
+          {
+            "part": "part.actions",
+            "present": true
+          },
+          {
+            "not": {
+              "part": "part.header",
+              "present": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.copy-ring-color-floating",
+      "part": "part.copy-button",
+      "property": "ring-color",
+      "priority": 10,
+      "token": "sg.token.semantic.alpha.foreground.10",
+      "when": {
+        "all": [
+          {
+            "part": "part.actions",
+            "present": true
+          },
+          {
+            "not": {
+              "part": "part.header",
+              "present": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.content-padding-start",
+      "part": "part.content",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.code-block.content-padding-start"
+    },
+    {
+      "id": "binding.content-padding-start-sm",
+      "part": "part.content",
+      "property": "padding-inline-start",
+      "priority": 10,
+      "token": "sg.token.component.code-block.content-padding-start-sm",
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      }
+    },
+    {
+      "id": "binding.content-padding-end",
+      "part": "part.content",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.code-block.content-padding-end"
+    },
+    {
+      "id": "binding.content-padding-end-sm",
+      "part": "part.content",
+      "property": "padding-inline-end",
+      "priority": 10,
+      "token": "sg.token.component.code-block.content-padding-end-sm",
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      }
+    },
+    {
+      "id": "binding.content-padding-top",
+      "part": "part.content",
+      "property": "padding-block-start",
+      "priority": 0,
+      "token": "sg.token.component.code-block.content-padding-top"
+    },
+    {
+      "id": "binding.content-padding-top-sm",
+      "part": "part.content",
+      "property": "padding-block-start",
+      "priority": 10,
+      "token": "sg.token.component.code-block.content-padding-top-sm",
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      }
+    },
+    {
+      "id": "binding.content-padding-top-header",
+      "part": "part.content",
+      "property": "padding-block-start",
+      "priority": 20,
+      "token": "sg.token.base.spacing.2",
+      "when": {
+        "part": "part.header",
+        "present": true
+      }
+    },
+    {
+      "id": "binding.content-padding-top-header-sm",
+      "part": "part.content",
+      "property": "padding-block-start",
+      "priority": 30,
+      "token": "sg.token.base.spacing.1-5",
+      "when": {
+        "all": [
+          {
+            "part": "part.header",
+            "present": true
+          },
+          {
+            "prop": "prop.size",
+            "in": [
+              "sm"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.content-padding-bottom",
+      "part": "part.content",
+      "property": "padding-block-end",
+      "priority": 0,
+      "token": "sg.token.component.code-block.content-padding-bottom"
+    },
+    {
+      "id": "binding.content-padding-bottom-footer",
+      "part": "part.content",
+      "property": "padding-block-end",
+      "priority": 10,
+      "token": "sg.token.base.spacing.2",
+      "when": {
+        "part": "part.footer",
+        "present": true
+      }
+    },
+    {
+      "id": "binding.content-padding-bottom-sm",
+      "part": "part.content",
+      "property": "padding-block-end",
+      "priority": 20,
+      "token": "sg.token.component.code-block.content-padding-bottom-sm",
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      }
+    },
+    {
+      "id": "binding.line-bg",
+      "part": "part.line",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.line-bg-muted",
+      "part": "part.line",
+      "property": "background-color",
+      "priority": 10,
+      "token": "sg.token.semantic.muted",
+      "when": {
+        "prop": "prop.line-variant",
+        "in": [
+          "highlighted",
+          "added"
+        ]
+      }
+    },
+    {
+      "id": "binding.line-bg-removed",
+      "part": "part.line",
+      "property": "background-color",
+      "priority": 10,
+      "token": "sg.token.semantic.alpha.destructive.10",
+      "when": {
+        "prop": "prop.line-variant",
+        "in": [
+          "removed"
+        ]
+      }
+    },
+    {
+      "id": "binding.line-padding-start",
+      "part": "part.line",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.code-block.line-padding-start"
+    },
+    {
+      "id": "binding.line-padding-start-sm",
+      "part": "part.line",
+      "property": "padding-inline-start",
+      "priority": 10,
+      "token": "sg.token.component.code-block.line-padding-start-sm",
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      }
+    },
+    {
+      "id": "binding.line-padding-end",
+      "part": "part.line",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.code-block.line-padding-end"
+    },
+    {
+      "id": "binding.line-padding-end-sm",
+      "part": "part.line",
+      "property": "padding-inline-end",
+      "priority": 10,
+      "token": "sg.token.component.code-block.line-padding-end-sm",
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      }
+    },
+    {
+      "id": "binding.line-gap-numbered",
+      "part": "part.line",
+      "property": "gap",
+      "priority": 10,
+      "token": "sg.token.base.spacing.3",
+      "when": {
+        "state": "state.numbered"
+      }
+    },
+    {
+      "id": "binding.line-number-fg",
+      "part": "part.line-number",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.semantic.muted-foreground"
+    },
+    {
+      "id": "binding.line-marker-fg",
+      "part": "part.line-marker",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.semantic.muted-foreground"
+    },
+    {
+      "id": "binding.line-marker-fg-removed",
+      "part": "part.line-marker",
+      "property": "foreground-color",
+      "priority": 10,
+      "token": "sg.token.semantic.destructive",
+      "when": {
+        "prop": "prop.line-variant",
+        "in": [
+          "removed"
+        ]
+      }
+    },
+    {
+      "id": "binding.footer-fg",
+      "part": "part.footer",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.semantic.muted-foreground"
+    },
+    {
+      "id": "binding.footer-gap",
+      "part": "part.footer",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.base.spacing.2"
+    },
+    {
+      "id": "binding.footer-padding-start",
+      "part": "part.footer",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.code-block.footer-padding-start"
+    },
+    {
+      "id": "binding.footer-padding-start-sm",
+      "part": "part.footer",
+      "property": "padding-inline-start",
+      "priority": 10,
+      "token": "sg.token.component.code-block.footer-padding-start-sm",
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      }
+    },
+    {
+      "id": "binding.footer-padding-end",
+      "part": "part.footer",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.code-block.footer-padding-end"
+    },
+    {
+      "id": "binding.footer-padding-end-sm",
+      "part": "part.footer",
+      "property": "padding-inline-end",
+      "priority": 10,
+      "token": "sg.token.component.code-block.footer-padding-end-sm",
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      }
+    },
+    {
+      "id": "binding.footer-padding-bottom",
+      "part": "part.footer",
+      "property": "padding-block-end",
+      "priority": 0,
+      "token": "sg.token.component.code-block.footer-padding-bottom"
+    },
+    {
+      "id": "binding.footer-padding-bottom-sm",
+      "part": "part.footer",
+      "property": "padding-block-end",
+      "priority": 10,
+      "token": "sg.token.component.code-block.footer-padding-bottom-sm",
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      }
+    },
+    {
+      "id": "binding.content-line-height",
+      "part": "part.content",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.base.leading.relaxed"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.root",
+      "property": "border-width"
+    },
+    {
+      "part": "part.root",
+      "property": "radius"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.scroll-region",
+      "requirement": "The content is a keyboard-focusable scroll region (tabIndex 0) so code wider than the block can be scrolled with the keyboard; it shows a visible focus ring on the block.",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1",
+        "2.4.7"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.name",
+      "requirement": "A block whose purpose is not evident from nearby text gets an accessible name (for example the title or a label on the content), so the focusable scroll region is announced meaningfully.",
+      "source": "shadgentic",
+      "wcag": [
+        "4.1.2",
+        "2.4.6"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.copy",
+      "requirement": "The copy button is labeled Copy, then Copied after copying, and announces Copied through a polite live region; any other icon-only action needs its own accessible name.",
+      "source": "upstream",
+      "wcag": [
+        "4.1.2",
+        "4.1.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.floating-actions",
+      "requirement": "Floating actions are revealed on hover and on focus within the block (always shown for coarse pointers), so keyboard users reach and see them; they must not cover the code they act on (runtime, Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "2.4.7",
+        "1.4.13"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.direction",
+      "requirement": "Code is rendered left to right in every document direction (dir=ltr on the content); the header and footer follow the document's direction.",
+      "source": "upstream",
+      "wcag": [
+        "1.3.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.generated-content",
+      "requirement": "Line numbers and the + and − markers are generated content, excluded from selection and copying and not announced as code; added and removed lines are not distinguished by color alone (the marker).",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.1",
+        "1.4.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.contrast",
+      "requirement": "Syntax highlighting colors come from the highlighter's themes (GitHub light and dark), not from design tokens; their contrast against the block is verified in the browser in both color modes.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.4.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.motion",
+      "requirement": "The floating actions' opacity transition respects reduced motion (runtime, Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "2.3.3"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.header",
+    "example.line-numbers",
+    "example.lines",
+    "example.highlighting",
+    "example.floating-actions",
+    "example.sizes",
+    "example.destructive",
+    "example.wrap"
+  ]
+}

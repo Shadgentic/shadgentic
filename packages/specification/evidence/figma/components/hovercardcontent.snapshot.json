@@ -1,0 +1,605 @@
+{
+ "snapshotVersion": 1,
+ "capturedAt": "2026-12-21T22:30:00.000Z",
+ "source": {
+  "tool": "figma-console-mcp",
+  "method": "Desktop Bridge plugin, read-only traversal of the HoverCardContent component set",
+  "rawCaptureSha256": "159927993a742616372dd0eff6ff98be8299925d30b58db04c72e8b344f2db79",
+  "variableSnapshot": "evidence/figma/variables.snapshot.json"
+ },
+ "completeness": {
+  "variants": 2,
+  "expected": 2,
+  "cartesian": true,
+  "unresolvedVariables": 0
+ },
+ "componentSet": {
+  "name": "HoverCardContent",
+  "description": "HoverCardContent: the popup. w-64, p-2.5, rounded-lg, ring-1 foreground/10, shadow-md. Put the card body in the children slot.",
+  "documentationLinks": [],
+  "defaultVariant": "dir=ltr",
+  "properties": {
+   "children#463:1": {
+    "type": "SLOT",
+    "description": null,
+    "preferredValues": []
+   },
+   "dir": {
+    "type": "VARIANT",
+    "defaultValue": "ltr",
+    "variantOptions": [
+     "ltr",
+     "rtl"
+    ]
+   }
+  },
+  "private": {
+   "nodeId": "463:250",
+   "key": "95782576847a24c68ac2e3bef3c6857e13d07506"
+  }
+ },
+ "variants": [
+  {
+   "props": {
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 256,
+    "height": 106,
+    "layout": "VERTICAL",
+    "padding": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "gap": 0,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/hover-card/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.03921568766236305,
+       0.03921568766236305,
+       0.03921568766236305,
+       0.10000000149011612
+      ],
+      "variable": "Style/popover/ring"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -1,
+      "radius": 6,
+      "offset": {
+       "x": 0,
+       "y": 4
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Style/hover-card/shadow/1/color",
+       "spread": "Style/hover-card/shadow/1/spread",
+       "offsetY": "Style/hover-card/shadow/1/y",
+       "radius": "Style/hover-card/shadow/1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -2,
+      "radius": 4,
+      "offset": {
+       "x": 0,
+       "y": 2
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Style/hover-card/shadow/2/color",
+       "spread": "Style/hover-card/shadow/2/spread",
+       "offsetY": "Style/hover-card/shadow/2/y",
+       "radius": "Style/hover-card/shadow/2/blur"
+      }
+     }
+    ],
+    "effectStyle": null,
+    "variables": {
+     "paddingLeft": [
+      "Style/hover-card/popup-padding-start"
+     ],
+     "paddingTop": [
+      "Style/hover-card/popup-padding-block"
+     ],
+     "paddingRight": [
+      "Style/hover-card/popup-padding-end"
+     ],
+     "paddingBottom": [
+      "Style/hover-card/popup-padding-block"
+     ],
+     "width": [
+      "Style/hover-card/popup-width"
+     ],
+     "topLeftRadius": [
+      "Style/hover-card/radius"
+     ],
+     "topRightRadius": [
+      "Style/hover-card/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/hover-card/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/hover-card/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/hover-card/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/hover-card/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/hover-card/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/hover-card/border-width"
+     ],
+     "fills": [
+      "Style/hover-card/bg"
+     ],
+     "strokes": [
+      "Style/popover/ring"
+     ],
+     "effects": [
+      "Style/hover-card/shadow/1/y",
+      "Style/hover-card/shadow/1/blur",
+      "Style/hover-card/shadow/1/spread",
+      "Style/hover-card/shadow/1/color",
+      "Style/hover-card/shadow/2/y",
+      "Style/hover-card/shadow/2/blur",
+      "Style/hover-card/shadow/2/spread",
+      "Style/hover-card/shadow/2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 234,
+     "height": 84,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 2,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Primitives/spacing/0-5"
+      ]
+     },
+     "propertyRefs": {
+      "slotContentId": "children#463:1"
+     },
+     "text": {
+      "width": 234,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/hover-card/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/hover-card/fg"
+       ],
+       "fontSize": [
+        "Style/hover-card/text/sm"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/hover-card/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/semibold"
+       ]
+      },
+      "propertyRefs": {},
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Semi Bold",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 600
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 600,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "463:240"
+   }
+  },
+  {
+   "props": {
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 256,
+    "height": 66,
+    "layout": "VERTICAL",
+    "padding": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "gap": 0,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/hover-card/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.03921568766236305,
+       0.03921568766236305,
+       0.03921568766236305,
+       0.10000000149011612
+      ],
+      "variable": "Style/popover/ring"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -1,
+      "radius": 6,
+      "offset": {
+       "x": 0,
+       "y": 4
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Style/hover-card/shadow/1/color",
+       "spread": "Style/hover-card/shadow/1/spread",
+       "offsetY": "Style/hover-card/shadow/1/y",
+       "radius": "Style/hover-card/shadow/1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -2,
+      "radius": 4,
+      "offset": {
+       "x": 0,
+       "y": 2
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Style/hover-card/shadow/2/color",
+       "spread": "Style/hover-card/shadow/2/spread",
+       "offsetY": "Style/hover-card/shadow/2/y",
+       "radius": "Style/hover-card/shadow/2/blur"
+      }
+     }
+    ],
+    "effectStyle": null,
+    "variables": {
+     "paddingLeft": [
+      "Style/hover-card/popup-padding-end"
+     ],
+     "paddingTop": [
+      "Style/hover-card/popup-padding-block"
+     ],
+     "paddingRight": [
+      "Style/hover-card/popup-padding-start"
+     ],
+     "paddingBottom": [
+      "Style/hover-card/popup-padding-block"
+     ],
+     "width": [
+      "Style/hover-card/popup-width"
+     ],
+     "topLeftRadius": [
+      "Style/hover-card/radius"
+     ],
+     "topRightRadius": [
+      "Style/hover-card/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/hover-card/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/hover-card/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/hover-card/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/hover-card/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/hover-card/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/hover-card/border-width"
+     ],
+     "fills": [
+      "Style/hover-card/bg"
+     ],
+     "strokes": [
+      "Style/popover/ring"
+     ],
+     "effects": [
+      "Style/hover-card/shadow/1/y",
+      "Style/hover-card/shadow/1/blur",
+      "Style/hover-card/shadow/1/spread",
+      "Style/hover-card/shadow/1/color",
+      "Style/hover-card/shadow/2/y",
+      "Style/hover-card/shadow/2/blur",
+      "Style/hover-card/shadow/2/spread",
+      "Style/hover-card/shadow/2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 234,
+     "height": 44,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 4,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Primitives/spacing/1"
+      ]
+     },
+     "propertyRefs": {
+      "slotContentId": "children#463:1"
+     },
+     "text": {
+      "width": 234,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/hover-card/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/hover-card/fg"
+       ],
+       "fontSize": [
+        "Style/hover-card/text/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/hover-card/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/semibold"
+       ]
+      },
+      "propertyRefs": {},
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "SemiBold",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 600
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 600,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "463:242"
+   }
+  }
+ ]
+}

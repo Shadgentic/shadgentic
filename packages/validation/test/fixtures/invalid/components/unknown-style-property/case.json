@@ -1,0 +1,25 @@
+{
+  "base": "component-library",
+  "files": {
+    "button.json": {
+      "patch": [
+        {
+          "op": "add",
+          "path": "/tokenBindings/-",
+          "value": {
+            "id": "binding.margin",
+            "part": "part.root",
+            "property": "margin",
+            "priority": 0,
+            "token": "sg.token.component.fixture-button.radius"
+          }
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-C008"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "base": "bindings",
+  "files": {
+    "binding-figma.json": {
+      "patch": [
+        { "op": "add", "path": "/variables/-", "value": {
+          "token": "sg.token.component.fixture-button.radius", "collection": "Fixture", "name": "radius-clip",
+          "transform": { "name": "srgb-clip" }, "direction": "to-platform", "reversibility": "lossy", "fidelity": "exact",
+          "verification": { "status": "pending" }, "private": { "variableId": "VariableID:0:999" } } }
+      ]
+    }
+  },
+  "expected": { "codes": ["SG-B009", "SG-B013"] }
+}

@@ -1,0 +1,207 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.toggle-group",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Toggle Group",
+  "description": "A set of toggles with group-level selection. Canonical behavior follows the pinned shadcn/ui base-nova ToggleGroup (Base UI ToggleGroup) and ToggleGroupItem (Base UI Toggle styled with toggleVariants). Each item meets the sg.component.toggle requirements for the group's variant and size, which the group passes to its items; they are not restated here. Selection is single (multiple false, at most one item on) or multiple. spacing is a numeric gap in spacing units; at 0 the items join (shared borders, outer corners rounded). Item values are consumer data.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/toggle-group.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "toggle-group",
+    "docs": "https://ui.shadcn.com/docs/components/toggle-group"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.variant",
+      "title": "Variant",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "Item variant for every item (sg.component.toggle).",
+      "values": [
+        "default",
+        "outline"
+      ],
+      "default": "default"
+    },
+    {
+      "id": "prop.size",
+      "title": "Size",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "Item size for every item.",
+      "values": [
+        "default",
+        "sm",
+        "lg"
+      ],
+      "default": "default"
+    },
+    {
+      "id": "prop.spacing",
+      "title": "Spacing",
+      "origin": "upstream",
+      "type": "number",
+      "description": "Gap between items in spacing units (--spacing(n)); 0 joins the items.",
+      "default": 2
+    },
+    {
+      "id": "prop.orientation",
+      "title": "Orientation",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "Layout axis (data-orientation).",
+      "values": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal"
+    },
+    {
+      "id": "prop.multiple",
+      "title": "Multiple",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Whether several items can be on (Base UI).",
+      "default": false
+    },
+    {
+      "id": "prop.value",
+      "title": "Value",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Controlled selected item values."
+    },
+    {
+      "id": "prop.default-value",
+      "title": "Default value",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Uncontrolled initial values."
+    },
+    {
+      "id": "prop.disabled",
+      "title": "Disabled",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Disables every item.",
+      "default": false
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The ToggleGroupItem elements."
+    }
+  ],
+  "states": [],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The group: a row (or column) with a gap of spacing units."
+    },
+    {
+      "id": "part.item",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "A ToggleGroupItem: a toggle (sg.component.toggle) with the group's variant and size; the evaluated item of a representative group of three."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.gap",
+      "part": "part.root",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.base.spacing.2"
+    },
+    {
+      "id": "binding.radius",
+      "part": "part.root",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.toggle.radius"
+    },
+    {
+      "id": "binding.radius-sm",
+      "part": "part.root",
+      "property": "radius",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.component.toggle-group.radius-sm"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.root",
+      "property": "gap"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.group",
+      "requirement": "The group has an accessible name (aria-label or a visible label); items are buttons with aria-pressed (Base UI).",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.keyboard",
+      "requirement": "Arrow keys move focus between items following the orientation; Space and Enter toggle; disabled items are skipped. Focus management is Base UI behavior, verified at runtime (Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1",
+        "2.4.3",
+        "2.4.7"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.selection",
+      "requirement": "In single selection at most one item is on; turning one on turns the previous off (runtime).",
+      "source": "upstream",
+      "wcag": [
+        "4.1.2"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.multiple",
+    "example.joined",
+    "example.vertical"
+  ]
+}

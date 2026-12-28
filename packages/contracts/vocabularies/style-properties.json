@@ -1,0 +1,133 @@
+{
+  "vocabulary": "style-properties",
+  "version": "0.11.0",
+  "description": "Canonical style properties a token binding may target. Extensible: additions bump the minor version. Dimensions are logical where direction matters (inline-start, inline-end). Opacity uses the 0-100 percent scale of the Figma and Tailwind opacity steps. Inherited properties may take the CSS-wide keyword inherit. A property may allow keywords in addition to its token value type. A unitless property also takes a number token: a ratio of the element's font size, as CSS reads a unitless line-height.",
+  "properties": {
+    "background-color": {
+      "valueType": "color",
+      "keywords": [
+        "transparent"
+      ]
+    },
+    "foreground-color": {
+      "valueType": "color",
+      "keywords": [
+        "inherit"
+      ]
+    },
+    "border-color": {
+      "valueType": "color",
+      "keywords": [
+        "transparent"
+      ]
+    },
+    "border-width": {
+      "valueType": "dimension"
+    },
+    "border-block-start-width": {
+      "valueType": "dimension"
+    },
+    "border-block-end-width": {
+      "valueType": "dimension"
+    },
+    "radius": {
+      "valueType": "dimension"
+    },
+    "height": {
+      "valueType": "dimension"
+    },
+    "min-height": {
+      "valueType": "dimension"
+    },
+    "width": {
+      "valueType": "dimension"
+    },
+    "padding-inline-start": {
+      "valueType": "dimension"
+    },
+    "padding-inline-end": {
+      "valueType": "dimension"
+    },
+    "padding-block": {
+      "valueType": "dimension"
+    },
+    "padding-block-start": {
+      "valueType": "dimension"
+    },
+    "padding-block-end": {
+      "valueType": "dimension"
+    },
+    "gap": {
+      "valueType": "dimension"
+    },
+    "font-size": {
+      "valueType": "dimension"
+    },
+    "line-height": {
+      "valueType": "dimension",
+      "unitless": true,
+      "keywords": [
+        "inherit"
+      ]
+    },
+    "letter-spacing": {
+      "valueType": "dimension",
+      "keywords": [
+        "normal",
+        "inherit"
+      ]
+    },
+    "font-weight": {
+      "valueType": "fontWeight"
+    },
+    "font-family": {
+      "valueType": "fontFamily",
+      "keywords": [
+        "inherit"
+      ]
+    },
+    "opacity": {
+      "valueType": "number"
+    },
+    "translate-y": {
+      "valueType": "dimension"
+    },
+    "text-decoration": {
+      "valueType": "keyword",
+      "keywords": [
+        "none",
+        "underline"
+      ]
+    },
+    "text-underline-offset": {
+      "valueType": "dimension"
+    },
+    "ring-width": {
+      "valueType": "dimension"
+    },
+    "ring-color": {
+      "valueType": "color"
+    },
+    "pointer-events": {
+      "valueType": "keyword",
+      "keywords": [
+        "auto",
+        "none"
+      ]
+    },
+    "icon-size": {
+      "valueType": "dimension"
+    },
+    "animation-name": {
+      "valueType": "keyword",
+      "keywords": [
+        "accordion-down",
+        "accordion-up",
+        "caret-blink",
+        "none",
+        "pulse",
+        "spin"
+      ]
+    }
+  }
+}

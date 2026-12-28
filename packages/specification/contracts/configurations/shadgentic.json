@@ -1,0 +1,826 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/configuration.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "configuration",
+  "id": "sg.config.shadgentic",
+  "version": "0.1.1",
+  "status": "published",
+  "title": "Shadgentic configurations",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+        "license": "MIT"
+      }
+    ],
+    "notes": "Axes mirror the shadcn/ui configuration options as modelled by the Shadgentic Figma library (bootstrap import)."
+  },
+  "axes": [
+    {
+      "id": "sg.config.axis.primitive",
+      "title": "Primitive library",
+      "kind": "implementation",
+      "values": [
+        {
+          "id": "sg.config.primitive.base-ui",
+          "title": "Base UI",
+          "verification": "unverified"
+        }
+      ],
+      "default": "sg.config.primitive.base-ui"
+    },
+    {
+      "id": "sg.config.axis.color-mode",
+      "title": "Color mode",
+      "kind": "color-mode",
+      "values": [
+        {
+          "id": "sg.config.color-mode.light",
+          "title": "Light",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "token-value-parity",
+              "platform": "code",
+              "basis": "All 39 globals.css token comparisons in light mode match (pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.color-mode.dark",
+          "title": "Dark",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "token-value-parity",
+              "platform": "code",
+              "basis": "All 39 globals.css token comparisons in dark mode match (pnpm tokens:report)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sg.config.axis.style",
+      "title": "Style",
+      "kind": "token-mode",
+      "values": [
+        {
+          "id": "sg.config.style.nova",
+          "title": "Nova",
+          "verification": "unverified"
+        },
+        {
+          "id": "sg.config.style.vega",
+          "title": "Vega",
+          "verification": "unverified"
+        },
+        {
+          "id": "sg.config.style.maia",
+          "title": "Maia",
+          "verification": "unverified"
+        },
+        {
+          "id": "sg.config.style.lyra",
+          "title": "Lyra",
+          "verification": "unverified"
+        },
+        {
+          "id": "sg.config.style.mira",
+          "title": "Mira",
+          "verification": "unverified"
+        },
+        {
+          "id": "sg.config.style.luma",
+          "title": "Luma",
+          "verification": "unverified"
+        },
+        {
+          "id": "sg.config.style.sera",
+          "title": "Sera",
+          "verification": "unverified"
+        },
+        {
+          "id": "sg.config.style.rhea",
+          "title": "Rhea",
+          "verification": "unverified"
+        },
+        {
+          "id": "sg.config.style.custom",
+          "title": "Custom",
+          "verification": "unconfigured"
+        }
+      ],
+      "default": "sg.config.style.nova"
+    },
+    {
+      "id": "sg.config.axis.radius",
+      "title": "Radius",
+      "kind": "token-mode",
+      "values": [
+        {
+          "id": "sg.config.radius.default",
+          "title": "Default",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "token-value-parity",
+              "platform": "code",
+              "basis": "All globals.css token comparisons that depend on this value match (pnpm tokens:report)."
+            },
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Radius mode \"Default\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.radius.none",
+          "title": "None",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Radius mode \"None\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.radius.small",
+          "title": "Small",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Radius mode \"Small\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.radius.medium",
+          "title": "Medium",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Radius mode \"Medium\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.radius.large",
+          "title": "Large",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Radius mode \"Large\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.radius.custom",
+          "title": "Custom",
+          "verification": "unconfigured"
+        }
+      ],
+      "default": "sg.config.radius.default"
+    },
+    {
+      "id": "sg.config.axis.base-color",
+      "title": "Base Color",
+      "kind": "token-mode",
+      "values": [
+        {
+          "id": "sg.config.base-color.neutral",
+          "title": "Neutral",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "token-value-parity",
+              "platform": "code",
+              "basis": "All globals.css token comparisons that depend on this value match (pnpm tokens:report)."
+            },
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Base Color mode \"Neutral\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.base-color.stone",
+          "title": "Stone",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Base Color mode \"Stone\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.base-color.zinc",
+          "title": "Zinc",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Base Color mode \"Zinc\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.base-color.mauve",
+          "title": "Mauve",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Base Color mode \"Mauve\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.base-color.olive",
+          "title": "Olive",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Base Color mode \"Olive\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.base-color.mist",
+          "title": "Mist",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Base Color mode \"Mist\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.base-color.taupe",
+          "title": "Taupe",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Base Color mode \"Taupe\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.base-color.custom",
+          "title": "Custom",
+          "verification": "unconfigured"
+        }
+      ],
+      "default": "sg.config.base-color.neutral"
+    },
+    {
+      "id": "sg.config.axis.theme",
+      "title": "Theme",
+      "kind": "token-mode",
+      "values": [
+        {
+          "id": "sg.config.theme.base",
+          "title": "Base",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "token-value-parity",
+              "platform": "code",
+              "basis": "All globals.css token comparisons that depend on this value match (pnpm tokens:report)."
+            },
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Theme mode \"Base\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.theme.blue",
+          "title": "Blue",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Theme mode \"Blue\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.theme.violet",
+          "title": "Violet",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Theme mode \"Violet\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.theme.green",
+          "title": "Green",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Theme mode \"Green\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.theme.red",
+          "title": "Red",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Theme mode \"Red\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.theme.orange",
+          "title": "Orange",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Theme mode \"Orange\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.theme.rose",
+          "title": "Rose",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Theme mode \"Rose\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.theme.amber",
+          "title": "Amber",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Theme mode \"Amber\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.theme.teal",
+          "title": "Teal",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Theme mode \"Teal\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.theme.custom",
+          "title": "Custom",
+          "verification": "unconfigured"
+        }
+      ],
+      "default": "sg.config.theme.base"
+    },
+    {
+      "id": "sg.config.axis.font",
+      "title": "Font",
+      "kind": "token-mode",
+      "values": [
+        {
+          "id": "sg.config.font.inter",
+          "title": "Inter",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Font mode \"Inter\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.font.geist",
+          "title": "Geist",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Font mode \"Geist\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.font.figtree",
+          "title": "Figtree",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Font mode \"Figtree\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.font.dm-sans",
+          "title": "DM Sans",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Font mode \"DM Sans\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.font.manrope",
+          "title": "Manrope",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Font mode \"Manrope\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.font.noto-sans",
+          "title": "Noto Sans",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Font mode \"Noto Sans\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.font.roboto",
+          "title": "Roboto",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Font mode \"Roboto\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.font.public-sans",
+          "title": "Public Sans",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Font mode \"Public Sans\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.font.jetbrains-mono",
+          "title": "JetBrains Mono",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Font mode \"JetBrains Mono\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.font.custom",
+          "title": "Custom",
+          "verification": "unconfigured"
+        }
+      ],
+      "default": "sg.config.font.inter"
+    },
+    {
+      "id": "sg.config.axis.heading",
+      "title": "Heading",
+      "kind": "token-mode",
+      "values": [
+        {
+          "id": "sg.config.heading.inherit",
+          "title": "Inherit",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Heading mode \"Inherit\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.heading.inter",
+          "title": "Inter",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Heading mode \"Inter\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.heading.geist",
+          "title": "Geist",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Heading mode \"Geist\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.heading.figtree",
+          "title": "Figtree",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Heading mode \"Figtree\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.heading.space-grotesk",
+          "title": "Space Grotesk",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Heading mode \"Space Grotesk\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.heading.montserrat",
+          "title": "Montserrat",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Heading mode \"Montserrat\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.heading.playfair-display",
+          "title": "Playfair Display",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Heading mode \"Playfair Display\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.heading.lora",
+          "title": "Lora",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Heading mode \"Lora\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.heading.eb-garamond",
+          "title": "EB Garamond",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Heading mode \"EB Garamond\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.heading.custom",
+          "title": "Custom",
+          "verification": "unconfigured"
+        }
+      ],
+      "default": "sg.config.heading.inherit"
+    },
+    {
+      "id": "sg.config.axis.menu-accent",
+      "title": "Menu Accent",
+      "kind": "token-mode",
+      "values": [
+        {
+          "id": "sg.config.menu-accent.subtle",
+          "title": "Subtle",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Menu Accent mode \"Subtle\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.menu-accent.bold",
+          "title": "Bold",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Menu Accent mode \"Bold\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        }
+      ],
+      "default": "sg.config.menu-accent.subtle"
+    },
+    {
+      "id": "sg.config.axis.menu",
+      "title": "Menu",
+      "kind": "token-mode",
+      "values": [
+        {
+          "id": "sg.config.menu.default",
+          "title": "Default",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Menu mode \"Default\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.menu.inverted",
+          "title": "Inverted",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Menu mode \"Inverted\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.menu.default-translucent",
+          "title": "Default Translucent",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Menu mode \"Default Translucent\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        },
+        {
+          "id": "sg.config.menu.inverted-translucent",
+          "title": "Inverted Translucent",
+          "verification": "verified",
+          "evidence": [
+            {
+              "scope": "upstream-option-parity",
+              "platform": "figma",
+              "basis": "Every comparison of the Figma library's Menu mode \"Inverted Translucent\" with shadcn/ui's option data at the locked commit matches (evidence/upstream/shadcn-options.json; pnpm tokens:report)."
+            }
+          ]
+        }
+      ],
+      "default": "sg.config.menu.default"
+    },
+    {
+      "id": "sg.config.axis.direction",
+      "title": "Direction",
+      "kind": "context",
+      "values": [
+        {
+          "id": "sg.config.direction.ltr",
+          "title": "Left to right",
+          "verification": "unverified"
+        },
+        {
+          "id": "sg.config.direction.rtl",
+          "title": "Right to left",
+          "verification": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "sg.config.axis.button-group",
+      "title": "Button group membership",
+      "kind": "context",
+      "values": [
+        {
+          "id": "sg.config.button-group.standalone",
+          "title": "Standalone",
+          "verification": "unverified"
+        },
+        {
+          "id": "sg.config.button-group.grouped",
+          "title": "Inside a button group",
+          "verification": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "sg.config.axis.tooltip-content",
+      "title": "Tooltip content membership",
+      "kind": "context",
+      "values": [
+        {
+          "id": "sg.config.tooltip-content.outside",
+          "title": "Outside tooltip content",
+          "verification": "unverified"
+        },
+        {
+          "id": "sg.config.tooltip-content.inside",
+          "title": "Inside tooltip content",
+          "verification": "unverified"
+        }
+      ]
+    }
+  ],
+  "configurations": [
+    {
+      "id": "sg.config.canonical",
+      "title": "Canonical (base-nova, Neutral)",
+      "select": {
+        "sg.config.axis.primitive": "sg.config.primitive.base-ui",
+        "sg.config.axis.style": "sg.config.style.nova",
+        "sg.config.axis.base-color": "sg.config.base-color.neutral",
+        "sg.config.axis.theme": "sg.config.theme.base",
+        "sg.config.axis.radius": "sg.config.radius.default",
+        "sg.config.axis.font": "sg.config.font.geist",
+        "sg.config.axis.heading": "sg.config.heading.inherit",
+        "sg.config.axis.menu-accent": "sg.config.menu-accent.subtle",
+        "sg.config.axis.menu": "sg.config.menu.default"
+      }
+    }
+  ]
+}

@@ -1,0 +1,758 @@
+{
+ "snapshotVersion": 1,
+ "capturedAt": "2026-12-17T15:10:00Z",
+ "source": {
+  "tool": "figma-console-mcp",
+  "method": "Desktop Bridge plugin, read-only traversal of the MessageScrollerButton component set",
+  "rawCaptureSha256": "841abbede443bf8fb8f5f7e8a528c7226bec58996b0912a65b9678bd8ad06c39",
+  "variableSnapshot": "evidence/figma/variables.snapshot.json"
+ },
+ "completeness": {
+  "variants": 4,
+  "expected": 4,
+  "cartesian": true,
+  "unresolvedVariables": 0
+ },
+ "componentSet": {
+  "name": "MessageScrollerButton",
+  "description": "MessageScrollerButton — data-slot message-scroller-button. Button variant secondary size icon-sm, restyled border-border bg-background text-foreground hover:bg-muted. Absolute, centered; direction end sits at bottom-4, start at top-4 with the arrow rotated. Hidden (opacity 0) when data-active=false.",
+  "documentationLinks": [],
+  "defaultVariant": "direction=end, state=default",
+  "properties": {
+   "direction": {
+    "type": "VARIANT",
+    "defaultValue": "end",
+    "variantOptions": [
+     "end",
+     "start"
+    ]
+   },
+   "state": {
+    "type": "VARIANT",
+    "defaultValue": "default",
+    "variantOptions": [
+     "default",
+     "hover"
+    ]
+   }
+  },
+  "private": {
+   "nodeId": "331:233",
+   "key": "3f708812f3f6b5ab022251dc9d0d95546409c8af"
+  }
+ },
+ "variants": [
+  {
+   "props": {
+    "direction": "end",
+    "state": "default"
+   },
+   "root": {
+    "width": 28,
+    "height": 28,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     8,
+     8,
+     8,
+     8
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/message-scroller/button-bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/message-scroller/button-border"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 2,
+      "offset": {
+       "x": 0,
+       "y": 1
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.05000000074505806
+      ],
+      "variables": {
+       "color": "Primitives/shadow/xs/color",
+       "spread": "Primitives/shadow/xs/spread",
+       "offsetX": "Primitives/shadow/xs/x",
+       "offsetY": "Primitives/shadow/xs/y",
+       "radius": "Primitives/shadow/xs/blur"
+      }
+     }
+    ],
+    "effectStyle": "shadow/xs",
+    "variables": {
+     "height": [
+      "Primitives/spacing/7"
+     ],
+     "topLeftRadius": [
+      "Radius/radius/md"
+     ],
+     "topRightRadius": [
+      "Radius/radius/md"
+     ],
+     "bottomLeftRadius": [
+      "Radius/radius/md"
+     ],
+     "bottomRightRadius": [
+      "Radius/radius/md"
+     ],
+     "strokeTopWeight": [
+      "Style/message-scroller/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/message-scroller/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/message-scroller/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/message-scroller/border-width"
+     ],
+     "fills": [
+      "Style/message-scroller/button-bg"
+     ],
+     "strokes": [
+      "Style/message-scroller/button-border"
+     ],
+     "effects": [
+      "Primitives/shadow/xs/x",
+      "Primitives/shadow/xs/y",
+      "Primitives/shadow/xs/blur",
+      "Primitives/shadow/xs/spread",
+      "Primitives/shadow/xs/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "arrow-down",
+     "type": "INSTANCE",
+     "width": 16,
+     "height": 16,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": false,
+       "color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "variable": null
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {}
+    }
+   ],
+   "private": {
+    "nodeId": "331:221"
+   }
+  },
+  {
+   "props": {
+    "direction": "end",
+    "state": "hover"
+   },
+   "root": {
+    "width": 28,
+    "height": 28,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     8,
+     8,
+     8,
+     8
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9607843160629272,
+       0.9607843160629272,
+       0.9607843160629272,
+       1
+      ],
+      "variable": "Mode/muted"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/message-scroller/button-border"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 2,
+      "offset": {
+       "x": 0,
+       "y": 1
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.05000000074505806
+      ],
+      "variables": {
+       "color": "Primitives/shadow/xs/color",
+       "spread": "Primitives/shadow/xs/spread",
+       "offsetX": "Primitives/shadow/xs/x",
+       "offsetY": "Primitives/shadow/xs/y",
+       "radius": "Primitives/shadow/xs/blur"
+      }
+     }
+    ],
+    "effectStyle": "shadow/xs",
+    "variables": {
+     "height": [
+      "Primitives/spacing/7"
+     ],
+     "topLeftRadius": [
+      "Radius/radius/md"
+     ],
+     "topRightRadius": [
+      "Radius/radius/md"
+     ],
+     "bottomLeftRadius": [
+      "Radius/radius/md"
+     ],
+     "bottomRightRadius": [
+      "Radius/radius/md"
+     ],
+     "strokeTopWeight": [
+      "Style/message-scroller/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/message-scroller/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/message-scroller/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/message-scroller/border-width"
+     ],
+     "fills": [
+      "Mode/muted"
+     ],
+     "strokes": [
+      "Style/message-scroller/button-border"
+     ],
+     "effects": [
+      "Primitives/shadow/xs/x",
+      "Primitives/shadow/xs/y",
+      "Primitives/shadow/xs/blur",
+      "Primitives/shadow/xs/spread",
+      "Primitives/shadow/xs/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "arrow-down",
+     "type": "INSTANCE",
+     "width": 16,
+     "height": 16,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": false,
+       "color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "variable": null
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {}
+    }
+   ],
+   "private": {
+    "nodeId": "331:224"
+   }
+  },
+  {
+   "props": {
+    "direction": "start",
+    "state": "default"
+   },
+   "root": {
+    "width": 28,
+    "height": 28,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     8,
+     8,
+     8,
+     8
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/message-scroller/button-bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/message-scroller/button-border"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 2,
+      "offset": {
+       "x": 0,
+       "y": 1
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.05000000074505806
+      ],
+      "variables": {
+       "color": "Primitives/shadow/xs/color",
+       "spread": "Primitives/shadow/xs/spread",
+       "offsetX": "Primitives/shadow/xs/x",
+       "offsetY": "Primitives/shadow/xs/y",
+       "radius": "Primitives/shadow/xs/blur"
+      }
+     }
+    ],
+    "effectStyle": "shadow/xs",
+    "variables": {
+     "height": [
+      "Primitives/spacing/7"
+     ],
+     "topLeftRadius": [
+      "Radius/radius/md"
+     ],
+     "topRightRadius": [
+      "Radius/radius/md"
+     ],
+     "bottomLeftRadius": [
+      "Radius/radius/md"
+     ],
+     "bottomRightRadius": [
+      "Radius/radius/md"
+     ],
+     "strokeTopWeight": [
+      "Style/message-scroller/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/message-scroller/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/message-scroller/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/message-scroller/border-width"
+     ],
+     "fills": [
+      "Style/message-scroller/button-bg"
+     ],
+     "strokes": [
+      "Style/message-scroller/button-border"
+     ],
+     "effects": [
+      "Primitives/shadow/xs/x",
+      "Primitives/shadow/xs/y",
+      "Primitives/shadow/xs/blur",
+      "Primitives/shadow/xs/spread",
+      "Primitives/shadow/xs/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "arrow-up",
+     "type": "INSTANCE",
+     "width": 16,
+     "height": 16,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": false,
+       "color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "variable": null
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {}
+    }
+   ],
+   "private": {
+    "nodeId": "331:227"
+   }
+  },
+  {
+   "props": {
+    "direction": "start",
+    "state": "hover"
+   },
+   "root": {
+    "width": 28,
+    "height": 28,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     8,
+     8,
+     8,
+     8
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9607843160629272,
+       0.9607843160629272,
+       0.9607843160629272,
+       1
+      ],
+      "variable": "Mode/muted"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/message-scroller/button-border"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 2,
+      "offset": {
+       "x": 0,
+       "y": 1
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.05000000074505806
+      ],
+      "variables": {
+       "color": "Primitives/shadow/xs/color",
+       "spread": "Primitives/shadow/xs/spread",
+       "offsetX": "Primitives/shadow/xs/x",
+       "offsetY": "Primitives/shadow/xs/y",
+       "radius": "Primitives/shadow/xs/blur"
+      }
+     }
+    ],
+    "effectStyle": "shadow/xs",
+    "variables": {
+     "height": [
+      "Primitives/spacing/7"
+     ],
+     "topLeftRadius": [
+      "Radius/radius/md"
+     ],
+     "topRightRadius": [
+      "Radius/radius/md"
+     ],
+     "bottomLeftRadius": [
+      "Radius/radius/md"
+     ],
+     "bottomRightRadius": [
+      "Radius/radius/md"
+     ],
+     "strokeTopWeight": [
+      "Style/message-scroller/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/message-scroller/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/message-scroller/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/message-scroller/border-width"
+     ],
+     "fills": [
+      "Mode/muted"
+     ],
+     "strokes": [
+      "Style/message-scroller/button-border"
+     ],
+     "effects": [
+      "Primitives/shadow/xs/x",
+      "Primitives/shadow/xs/y",
+      "Primitives/shadow/xs/blur",
+      "Primitives/shadow/xs/spread",
+      "Primitives/shadow/xs/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "arrow-up",
+     "type": "INSTANCE",
+     "width": 16,
+     "height": 16,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": false,
+       "color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "variable": null
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {}
+    }
+   ],
+   "private": {
+    "nodeId": "331:230"
+   }
+  }
+ ]
+}

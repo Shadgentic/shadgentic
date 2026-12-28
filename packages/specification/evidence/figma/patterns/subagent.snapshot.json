@@ -1,0 +1,1062 @@
+{
+  "snapshotVersion": 1,
+  "snapshotKind": "composition",
+  "capturedAt": "2026-12-08T19:49:23Z",
+  "source": {
+    "tool": "figma-console-mcp",
+    "method": "Desktop Bridge plugin, read-only traversal of the Subagent component set (Step 6g-1): visible nodes only; each instance with its main component's set and variant, its text property and, for icon instances, the swapped icon's name. Hidden layers are not drawn and are omitted.",
+    "rawCaptureSha256": "5a38346e480e69e491a4b610ba96a1a7cf66262d209f68395015fc2a1ca8b85f"
+  },
+  "completeness": {
+    "variants": 8,
+    "expected": 8,
+    "cartesian": true
+  },
+  "componentSet": {
+    "name": "Subagent",
+    "description": "Subagent (AI Elements) has no component of its own in code: Trace > TraceCollapsible. The trigger TraceLine is the run (\"Ran the research agent\", circle-check) or, while it works, status running with loader-circle (\"Running the research agent\"). TraceCollapsibleContent (keepMounted, gap 12) is a slot holding a nested Trace of the subagent tool calls, then the result text. Details adds Badge items for model and tools, the task, and a TraceDescription duration.",
+    "defaultVariant": "status=done, open=true, dir=ltr",
+    "properties": {
+      "status": {
+        "type": "VARIANT",
+        "defaultValue": "done",
+        "variantOptions": [
+          "done",
+          "running"
+        ]
+      },
+      "open": {
+        "type": "VARIANT",
+        "defaultValue": "true",
+        "variantOptions": [
+          "true",
+          "false"
+        ]
+      },
+      "dir": {
+        "type": "VARIANT",
+        "defaultValue": "ltr",
+        "variantOptions": [
+          "ltr",
+          "rtl"
+        ]
+      }
+    },
+    "private": {
+      "nodeId": "676:6854",
+      "key": "b7de41fbccdf7063036770fbf833b2a68a44af46"
+    }
+  },
+  "variants": [
+    {
+      "props": {
+        "status": "done",
+        "open": "true",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "676:6855"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=true, dir=ltr",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=true, dir=ltr",
+              "children": [
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=default, dir=ltr",
+                  "children": [
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                          "icon": "circle-check"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=ltr",
+                      "text": "Ran the research agent",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "TraceCollapsibleContent",
+              "set": "TraceCollapsibleContent",
+              "children": [
+                {
+                  "name": "inner",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "Trace",
+                          "set": "Trace",
+                          "variant": "dir=ltr",
+                          "children": [
+                            {
+                              "name": "children",
+                              "type": "SLOT",
+                              "children": [
+                                {
+                                  "name": "TraceLine",
+                                  "set": "TraceLine",
+                                  "variant": "status=default, dir=ltr",
+                                  "children": [
+                                    {
+                                      "name": "TraceIcon",
+                                      "set": "TraceIcon",
+                                      "children": [
+                                        {
+                                          "name": "Icon",
+                                          "set": "Icon",
+                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                          "icon": "circle-check"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "TraceTitle",
+                                      "set": "TraceTitle",
+                                      "variant": "dir=ltr",
+                                      "text": "Ran grep -rn cacheKey scripts",
+                                      "children": [
+                                        {
+                                          "name": "text",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TraceLine",
+                                  "set": "TraceLine",
+                                  "variant": "status=default, dir=ltr",
+                                  "children": [
+                                    {
+                                      "name": "TraceIcon",
+                                      "set": "TraceIcon",
+                                      "children": [
+                                        {
+                                          "name": "Icon",
+                                          "set": "Icon",
+                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                          "icon": "circle-check"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "TraceTitle",
+                                      "set": "TraceTitle",
+                                      "variant": "dir=ltr",
+                                      "text": "Ran sed -n 13,15p scripts/optimize-images.ts",
+                                      "children": [
+                                        {
+                                          "name": "text",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TraceLine",
+                                  "set": "TraceLine",
+                                  "variant": "status=default, dir=ltr",
+                                  "children": [
+                                    {
+                                      "name": "TraceIcon",
+                                      "set": "TraceIcon",
+                                      "children": [
+                                        {
+                                          "name": "Icon",
+                                          "set": "Icon",
+                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                          "icon": "circle-check"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "TraceTitle",
+                                      "set": "TraceTitle",
+                                      "variant": "dir=ltr",
+                                      "text": "Ran ls public/images | wc -l",
+                                      "children": [
+                                        {
+                                          "name": "text",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "name": "Markdown",
+                          "set": "Markdown",
+                          "variant": "dir=ltr",
+                          "text": "The cache is keyed on the commit SHA.",
+                          "children": [
+                            {
+                              "name": "text",
+                              "type": "TEXT"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "status": "done",
+        "open": "true",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "676:6857"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=true, dir=rtl",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=true, dir=rtl",
+              "children": [
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=default, dir=rtl",
+                  "children": [
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=rtl",
+                      "text": "شغّل وكيل البحث",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                          "icon": "circle-check"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "TraceCollapsibleContent",
+              "set": "TraceCollapsibleContent",
+              "children": [
+                {
+                  "name": "inner",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "Trace",
+                          "set": "Trace",
+                          "variant": "dir=rtl",
+                          "children": [
+                            {
+                              "name": "children",
+                              "type": "SLOT",
+                              "children": [
+                                {
+                                  "name": "TraceLine",
+                                  "set": "TraceLine",
+                                  "variant": "status=default, dir=rtl",
+                                  "children": [
+                                    {
+                                      "name": "TraceTitle",
+                                      "set": "TraceTitle",
+                                      "variant": "dir=rtl",
+                                      "text": "شغّل grep -rn cacheKey scripts",
+                                      "children": [
+                                        {
+                                          "name": "text",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "TraceIcon",
+                                      "set": "TraceIcon",
+                                      "children": [
+                                        {
+                                          "name": "Icon",
+                                          "set": "Icon",
+                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                          "icon": "circle-check"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TraceLine",
+                                  "set": "TraceLine",
+                                  "variant": "status=default, dir=rtl",
+                                  "children": [
+                                    {
+                                      "name": "TraceTitle",
+                                      "set": "TraceTitle",
+                                      "variant": "dir=rtl",
+                                      "text": "شغّل sed -n 13,15p scripts/optimize-images.ts",
+                                      "children": [
+                                        {
+                                          "name": "text",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "TraceIcon",
+                                      "set": "TraceIcon",
+                                      "children": [
+                                        {
+                                          "name": "Icon",
+                                          "set": "Icon",
+                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                          "icon": "circle-check"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TraceLine",
+                                  "set": "TraceLine",
+                                  "variant": "status=default, dir=rtl",
+                                  "children": [
+                                    {
+                                      "name": "TraceTitle",
+                                      "set": "TraceTitle",
+                                      "variant": "dir=rtl",
+                                      "text": "شغّل ls public/images | wc -l",
+                                      "children": [
+                                        {
+                                          "name": "text",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "TraceIcon",
+                                      "set": "TraceIcon",
+                                      "children": [
+                                        {
+                                          "name": "Icon",
+                                          "set": "Icon",
+                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                          "icon": "circle-check"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "name": "Markdown",
+                          "set": "Markdown",
+                          "variant": "dir=rtl",
+                          "text": "مفتاح الذاكرة المؤقتة مبني على معرّف الالتزام.",
+                          "children": [
+                            {
+                              "name": "text",
+                              "type": "TEXT"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "status": "done",
+        "open": "false",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "676:6859"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=false, dir=ltr",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=false, dir=ltr",
+              "children": [
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=default, dir=ltr",
+                  "children": [
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                          "icon": "circle-check"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=ltr",
+                      "text": "Ran the research agent",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "status": "done",
+        "open": "false",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "676:6861"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=false, dir=rtl",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=false, dir=rtl",
+              "children": [
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=default, dir=rtl",
+                  "children": [
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=rtl",
+                      "text": "شغّل وكيل البحث",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                          "icon": "circle-check"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "status": "running",
+        "open": "true",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "676:6863"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=true, dir=ltr",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=true, dir=ltr",
+              "children": [
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=running, dir=ltr",
+                  "children": [
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                          "icon": "loader-circle"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=ltr",
+                      "text": "Running the research agent",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "TraceCollapsibleContent",
+              "set": "TraceCollapsibleContent",
+              "children": [
+                {
+                  "name": "inner",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "Trace",
+                          "set": "Trace",
+                          "variant": "dir=ltr",
+                          "children": [
+                            {
+                              "name": "children",
+                              "type": "SLOT",
+                              "children": [
+                                {
+                                  "name": "TraceLine",
+                                  "set": "TraceLine",
+                                  "variant": "status=default, dir=ltr",
+                                  "children": [
+                                    {
+                                      "name": "TraceIcon",
+                                      "set": "TraceIcon",
+                                      "children": [
+                                        {
+                                          "name": "Icon",
+                                          "set": "Icon",
+                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                          "icon": "circle-check"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "TraceTitle",
+                                      "set": "TraceTitle",
+                                      "variant": "dir=ltr",
+                                      "text": "Ran grep -rn cacheKey scripts",
+                                      "children": [
+                                        {
+                                          "name": "text",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TraceLine",
+                                  "set": "TraceLine",
+                                  "variant": "status=running, dir=ltr",
+                                  "children": [
+                                    {
+                                      "name": "TraceIcon",
+                                      "set": "TraceIcon",
+                                      "children": [
+                                        {
+                                          "name": "Icon",
+                                          "set": "Icon",
+                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                          "icon": "loader-circle"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "TraceTitle",
+                                      "set": "TraceTitle",
+                                      "variant": "dir=ltr",
+                                      "text": "Running sed -n 13,15p scripts/optimize-images.ts",
+                                      "children": [
+                                        {
+                                          "name": "text",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "status": "running",
+        "open": "true",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "676:6865"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=true, dir=rtl",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=true, dir=rtl",
+              "children": [
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=running, dir=rtl",
+                  "children": [
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=rtl",
+                      "text": "يشغّل وكيل البحث",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                          "icon": "loader-circle"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "TraceCollapsibleContent",
+              "set": "TraceCollapsibleContent",
+              "children": [
+                {
+                  "name": "inner",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "Trace",
+                          "set": "Trace",
+                          "variant": "dir=rtl",
+                          "children": [
+                            {
+                              "name": "children",
+                              "type": "SLOT",
+                              "children": [
+                                {
+                                  "name": "TraceLine",
+                                  "set": "TraceLine",
+                                  "variant": "status=default, dir=rtl",
+                                  "children": [
+                                    {
+                                      "name": "TraceTitle",
+                                      "set": "TraceTitle",
+                                      "variant": "dir=rtl",
+                                      "text": "شغّل grep -rn cacheKey scripts",
+                                      "children": [
+                                        {
+                                          "name": "text",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "TraceIcon",
+                                      "set": "TraceIcon",
+                                      "children": [
+                                        {
+                                          "name": "Icon",
+                                          "set": "Icon",
+                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                          "icon": "circle-check"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TraceLine",
+                                  "set": "TraceLine",
+                                  "variant": "status=running, dir=rtl",
+                                  "children": [
+                                    {
+                                      "name": "TraceTitle",
+                                      "set": "TraceTitle",
+                                      "variant": "dir=rtl",
+                                      "text": "يشغّل sed -n 13,15p scripts/optimize-images.ts",
+                                      "children": [
+                                        {
+                                          "name": "text",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "TraceIcon",
+                                      "set": "TraceIcon",
+                                      "children": [
+                                        {
+                                          "name": "Icon",
+                                          "set": "Icon",
+                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                          "icon": "loader-circle"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "status": "running",
+        "open": "false",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "676:6867"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=false, dir=ltr",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=false, dir=ltr",
+              "children": [
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=running, dir=ltr",
+                  "children": [
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                          "icon": "loader-circle"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=ltr",
+                      "text": "Running the research agent",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "status": "running",
+        "open": "false",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "676:6869"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=false, dir=rtl",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=false, dir=rtl",
+              "children": [
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=running, dir=rtl",
+                  "children": [
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=rtl",
+                      "text": "يشغّل وكيل البحث",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                          "icon": "loader-circle"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

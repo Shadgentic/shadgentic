@@ -1,0 +1,440 @@
+{
+ "snapshotVersion": 1,
+ "capturedAt": "2026-12-22T00:11:00.000Z",
+ "source": {
+  "tool": "figma-console-mcp",
+  "method": "Desktop Bridge plugin, read-only traversal of the SidebarMenuSkeleton component set",
+  "rawCaptureSha256": "22892c6c08bf02593911673e5ad5b500837182b7466da24c36036c24e4fc1801",
+  "variableSnapshot": "evidence/figma/variables.snapshot.json"
+ },
+ "completeness": {
+  "variants": 2,
+  "expected": 2,
+  "cartesian": true,
+  "unresolvedVariables": 0
+ },
+ "componentSet": {
+  "name": "SidebarMenuSkeleton",
+  "description": "",
+  "documentationLinks": [],
+  "defaultVariant": "dir=ltr",
+  "properties": {
+   "showIcon#574:3": {
+    "type": "BOOLEAN",
+    "defaultValue": false
+   },
+   "dir": {
+    "type": "VARIANT",
+    "defaultValue": "ltr",
+    "variantOptions": [
+     "ltr",
+     "rtl"
+    ]
+   }
+  },
+  "private": {
+   "nodeId": "574:3457",
+   "key": "9ffc9523281caeb88d287cd6910df3ed33ba9728"
+  }
+ },
+ "variants": [
+  {
+   "props": {
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 224,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     8,
+     8,
+     0,
+     0
+    ],
+    "gap": 8,
+    "radius": [
+     8,
+     8,
+     8,
+     8
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Style/sidebar/item-gap"
+     ],
+     "paddingLeft": [
+      "Style/sidebar/item-padding"
+     ],
+     "paddingRight": [
+      "Style/sidebar/item-padding"
+     ],
+     "height": [
+      "Style/sidebar/menu-skeleton-height"
+     ],
+     "topLeftRadius": [
+      "Style/sidebar/radius"
+     ],
+     "topRightRadius": [
+      "Style/sidebar/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/sidebar/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/sidebar/radius"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "skeleton-icon",
+     "type": "FRAME",
+     "width": 16,
+     "height": 16,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      8,
+      8,
+      8,
+      8
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.9607843160629272,
+        0.9607843160629272,
+        0.9607843160629272,
+        1
+       ],
+       "variable": "Style/sidebar/skeleton-bg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "width": [
+       "Style/sidebar/icon-size"
+      ],
+      "height": [
+       "Style/sidebar/icon-size"
+      ],
+      "topLeftRadius": [
+       "Style/sidebar/radius"
+      ],
+      "topRightRadius": [
+       "Style/sidebar/radius"
+      ],
+      "bottomLeftRadius": [
+       "Style/sidebar/radius"
+      ],
+      "bottomRightRadius": [
+       "Style/sidebar/radius"
+      ],
+      "fills": [
+       "Style/sidebar/skeleton-bg"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "showIcon#574:3"
+     }
+    },
+    {
+     "name": "skeleton-text",
+     "type": "FRAME",
+     "width": 208,
+     "height": 16,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      8,
+      8,
+      8,
+      8
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.9607843160629272,
+        0.9607843160629272,
+        0.9607843160629272,
+        1
+       ],
+       "variable": "Style/sidebar/skeleton-bg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "topLeftRadius": [
+       "Style/sidebar/radius"
+      ],
+      "topRightRadius": [
+       "Style/sidebar/radius"
+      ],
+      "bottomLeftRadius": [
+       "Style/sidebar/radius"
+      ],
+      "bottomRightRadius": [
+       "Style/sidebar/radius"
+      ],
+      "fills": [
+       "Style/sidebar/skeleton-bg"
+      ]
+     },
+     "propertyRefs": {}
+    }
+   ],
+   "private": {
+    "nodeId": "97:3783"
+   }
+  },
+  {
+   "props": {
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 224,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     8,
+     8,
+     0,
+     0
+    ],
+    "gap": 8,
+    "radius": [
+     8,
+     8,
+     8,
+     8
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Style/sidebar/item-gap"
+     ],
+     "paddingLeft": [
+      "Style/sidebar/item-padding"
+     ],
+     "paddingRight": [
+      "Style/sidebar/item-padding"
+     ],
+     "height": [
+      "Style/sidebar/menu-skeleton-height"
+     ],
+     "topLeftRadius": [
+      "Style/sidebar/radius"
+     ],
+     "topRightRadius": [
+      "Style/sidebar/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/sidebar/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/sidebar/radius"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "skeleton-text",
+     "type": "FRAME",
+     "width": 208,
+     "height": 16,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      8,
+      8,
+      8,
+      8
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.9607843160629272,
+        0.9607843160629272,
+        0.9607843160629272,
+        1
+       ],
+       "variable": "Style/sidebar/skeleton-bg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "topLeftRadius": [
+       "Style/sidebar/radius"
+      ],
+      "topRightRadius": [
+       "Style/sidebar/radius"
+      ],
+      "bottomLeftRadius": [
+       "Style/sidebar/radius"
+      ],
+      "bottomRightRadius": [
+       "Style/sidebar/radius"
+      ],
+      "fills": [
+       "Style/sidebar/skeleton-bg"
+      ]
+     },
+     "propertyRefs": {}
+    },
+    {
+     "name": "skeleton-icon",
+     "type": "FRAME",
+     "width": 16,
+     "height": 16,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      8,
+      8,
+      8,
+      8
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.9607843160629272,
+        0.9607843160629272,
+        0.9607843160629272,
+        1
+       ],
+       "variable": "Style/sidebar/skeleton-bg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "width": [
+       "Style/sidebar/icon-size"
+      ],
+      "height": [
+       "Style/sidebar/icon-size"
+      ],
+      "topLeftRadius": [
+       "Style/sidebar/radius"
+      ],
+      "topRightRadius": [
+       "Style/sidebar/radius"
+      ],
+      "bottomLeftRadius": [
+       "Style/sidebar/radius"
+      ],
+      "bottomRightRadius": [
+       "Style/sidebar/radius"
+      ],
+      "fills": [
+       "Style/sidebar/skeleton-bg"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "showIcon#574:3"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "574:3454"
+   }
+  }
+ ]
+}

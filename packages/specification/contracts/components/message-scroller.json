@@ -1,0 +1,472 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.message-scroller",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Message Scroller",
+  "description": "Scrolls a transcript of messages: a frame with a scrollable viewport, a content column of items and optional scroll-to-start and scroll-to-end buttons. Canonical behavior follows the pinned shadcn/ui base-nova Message Scroller and its primitive, @shadcn/react's Message Scroller 0.3.1, which owns the opening position, following the end, anchoring of new turns with a tail spacer, content growth, prepend preservation, the buttons' activity, visibility and the scroll commands (useMessageScroller, useMessageScrollerScrollable, useMessageScrollerVisibility). The scroll buttons render Button. Messages and their content are arbitrary consumer content; loading history, streaming, persistence and conversation management are the application's.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/message-scroller.tsx",
+        "license": "MIT"
+      },
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "packages/react/src/message-scroller",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream). The primitive is the published @shadcn/react 0.3.1, byte-identical to a build of its release commit (63c1308d). Its Message Scroller differs from the pin by one commit (4aaea19, a runtime drain of the tail spacer after a manual scroll during an anchored stream), which 0.3.1 does not contain; its exports, types, markup and classes are the same."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "message-scroller",
+    "docs": "https://ui.shadcn.com/docs/components/base/message-scroller"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.auto-scroll",
+      "title": "Auto scroll",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Whether the scroller follows new content at the end while the viewport is already at the end (MessageScrollerProvider autoScroll). Following, its release on user scroll and its resumption are the primitive's runtime behavior.",
+      "default": false
+    },
+    {
+      "id": "prop.default-scroll-position",
+      "title": "Default scroll position",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The opening position, applied once on the first non-empty render (MessageScrollerProvider defaultScrollPosition): the start, the end, or the last scroll anchor. With end or last-anchor the root and viewport carry data-pending-scroll until the client applies it, and the viewport is invisible meanwhile.",
+      "values": [
+        "start",
+        "end",
+        "last-anchor"
+      ],
+      "default": "end"
+    },
+    {
+      "id": "prop.scroll-edge-threshold",
+      "title": "Scroll edge threshold",
+      "origin": "upstream",
+      "type": "number",
+      "description": "Distance in pixels from an edge that still counts as at the start or end (MessageScrollerProvider scrollEdgeThreshold).",
+      "default": 8
+    },
+    {
+      "id": "prop.scroll-previous-item-peek",
+      "title": "Previous item peek",
+      "origin": "upstream",
+      "type": "number",
+      "description": "Extra top margin in pixels for a newly anchored item, added to the scroll margin (MessageScrollerProvider scrollPreviousItemPeek).",
+      "default": 64
+    },
+    {
+      "id": "prop.scroll-margin",
+      "title": "Scroll margin",
+      "origin": "upstream",
+      "type": "number",
+      "description": "Margin in pixels on the aligned edge for the scroll commands and visibility (MessageScrollerProvider scrollMargin).",
+      "default": 0
+    },
+    {
+      "id": "prop.preserve-scroll-on-prepend",
+      "title": "Preserve scroll on prepend",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Whether the first visible item stays in place when earlier items are prepended (MessageScrollerViewport preserveScrollOnPrepend).",
+      "default": true
+    },
+    {
+      "id": "prop.spacer-class-name",
+      "title": "Spacer class name",
+      "origin": "upstream",
+      "type": "string",
+      "description": "A class name for the content's internal tail spacer, which reserves room below a newly anchored item (MessageScrollerContent spacerClassName)."
+    },
+    {
+      "id": "prop.message-id",
+      "title": "Message id",
+      "origin": "upstream",
+      "type": "string",
+      "description": "An item's stable identifier (MessageScrollerItem messageId; data-message-id), used by scrollToMessage, visibility and prepend preservation."
+    },
+    {
+      "id": "prop.scroll-anchor",
+      "title": "Scroll anchor",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Whether an item marks a turn boundary that newly appended anchors and the last-anchor opening position use (MessageScrollerItem scrollAnchor; data-scroll-anchor). No class reads it.",
+      "default": false
+    },
+    {
+      "id": "prop.direction",
+      "title": "Direction",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The edge a scroll button scrolls toward (MessageScrollerButton direction; data-direction): end places it at the bottom, start at the top with its arrow rotated.",
+      "values": [
+        "start",
+        "end"
+      ],
+      "default": "end"
+    },
+    {
+      "id": "prop.behavior",
+      "title": "Behavior",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The native scroll behavior when a scroll button is clicked (MessageScrollerButton behavior).",
+      "values": [
+        "auto",
+        "smooth",
+        "instant"
+      ],
+      "default": "smooth"
+    },
+    {
+      "id": "prop.variant",
+      "title": "Button variant",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "A scroll button's Button variant (MessageScrollerButton variant; the button renders Button): its own background, foreground, border and hover classes are merged over the variant's.",
+      "values": [
+        "default",
+        "outline",
+        "secondary",
+        "ghost",
+        "destructive",
+        "link"
+      ],
+      "default": "secondary"
+    },
+    {
+      "id": "prop.size",
+      "title": "Button size",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "A scroll button's Button size (MessageScrollerButton size).",
+      "values": [
+        "default",
+        "xs",
+        "sm",
+        "lg",
+        "icon",
+        "icon-xs",
+        "icon-sm",
+        "icon-lg"
+      ],
+      "default": "icon-sm"
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Consumer content: the items and what they hold (messages, markers, typing indicators, separators, load-more rows), and a scroll button's content in place of its arrow and label. Message count and content are arbitrary; loading history, streaming, persistence and conversation management are the application's."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.active",
+      "kind": "semantic",
+      "description": "A scroll button has content to scroll to in its direction (data-active=true, written by the primitive from the scroll position): opaque, full scale and in place; otherwise transparent, scaled down, translated off its edge, without pointer events and inert. On the server and before the first measurement it is inactive."
+    },
+    {
+      "id": "state.hover",
+      "kind": "interaction",
+      "description": "The pointer is over a scroll button: the muted background and the foreground color."
+    },
+    {
+      "id": "state.focus-visible",
+      "kind": "interaction",
+      "description": "A scroll button has keyboard focus: Button's ring border and 3 px ring."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "MessageScroller (data-slot=message-scroller): the relative frame, a full-size column that clips its content (group/message-scroller); it carries data-pending-scroll until the opening position applies. Rendered inside MessageScrollerProvider, which renders no markup and owns the scroll behavior and state."
+    },
+    {
+      "id": "part.viewport",
+      "role": "element",
+      "cardinality": "1",
+      "description": "MessageScrollerViewport (data-slot=message-scroller-viewport): the scroll container, a focusable region (role=region, aria-label Messages, tabIndex 0) with vertical overflow, a scroll-driven bottom fade (scroll-fade-b), a thin stable scrollbar, contained overscroll and layout containment; data-autoscrolling (scrollbar transparent) and data-pending-scroll (invisible) are written by the primitive.",
+      "ariaRole": "region"
+    },
+    {
+      "id": "part.content",
+      "role": "element",
+      "cardinality": "1",
+      "description": "MessageScrollerContent (data-slot=message-scroller-content): the transcript column (role=log, aria-relevant additions), at least the viewport's height, with a 24 px gap between items; the primitive appends a hidden, aria-hidden tail spacer.",
+      "ariaRole": "log"
+    },
+    {
+      "id": "part.item",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "MessageScrollerItem (data-slot=message-scroller-item): one transcript row with data-message-id and data-scroll-anchor, rendered with content-visibility auto and a 10 rem intrinsic size."
+    },
+    {
+      "id": "part.button",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "MessageScrollerButton (data-slot=message-scroller-button): a scroll control rendered as Button (secondary, icon-sm by default) with the scroller's own background, foreground, border and hover classes merged over the variant's, centered at the bottom (end) or top (start); data-direction, data-variant, data-size and data-active (the primitive's: content to scroll to in its direction). Inactive, it is transparent, scaled down, translated off the edge, inert and out of the tab order."
+    },
+    {
+      "id": "part.icon",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "The scroll button's default arrow icon (lucide ArrowDownIcon), rotated for the start direction, with a screen-reader-only label (Scroll to end, Scroll to start); replaced by consumer children."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.content-gap",
+      "part": "part.content",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.message-scroller.content.gap"
+    },
+    {
+      "id": "binding.button-bg",
+      "part": "part.button",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.message-scroller.button-bg"
+    },
+    {
+      "id": "binding.button-bg-hover",
+      "part": "part.button",
+      "property": "background-color",
+      "priority": 10,
+      "token": "sg.token.semantic.muted",
+      "when": {
+        "state": "state.hover"
+      }
+    },
+    {
+      "id": "binding.button-fg",
+      "part": "part.button",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.message-scroller.button-fg"
+    },
+    {
+      "id": "binding.button-border-color",
+      "part": "part.button",
+      "property": "border-color",
+      "priority": 0,
+      "token": "sg.token.component.message-scroller.button-border"
+    },
+    {
+      "id": "binding.button-border-color-focus",
+      "part": "part.button",
+      "property": "border-color",
+      "priority": 10,
+      "token": "sg.token.component.button.focus.border",
+      "when": {
+        "state": "state.focus-visible"
+      }
+    },
+    {
+      "id": "binding.button-border-width",
+      "part": "part.button",
+      "property": "border-width",
+      "priority": 0,
+      "token": "sg.token.component.button.border-width"
+    },
+    {
+      "id": "binding.button-radius",
+      "part": "part.button",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.button.radius.sm"
+    },
+    {
+      "id": "binding.button-height",
+      "part": "part.button",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.component.button.height.sm"
+    },
+    {
+      "id": "binding.button-width",
+      "part": "part.button",
+      "property": "width",
+      "priority": 0,
+      "token": "sg.token.component.button.height.sm"
+    },
+    {
+      "id": "binding.button-ring-width",
+      "part": "part.button",
+      "property": "ring-width",
+      "priority": 10,
+      "token": "sg.token.component.button.ring-width",
+      "when": {
+        "state": "state.focus-visible"
+      }
+    },
+    {
+      "id": "binding.button-ring-color",
+      "part": "part.button",
+      "property": "ring-color",
+      "priority": 10,
+      "token": "sg.token.component.button.focus.ring",
+      "when": {
+        "state": "state.focus-visible"
+      }
+    },
+    {
+      "id": "binding.button-opacity",
+      "part": "part.button",
+      "property": "opacity",
+      "priority": 0,
+      "token": "sg.token.base.opacity.0"
+    },
+    {
+      "id": "binding.button-opacity-active",
+      "part": "part.button",
+      "property": "opacity",
+      "priority": 10,
+      "token": "sg.token.base.opacity.100",
+      "when": {
+        "state": "state.active"
+      }
+    },
+    {
+      "id": "binding.button-pointer-events",
+      "part": "part.button",
+      "property": "pointer-events",
+      "priority": 10,
+      "keyword": "none",
+      "when": {
+        "not": {
+          "state": "state.active"
+        }
+      }
+    },
+    {
+      "id": "binding.icon-size",
+      "part": "part.icon",
+      "property": "icon-size",
+      "priority": 0,
+      "token": "sg.token.component.button.icon-size.icon-sm"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.content",
+      "property": "gap"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.region",
+      "requirement": "The viewport is a focusable region named Messages (role=region, aria-label, tabIndex 0), so keyboard users can reach and scroll the transcript; consumers may rename it.",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.log",
+      "requirement": "The content is a log (role=log, aria-relevant additions): appended items are announced politely by assistive technology that supports logs. The component does not add a live region of its own (runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "4.1.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.keyboard-scroll",
+      "requirement": "Arrow keys, Page Up and Down, Home, End and Space scroll the focused viewport natively; the primitive treats them as user scrolling, which releases following (runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.button-name",
+      "requirement": "Each scroll button has an accessible name (a screen-reader-only Scroll to end or Scroll to start by default); consumers replacing the content must keep one.",
+      "source": "upstream",
+      "wcag": [
+        "4.1.2",
+        "2.5.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.button-inactive",
+      "requirement": "An inactive scroll button is inert and removed from the tab order, so it is neither focused nor announced while it has nothing to do.",
+      "source": "upstream",
+      "wcag": [
+        "2.4.3",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.focus",
+      "requirement": "A focused scroll button shows Button's visible focus ring; clicking it blurs it after scrolling (runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.4.7"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.motion",
+      "requirement": "Smooth scrolling and the button's transitions should respect reduced-motion preferences; the component does not change behavior for prefers-reduced-motion (runtime, Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "2.3.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.direction",
+      "requirement": "The scroll buttons are centered with a logical inset and follow the document's direction.",
+      "source": "upstream",
+      "wcag": [
+        "1.3.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.content",
+      "requirement": "Message content, its semantics and its announcements are the consumer's; the scroller only contains and scrolls it.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.1"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.group-chat",
+    "example.opening-position",
+    "example.state"
+  ]
+}

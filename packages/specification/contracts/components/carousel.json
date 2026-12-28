@@ -1,0 +1,270 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.carousel",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Carousel",
+  "description": "A set of slides that scroll along one axis with previous and next buttons. Canonical behavior follows the pinned shadcn/ui base-nova Carousel on embla-carousel-react 8.5.2: Carousel creates the Embla instance (axis from the orientation, consumer options and plugins), CarouselContent is the viewport and the slide container, CarouselItem a slide, and CarouselPrevious and CarouselNext are the Button component (outline, icon-sm by default) disabled at the scroll boundaries Embla reports. Scrolling, snapping, dragging, looping and slide selection are Embla's; slides and their content are the consumer's.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/carousel.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "carousel",
+    "docs": "https://ui.shadcn.com/docs/components/carousel"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.orientation",
+      "title": "Orientation",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The scroll axis (Embla axis x or y).",
+      "values": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal"
+    },
+    {
+      "id": "prop.opts",
+      "title": "Options",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Embla options (align, loop, slidesToScroll, direction, and the others)."
+    },
+    {
+      "id": "prop.plugins",
+      "title": "Plugins",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Embla plugins supplied by the consumer."
+    },
+    {
+      "id": "prop.set-api",
+      "title": "Set API",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Receives the Embla API (consumer callback)."
+    },
+    {
+      "id": "prop.button-variant",
+      "title": "Button variant",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The Button variant of the previous and next buttons.",
+      "values": [
+        "default",
+        "outline",
+        "secondary",
+        "ghost",
+        "destructive",
+        "link"
+      ],
+      "default": "outline"
+    },
+    {
+      "id": "prop.button-size",
+      "title": "Button size",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The Button size of the previous and next buttons.",
+      "values": [
+        "default",
+        "xs",
+        "sm",
+        "lg",
+        "icon",
+        "icon-xs",
+        "icon-sm",
+        "icon-lg"
+      ],
+      "default": "icon-sm"
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Slides and the navigation buttons."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.disabled",
+      "kind": "semantic",
+      "description": "A navigation button cannot scroll in its direction (Embla canScrollPrev or canScrollNext is false): the button is disabled."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "Carousel (data-slot=carousel): a region with aria-roledescription=carousel."
+    },
+    {
+      "id": "part.viewport",
+      "role": "element",
+      "cardinality": "1",
+      "description": "CarouselContent's outer element (data-slot=carousel-content): the Embla viewport, overflow hidden."
+    },
+    {
+      "id": "part.content",
+      "role": "element",
+      "cardinality": "1",
+      "description": "CarouselContent's inner element: the slide container, offset by the slide gutter."
+    },
+    {
+      "id": "part.item",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "CarouselItem (data-slot=carousel-item): a slide (role=group, aria-roledescription=slide)."
+    },
+    {
+      "id": "part.previous",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "CarouselPrevious (data-slot=carousel-previous): the Button component.",
+      "accepts": [
+        "sg.component.button"
+      ]
+    },
+    {
+      "id": "part.next",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "CarouselNext (data-slot=carousel-next): the Button component.",
+      "accepts": [
+        "sg.component.button"
+      ]
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.item-gutter-inline",
+      "part": "part.item",
+      "property": "padding-inline-start",
+      "priority": 10,
+      "when": {
+        "prop": "prop.orientation",
+        "in": [
+          "horizontal"
+        ]
+      },
+      "token": "sg.token.base.spacing.4"
+    },
+    {
+      "id": "binding.item-gutter-block",
+      "part": "part.item",
+      "property": "padding-block-start",
+      "priority": 10,
+      "when": {
+        "prop": "prop.orientation",
+        "in": [
+          "vertical"
+        ]
+      },
+      "token": "sg.token.base.spacing.4"
+    },
+    {
+      "id": "binding.previous-radius",
+      "part": "part.previous",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.carousel.previous-radius"
+    },
+    {
+      "id": "binding.next-radius",
+      "part": "part.next",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.carousel.next-radius"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.previous",
+      "property": "radius"
+    },
+    {
+      "part": "part.next",
+      "property": "radius"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.region",
+      "requirement": "The root is a region with aria-roledescription=carousel and each slide a group with aria-roledescription=slide; label the region (aria-label) in the page.",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.keyboard",
+      "requirement": "Left and right arrow keys scroll while focus is inside the carousel (captured on the root); vertical carousels keep the same keys (runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.buttons",
+      "requirement": "The previous and next buttons carry visually hidden labels and are disabled at the scroll boundaries Embla reports (runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.4.6",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.motion",
+      "requirement": "Scrolling animates; respect reduced motion with Embla options (duration) where the content needs it.",
+      "source": "shadgentic",
+      "wcag": [
+        "2.3.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.autoplay",
+      "requirement": "Upstream adds no autoplay; a consumer plugin that moves slides automatically must offer pause, stop or hide.",
+      "source": "shadgentic",
+      "wcag": [
+        "2.2.2"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.sizes",
+    "example.spacing",
+    "example.vertical",
+    "example.api"
+  ]
+}

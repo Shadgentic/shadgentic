@@ -1,0 +1,21 @@
+{
+  "base": "bindings",
+  "files": {
+    "binding-code.json": {
+      "patch": [
+        {
+          "op": "add",
+          "path": "/components/0/private",
+          "value": {
+            "setKey": "x"
+          }
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-S001"
+    ]
+  }
+}

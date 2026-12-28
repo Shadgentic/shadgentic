@@ -1,0 +1,90 @@
+{
+  "base": "component-library",
+  "files": {
+    "field.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/schemaVersion",
+          "value": "0.1.1"
+        },
+        {
+          "op": "add",
+          "path": "/parts",
+          "value": [
+            {
+              "id": "part.row",
+              "title": "Row",
+              "role": "element",
+              "cardinality": "1",
+              "overflow": "scroll-inline"
+            },
+            {
+              "id": "part.hint",
+              "title": "Hint",
+              "role": "content",
+              "cardinality": "0..1",
+              "parent": "part.row"
+            },
+            {
+              "id": "part.group",
+              "title": "Group",
+              "role": "element",
+              "cardinality": "0..n",
+              "parent": "part.group",
+              "depicts": "sg.component.fixture-label"
+            }
+          ]
+        },
+        {
+          "op": "add",
+          "path": "/regions/1/parent",
+          "value": "part.row"
+        },
+        {
+          "op": "replace",
+          "path": "/tokenBindings",
+          "value": [
+            {
+              "id": "binding.hint-fg",
+              "part": "part.hint",
+              "property": "foreground-color",
+              "priority": 0,
+              "token": "sg.token.base.gray-900"
+            }
+          ]
+        },
+        {
+          "op": "replace",
+          "path": "/required",
+          "value": [
+            {
+              "part": "part.hint",
+              "property": "foreground-color"
+            }
+          ]
+        },
+        {
+          "op": "replace",
+          "path": "/parts/0/id",
+          "value": "region.label"
+        },
+        {
+          "op": "replace",
+          "path": "/parts/1/parent",
+          "value": "region.label"
+        },
+        {
+          "op": "replace",
+          "path": "/regions/1/parent",
+          "value": "part.group"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-C001"
+    ]
+  }
+}

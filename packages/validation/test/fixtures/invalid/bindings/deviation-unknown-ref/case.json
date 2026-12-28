@@ -1,0 +1,19 @@
+{
+  "base": "bindings",
+  "files": {
+    "binding-figma.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/components/0/deviations/0/ref",
+          "value": "state.pressed"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-D002"
+    ]
+  }
+}

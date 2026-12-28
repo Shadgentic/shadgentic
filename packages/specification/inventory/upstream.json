@@ -1,0 +1,3984 @@
+{
+  "inventoryUpstreamVersion": 1,
+  "upstreams": {
+    "shadcn-ui": {
+      "repository": "https://github.com/shadcn-ui/ui",
+      "commit": "055aa6b7837b1808456a24beb4c97a677864aa82",
+      "license": "MIT",
+      "base": "apps/v4/registry/bases/base",
+      "supporting": {
+        "hooks": [
+          "use-highlighted-code.ts",
+          "use-mobile.ts"
+        ],
+        "lib": [
+          "highlighter.tsx",
+          "utils.ts"
+        ],
+        "examples": 68,
+        "blocks": 173
+      },
+      "items": [
+        {
+          "name": "accordion",
+          "path": "apps/v4/registry/bases/base/ui/accordion.tsx",
+          "sha256": "2322a35cef124ca359476584e209bb21bc5c4b233b4dfdffc1a2c7a7839cad4f",
+          "lines": 89,
+          "exports": [
+            "Accordion",
+            "AccordionContent",
+            "AccordionItem",
+            "AccordionTrigger"
+          ],
+          "stylingApis": [],
+          "baseUi": [
+            "accordion"
+          ],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": true
+        },
+        {
+          "name": "alert-dialog",
+          "path": "apps/v4/registry/bases/base/ui/alert-dialog.tsx",
+          "sha256": "86a20c2cae7d8a686dded2ca61b84f8c0bb4c9e56cd5f423eddac87827469caf",
+          "lines": 176,
+          "exports": [
+            "AlertDialog",
+            "AlertDialogAction",
+            "AlertDialogCancel",
+            "AlertDialogContent",
+            "AlertDialogDescription",
+            "AlertDialogFooter",
+            "AlertDialogHeader",
+            "AlertDialogMedia",
+            "AlertDialogOverlay",
+            "AlertDialogPortal",
+            "AlertDialogTitle",
+            "AlertDialogTrigger"
+          ],
+          "stylingApis": [],
+          "baseUi": [
+            "alert-dialog"
+          ],
+          "composes": [
+            "button"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [
+            "button"
+          ],
+          "baseUiApi": true
+        },
+        {
+          "name": "alert",
+          "path": "apps/v4/registry/bases/base/ui/alert.tsx",
+          "sha256": "639c846b57885d8af4dbdf7ddab7b15fd4d392c051f7496c67e811154e7861d9",
+          "lines": 72,
+          "exports": [
+            "Alert",
+            "AlertAction",
+            "AlertDescription",
+            "AlertTitle"
+          ],
+          "stylingApis": [
+            {
+              "name": "alertVariants",
+              "variants": {
+                "variant": [
+                  "default",
+                  "destructive"
+                ]
+              },
+              "defaultVariants": {
+                "variant": "default"
+              }
+            }
+          ],
+          "baseUi": [],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "class-variance-authority",
+              "declared": "^0.7.1"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": false
+        },
+        {
+          "name": "aspect-ratio",
+          "path": "apps/v4/registry/bases/base/ui/aspect-ratio.tsx",
+          "sha256": "6df19df6b983c450361081b695dbf3541a6fe4a9d2ec148766991e4eb0bf6473",
+          "lines": 23,
+          "exports": [
+            "AspectRatio"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": false
+        },
+        {
+          "name": "attachment",
+          "path": "apps/v4/registry/bases/base/ui/attachment.tsx",
+          "sha256": "8990c8ba1b1737acdbaf847aae6360ae544700beac7f3f53e559a57b04a48bfe",
+          "lines": 210,
+          "exports": [
+            "Attachment",
+            "AttachmentAction",
+            "AttachmentActions",
+            "AttachmentContent",
+            "AttachmentDescription",
+            "AttachmentGroup",
+            "AttachmentMedia",
+            "AttachmentTitle",
+            "AttachmentTrigger"
+          ],
+          "stylingApis": [
+            {
+              "name": "attachmentMediaVariants",
+              "variants": {
+                "variant": [
+                  "icon",
+                  "image"
+                ]
+              },
+              "defaultVariants": {
+                "variant": "icon"
+              }
+            },
+            {
+              "name": "attachmentVariants",
+              "variants": {
+                "size": [
+                  "default",
+                  "sm",
+                  "xs"
+                ],
+                "orientation": [
+                  "horizontal",
+                  "vertical"
+                ]
+              },
+              "defaultVariants": {}
+            }
+          ],
+          "baseUi": [
+            "merge-props",
+            "use-render"
+          ],
+          "composes": [
+            "button"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "class-variance-authority",
+              "declared": "^0.7.1"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [
+            "button"
+          ],
+          "baseUiApi": false
+        },
+        {
+          "name": "avatar",
+          "path": "apps/v4/registry/bases/base/ui/avatar.tsx",
+          "sha256": "d9850dc6f9aaccf9f7aab3c730c3aef62b42ef8cd9404b2d7133f771e14a6cbd",
+          "lines": 110,
+          "exports": [
+            "Avatar",
+            "AvatarBadge",
+            "AvatarFallback",
+            "AvatarGroup",
+            "AvatarGroupCount",
+            "AvatarImage"
+          ],
+          "stylingApis": [],
+          "baseUi": [
+            "avatar"
+          ],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": true
+        },
+        {
+          "name": "badge",
+          "path": "apps/v4/registry/bases/base/ui/badge.tsx",
+          "sha256": "cad65ac68df79093dc7e9655a94cc60011a2f82b45fc42a0ad74a6e6323c4389",
+          "lines": 48,
+          "exports": [
+            "Badge",
+            "badgeVariants"
+          ],
+          "stylingApis": [
+            {
+              "name": "badgeVariants",
+              "variants": {
+                "variant": [
+                  "default",
+                  "secondary",
+                  "destructive",
+                  "outline",
+                  "ghost",
+                  "link"
+                ]
+              },
+              "defaultVariants": {
+                "variant": "default"
+              }
+            }
+          ],
+          "baseUi": [
+            "merge-props",
+            "use-render"
+          ],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "class-variance-authority",
+              "declared": "^0.7.1"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": false
+        },
+        {
+          "name": "breadcrumb",
+          "path": "apps/v4/registry/bases/base/ui/breadcrumb.tsx",
+          "sha256": "006bb74f110ce68ff5a0bc4846616561aada5f1df8dac042a2c8aef80d55ab73",
+          "lines": 138,
+          "exports": [
+            "Breadcrumb",
+            "BreadcrumbEllipsis",
+            "BreadcrumbItem",
+            "BreadcrumbLink",
+            "BreadcrumbList",
+            "BreadcrumbPage",
+            "BreadcrumbSeparator"
+          ],
+          "stylingApis": [],
+          "baseUi": [
+            "merge-props",
+            "use-render"
+          ],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": false
+        },
+        {
+          "name": "bubble",
+          "path": "apps/v4/registry/bases/base/ui/bubble.tsx",
+          "sha256": "7b997c07146c49b4d3371272b937bc4f1b9852b3c47150de1537997de0ea85a0",
+          "lines": 121,
+          "exports": [
+            "Bubble",
+            "BubbleContent",
+            "BubbleGroup",
+            "BubbleReactions"
+          ],
+          "stylingApis": [
+            {
+              "name": "bubbleReactionsVariants",
+              "variants": {
+                "side": [
+                  "top",
+                  "bottom"
+                ],
+                "align": [
+                  "start",
+                  "end"
+                ]
+              },
+              "defaultVariants": {
+                "side": "bottom",
+                "align": "end"
+              }
+            },
+            {
+              "name": "bubbleVariants",
+              "variants": {
+                "variant": [
+                  "default",
+                  "secondary",
+                  "muted",
+                  "tinted",
+                  "outline",
+                  "ghost",
+                  "destructive"
+                ]
+              },
+              "defaultVariants": {
+                "variant": "default"
+              }
+            }
+          ],
+          "baseUi": [
+            "merge-props",
+            "use-render"
+          ],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "class-variance-authority",
+              "declared": "^0.7.1"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": false
+        },
+        {
+          "name": "button-group",
+          "path": "apps/v4/registry/bases/base/ui/button-group.tsx",
+          "sha256": "23c66d61df078fb1604fa7ba3ad8d16550adbb2243af36584bb94d62f014914f",
+          "lines": 88,
+          "exports": [
+            "ButtonGroup",
+            "ButtonGroupSeparator",
+            "ButtonGroupText",
+            "buttonGroupVariants"
+          ],
+          "stylingApis": [
+            {
+              "name": "buttonGroupVariants",
+              "variants": {
+                "orientation": [
+                  "horizontal",
+                  "vertical"
+                ]
+              },
+              "defaultVariants": {
+                "orientation": "horizontal"
+              }
+            }
+          ],
+          "baseUi": [
+            "merge-props",
+            "use-render"
+          ],
+          "composes": [
+            "separator"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "class-variance-authority",
+              "declared": "^0.7.1"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [
+            "separator"
+          ],
+          "baseUiApi": false
+        },
+        {
+          "name": "button",
+          "path": "apps/v4/registry/bases/base/ui/button.tsx",
+          "sha256": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487",
+          "lines": 51,
+          "exports": [
+            "Button",
+            "buttonVariants"
+          ],
+          "stylingApis": [
+            {
+              "name": "buttonVariants",
+              "variants": {
+                "variant": [
+                  "default",
+                  "outline",
+                  "secondary",
+                  "ghost",
+                  "destructive",
+                  "link"
+                ],
+                "size": [
+                  "default",
+                  "xs",
+                  "sm",
+                  "lg",
+                  "icon",
+                  "icon-xs",
+                  "icon-sm",
+                  "icon-lg"
+                ]
+              },
+              "defaultVariants": {
+                "variant": "default",
+                "size": "default"
+              }
+            }
+          ],
+          "baseUi": [
+            "button"
+          ],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "class-variance-authority",
+              "declared": "^0.7.1"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": false
+        },
+        {
+          "name": "calendar",
+          "path": "apps/v4/registry/bases/base/ui/calendar.tsx",
+          "sha256": "0a492edf3888b88a5505786c48165159285cfde7e6c52eb5e4c2fdc44b09ba21",
+          "lines": 246,
+          "exports": [
+            "Calendar",
+            "CalendarDayButton"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "button"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            },
+            {
+              "name": "react-day-picker",
+              "declared": "^9.7.0"
+            }
+          ],
+          "registryDependencies": [
+            "button"
+          ],
+          "baseUiApi": false
+        },
+        {
+          "name": "card",
+          "path": "apps/v4/registry/bases/base/ui/card.tsx",
+          "sha256": "0d525c03e086b0047f7c0700850281023359cfc020eb233fdb0d74ec870ebea0",
+          "lines": 94,
+          "exports": [
+            "Card",
+            "CardAction",
+            "CardContent",
+            "CardDescription",
+            "CardFooter",
+            "CardHeader",
+            "CardTitle"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": false
+        },
+        {
+          "name": "carousel",
+          "path": "apps/v4/registry/bases/base/ui/carousel.tsx",
+          "sha256": "d2c33f0ae6b64f5d6ba8d6ad467322008008621fff6b09e9f6d8e21011849123",
+          "lines": 257,
+          "exports": [
+            "Carousel",
+            "CarouselApi",
+            "CarouselContent",
+            "CarouselItem",
+            "CarouselNext",
+            "CarouselPrevious",
+            "useCarousel"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "button"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            },
+            {
+              "name": "embla-carousel-react",
+              "declared": "8.5.2"
+            }
+          ],
+          "registryDependencies": [
+            "button"
+          ],
+          "baseUiApi": false
+        },
+        {
+          "name": "chart",
+          "path": "apps/v4/registry/bases/base/ui/chart.tsx",
+          "sha256": "cdaa7c2e82aaf7b233c4764cf506cd9912aa1a49d5a02d4fd2f9a8c134687877",
+          "lines": 370,
+          "exports": [
+            "ChartContainer",
+            "ChartLegend",
+            "ChartLegendContent",
+            "ChartStyle",
+            "ChartTooltip",
+            "ChartTooltipContent"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            },
+            {
+              "name": "recharts",
+              "declared": "3.8.0"
+            }
+          ],
+          "registryDependencies": [
+            "card"
+          ],
+          "baseUiApi": false
+        },
+        {
+          "name": "checkbox",
+          "path": "apps/v4/registry/bases/base/ui/checkbox.tsx",
+          "sha256": "67d7935d6fd74b026cd464acd0c4f60dd8519667364b4ca2c584c0c486c72f3a",
+          "lines": 35,
+          "exports": [
+            "Checkbox"
+          ],
+          "stylingApis": [],
+          "baseUi": [
+            "checkbox"
+          ],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": true
+        },
+        {
+          "name": "code-block",
+          "path": "apps/v4/registry/bases/base/ui/code-block.tsx",
+          "sha256": "66ae50e6a08ca54a0ffd8be7f71cb4f60002a0e0cb592910d85e8e2d839cca0a",
+          "lines": 258,
+          "exports": [
+            "CodeBlock",
+            "CodeBlockActions",
+            "CodeBlockContent",
+            "CodeBlockCopyButton",
+            "CodeBlockFooter",
+            "CodeBlockHeader",
+            "CodeBlockLine",
+            "CodeBlockTitle"
+          ],
+          "stylingApis": [
+            {
+              "name": "codeBlockLineVariants",
+              "variants": {
+                "variant": [
+                  "default",
+                  "added",
+                  "removed",
+                  "highlighted"
+                ]
+              },
+              "defaultVariants": {
+                "variant": "default"
+              }
+            },
+            {
+              "name": "codeBlockVariants",
+              "variants": {
+                "variant": [
+                  "default",
+                  "destructive"
+                ]
+              },
+              "defaultVariants": {
+                "variant": "default"
+              }
+            }
+          ],
+          "baseUi": [],
+          "composes": [
+            "button"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "class-variance-authority",
+              "declared": "^0.7.1"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [
+            "button",
+            "use-highlighted-code"
+          ],
+          "baseUiApi": false
+        },
+        {
+          "name": "collapsible",
+          "path": "apps/v4/registry/bases/base/ui/collapsible.tsx",
+          "sha256": "ead4349ff7b01d696ef89294a81d18ee1d3f732321398896462c834ab9b9e065",
+          "lines": 22,
+          "exports": [
+            "Collapsible",
+            "CollapsibleContent",
+            "CollapsibleTrigger"
+          ],
+          "stylingApis": [],
+          "baseUi": [
+            "collapsible"
+          ],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": true
+        },
+        {
+          "name": "combobox",
+          "path": "apps/v4/registry/bases/base/ui/combobox.tsx",
+          "sha256": "214523dfe45facff2d8ddf4e07fe048a963278431bea997387fd5d21466e19fc",
+          "lines": 324,
+          "exports": [
+            "Combobox",
+            "ComboboxChip",
+            "ComboboxChips",
+            "ComboboxChipsInput",
+            "ComboboxCollection",
+            "ComboboxContent",
+            "ComboboxEmpty",
+            "ComboboxGroup",
+            "ComboboxInput",
+            "ComboboxItem",
+            "ComboboxLabel",
+            "ComboboxList",
+            "ComboboxSeparator",
+            "ComboboxTrigger",
+            "ComboboxValue",
+            "useComboboxAnchor"
+          ],
+          "stylingApis": [],
+          "baseUi": [
+            "(root)"
+          ],
+          "composes": [
+            "button",
+            "input-group"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [
+            "button",
+            "input-group"
+          ],
+          "baseUiApi": true
+        },
+        {
+          "name": "command",
+          "path": "apps/v4/registry/bases/base/ui/command.tsx",
+          "sha256": "65c077360299bf07e26db0954e1f2472f0ecc4568e881b4b956634fa65ca6c80",
+          "lines": 205,
+          "exports": [
+            "Command",
+            "CommandDialog",
+            "CommandEmpty",
+            "CommandGroup",
+            "CommandInput",
+            "CommandItem",
+            "CommandList",
+            "CommandSeparator",
+            "CommandShortcut"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "dialog",
+            "input-group"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "cmdk",
+              "declared": "^1.1.1"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [
+            "dialog",
+            "input-group"
+          ],
+          "baseUiApi": false
+        },
+        {
+          "name": "context-menu",
+          "path": "apps/v4/registry/bases/base/ui/context-menu.tsx",
+          "sha256": "e4359306eb2242681388aa1b3a541de49dce46c375db1593f8d3362f6bb023ca",
+          "lines": 286,
+          "exports": [
+            "ContextMenu",
+            "ContextMenuCheckboxItem",
+            "ContextMenuContent",
+            "ContextMenuGroup",
+            "ContextMenuItem",
+            "ContextMenuLabel",
+            "ContextMenuPortal",
+            "ContextMenuRadioGroup",
+            "ContextMenuRadioItem",
+            "ContextMenuSeparator",
+            "ContextMenuShortcut",
+            "ContextMenuSub",
+            "ContextMenuSubContent",
+            "ContextMenuSubTrigger",
+            "ContextMenuTrigger"
+          ],
+          "stylingApis": [],
+          "baseUi": [
+            "context-menu"
+          ],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": true
+        },
+        {
+          "name": "dialog",
+          "path": "apps/v4/registry/bases/base/ui/dialog.tsx",
+          "sha256": "aba6df6cbf51a1edcc22e415a3a46a666fc8cb66729e47b3ed2ecd97f166adff",
+          "lines": 157,
+          "exports": [
+            "Dialog",
+            "DialogClose",
+            "DialogContent",
+            "DialogDescription",
+            "DialogFooter",
+            "DialogHeader",
+            "DialogOverlay",
+            "DialogPortal",
+            "DialogTitle",
+            "DialogTrigger"
+          ],
+          "stylingApis": [],
+          "baseUi": [
+            "dialog"
+          ],
+          "composes": [
+            "button"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [
+            "button"
+          ],
+          "baseUiApi": true
+        },
+        {
+          "name": "direction",
+          "path": "apps/v4/registry/bases/base/ui/direction.tsx",
+          "sha256": "661ff5b9c0dc26edde1226bfedc0ab50976d84f8bae42ca83a38dc3b478fd4d4",
+          "lines": 7,
+          "exports": [
+            "DirectionProvider",
+            "useDirection"
+          ],
+          "stylingApis": [],
+          "baseUi": [
+            "direction-provider"
+          ],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": true
+        },
+        {
+          "name": "drawer",
+          "path": "apps/v4/registry/bases/base/ui/drawer.tsx",
+          "sha256": "7180299dff3cc1659ab75130f0521ba485e18b38625b904e1da4049f23479060",
+          "lines": 228,
+          "exports": [
+            "Drawer",
+            "DrawerClose",
+            "DrawerContent",
+            "DrawerDescription",
+            "DrawerFooter",
+            "DrawerHeader",
+            "DrawerOverlay",
+            "DrawerPortal",
+            "DrawerSwipeHandle",
+            "DrawerTitle",
+            "DrawerTrigger"
+          ],
+          "stylingApis": [],
+          "baseUi": [
+            "drawer"
+          ],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": true
+        },
+        {
+          "name": "dropdown-menu",
+          "path": "apps/v4/registry/bases/base/ui/dropdown-menu.tsx",
+          "sha256": "18c1829679694a9b9850afcabf1158a80ec3624fb5e03d0d4b13339b729e0503",
+          "lines": 286,
+          "exports": [
+            "DropdownMenu",
+            "DropdownMenuCheckboxItem",
+            "DropdownMenuContent",
+            "DropdownMenuGroup",
+            "DropdownMenuItem",
+            "DropdownMenuLabel",
+            "DropdownMenuPortal",
+            "DropdownMenuRadioGroup",
+            "DropdownMenuRadioItem",
+            "DropdownMenuSeparator",
+            "DropdownMenuShortcut",
+            "DropdownMenuSub",
+            "DropdownMenuSubContent",
+            "DropdownMenuSubTrigger",
+            "DropdownMenuTrigger"
+          ],
+          "stylingApis": [],
+          "baseUi": [
+            "menu"
+          ],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": true
+        },
+        {
+          "name": "empty",
+          "path": "apps/v4/registry/bases/base/ui/empty.tsx",
+          "sha256": "05c419160ac0226973f6f00d7d8865dc46645a75ea0697138992cdbc736efec4",
+          "lines": 104,
+          "exports": [
+            "Empty",
+            "EmptyContent",
+            "EmptyDescription",
+            "EmptyHeader",
+            "EmptyMedia",
+            "EmptyTitle"
+          ],
+          "stylingApis": [
+            {
+              "name": "emptyMediaVariants",
+              "variants": {
+                "variant": [
+                  "default",
+                  "icon"
+                ]
+              },
+              "defaultVariants": {
+                "variant": "default"
+              }
+            }
+          ],
+          "baseUi": [],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "class-variance-authority",
+              "declared": "^0.7.1"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": false
+        },
+        {
+          "name": "field",
+          "path": "apps/v4/registry/bases/base/ui/field.tsx",
+          "sha256": "e7305c507a3f777b0193045fdd5ebfb1c58020d3d8e0821cb9e8d19b203576b9",
+          "lines": 225,
+          "exports": [
+            "Field",
+            "FieldContent",
+            "FieldDescription",
+            "FieldError",
+            "FieldGroup",
+            "FieldLabel",
+            "FieldLegend",
+            "FieldSeparator",
+            "FieldSet",
+            "FieldTitle"
+          ],
+          "stylingApis": [
+            {
+              "name": "fieldVariants",
+              "variants": {
+                "orientation": [
+                  "vertical",
+                  "horizontal",
+                  "responsive"
+                ]
+              },
+              "defaultVariants": {
+                "orientation": "vertical"
+              }
+            }
+          ],
+          "baseUi": [],
+          "composes": [
+            "label",
+            "separator"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "class-variance-authority",
+              "declared": "^0.7.1"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [
+            "label",
+            "separator"
+          ],
+          "baseUiApi": false
+        },
+        {
+          "name": "hover-card",
+          "path": "apps/v4/registry/bases/base/ui/hover-card.tsx",
+          "sha256": "9c1412f06a968da1a5f7fd6d30d0f615445ac8e48b04fcc40bd70c8dfdfc7cb5",
+          "lines": 51,
+          "exports": [
+            "HoverCard",
+            "HoverCardContent",
+            "HoverCardTrigger"
+          ],
+          "stylingApis": [],
+          "baseUi": [
+            "preview-card"
+          ],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": true
+        },
+        {
+          "name": "input-group",
+          "path": "apps/v4/registry/bases/base/ui/input-group.tsx",
+          "sha256": "b1ed344e05b4161c240fff21b6e224fcc61cbe35d5a3aaa997de02c8fb25e1fe",
+          "lines": 150,
+          "exports": [
+            "InputGroup",
+            "InputGroupAddon",
+            "InputGroupButton",
+            "InputGroupInput",
+            "InputGroupText",
+            "InputGroupTextarea"
+          ],
+          "stylingApis": [
+            {
+              "name": "inputGroupAddonVariants",
+              "variants": {
+                "align": [
+                  "inline-start",
+                  "inline-end",
+                  "block-start",
+                  "block-end"
+                ]
+              },
+              "defaultVariants": {
+                "align": "inline-start"
+              }
+            },
+            {
+              "name": "inputGroupButtonVariants",
+              "variants": {
+                "size": [
+                  "xs",
+                  "sm",
+                  "icon-xs",
+                  "icon-sm"
+                ]
+              },
+              "defaultVariants": {
+                "size": "xs"
+              }
+            }
+          ],
+          "baseUi": [],
+          "composes": [
+            "button",
+            "input",
+            "textarea"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "class-variance-authority",
+              "declared": "^0.7.1"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [
+            "button",
+            "input",
+            "textarea"
+          ],
+          "baseUiApi": false
+        },
+        {
+          "name": "input-otp",
+          "path": "apps/v4/registry/bases/base/ui/input-otp.tsx",
+          "sha256": "8f540b9de861859602b3fbfffa5af76045877498aad5401aa4d1e8d94e1f8922",
+          "lines": 93,
+          "exports": [
+            "InputOTP",
+            "InputOTPGroup",
+            "InputOTPSeparator",
+            "InputOTPSlot"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            },
+            {
+              "name": "input-otp",
+              "declared": "^1.4.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": false
+        },
+        {
+          "name": "input",
+          "path": "apps/v4/registry/bases/base/ui/input.tsx",
+          "sha256": "00213ec177e4556e69b6680128c18023d859a8e4eaf4106fbcf6abdc4f2c419b",
+          "lines": 20,
+          "exports": [
+            "Input"
+          ],
+          "stylingApis": [],
+          "baseUi": [
+            "input"
+          ],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": false
+        },
+        {
+          "name": "item",
+          "path": "apps/v4/registry/bases/base/ui/item.tsx",
+          "sha256": "dcc8a3fbb7d58d32413b31b51d5ec636b9573c5ad3ebe258a3b4a03ec23670cc",
+          "lines": 201,
+          "exports": [
+            "Item",
+            "ItemActions",
+            "ItemContent",
+            "ItemDescription",
+            "ItemFooter",
+            "ItemGroup",
+            "ItemHeader",
+            "ItemMedia",
+            "ItemSeparator",
+            "ItemTitle"
+          ],
+          "stylingApis": [
+            {
+              "name": "itemMediaVariants",
+              "variants": {
+                "variant": [
+                  "default",
+                  "icon",
+                  "image"
+                ]
+              },
+              "defaultVariants": {
+                "variant": "default"
+              }
+            },
+            {
+              "name": "itemVariants",
+              "variants": {
+                "variant": [
+                  "default",
+                  "outline",
+                  "muted"
+                ],
+                "size": [
+                  "default",
+                  "sm",
+                  "xs"
+                ]
+              },
+              "defaultVariants": {
+                "variant": "default",
+                "size": "default"
+              }
+            }
+          ],
+          "baseUi": [
+            "merge-props",
+            "use-render"
+          ],
+          "composes": [
+            "separator"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "class-variance-authority",
+              "declared": "^0.7.1"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [
+            "separator"
+          ],
+          "baseUiApi": false
+        },
+        {
+          "name": "kbd",
+          "path": "apps/v4/registry/bases/base/ui/kbd.tsx",
+          "sha256": "f04fe8ce9c10023fa4d9907030ec5e26a4c714e5377e6b3864cb03548bd0a56f",
+          "lines": 27,
+          "exports": [
+            "Kbd",
+            "KbdGroup"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": false
+        },
+        {
+          "name": "label",
+          "path": "apps/v4/registry/bases/base/ui/label.tsx",
+          "sha256": "d11f6ddea1304473d829329f36238c164dbee9fe04c038fd169d70d352b75704",
+          "lines": 20,
+          "exports": [
+            "Label"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": true
+        },
+        {
+          "name": "marker",
+          "path": "apps/v4/registry/bases/base/ui/marker.tsx",
+          "sha256": "f7daf3c6f9ae5eee31820cd9576d6df3d30b7f348beb9fe4372704812e76384e",
+          "lines": 64,
+          "exports": [
+            "Marker",
+            "MarkerContent",
+            "MarkerIcon",
+            "markerVariants"
+          ],
+          "stylingApis": [
+            {
+              "name": "markerVariants",
+              "variants": {
+                "variant": [
+                  "default",
+                  "separator",
+                  "border"
+                ]
+              },
+              "defaultVariants": {}
+            }
+          ],
+          "baseUi": [
+            "merge-props",
+            "use-render"
+          ],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "class-variance-authority",
+              "declared": "^0.7.1"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": false
+        },
+        {
+          "name": "menubar",
+          "path": "apps/v4/registry/bases/base/ui/menubar.tsx",
+          "sha256": "0abe1b7b30525404044f1bf693e2a31f624260aec61a6d19271ac1c21f9cc26d",
+          "lines": 282,
+          "exports": [
+            "Menubar",
+            "MenubarCheckboxItem",
+            "MenubarContent",
+            "MenubarGroup",
+            "MenubarItem",
+            "MenubarLabel",
+            "MenubarMenu",
+            "MenubarPortal",
+            "MenubarRadioGroup",
+            "MenubarRadioItem",
+            "MenubarSeparator",
+            "MenubarShortcut",
+            "MenubarSub",
+            "MenubarSubContent",
+            "MenubarSubTrigger",
+            "MenubarTrigger"
+          ],
+          "stylingApis": [],
+          "baseUi": [
+            "menu",
+            "menubar"
+          ],
+          "composes": [
+            "dropdown-menu"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [
+            "dropdown-menu"
+          ],
+          "baseUiApi": true
+        },
+        {
+          "name": "message-scroller",
+          "path": "apps/v4/registry/bases/base/ui/message-scroller.tsx",
+          "sha256": "385d9b66036e6fcf4b21997914791121c55749223d4f28f95d72862c4bd724c0",
+          "lines": 140,
+          "exports": [
+            "MessageScroller",
+            "MessageScrollerButton",
+            "MessageScrollerContent",
+            "MessageScrollerItem",
+            "MessageScrollerProvider",
+            "MessageScrollerViewport",
+            "useMessageScroller",
+            "useMessageScrollerScrollable",
+            "useMessageScrollerVisibility"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "button"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@shadcn/react",
+              "declared": "workspace:*"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [
+            "button"
+          ],
+          "baseUiApi": false
+        },
+        {
+          "name": "message",
+          "path": "apps/v4/registry/bases/base/ui/message.tsx",
+          "sha256": "b57f3c9921ceb0695cb8164c7be8ce229519f2b485b95923bb980a5e39e11c72",
+          "lines": 92,
+          "exports": [
+            "Message",
+            "MessageAvatar",
+            "MessageContent",
+            "MessageFooter",
+            "MessageGroup",
+            "MessageHeader"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": false
+        },
+        {
+          "name": "native-select",
+          "path": "apps/v4/registry/bases/base/ui/native-select.tsx",
+          "sha256": "a96068a0bf403eac169f8b1e605f314dd268dde7ee2841ed72ff2b41cd944875",
+          "lines": 71,
+          "exports": [
+            "NativeSelect",
+            "NativeSelectOptGroup",
+            "NativeSelectOption"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": false
+        },
+        {
+          "name": "navigation-menu",
+          "path": "apps/v4/registry/bases/base/ui/navigation-menu.tsx",
+          "sha256": "37074909a349319adc1f90ab122c46730103b5bf752915de27fb10ab25b90f65",
+          "lines": 174,
+          "exports": [
+            "NavigationMenu",
+            "NavigationMenuContent",
+            "NavigationMenuIndicator",
+            "NavigationMenuItem",
+            "NavigationMenuLink",
+            "NavigationMenuList",
+            "NavigationMenuPositioner",
+            "NavigationMenuTrigger",
+            "navigationMenuTriggerStyle"
+          ],
+          "stylingApis": [
+            {
+              "name": "navigationMenuTriggerStyle",
+              "variants": {},
+              "defaultVariants": {}
+            }
+          ],
+          "baseUi": [
+            "navigation-menu"
+          ],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "class-variance-authority",
+              "declared": "^0.7.1"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": true
+        },
+        {
+          "name": "pagination",
+          "path": "apps/v4/registry/bases/base/ui/pagination.tsx",
+          "sha256": "71bc2c0a87e62898ddb261af9b9f66959dbd806dd231704c4b54c7452fc725c7",
+          "lines": 157,
+          "exports": [
+            "Pagination",
+            "PaginationContent",
+            "PaginationEllipsis",
+            "PaginationItem",
+            "PaginationLink",
+            "PaginationNext",
+            "PaginationPrevious"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "button"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [
+            "button"
+          ],
+          "baseUiApi": false
+        },
+        {
+          "name": "popover",
+          "path": "apps/v4/registry/bases/base/ui/popover.tsx",
+          "sha256": "935bab728b60fd867384ebc6097d6a46c937423e015503e0251999b686f38bb7",
+          "lines": 90,
+          "exports": [
+            "Popover",
+            "PopoverContent",
+            "PopoverDescription",
+            "PopoverHeader",
+            "PopoverTitle",
+            "PopoverTrigger"
+          ],
+          "stylingApis": [],
+          "baseUi": [
+            "popover"
+          ],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": true
+        },
+        {
+          "name": "progress",
+          "path": "apps/v4/registry/bases/base/ui/progress.tsx",
+          "sha256": "00afc4c7f319f5f5e78c5e294250abc656e2f7e2839821b9e086555fbd91cd76",
+          "lines": 80,
+          "exports": [
+            "Progress",
+            "ProgressIndicator",
+            "ProgressLabel",
+            "ProgressTrack",
+            "ProgressValue"
+          ],
+          "stylingApis": [],
+          "baseUi": [
+            "progress"
+          ],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": true
+        },
+        {
+          "name": "questionnaire",
+          "path": "apps/v4/registry/bases/base/ui/questionnaire.tsx",
+          "sha256": "8db2dcd740e76717774c62f0bd834f5f260c737c2c5d4f003364a9414cedd94d",
+          "lines": 336,
+          "exports": [
+            "Questionnaire",
+            "QuestionnaireActions",
+            "QuestionnaireChoice",
+            "QuestionnaireChoiceDescription",
+            "QuestionnaireChoices",
+            "QuestionnaireDescription",
+            "QuestionnaireError",
+            "QuestionnaireInput",
+            "QuestionnaireItem",
+            "QuestionnaireNext",
+            "QuestionnairePrevious",
+            "QuestionnaireProgress",
+            "QuestionnaireSkip",
+            "QuestionnaireSubmit",
+            "QuestionnaireTitle"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "button"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@shadcn/react",
+              "declared": "workspace:*"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [
+            "button"
+          ],
+          "baseUiApi": false
+        },
+        {
+          "name": "radio-group",
+          "path": "apps/v4/registry/bases/base/ui/radio-group.tsx",
+          "sha256": "c27fecb49f924d324d8c3d1354434508be0b59f202878d9713b8c1af1ebf5afa",
+          "lines": 38,
+          "exports": [
+            "RadioGroup",
+            "RadioGroupItem"
+          ],
+          "stylingApis": [],
+          "baseUi": [
+            "radio",
+            "radio-group"
+          ],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": true
+        },
+        {
+          "name": "resizable",
+          "path": "apps/v4/registry/bases/base/ui/resizable.tsx",
+          "sha256": "7971b48619d5e322ca95e29b2a2ff72eacb95b730d1fcbdead94511dae056e83",
+          "lines": 50,
+          "exports": [
+            "ResizableHandle",
+            "ResizablePanel",
+            "ResizablePanelGroup"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            },
+            {
+              "name": "react-resizable-panels",
+              "declared": "^4"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": false
+        },
+        {
+          "name": "scroll-area",
+          "path": "apps/v4/registry/bases/base/ui/scroll-area.tsx",
+          "sha256": "7e49845827447091a6493473779a05ba45cb8302e3703a6f9e4225dd6315cce2",
+          "lines": 55,
+          "exports": [
+            "ScrollArea",
+            "ScrollBar"
+          ],
+          "stylingApis": [],
+          "baseUi": [
+            "scroll-area"
+          ],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": true
+        },
+        {
+          "name": "select",
+          "path": "apps/v4/registry/bases/base/ui/select.tsx",
+          "sha256": "6348d30035b68867d5efffe9b0b1611718226bef9fdeef9554349d6b98252110",
+          "lines": 221,
+          "exports": [
+            "Select",
+            "SelectContent",
+            "SelectGroup",
+            "SelectItem",
+            "SelectLabel",
+            "SelectScrollDownButton",
+            "SelectScrollUpButton",
+            "SelectSeparator",
+            "SelectTrigger",
+            "SelectValue"
+          ],
+          "stylingApis": [],
+          "baseUi": [
+            "select"
+          ],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": true
+        },
+        {
+          "name": "separator",
+          "path": "apps/v4/registry/bases/base/ui/separator.tsx",
+          "sha256": "9a80ff8c110e0c55489509f4f82ebcc929c0174b59544047147b7134f86a54e7",
+          "lines": 25,
+          "exports": [
+            "Separator"
+          ],
+          "stylingApis": [],
+          "baseUi": [
+            "separator"
+          ],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": true
+        },
+        {
+          "name": "sheet",
+          "path": "apps/v4/registry/bases/base/ui/sheet.tsx",
+          "sha256": "5816119da5f3468b0b91d2c65bcf6befe1d769b7867e236b9f18db83908581cb",
+          "lines": 141,
+          "exports": [
+            "Sheet",
+            "SheetClose",
+            "SheetContent",
+            "SheetDescription",
+            "SheetFooter",
+            "SheetHeader",
+            "SheetTitle",
+            "SheetTrigger"
+          ],
+          "stylingApis": [],
+          "baseUi": [
+            "dialog"
+          ],
+          "composes": [
+            "button"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [
+            "button"
+          ],
+          "baseUiApi": true
+        },
+        {
+          "name": "sidebar",
+          "path": "apps/v4/registry/bases/base/ui/sidebar.tsx",
+          "sha256": "f0f4c21b8fa1b4750711711ac7a6833c713cf93a23f1d2143cf5ec26f1661d56",
+          "lines": 730,
+          "exports": [
+            "Sidebar",
+            "SidebarContent",
+            "SidebarFooter",
+            "SidebarGroup",
+            "SidebarGroupAction",
+            "SidebarGroupContent",
+            "SidebarGroupLabel",
+            "SidebarHeader",
+            "SidebarInput",
+            "SidebarInset",
+            "SidebarMenu",
+            "SidebarMenuAction",
+            "SidebarMenuBadge",
+            "SidebarMenuButton",
+            "SidebarMenuItem",
+            "SidebarMenuSkeleton",
+            "SidebarMenuSub",
+            "SidebarMenuSubButton",
+            "SidebarMenuSubItem",
+            "SidebarProvider",
+            "SidebarRail",
+            "SidebarSeparator",
+            "SidebarTrigger",
+            "useSidebar"
+          ],
+          "stylingApis": [
+            {
+              "name": "sidebarMenuButtonVariants",
+              "variants": {
+                "variant": [
+                  "default",
+                  "outline"
+                ],
+                "size": [
+                  "default",
+                  "sm",
+                  "lg"
+                ]
+              },
+              "defaultVariants": {
+                "variant": "default",
+                "size": "default"
+              }
+            }
+          ],
+          "baseUi": [
+            "merge-props",
+            "use-render"
+          ],
+          "composes": [
+            "button",
+            "input",
+            "separator",
+            "sheet",
+            "skeleton",
+            "tooltip"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "class-variance-authority",
+              "declared": "^0.7.1"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [
+            "button",
+            "input",
+            "separator",
+            "sheet",
+            "skeleton",
+            "tooltip",
+            "use-mobile"
+          ],
+          "baseUiApi": false
+        },
+        {
+          "name": "skeleton",
+          "path": "apps/v4/registry/bases/base/ui/skeleton.tsx",
+          "sha256": "8fcbad84e494a75484a0975221fb40f54c4a7d68f79cfc305cb158d1feb1badf",
+          "lines": 14,
+          "exports": [
+            "Skeleton"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": false
+        },
+        {
+          "name": "slider",
+          "path": "apps/v4/registry/bases/base/ui/slider.tsx",
+          "sha256": "0255828e9c4477580d1428ae633f322434d2d652939272720d6980736465d712",
+          "lines": 52,
+          "exports": [
+            "Slider"
+          ],
+          "stylingApis": [],
+          "baseUi": [
+            "slider"
+          ],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": true
+        },
+        {
+          "name": "sonner",
+          "path": "apps/v4/registry/bases/base/ui/sonner.tsx",
+          "sha256": "d5178ce4c7834d3f46d261698395b498b8f45fef29975585df7e26cb43aa3cc7",
+          "lines": 86,
+          "exports": [
+            "Toaster"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "next-themes",
+              "declared": "0.4.6"
+            },
+            {
+              "name": "sonner",
+              "declared": "^2.0.0"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": false
+        },
+        {
+          "name": "spinner",
+          "path": "apps/v4/registry/bases/base/ui/spinner.tsx",
+          "sha256": "494f71fd2733709d0e43be44e3353d9df215b370137af0195251cbdfdcc9e17b",
+          "lines": 23,
+          "exports": [
+            "Spinner"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": false
+        },
+        {
+          "name": "switch",
+          "path": "apps/v4/registry/bases/base/ui/switch.tsx",
+          "sha256": "87aaf20b3209fabbcf0a9520c8b34733ddf2c91524c80ec72ed3dd3684f1bca3",
+          "lines": 32,
+          "exports": [
+            "Switch"
+          ],
+          "stylingApis": [],
+          "baseUi": [
+            "switch"
+          ],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": true
+        },
+        {
+          "name": "table",
+          "path": "apps/v4/registry/bases/base/ui/table.tsx",
+          "sha256": "77d15e11fcf1fb2f5e1b814aa64868e7644bb59c5e1498ecb93bcbdca1c7a070",
+          "lines": 101,
+          "exports": [
+            "Table",
+            "TableBody",
+            "TableCaption",
+            "TableCell",
+            "TableFooter",
+            "TableHead",
+            "TableHeader",
+            "TableRow"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": false
+        },
+        {
+          "name": "tabs",
+          "path": "apps/v4/registry/bases/base/ui/tabs.tsx",
+          "sha256": "1eda25325a7aae9184224247d837b94f98f162d4f697740cc2b1bd53bd35cec6",
+          "lines": 82,
+          "exports": [
+            "Tabs",
+            "TabsContent",
+            "TabsList",
+            "TabsTrigger",
+            "tabsListVariants"
+          ],
+          "stylingApis": [
+            {
+              "name": "tabsListVariants",
+              "variants": {
+                "variant": [
+                  "default",
+                  "line"
+                ]
+              },
+              "defaultVariants": {
+                "variant": "default"
+              }
+            }
+          ],
+          "baseUi": [
+            "tabs"
+          ],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "class-variance-authority",
+              "declared": "^0.7.1"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": true
+        },
+        {
+          "name": "textarea",
+          "path": "apps/v4/registry/bases/base/ui/textarea.tsx",
+          "sha256": "8f527c89dec40a9b372376dc93d2ebb149bfd82f209856d110ead1aabec19c6a",
+          "lines": 18,
+          "exports": [
+            "Textarea"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": false
+        },
+        {
+          "name": "toast",
+          "path": "apps/v4/registry/bases/base/ui/toast.tsx",
+          "sha256": "7109c9718288d39c49fe62e5a55a19a63a56ab60e950619df64d30d63564c0b9",
+          "lines": 279,
+          "exports": [
+            "Toast",
+            "ToastAction",
+            "ToastClose",
+            "ToastContent",
+            "ToastDescription",
+            "ToastPortal",
+            "ToastProvider",
+            "ToastTitle",
+            "ToastViewport",
+            "Toaster",
+            "createToastManager",
+            "toast",
+            "useToastManager"
+          ],
+          "stylingApis": [],
+          "baseUi": [
+            "toast"
+          ],
+          "composes": [
+            "button"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [
+            "button"
+          ],
+          "baseUiApi": true
+        },
+        {
+          "name": "toggle-group",
+          "path": "apps/v4/registry/bases/base/ui/toggle-group.tsx",
+          "sha256": "2562e00c69ad2ad15e4ce9fdbcf4c9cc42223b7ce7340db0ad3d203f23177c21",
+          "lines": 90,
+          "exports": [
+            "ToggleGroup",
+            "ToggleGroupItem"
+          ],
+          "stylingApis": [],
+          "baseUi": [
+            "toggle",
+            "toggle-group"
+          ],
+          "composes": [
+            "toggle"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "class-variance-authority",
+              "declared": "^0.7.1"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [
+            "toggle"
+          ],
+          "baseUiApi": true
+        },
+        {
+          "name": "toggle",
+          "path": "apps/v4/registry/bases/base/ui/toggle.tsx",
+          "sha256": "b53df3a8d6ad7ae3853a5e72f8bbf11e39daababfc8b0e369347b355eb9af120",
+          "lines": 44,
+          "exports": [
+            "Toggle",
+            "toggleVariants"
+          ],
+          "stylingApis": [
+            {
+              "name": "toggleVariants",
+              "variants": {
+                "variant": [
+                  "default",
+                  "outline"
+                ],
+                "size": [
+                  "default",
+                  "sm",
+                  "lg"
+                ]
+              },
+              "defaultVariants": {
+                "variant": "default",
+                "size": "default"
+              }
+            }
+          ],
+          "baseUi": [
+            "toggle"
+          ],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "class-variance-authority",
+              "declared": "^0.7.1"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": true
+        },
+        {
+          "name": "tooltip",
+          "path": "apps/v4/registry/bases/base/ui/tooltip.tsx",
+          "sha256": "dc5ec917d8276af9d66e7c951b0608d67c149bcb311072166bc8ce67ee2b7488",
+          "lines": 66,
+          "exports": [
+            "Tooltip",
+            "TooltipContent",
+            "TooltipProvider",
+            "TooltipTrigger"
+          ],
+          "stylingApis": [],
+          "baseUi": [
+            "tooltip"
+          ],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@base-ui/react",
+              "declared": "1.6.0"
+            },
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [],
+          "baseUiApi": true
+        },
+        {
+          "name": "trace",
+          "path": "apps/v4/registry/bases/base/ui/trace.tsx",
+          "sha256": "39aa939c4845029793d98bb9f4d9814686be0198ccee257cc198da276294ca79",
+          "lines": 174,
+          "exports": [
+            "Trace",
+            "TraceCollapsible",
+            "TraceCollapsibleContent",
+            "TraceCollapsibleTrigger",
+            "TraceDescription",
+            "TraceIcon",
+            "TraceLine",
+            "TraceTitle"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "collapsible"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "cn",
+              "declared": "^0.2.2"
+            }
+          ],
+          "registryDependencies": [
+            "collapsible"
+          ],
+          "baseUiApi": false
+        }
+      ]
+    },
+    "ai-elements": {
+      "repository": "https://github.com/vercel/ai-elements",
+      "commit": "ca8be600bfd01b3131f9bf6134b51602a71f4374",
+      "license": "Apache-2.0",
+      "base": "packages/elements/src",
+      "supporting": {
+        "tests": 47
+      },
+      "items": [
+        {
+          "name": "agent",
+          "path": "packages/elements/src/agent.tsx",
+          "sha256": "7d96005ace889eaa790b293ae75883d62546b6c7983aec3e7e6784c0392e30c7",
+          "lines": 142,
+          "exports": [
+            "Agent",
+            "AgentContent",
+            "AgentHeader",
+            "AgentInstructions",
+            "AgentOutput",
+            "AgentTool",
+            "AgentTools"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "accordion",
+            "badge"
+          ],
+          "composesSiblings": [
+            "code-block"
+          ],
+          "packages": [
+            {
+              "name": "ai",
+              "declared": "^6.0.105"
+            },
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            }
+          ]
+        },
+        {
+          "name": "artifact",
+          "path": "packages/elements/src/artifact.tsx",
+          "sha256": "6e5017f85105164b95861b1d10a78c956c312682c5ecd17e2619870ba5993aba",
+          "lines": 149,
+          "exports": [
+            "Artifact",
+            "ArtifactAction",
+            "ArtifactActions",
+            "ArtifactClose",
+            "ArtifactContent",
+            "ArtifactDescription",
+            "ArtifactHeader",
+            "ArtifactTitle"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "button",
+            "tooltip"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            }
+          ]
+        },
+        {
+          "name": "attachments",
+          "path": "packages/elements/src/attachments.tsx",
+          "sha256": "91c42be9a592fe8ff2468352b8636f6bc364567779618ac3a075f1080b378fad",
+          "lines": 427,
+          "exports": [
+            "Attachment",
+            "AttachmentEmpty",
+            "AttachmentHoverCard",
+            "AttachmentHoverCardContent",
+            "AttachmentHoverCardTrigger",
+            "AttachmentInfo",
+            "AttachmentPreview",
+            "AttachmentRemove",
+            "Attachments",
+            "getAttachmentLabel",
+            "getMediaCategory",
+            "useAttachmentContext",
+            "useAttachmentsContext"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "button",
+            "hover-card"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "ai",
+              "declared": "^6.0.105"
+            },
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            }
+          ]
+        },
+        {
+          "name": "audio-player",
+          "path": "packages/elements/src/audio-player.tsx",
+          "sha256": "375c174c83cf3770f1cf8b56a3e18584a773bce2141e451bfefc779d4901b5f3",
+          "lines": 232,
+          "exports": [
+            "AudioPlayer",
+            "AudioPlayerControlBar",
+            "AudioPlayerDurationDisplay",
+            "AudioPlayerElement",
+            "AudioPlayerMuteButton",
+            "AudioPlayerPlayButton",
+            "AudioPlayerSeekBackwardButton",
+            "AudioPlayerSeekForwardButton",
+            "AudioPlayerTimeDisplay",
+            "AudioPlayerTimeRange",
+            "AudioPlayerVolumeRange"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "button",
+            "button-group"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "ai",
+              "declared": "^6.0.105"
+            },
+            {
+              "name": "media-chrome",
+              "declared": "^4.17.2"
+            }
+          ]
+        },
+        {
+          "name": "canvas",
+          "path": "packages/elements/src/canvas.tsx",
+          "sha256": "7bc92905e97c182c9a2f52b421a4d70414c8700a66039af9a4466587f74d2687",
+          "lines": 27,
+          "exports": [
+            "Canvas"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@xyflow/react",
+              "declared": "^12.10.0"
+            }
+          ]
+        },
+        {
+          "name": "chain-of-thought",
+          "path": "packages/elements/src/chain-of-thought.tsx",
+          "sha256": "ddc63b036299d636483b2041599248226e05ef01afd9c5e32724e3a849def8c4",
+          "lines": 223,
+          "exports": [
+            "ChainOfThought",
+            "ChainOfThoughtContent",
+            "ChainOfThoughtHeader",
+            "ChainOfThoughtImage",
+            "ChainOfThoughtSearchResult",
+            "ChainOfThoughtSearchResults",
+            "ChainOfThoughtStep"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "badge",
+            "collapsible"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@radix-ui/react-use-controllable-state",
+              "declared": "^1.2.2"
+            },
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            }
+          ]
+        },
+        {
+          "name": "checkpoint",
+          "path": "packages/elements/src/checkpoint.tsx",
+          "sha256": "8649b28c7969c6c58bd9a8643279810c13da332198a4fcbc5b8a75000673eb5b",
+          "lines": 72,
+          "exports": [
+            "Checkpoint",
+            "CheckpointIcon",
+            "CheckpointTrigger"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "button",
+            "separator",
+            "tooltip"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            }
+          ]
+        },
+        {
+          "name": "code-block",
+          "path": "packages/elements/src/code-block.tsx",
+          "sha256": "5c7285171c5aa741749a1642a85f492a9b5e80dc4ccb704b5c3f58c45efebd04",
+          "lines": 563,
+          "exports": [
+            "CodeBlock",
+            "CodeBlockActions",
+            "CodeBlockContainer",
+            "CodeBlockContent",
+            "CodeBlockCopyButton",
+            "CodeBlockFilename",
+            "CodeBlockHeader",
+            "CodeBlockLanguageSelector",
+            "CodeBlockLanguageSelectorContent",
+            "CodeBlockLanguageSelectorItem",
+            "CodeBlockLanguageSelectorTrigger",
+            "CodeBlockLanguageSelectorValue",
+            "CodeBlockTitle",
+            "highlightCode"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "button",
+            "select"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            },
+            {
+              "name": "shiki",
+              "declared": "3.22.0"
+            }
+          ]
+        },
+        {
+          "name": "commit",
+          "path": "packages/elements/src/commit.tsx",
+          "sha256": "877708682428984f5776dafb774da222fbee837804f220ce699956e32938fa1b",
+          "lines": 459,
+          "exports": [
+            "Commit",
+            "CommitActions",
+            "CommitAuthor",
+            "CommitAuthorAvatar",
+            "CommitContent",
+            "CommitCopyButton",
+            "CommitFile",
+            "CommitFileAdditions",
+            "CommitFileChanges",
+            "CommitFileDeletions",
+            "CommitFileIcon",
+            "CommitFileInfo",
+            "CommitFilePath",
+            "CommitFileStatus",
+            "CommitFiles",
+            "CommitHash",
+            "CommitHeader",
+            "CommitInfo",
+            "CommitMessage",
+            "CommitMetadata",
+            "CommitSeparator",
+            "CommitTimestamp"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "avatar",
+            "button",
+            "collapsible"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            }
+          ]
+        },
+        {
+          "name": "confirmation",
+          "path": "packages/elements/src/confirmation.tsx",
+          "sha256": "7cc0befed99499ed9010643e7a90ec619180a3f6e79cba5668cfc84126b96a10",
+          "lines": 170,
+          "exports": [
+            "Confirmation",
+            "ConfirmationAccepted",
+            "ConfirmationAction",
+            "ConfirmationActions",
+            "ConfirmationRejected",
+            "ConfirmationRequest",
+            "ConfirmationTitle"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "alert",
+            "button"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "ai",
+              "declared": "^6.0.105"
+            }
+          ]
+        },
+        {
+          "name": "connection",
+          "path": "packages/elements/src/connection.tsx",
+          "sha256": "3da80a551da8a7eb4949a0b64b5329af463037dc15e6945e60ae66dcd903e71f",
+          "lines": 29,
+          "exports": [
+            "Connection"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@xyflow/react",
+              "declared": "^12.10.0"
+            }
+          ]
+        },
+        {
+          "name": "context",
+          "path": "packages/elements/src/context.tsx",
+          "sha256": "e511015bd0d58d4dcc179d672fe2de980ff923654a53541d4396f209bf02c243",
+          "lines": 410,
+          "exports": [
+            "Context",
+            "ContextCacheUsage",
+            "ContextContent",
+            "ContextContentBody",
+            "ContextContentFooter",
+            "ContextContentHeader",
+            "ContextInputUsage",
+            "ContextOutputUsage",
+            "ContextReasoningUsage",
+            "ContextTrigger"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "button",
+            "hover-card",
+            "progress"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "ai",
+              "declared": "^6.0.105"
+            },
+            {
+              "name": "tokenlens",
+              "declared": "^1.3.1"
+            }
+          ]
+        },
+        {
+          "name": "controls",
+          "path": "packages/elements/src/controls.tsx",
+          "sha256": "3f851a1906a1a8e017899983507c4537b300849b098dc38c51a4a36dbf52d085",
+          "lines": 19,
+          "exports": [
+            "Controls"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@xyflow/react",
+              "declared": "^12.10.0"
+            }
+          ]
+        },
+        {
+          "name": "conversation",
+          "path": "packages/elements/src/conversation.tsx",
+          "sha256": "d7ac46f1e7bc8e46bc49f67c768fc93aebdf17d816397cb35a40deff7173e875",
+          "lines": 169,
+          "exports": [
+            "Conversation",
+            "ConversationContent",
+            "ConversationDownload",
+            "ConversationEmptyState",
+            "ConversationScrollButton",
+            "messagesToMarkdown"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "button"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "ai",
+              "declared": "^6.0.105"
+            },
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            },
+            {
+              "name": "use-stick-to-bottom",
+              "declared": "^1.1.3"
+            }
+          ]
+        },
+        {
+          "name": "edge",
+          "path": "packages/elements/src/edge.tsx",
+          "sha256": "f7929c87f5f2828d9e5cf65b9dffd73dec0a0fc8c8c0dce8f7ef55e33b610049",
+          "lines": 144,
+          "exports": [
+            "Edge"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@xyflow/react",
+              "declared": "^12.10.0"
+            }
+          ]
+        },
+        {
+          "name": "environment-variables",
+          "path": "packages/elements/src/environment-variables.tsx",
+          "sha256": "6b685aacb47e7bcb62e15b74b4e0b0bd7beffb892f3769ad7fc3580e00aae88b",
+          "lines": 325,
+          "exports": [
+            "EnvironmentVariable",
+            "EnvironmentVariableCopyButton",
+            "EnvironmentVariableGroup",
+            "EnvironmentVariableName",
+            "EnvironmentVariableRequired",
+            "EnvironmentVariableValue",
+            "EnvironmentVariables",
+            "EnvironmentVariablesContent",
+            "EnvironmentVariablesHeader",
+            "EnvironmentVariablesTitle",
+            "EnvironmentVariablesToggle"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "badge",
+            "button",
+            "switch"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            }
+          ]
+        },
+        {
+          "name": "file-tree",
+          "path": "packages/elements/src/file-tree.tsx",
+          "sha256": "9b6946171369d224d5d10df686c3c18ce7608aa4a4792744fc5c313499cec0cb",
+          "lines": 305,
+          "exports": [
+            "FileTree",
+            "FileTreeActions",
+            "FileTreeFile",
+            "FileTreeFolder",
+            "FileTreeIcon",
+            "FileTreeName"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "collapsible"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            }
+          ]
+        },
+        {
+          "name": "image",
+          "path": "packages/elements/src/image.tsx",
+          "sha256": "91e305eda8139c5ee8024bec75576e0608d7fbf471e1c00395a2bdfda4a65747",
+          "lines": 25,
+          "exports": [
+            "Image"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "ai",
+              "declared": "^6.0.105"
+            }
+          ]
+        },
+        {
+          "name": "inline-citation",
+          "path": "packages/elements/src/inline-citation.tsx",
+          "sha256": "c7dc2a67386bc06d23fa42344f48f3b45e51f1f91b22e44801a2902acdf64018",
+          "lines": 297,
+          "exports": [
+            "InlineCitation",
+            "InlineCitationCard",
+            "InlineCitationCardBody",
+            "InlineCitationCardTrigger",
+            "InlineCitationCarousel",
+            "InlineCitationCarouselContent",
+            "InlineCitationCarouselHeader",
+            "InlineCitationCarouselIndex",
+            "InlineCitationCarouselItem",
+            "InlineCitationCarouselNext",
+            "InlineCitationCarouselPrev",
+            "InlineCitationQuote",
+            "InlineCitationSource",
+            "InlineCitationText"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "badge",
+            "carousel",
+            "hover-card"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            }
+          ]
+        },
+        {
+          "name": "jsx-preview",
+          "path": "packages/elements/src/jsx-preview.tsx",
+          "sha256": "0701c0610bd651fbe1d8f2cf35ec3598571381d2641b5da6daac9c677eac5d8d",
+          "lines": 311,
+          "exports": [
+            "JSXPreview",
+            "JSXPreviewContent",
+            "JSXPreviewError",
+            "useJSXPreview"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            },
+            {
+              "name": "react-jsx-parser",
+              "declared": "^2.2.0"
+            }
+          ]
+        },
+        {
+          "name": "message",
+          "path": "packages/elements/src/message.tsx",
+          "sha256": "19c7755740e116f221e4247f7b6d4f20b57a44e4c4fcf66d2db5e1f111476509",
+          "lines": 361,
+          "exports": [
+            "Message",
+            "MessageAction",
+            "MessageActions",
+            "MessageBranch",
+            "MessageBranchContent",
+            "MessageBranchNext",
+            "MessageBranchPage",
+            "MessageBranchPrevious",
+            "MessageBranchSelector",
+            "MessageContent",
+            "MessageResponse",
+            "MessageToolbar"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "button",
+            "button-group",
+            "tooltip"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@streamdown/cjk",
+              "declared": "^1.0.2"
+            },
+            {
+              "name": "@streamdown/code",
+              "declared": "^1.1.0"
+            },
+            {
+              "name": "@streamdown/math",
+              "declared": "^1.0.2"
+            },
+            {
+              "name": "@streamdown/mermaid",
+              "declared": "^1.0.2"
+            },
+            {
+              "name": "ai",
+              "declared": "^6.0.105"
+            },
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            },
+            {
+              "name": "streamdown",
+              "declared": "^2.4.0"
+            }
+          ]
+        },
+        {
+          "name": "mic-selector",
+          "path": "packages/elements/src/mic-selector.tsx",
+          "sha256": "3b69b527315f81114fb99518f5078a183092f16ad4cf4105ef94861da1724dce",
+          "lines": 376,
+          "exports": [
+            "MicSelector",
+            "MicSelectorContent",
+            "MicSelectorEmpty",
+            "MicSelectorInput",
+            "MicSelectorItem",
+            "MicSelectorLabel",
+            "MicSelectorList",
+            "MicSelectorTrigger",
+            "MicSelectorValue",
+            "useAudioDevices"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "button",
+            "command",
+            "popover"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@radix-ui/react-use-controllable-state",
+              "declared": "^1.2.2"
+            },
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            }
+          ]
+        },
+        {
+          "name": "model-selector",
+          "path": "packages/elements/src/model-selector.tsx",
+          "sha256": "a4d51f76ddf5197cb86b7f70ba62bd62327468a9acae1351a0b1adcb3710ec0a",
+          "lines": 214,
+          "exports": [
+            "ModelSelector",
+            "ModelSelectorContent",
+            "ModelSelectorDialog",
+            "ModelSelectorEmpty",
+            "ModelSelectorGroup",
+            "ModelSelectorInput",
+            "ModelSelectorItem",
+            "ModelSelectorList",
+            "ModelSelectorLogo",
+            "ModelSelectorLogoGroup",
+            "ModelSelectorName",
+            "ModelSelectorSeparator",
+            "ModelSelectorShortcut",
+            "ModelSelectorTrigger"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "command",
+            "dialog"
+          ],
+          "composesSiblings": [],
+          "packages": []
+        },
+        {
+          "name": "node",
+          "path": "packages/elements/src/node.tsx",
+          "sha256": "67c30837d32aefcc1fc012f779a58465de86e2df8dd287f28da9a678d90ada61",
+          "lines": 72,
+          "exports": [
+            "Node",
+            "NodeAction",
+            "NodeContent",
+            "NodeDescription",
+            "NodeFooter",
+            "NodeHeader",
+            "NodeTitle"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "card"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@xyflow/react",
+              "declared": "^12.10.0"
+            }
+          ]
+        },
+        {
+          "name": "open-in-chat",
+          "path": "packages/elements/src/open-in-chat.tsx",
+          "sha256": "0370a813ed09e9b23857717cff0704a028049d2cf014dbd11e5f56d05db6db33",
+          "lines": 371,
+          "exports": [
+            "OpenIn",
+            "OpenInChatGPT",
+            "OpenInClaude",
+            "OpenInContent",
+            "OpenInCursor",
+            "OpenInItem",
+            "OpenInLabel",
+            "OpenInScira",
+            "OpenInSeparator",
+            "OpenInT3",
+            "OpenInTrigger",
+            "OpenInv0"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "button",
+            "dropdown-menu"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            }
+          ]
+        },
+        {
+          "name": "package-info",
+          "path": "packages/elements/src/package-info.tsx",
+          "sha256": "f6cb384a2f76acd7b305481e5a7b28a78c290e02fcda1867badf8801d29cf242",
+          "lines": 240,
+          "exports": [
+            "PackageInfo",
+            "PackageInfoChangeType",
+            "PackageInfoContent",
+            "PackageInfoDependencies",
+            "PackageInfoDependency",
+            "PackageInfoDescription",
+            "PackageInfoHeader",
+            "PackageInfoName",
+            "PackageInfoVersion"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "badge"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            }
+          ]
+        },
+        {
+          "name": "panel",
+          "path": "packages/elements/src/panel.tsx",
+          "sha256": "ed0a5e6bf2f11b5b9654c073a67391a8fbeacfd262ad0cb91f962970c9bc8028",
+          "lines": 16,
+          "exports": [
+            "Panel"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@xyflow/react",
+              "declared": "^12.10.0"
+            }
+          ]
+        },
+        {
+          "name": "persona",
+          "path": "packages/elements/src/persona.tsx",
+          "sha256": "5c649409c4c08408959eff5ec43a179ca6f585ec101ca7f8322348510b6b0375",
+          "lines": 307,
+          "exports": [
+            "Persona"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@rive-app/react-webgl2",
+              "declared": "^4.26.1"
+            }
+          ]
+        },
+        {
+          "name": "plan",
+          "path": "packages/elements/src/plan.tsx",
+          "sha256": "bfa20e90199fa40e5f714be131798406dc07b23051f8c48c590e91c65ade99d8",
+          "lines": 148,
+          "exports": [
+            "Plan",
+            "PlanAction",
+            "PlanContent",
+            "PlanDescription",
+            "PlanFooter",
+            "PlanHeader",
+            "PlanTitle",
+            "PlanTrigger"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "button",
+            "card",
+            "collapsible"
+          ],
+          "composesSiblings": [
+            "shimmer"
+          ],
+          "packages": [
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            }
+          ]
+        },
+        {
+          "name": "prompt-input",
+          "path": "packages/elements/src/prompt-input.tsx",
+          "sha256": "cf43baf5baa444b4ae06d250643b3fb2efd329c85f9b31a43e3aaf481dd27305",
+          "lines": 1464,
+          "exports": [
+            "LocalReferencedSourcesContext",
+            "PromptInput",
+            "PromptInputActionAddAttachments",
+            "PromptInputActionAddScreenshot",
+            "PromptInputActionMenu",
+            "PromptInputActionMenuContent",
+            "PromptInputActionMenuItem",
+            "PromptInputActionMenuTrigger",
+            "PromptInputBody",
+            "PromptInputButton",
+            "PromptInputCommand",
+            "PromptInputCommandEmpty",
+            "PromptInputCommandGroup",
+            "PromptInputCommandInput",
+            "PromptInputCommandItem",
+            "PromptInputCommandList",
+            "PromptInputCommandSeparator",
+            "PromptInputFooter",
+            "PromptInputHeader",
+            "PromptInputHoverCard",
+            "PromptInputHoverCardContent",
+            "PromptInputHoverCardTrigger",
+            "PromptInputProvider",
+            "PromptInputSelect",
+            "PromptInputSelectContent",
+            "PromptInputSelectItem",
+            "PromptInputSelectTrigger",
+            "PromptInputSelectValue",
+            "PromptInputSubmit",
+            "PromptInputTab",
+            "PromptInputTabBody",
+            "PromptInputTabItem",
+            "PromptInputTabLabel",
+            "PromptInputTabsList",
+            "PromptInputTextarea",
+            "PromptInputTools",
+            "usePromptInputAttachments",
+            "usePromptInputController",
+            "usePromptInputReferencedSources",
+            "useProviderAttachments"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "command",
+            "dropdown-menu",
+            "hover-card",
+            "input-group",
+            "select",
+            "spinner",
+            "tooltip"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "ai",
+              "declared": "^6.0.105"
+            },
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            },
+            {
+              "name": "nanoid",
+              "declared": "^5.1.6"
+            }
+          ]
+        },
+        {
+          "name": "question",
+          "path": "packages/elements/src/question.tsx",
+          "sha256": "47c69ba8f555734209bc9eae5d62d419fbd0cbe6089ec26c97d2ebcc9114fde3",
+          "lines": 329,
+          "exports": [
+            "Question",
+            "QuestionActions",
+            "QuestionDescription",
+            "QuestionInput",
+            "QuestionOption",
+            "QuestionOptions",
+            "QuestionPrompt",
+            "QuestionSubmit"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "button",
+            "textarea"
+          ],
+          "composesSiblings": [],
+          "packages": []
+        },
+        {
+          "name": "queue",
+          "path": "packages/elements/src/queue.tsx",
+          "sha256": "c823f565e0430749ba0b09db33e76eeb675eea4838bed10245bca392bffd6cfa",
+          "lines": 275,
+          "exports": [
+            "Queue",
+            "QueueItem",
+            "QueueItemAction",
+            "QueueItemActions",
+            "QueueItemAttachment",
+            "QueueItemContent",
+            "QueueItemDescription",
+            "QueueItemFile",
+            "QueueItemImage",
+            "QueueItemIndicator",
+            "QueueList",
+            "QueueSection",
+            "QueueSectionContent",
+            "QueueSectionLabel",
+            "QueueSectionTrigger"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "button",
+            "collapsible",
+            "scroll-area"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            }
+          ]
+        },
+        {
+          "name": "reasoning",
+          "path": "packages/elements/src/reasoning.tsx",
+          "sha256": "f138cddde35854f73632ff51d48230f8d6e16e0a49a74b44a93b51993a65550e",
+          "lines": 227,
+          "exports": [
+            "Reasoning",
+            "ReasoningContent",
+            "ReasoningTrigger",
+            "useReasoning"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "collapsible"
+          ],
+          "composesSiblings": [
+            "shimmer"
+          ],
+          "packages": [
+            {
+              "name": "@radix-ui/react-use-controllable-state",
+              "declared": "^1.2.2"
+            },
+            {
+              "name": "@streamdown/cjk",
+              "declared": "^1.0.2"
+            },
+            {
+              "name": "@streamdown/code",
+              "declared": "^1.1.0"
+            },
+            {
+              "name": "@streamdown/math",
+              "declared": "^1.0.2"
+            },
+            {
+              "name": "@streamdown/mermaid",
+              "declared": "^1.0.2"
+            },
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            },
+            {
+              "name": "streamdown",
+              "declared": "^2.4.0"
+            }
+          ]
+        },
+        {
+          "name": "sandbox",
+          "path": "packages/elements/src/sandbox.tsx",
+          "sha256": "0a7ceffac784fdcfcf137f6532f33723a7e8c9e3c54c1bd45c594d1322d4ac3c",
+          "lines": 133,
+          "exports": [
+            "Sandbox",
+            "SandboxContent",
+            "SandboxHeader",
+            "SandboxTabContent",
+            "SandboxTabs",
+            "SandboxTabsBar",
+            "SandboxTabsList",
+            "SandboxTabsTrigger"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "collapsible",
+            "tabs"
+          ],
+          "composesSiblings": [
+            "tool"
+          ],
+          "packages": [
+            {
+              "name": "ai",
+              "declared": "^6.0.105"
+            },
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            }
+          ]
+        },
+        {
+          "name": "schema-display",
+          "path": "packages/elements/src/schema-display.tsx",
+          "sha256": "805ca0b043ff5beb21f15b616df19df995fd4ecd3c48f8a9bc2ce588c86adfe7",
+          "lines": 472,
+          "exports": [
+            "SchemaDisplay",
+            "SchemaDisplayBody",
+            "SchemaDisplayContent",
+            "SchemaDisplayDescription",
+            "SchemaDisplayExample",
+            "SchemaDisplayHeader",
+            "SchemaDisplayMethod",
+            "SchemaDisplayParameter",
+            "SchemaDisplayParameters",
+            "SchemaDisplayPath",
+            "SchemaDisplayProperty",
+            "SchemaDisplayRequest",
+            "SchemaDisplayResponse"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "badge",
+            "collapsible"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            }
+          ]
+        },
+        {
+          "name": "shimmer",
+          "path": "packages/elements/src/shimmer.tsx",
+          "sha256": "89d2284ee165aa57fec960e17c6c71078d22ad3fb3798ca683d7e3d850919a46",
+          "lines": 78,
+          "exports": [
+            "Shimmer"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "motion",
+              "declared": "^12.26.2"
+            }
+          ]
+        },
+        {
+          "name": "snippet",
+          "path": "packages/elements/src/snippet.tsx",
+          "sha256": "2b4f1b9ebc82eb2e188d8f71246540446dd89ef9a89bd9e3946cfc6a018a6849",
+          "lines": 146,
+          "exports": [
+            "Snippet",
+            "SnippetAddon",
+            "SnippetCopyButton",
+            "SnippetInput",
+            "SnippetText"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "input-group"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            }
+          ]
+        },
+        {
+          "name": "sources",
+          "path": "packages/elements/src/sources.tsx",
+          "sha256": "1454af3ac2c58766a155a881d119d1f9321632a4922d3f74581ba37f52b4707a",
+          "lines": 78,
+          "exports": [
+            "Source",
+            "Sources",
+            "SourcesContent",
+            "SourcesTrigger"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "collapsible"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            }
+          ]
+        },
+        {
+          "name": "speech-input",
+          "path": "packages/elements/src/speech-input.tsx",
+          "sha256": "25747138c9c41cca6f96caf69faa9ff6e39910dabac534c84eba41cbd9ba54d3",
+          "lines": 324,
+          "exports": [
+            "SpeechInput"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "button",
+            "spinner"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            }
+          ]
+        },
+        {
+          "name": "stack-trace",
+          "path": "packages/elements/src/stack-trace.tsx",
+          "sha256": "a2d31824b2b09df91fc6fc5921f2a7610abe2c839655d51770d9c3072db7e546",
+          "lines": 529,
+          "exports": [
+            "StackTrace",
+            "StackTraceActions",
+            "StackTraceContent",
+            "StackTraceCopyButton",
+            "StackTraceError",
+            "StackTraceErrorMessage",
+            "StackTraceErrorType",
+            "StackTraceExpandButton",
+            "StackTraceFrames",
+            "StackTraceHeader"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "button",
+            "collapsible"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@radix-ui/react-use-controllable-state",
+              "declared": "^1.2.2"
+            },
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            }
+          ]
+        },
+        {
+          "name": "suggestion",
+          "path": "packages/elements/src/suggestion.tsx",
+          "sha256": "0703d777b4153ae20e93514acb9e8327eb03dd2ed2fd0230e03cf22271c7a249",
+          "lines": 58,
+          "exports": [
+            "Suggestion",
+            "Suggestions"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "button",
+            "scroll-area"
+          ],
+          "composesSiblings": [],
+          "packages": []
+        },
+        {
+          "name": "task",
+          "path": "packages/elements/src/task.tsx",
+          "sha256": "cc9fb7138ded75f17c37c28a2b23425c98f4d06bead436531ad6e65ae553507e",
+          "lines": 88,
+          "exports": [
+            "Task",
+            "TaskContent",
+            "TaskItem",
+            "TaskItemFile",
+            "TaskTrigger"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "collapsible"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            }
+          ]
+        },
+        {
+          "name": "terminal",
+          "path": "packages/elements/src/terminal.tsx",
+          "sha256": "04b9b534925054cfe67fdc3bc212eb7261b4912e6e970c4844a195907d3a9a93",
+          "lines": 274,
+          "exports": [
+            "Terminal",
+            "TerminalActions",
+            "TerminalClearButton",
+            "TerminalContent",
+            "TerminalCopyButton",
+            "TerminalHeader",
+            "TerminalStatus",
+            "TerminalTitle"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "button"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "ansi-to-react",
+              "declared": "^6.2.6"
+            },
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            }
+          ]
+        },
+        {
+          "name": "test-results",
+          "path": "packages/elements/src/test-results.tsx",
+          "sha256": "71fb2b77cfa34e6d7d3b1cc06a765622f755bcec193d3d539f4bead0e937f346",
+          "lines": 497,
+          "exports": [
+            "Test",
+            "TestDuration",
+            "TestError",
+            "TestErrorMessage",
+            "TestErrorStack",
+            "TestName",
+            "TestResults",
+            "TestResultsContent",
+            "TestResultsDuration",
+            "TestResultsHeader",
+            "TestResultsProgress",
+            "TestResultsSummary",
+            "TestStatus",
+            "TestSuite",
+            "TestSuiteContent",
+            "TestSuiteName",
+            "TestSuiteStats"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "badge",
+            "collapsible"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            }
+          ]
+        },
+        {
+          "name": "tool",
+          "path": "packages/elements/src/tool.tsx",
+          "sha256": "5b520e0c33792cba0ceb04e1cb18c69b212cffacdb52d7297e292c7af568dda4",
+          "lines": 174,
+          "exports": [
+            "Tool",
+            "ToolContent",
+            "ToolHeader",
+            "ToolInput",
+            "ToolOutput",
+            "getStatusBadge"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "badge",
+            "collapsible"
+          ],
+          "composesSiblings": [
+            "code-block"
+          ],
+          "packages": [
+            {
+              "name": "ai",
+              "declared": "^6.0.105"
+            },
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            }
+          ]
+        },
+        {
+          "name": "toolbar",
+          "path": "packages/elements/src/toolbar.tsx",
+          "sha256": "36715bf898d1012dfca0fee6be0afa73b4e9564e64853476b766dcd07dc391b0",
+          "lines": 17,
+          "exports": [
+            "Toolbar"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@xyflow/react",
+              "declared": "^12.10.0"
+            }
+          ]
+        },
+        {
+          "name": "transcription",
+          "path": "packages/elements/src/transcription.tsx",
+          "sha256": "c9edab6a677ec9fdd09fdd5657bf56fcc674457e52ab7c6f686107c6ba787e29",
+          "lines": 126,
+          "exports": [
+            "Transcription",
+            "TranscriptionSegment"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@radix-ui/react-use-controllable-state",
+              "declared": "^1.2.2"
+            },
+            {
+              "name": "ai",
+              "declared": "^6.0.105"
+            }
+          ]
+        },
+        {
+          "name": "voice-selector",
+          "path": "packages/elements/src/voice-selector.tsx",
+          "sha256": "c777aa17525ea3664880f52e762dc1f49d4e9b32f0b815cc839677bff406aa3d",
+          "lines": 525,
+          "exports": [
+            "VoiceSelector",
+            "VoiceSelectorAccent",
+            "VoiceSelectorAge",
+            "VoiceSelectorAttributes",
+            "VoiceSelectorBullet",
+            "VoiceSelectorContent",
+            "VoiceSelectorDescription",
+            "VoiceSelectorDialog",
+            "VoiceSelectorEmpty",
+            "VoiceSelectorGender",
+            "VoiceSelectorGroup",
+            "VoiceSelectorInput",
+            "VoiceSelectorItem",
+            "VoiceSelectorList",
+            "VoiceSelectorName",
+            "VoiceSelectorPreview",
+            "VoiceSelectorSeparator",
+            "VoiceSelectorShortcut",
+            "VoiceSelectorTrigger",
+            "useVoiceSelector"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "button",
+            "command",
+            "dialog",
+            "spinner"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "@radix-ui/react-use-controllable-state",
+              "declared": "^1.2.2"
+            },
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            }
+          ]
+        },
+        {
+          "name": "web-preview",
+          "path": "packages/elements/src/web-preview.tsx",
+          "sha256": "7ae44586766db67c5341b36a30340b202e6f45c205457ad98f0817968d162d2c",
+          "lines": 282,
+          "exports": [
+            "WebPreview",
+            "WebPreviewBody",
+            "WebPreviewConsole",
+            "WebPreviewNavigation",
+            "WebPreviewNavigationButton",
+            "WebPreviewUrl"
+          ],
+          "stylingApis": [],
+          "baseUi": [],
+          "composes": [
+            "button",
+            "collapsible",
+            "input",
+            "tooltip"
+          ],
+          "composesSiblings": [],
+          "packages": [
+            {
+              "name": "lucide-react",
+              "declared": "^0.577.0"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

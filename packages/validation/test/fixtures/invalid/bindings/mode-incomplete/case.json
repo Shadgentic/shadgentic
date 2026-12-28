@@ -1,0 +1,18 @@
+{
+  "base": "bindings",
+  "files": {
+    "binding-figma.json": {
+      "patch": [
+        {
+          "op": "remove",
+          "path": "/modes/0/values/sg.config.color-mode.dark"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-B015"
+    ]
+  }
+}

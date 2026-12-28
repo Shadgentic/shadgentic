@@ -1,0 +1,113 @@
+{
+  "base": "bindings",
+  "files": {
+    "button.json": {
+      "patch": [
+        {
+          "op": "add",
+          "path": "/props/-",
+          "value": {
+            "id": "prop.ratio",
+            "title": "Ratio",
+            "origin": "upstream",
+            "type": "number"
+          }
+        }
+      ]
+    },
+    "binding-code.json": {
+      "patch": [
+        {
+          "op": "add",
+          "path": "/components/0/props/-",
+          "value": {
+            "name": "ratio",
+            "target": {
+              "prop": "prop.ratio"
+            },
+            "transform": {
+              "name": "passthrough"
+            },
+            "cardinality": "one-to-one",
+            "direction": "bidirectional",
+            "reversibility": "reversible",
+            "fidelity": "exact",
+            "verification": {
+              "status": "pending"
+            }
+          }
+        }
+      ]
+    },
+    "binding-figma.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/schemaVersion",
+          "value": "0.1.3"
+        },
+        {
+          "op": "add",
+          "path": "/components/0/properties/-",
+          "value": {
+            "figma": {
+              "name": "ratio",
+              "type": "VARIANT",
+              "options": [
+                "16 / 9",
+                "1 / 1"
+              ]
+            },
+            "target": {
+              "prop": "prop.ratio"
+            },
+            "transform": {
+              "name": "value-map"
+            },
+            "cardinality": "one-to-one",
+            "direction": "bidirectional",
+            "reversibility": "reversible",
+            "fidelity": "exact",
+            "verification": {
+              "status": "pending"
+            },
+            "values": [
+              {
+                "canonical": [
+                  1.7777777777777777
+                ],
+                "platform": [
+                  "16 / 9"
+                ]
+              },
+              {
+                "canonical": [
+                  1
+                ],
+                "platform": [
+                  "1 / 1"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "binding-figma-acme.json": {
+      "patch": [
+        {
+          "op": "add",
+          "path": "/components/0/notRepresented/-",
+          "value": {
+            "ref": "prop.ratio",
+            "reason": "not-applicable",
+            "note": "The acme set draws one ratio."
+          }
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": []
+  }
+}

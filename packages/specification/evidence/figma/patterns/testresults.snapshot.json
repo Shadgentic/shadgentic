@@ -1,0 +1,1709 @@
+{
+  "snapshotVersion": 1,
+  "snapshotKind": "composition",
+  "capturedAt": "2026-12-08T19:49:23Z",
+  "source": {
+    "tool": "figma-console-mcp",
+    "method": "Desktop Bridge plugin, read-only traversal of the Test Results component set (Step 6g-1): visible nodes only; each instance with its main component's set and variant, its text property and, for icon instances, the swapped icon's name. Hidden layers are not drawn and are omitted.",
+    "rawCaptureSha256": "5a38346e480e69e491a4b610ba96a1a7cf66262d209f68395015fc2a1ca8b85f"
+  },
+  "completeness": {
+    "variants": 10,
+    "expected": 12,
+    "cartesian": false
+  },
+  "componentSet": {
+    "name": "Test Results",
+    "description": "Test Results (AI Elements) has no component of its own in code: Trace > TraceCollapsible for the run (flask-conical; \"Ran 5 tests, 1 failed\" with status error and open when a test failed, \"Ran 5 tests\" otherwise, or a plain running line \"Running pnpm test checkout\"). TraceCollapsibleContent (keepMounted) is a slot with a Trace of suites: one TraceCollapsible per file (file-code, \"name, N tests, N failed\", open and error when it has a failure). Each suite holds a Trace of tests: check for passed, circle-dashed \"Skipped …\" for skipped, and for failed a TraceCollapsible (x, error) with a CodeBlock sm of the error.",
+    "defaultVariant": "status=passed, open=true, dir=ltr",
+    "properties": {
+      "status": {
+        "type": "VARIANT",
+        "defaultValue": "passed",
+        "variantOptions": [
+          "passed",
+          "running",
+          "failed"
+        ]
+      },
+      "open": {
+        "type": "VARIANT",
+        "defaultValue": "true",
+        "variantOptions": [
+          "true",
+          "false"
+        ]
+      },
+      "dir": {
+        "type": "VARIANT",
+        "defaultValue": "ltr",
+        "variantOptions": [
+          "ltr",
+          "rtl"
+        ]
+      }
+    },
+    "private": {
+      "nodeId": "686:5769",
+      "key": "072930ca7176b60cfd4a3cba35cc14da5990467c"
+    }
+  },
+  "variants": [
+    {
+      "props": {
+        "status": "passed",
+        "open": "true",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "686:5770"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=true, dir=ltr",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=true, dir=ltr",
+              "children": [
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=default, dir=ltr",
+                  "children": [
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                          "icon": "flask-conical"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=ltr",
+                      "text": "Ran 5 tests",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "TraceCollapsibleContent",
+              "set": "TraceCollapsibleContent",
+              "children": [
+                {
+                  "name": "inner",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "Trace",
+                          "set": "Trace",
+                          "variant": "dir=ltr",
+                          "children": [
+                            {
+                              "name": "children",
+                              "type": "SLOT",
+                              "children": [
+                                {
+                                  "name": "TraceCollapsible",
+                                  "set": "TraceCollapsible",
+                                  "variant": "open=false, dir=ltr",
+                                  "children": [
+                                    {
+                                      "name": "TraceCollapsibleTrigger",
+                                      "set": "TraceCollapsibleTrigger",
+                                      "variant": "open=false, dir=ltr",
+                                      "children": [
+                                        {
+                                          "name": "TraceLine",
+                                          "set": "TraceLine",
+                                          "variant": "status=default, dir=ltr",
+                                          "children": [
+                                            {
+                                              "name": "TraceIcon",
+                                              "set": "TraceIcon",
+                                              "children": [
+                                                {
+                                                  "name": "Icon",
+                                                  "set": "Icon",
+                                                  "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                  "icon": "file-code"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "name": "TraceTitle",
+                                              "set": "TraceTitle",
+                                              "variant": "dir=ltr",
+                                              "text": "cart.test.ts, 3 tests",
+                                              "children": [
+                                                {
+                                                  "name": "text",
+                                                  "type": "TEXT"
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "name": "TraceIcon chevron",
+                                          "set": "TraceIcon",
+                                          "children": [
+                                            {
+                                              "name": "Icon",
+                                              "set": "Icon",
+                                              "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                              "icon": "chevron-right"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TraceCollapsible",
+                                  "set": "TraceCollapsible",
+                                  "variant": "open=false, dir=ltr",
+                                  "children": [
+                                    {
+                                      "name": "TraceCollapsibleTrigger",
+                                      "set": "TraceCollapsibleTrigger",
+                                      "variant": "open=false, dir=ltr",
+                                      "children": [
+                                        {
+                                          "name": "TraceLine",
+                                          "set": "TraceLine",
+                                          "variant": "status=default, dir=ltr",
+                                          "children": [
+                                            {
+                                              "name": "TraceIcon",
+                                              "set": "TraceIcon",
+                                              "children": [
+                                                {
+                                                  "name": "Icon",
+                                                  "set": "Icon",
+                                                  "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                  "icon": "file-code"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "name": "TraceTitle",
+                                              "set": "TraceTitle",
+                                              "variant": "dir=ltr",
+                                              "text": "payment.test.ts, 2 tests",
+                                              "children": [
+                                                {
+                                                  "name": "text",
+                                                  "type": "TEXT"
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "name": "TraceIcon chevron",
+                                          "set": "TraceIcon",
+                                          "children": [
+                                            {
+                                              "name": "Icon",
+                                              "set": "Icon",
+                                              "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                              "icon": "chevron-right"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "status": "passed",
+        "open": "true",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "686:5772"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=true, dir=rtl",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=true, dir=rtl",
+              "children": [
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=default, dir=rtl",
+                  "children": [
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=rtl",
+                      "text": "شغّل 5 اختبارات",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                          "icon": "flask-conical"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "TraceCollapsibleContent",
+              "set": "TraceCollapsibleContent",
+              "children": [
+                {
+                  "name": "inner",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "Trace",
+                          "set": "Trace",
+                          "variant": "dir=rtl",
+                          "children": [
+                            {
+                              "name": "children",
+                              "type": "SLOT",
+                              "children": [
+                                {
+                                  "name": "TraceCollapsible",
+                                  "set": "TraceCollapsible",
+                                  "variant": "open=false, dir=rtl",
+                                  "children": [
+                                    {
+                                      "name": "TraceCollapsibleTrigger",
+                                      "set": "TraceCollapsibleTrigger",
+                                      "variant": "open=false, dir=rtl",
+                                      "children": [
+                                        {
+                                          "name": "TraceIcon chevron",
+                                          "set": "TraceIcon",
+                                          "children": [
+                                            {
+                                              "name": "Icon",
+                                              "set": "Icon",
+                                              "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                              "icon": "chevron-right"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "name": "TraceLine",
+                                          "set": "TraceLine",
+                                          "variant": "status=default, dir=rtl",
+                                          "children": [
+                                            {
+                                              "name": "TraceTitle",
+                                              "set": "TraceTitle",
+                                              "variant": "dir=rtl",
+                                              "text": "cart.test.ts، 3 اختبارات",
+                                              "children": [
+                                                {
+                                                  "name": "text",
+                                                  "type": "TEXT"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "name": "TraceIcon",
+                                              "set": "TraceIcon",
+                                              "children": [
+                                                {
+                                                  "name": "Icon",
+                                                  "set": "Icon",
+                                                  "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                  "icon": "file-code"
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TraceCollapsible",
+                                  "set": "TraceCollapsible",
+                                  "variant": "open=false, dir=rtl",
+                                  "children": [
+                                    {
+                                      "name": "TraceCollapsibleTrigger",
+                                      "set": "TraceCollapsibleTrigger",
+                                      "variant": "open=false, dir=rtl",
+                                      "children": [
+                                        {
+                                          "name": "TraceIcon chevron",
+                                          "set": "TraceIcon",
+                                          "children": [
+                                            {
+                                              "name": "Icon",
+                                              "set": "Icon",
+                                              "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                              "icon": "chevron-right"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "name": "TraceLine",
+                                          "set": "TraceLine",
+                                          "variant": "status=default, dir=rtl",
+                                          "children": [
+                                            {
+                                              "name": "TraceTitle",
+                                              "set": "TraceTitle",
+                                              "variant": "dir=rtl",
+                                              "text": "payment.test.ts، اختباران",
+                                              "children": [
+                                                {
+                                                  "name": "text",
+                                                  "type": "TEXT"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "name": "TraceIcon",
+                                              "set": "TraceIcon",
+                                              "children": [
+                                                {
+                                                  "name": "Icon",
+                                                  "set": "Icon",
+                                                  "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                  "icon": "file-code"
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "status": "passed",
+        "open": "false",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "686:5774"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=false, dir=ltr",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=false, dir=ltr",
+              "children": [
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=default, dir=ltr",
+                  "children": [
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                          "icon": "flask-conical"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=ltr",
+                      "text": "Ran 5 tests",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "status": "passed",
+        "open": "false",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "686:5776"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=false, dir=rtl",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=false, dir=rtl",
+              "children": [
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=default, dir=rtl",
+                  "children": [
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=rtl",
+                      "text": "شغّل 5 اختبارات",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                          "icon": "flask-conical"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "status": "running",
+        "open": "false",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "686:5782"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=false, dir=ltr",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=false, dir=ltr",
+              "children": [
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=running, dir=ltr",
+                  "children": [
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                          "icon": "flask-conical"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=ltr",
+                      "text": "Running pnpm test checkout",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "status": "running",
+        "open": "false",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "686:5784"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=false, dir=rtl",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=false, dir=rtl",
+              "children": [
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=running, dir=rtl",
+                  "children": [
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=rtl",
+                      "text": "يشغّل pnpm test checkout",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                          "icon": "flask-conical"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "status": "failed",
+        "open": "true",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "686:5786"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=true, dir=ltr",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=true, dir=ltr",
+              "children": [
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=error, dir=ltr",
+                  "children": [
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=destructive",
+                          "icon": "flask-conical"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=ltr",
+                      "text": "Ran 5 tests, 1 failed",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "TraceCollapsibleContent",
+              "set": "TraceCollapsibleContent",
+              "children": [
+                {
+                  "name": "inner",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "Trace",
+                          "set": "Trace",
+                          "variant": "dir=ltr",
+                          "children": [
+                            {
+                              "name": "children",
+                              "type": "SLOT",
+                              "children": [
+                                {
+                                  "name": "TraceCollapsible",
+                                  "set": "TraceCollapsible",
+                                  "variant": "open=false, dir=ltr",
+                                  "children": [
+                                    {
+                                      "name": "TraceCollapsibleTrigger",
+                                      "set": "TraceCollapsibleTrigger",
+                                      "variant": "open=false, dir=ltr",
+                                      "children": [
+                                        {
+                                          "name": "TraceLine",
+                                          "set": "TraceLine",
+                                          "variant": "status=default, dir=ltr",
+                                          "children": [
+                                            {
+                                              "name": "TraceIcon",
+                                              "set": "TraceIcon",
+                                              "children": [
+                                                {
+                                                  "name": "Icon",
+                                                  "set": "Icon",
+                                                  "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                  "icon": "file-code"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "name": "TraceTitle",
+                                              "set": "TraceTitle",
+                                              "variant": "dir=ltr",
+                                              "text": "cart.test.ts, 3 tests",
+                                              "children": [
+                                                {
+                                                  "name": "text",
+                                                  "type": "TEXT"
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "name": "TraceIcon chevron",
+                                          "set": "TraceIcon",
+                                          "children": [
+                                            {
+                                              "name": "Icon",
+                                              "set": "Icon",
+                                              "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                              "icon": "chevron-right"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TraceCollapsible",
+                                  "set": "TraceCollapsible",
+                                  "variant": "open=true, dir=ltr",
+                                  "children": [
+                                    {
+                                      "name": "TraceCollapsibleTrigger",
+                                      "set": "TraceCollapsibleTrigger",
+                                      "variant": "open=true, dir=ltr",
+                                      "children": [
+                                        {
+                                          "name": "TraceLine",
+                                          "set": "TraceLine",
+                                          "variant": "status=error, dir=ltr",
+                                          "children": [
+                                            {
+                                              "name": "TraceIcon",
+                                              "set": "TraceIcon",
+                                              "children": [
+                                                {
+                                                  "name": "Icon",
+                                                  "set": "Icon",
+                                                  "variant": "size=16, strokeWidth=2, color=destructive",
+                                                  "icon": "file-code"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "name": "TraceTitle",
+                                              "set": "TraceTitle",
+                                              "variant": "dir=ltr",
+                                              "text": "payment.test.ts, 2 tests, 1 failed",
+                                              "children": [
+                                                {
+                                                  "name": "text",
+                                                  "type": "TEXT"
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "name": "TraceIcon chevron",
+                                          "set": "TraceIcon",
+                                          "children": [
+                                            {
+                                              "name": "Icon",
+                                              "set": "Icon",
+                                              "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                              "icon": "chevron-right"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "TraceCollapsibleContent",
+                                      "set": "TraceCollapsibleContent",
+                                      "children": [
+                                        {
+                                          "name": "inner",
+                                          "type": "FRAME",
+                                          "children": [
+                                            {
+                                              "name": "children",
+                                              "type": "SLOT",
+                                              "children": [
+                                                {
+                                                  "name": "Trace",
+                                                  "set": "Trace",
+                                                  "variant": "dir=ltr",
+                                                  "children": [
+                                                    {
+                                                      "name": "children",
+                                                      "type": "SLOT",
+                                                      "children": [
+                                                        {
+                                                          "name": "TraceLine",
+                                                          "set": "TraceLine",
+                                                          "variant": "status=default, dir=ltr",
+                                                          "children": [
+                                                            {
+                                                              "name": "TraceIcon",
+                                                              "set": "TraceIcon",
+                                                              "children": [
+                                                                {
+                                                                  "name": "Icon",
+                                                                  "set": "Icon",
+                                                                  "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                                  "icon": "check"
+                                                                }
+                                                              ]
+                                                            },
+                                                            {
+                                                              "name": "TraceTitle",
+                                                              "set": "TraceTitle",
+                                                              "variant": "dir=ltr",
+                                                              "text": "charges the saved card",
+                                                              "children": [
+                                                                {
+                                                                  "name": "text",
+                                                                  "type": "TEXT"
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "name": "TraceCollapsible",
+                                                          "set": "TraceCollapsible",
+                                                          "variant": "open=true, dir=ltr",
+                                                          "children": [
+                                                            {
+                                                              "name": "TraceCollapsibleTrigger",
+                                                              "set": "TraceCollapsibleTrigger",
+                                                              "variant": "open=true, dir=ltr",
+                                                              "children": [
+                                                                {
+                                                                  "name": "TraceLine",
+                                                                  "set": "TraceLine",
+                                                                  "variant": "status=error, dir=ltr",
+                                                                  "children": [
+                                                                    {
+                                                                      "name": "TraceIcon",
+                                                                      "set": "TraceIcon",
+                                                                      "children": [
+                                                                        {
+                                                                          "name": "Icon",
+                                                                          "set": "Icon",
+                                                                          "variant": "size=16, strokeWidth=2, color=destructive",
+                                                                          "icon": "x"
+                                                                        }
+                                                                      ]
+                                                                    },
+                                                                    {
+                                                                      "name": "TraceTitle",
+                                                                      "set": "TraceTitle",
+                                                                      "variant": "dir=ltr",
+                                                                      "text": "retries a declined card",
+                                                                      "children": [
+                                                                        {
+                                                                          "name": "text",
+                                                                          "type": "TEXT"
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "name": "TraceIcon chevron",
+                                                                  "set": "TraceIcon",
+                                                                  "children": [
+                                                                    {
+                                                                      "name": "Icon",
+                                                                      "set": "Icon",
+                                                                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                                      "icon": "chevron-right"
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            },
+                                                            {
+                                                              "name": "TraceCollapsibleContent",
+                                                              "set": "TraceCollapsibleContent",
+                                                              "children": [
+                                                                {
+                                                                  "name": "inner",
+                                                                  "type": "FRAME",
+                                                                  "children": [
+                                                                    {
+                                                                      "name": "children",
+                                                                      "type": "SLOT",
+                                                                      "children": [
+                                                                        {
+                                                                          "name": "CodeBlock",
+                                                                          "set": "CodeBlock",
+                                                                          "variant": "variant=default, size=sm, header=false, dir=ltr",
+                                                                          "children": [
+                                                                            {
+                                                                              "name": "CodeBlockContent",
+                                                                              "set": "CodeBlockContent",
+                                                                              "variant": "size=sm, header=false",
+                                                                              "children": [
+                                                                                {
+                                                                                  "name": "children",
+                                                                                  "type": "SLOT",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "name": "CodeBlockLine",
+                                                                                      "set": "CodeBlockLine",
+                                                                                      "variant": "variant=default, numbered=false, size=sm",
+                                                                                      "text": "Expected 2 charge attempts, received 1",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "name": "content",
+                                                                                          "type": "TEXT"
+                                                                                        }
+                                                                                      ]
+                                                                                    },
+                                                                                    {
+                                                                                      "name": "CodeBlockLine",
+                                                                                      "set": "CodeBlockLine",
+                                                                                      "variant": "variant=default, numbered=false, size=sm",
+                                                                                      "text": " ",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "name": "content",
+                                                                                          "type": "TEXT"
+                                                                                        }
+                                                                                      ]
+                                                                                    },
+                                                                                    {
+                                                                                      "name": "CodeBlockLine",
+                                                                                      "set": "CodeBlockLine",
+                                                                                      "variant": "variant=default, numbered=false, size=sm",
+                                                                                      "text": "  at Object.<anonymous>",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "name": "content",
+                                                                                          "type": "TEXT"
+                                                                                        }
+                                                                                      ]
+                                                                                    },
+                                                                                    {
+                                                                                      "name": "CodeBlockLine",
+                                                                                      "set": "CodeBlockLine",
+                                                                                      "variant": "variant=default, numbered=false, size=sm",
+                                                                                      "text": "     (src/payment.test.ts:58:22)",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "name": "content",
+                                                                                          "type": "TEXT"
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "status": "failed",
+        "open": "true",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "686:5788"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=true, dir=rtl",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=true, dir=rtl",
+              "children": [
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=error, dir=rtl",
+                  "children": [
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=rtl",
+                      "text": "شغّل 5 اختبارات، فشل 1",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=destructive",
+                          "icon": "flask-conical"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "TraceCollapsibleContent",
+              "set": "TraceCollapsibleContent",
+              "children": [
+                {
+                  "name": "inner",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "Trace",
+                          "set": "Trace",
+                          "variant": "dir=rtl",
+                          "children": [
+                            {
+                              "name": "children",
+                              "type": "SLOT",
+                              "children": [
+                                {
+                                  "name": "TraceCollapsible",
+                                  "set": "TraceCollapsible",
+                                  "variant": "open=false, dir=rtl",
+                                  "children": [
+                                    {
+                                      "name": "TraceCollapsibleTrigger",
+                                      "set": "TraceCollapsibleTrigger",
+                                      "variant": "open=false, dir=rtl",
+                                      "children": [
+                                        {
+                                          "name": "TraceIcon chevron",
+                                          "set": "TraceIcon",
+                                          "children": [
+                                            {
+                                              "name": "Icon",
+                                              "set": "Icon",
+                                              "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                              "icon": "chevron-right"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "name": "TraceLine",
+                                          "set": "TraceLine",
+                                          "variant": "status=default, dir=rtl",
+                                          "children": [
+                                            {
+                                              "name": "TraceTitle",
+                                              "set": "TraceTitle",
+                                              "variant": "dir=rtl",
+                                              "text": "cart.test.ts، 3 اختبارات",
+                                              "children": [
+                                                {
+                                                  "name": "text",
+                                                  "type": "TEXT"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "name": "TraceIcon",
+                                              "set": "TraceIcon",
+                                              "children": [
+                                                {
+                                                  "name": "Icon",
+                                                  "set": "Icon",
+                                                  "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                  "icon": "file-code"
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TraceCollapsible",
+                                  "set": "TraceCollapsible",
+                                  "variant": "open=true, dir=rtl",
+                                  "children": [
+                                    {
+                                      "name": "TraceCollapsibleTrigger",
+                                      "set": "TraceCollapsibleTrigger",
+                                      "variant": "open=true, dir=rtl",
+                                      "children": [
+                                        {
+                                          "name": "TraceIcon chevron",
+                                          "set": "TraceIcon",
+                                          "children": [
+                                            {
+                                              "name": "Icon",
+                                              "set": "Icon",
+                                              "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                              "icon": "chevron-right"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "name": "TraceLine",
+                                          "set": "TraceLine",
+                                          "variant": "status=error, dir=rtl",
+                                          "children": [
+                                            {
+                                              "name": "TraceTitle",
+                                              "set": "TraceTitle",
+                                              "variant": "dir=rtl",
+                                              "text": "payment.test.ts، اختباران، فشل 1",
+                                              "children": [
+                                                {
+                                                  "name": "text",
+                                                  "type": "TEXT"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "name": "TraceIcon",
+                                              "set": "TraceIcon",
+                                              "children": [
+                                                {
+                                                  "name": "Icon",
+                                                  "set": "Icon",
+                                                  "variant": "size=16, strokeWidth=2, color=destructive",
+                                                  "icon": "file-code"
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "TraceCollapsibleContent",
+                                      "set": "TraceCollapsibleContent",
+                                      "children": [
+                                        {
+                                          "name": "inner",
+                                          "type": "FRAME",
+                                          "children": [
+                                            {
+                                              "name": "children",
+                                              "type": "SLOT",
+                                              "children": [
+                                                {
+                                                  "name": "Trace",
+                                                  "set": "Trace",
+                                                  "variant": "dir=rtl",
+                                                  "children": [
+                                                    {
+                                                      "name": "children",
+                                                      "type": "SLOT",
+                                                      "children": [
+                                                        {
+                                                          "name": "TraceLine",
+                                                          "set": "TraceLine",
+                                                          "variant": "status=default, dir=rtl",
+                                                          "children": [
+                                                            {
+                                                              "name": "TraceTitle",
+                                                              "set": "TraceTitle",
+                                                              "variant": "dir=rtl",
+                                                              "text": "يخصم من البطاقة المحفوظة",
+                                                              "children": [
+                                                                {
+                                                                  "name": "text",
+                                                                  "type": "TEXT"
+                                                                }
+                                                              ]
+                                                            },
+                                                            {
+                                                              "name": "TraceIcon",
+                                                              "set": "TraceIcon",
+                                                              "children": [
+                                                                {
+                                                                  "name": "Icon",
+                                                                  "set": "Icon",
+                                                                  "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                                  "icon": "check"
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "name": "TraceCollapsible",
+                                                          "set": "TraceCollapsible",
+                                                          "variant": "open=true, dir=rtl",
+                                                          "children": [
+                                                            {
+                                                              "name": "TraceCollapsibleTrigger",
+                                                              "set": "TraceCollapsibleTrigger",
+                                                              "variant": "open=true, dir=rtl",
+                                                              "children": [
+                                                                {
+                                                                  "name": "TraceIcon chevron",
+                                                                  "set": "TraceIcon",
+                                                                  "children": [
+                                                                    {
+                                                                      "name": "Icon",
+                                                                      "set": "Icon",
+                                                                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                                      "icon": "chevron-right"
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "name": "TraceLine",
+                                                                  "set": "TraceLine",
+                                                                  "variant": "status=error, dir=rtl",
+                                                                  "children": [
+                                                                    {
+                                                                      "name": "TraceTitle",
+                                                                      "set": "TraceTitle",
+                                                                      "variant": "dir=rtl",
+                                                                      "text": "يعيد محاولة بطاقة مرفوضة",
+                                                                      "children": [
+                                                                        {
+                                                                          "name": "text",
+                                                                          "type": "TEXT"
+                                                                        }
+                                                                      ]
+                                                                    },
+                                                                    {
+                                                                      "name": "TraceIcon",
+                                                                      "set": "TraceIcon",
+                                                                      "children": [
+                                                                        {
+                                                                          "name": "Icon",
+                                                                          "set": "Icon",
+                                                                          "variant": "size=16, strokeWidth=2, color=destructive",
+                                                                          "icon": "x"
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            },
+                                                            {
+                                                              "name": "TraceCollapsibleContent",
+                                                              "set": "TraceCollapsibleContent",
+                                                              "children": [
+                                                                {
+                                                                  "name": "inner",
+                                                                  "type": "FRAME",
+                                                                  "children": [
+                                                                    {
+                                                                      "name": "children",
+                                                                      "type": "SLOT",
+                                                                      "children": [
+                                                                        {
+                                                                          "name": "CodeBlock",
+                                                                          "set": "CodeBlock",
+                                                                          "variant": "variant=default, size=sm, header=false, dir=ltr",
+                                                                          "children": [
+                                                                            {
+                                                                              "name": "CodeBlockContent",
+                                                                              "set": "CodeBlockContent",
+                                                                              "variant": "size=sm, header=false",
+                                                                              "children": [
+                                                                                {
+                                                                                  "name": "children",
+                                                                                  "type": "SLOT",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "name": "CodeBlockLine",
+                                                                                      "set": "CodeBlockLine",
+                                                                                      "variant": "variant=default, numbered=false, size=sm",
+                                                                                      "text": "Expected 2 charge attempts, received 1",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "name": "content",
+                                                                                          "type": "TEXT"
+                                                                                        }
+                                                                                      ]
+                                                                                    },
+                                                                                    {
+                                                                                      "name": "CodeBlockLine",
+                                                                                      "set": "CodeBlockLine",
+                                                                                      "variant": "variant=default, numbered=false, size=sm",
+                                                                                      "text": " ",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "name": "content",
+                                                                                          "type": "TEXT"
+                                                                                        }
+                                                                                      ]
+                                                                                    },
+                                                                                    {
+                                                                                      "name": "CodeBlockLine",
+                                                                                      "set": "CodeBlockLine",
+                                                                                      "variant": "variant=default, numbered=false, size=sm",
+                                                                                      "text": "  at Object.<anonymous>",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "name": "content",
+                                                                                          "type": "TEXT"
+                                                                                        }
+                                                                                      ]
+                                                                                    },
+                                                                                    {
+                                                                                      "name": "CodeBlockLine",
+                                                                                      "set": "CodeBlockLine",
+                                                                                      "variant": "variant=default, numbered=false, size=sm",
+                                                                                      "text": "     (src/payment.test.ts:58:22)",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "name": "content",
+                                                                                          "type": "TEXT"
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "status": "failed",
+        "open": "false",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "686:5790"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=false, dir=ltr",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=false, dir=ltr",
+              "children": [
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=error, dir=ltr",
+                  "children": [
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=destructive",
+                          "icon": "flask-conical"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=ltr",
+                      "text": "Ran 5 tests, 1 failed",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "status": "failed",
+        "open": "false",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "686:5792"
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=false, dir=rtl",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=false, dir=rtl",
+              "children": [
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=error, dir=rtl",
+                  "children": [
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=rtl",
+                      "text": "شغّل 5 اختبارات، فشل 1",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=destructive",
+                          "icon": "flask-conical"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

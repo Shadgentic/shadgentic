@@ -1,0 +1,492 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/binding-code.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "binding.code",
+  "id": "sg.binding.code.fixture-react",
+  "version": "0.1.0",
+  "status": "draft",
+  "title": "Fixture binding",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "original",
+    "notes": "Synthetic test fixture. Not Shadgentic specification data."
+  },
+  "owner": {
+    "kind": "shadgentic",
+    "id": "sg"
+  },
+  "transformVocabulary": "0.2.0",
+  "platform": {
+    "framework": "react",
+    "styling": "tailwind",
+    "primitive": "sg.config.primitive.base-ui"
+  },
+  "tokenSets": [
+    "sg.tokenset.fixture"
+  ],
+  "tokens": [
+    {
+      "token": "sg.token.base.gray-900",
+      "transform": {
+        "name": "css-variable",
+        "params": {
+          "name": "--base-gray-900"
+        }
+      },
+      "direction": "bidirectional",
+      "reversibility": "reversible",
+      "fidelity": "exact",
+      "verification": {
+        "status": "pending"
+      }
+    },
+    {
+      "token": "sg.token.base.gray-100",
+      "transform": {
+        "name": "css-variable",
+        "params": {
+          "name": "--base-gray-100"
+        }
+      },
+      "direction": "bidirectional",
+      "reversibility": "reversible",
+      "fidelity": "exact",
+      "verification": {
+        "status": "pending"
+      }
+    },
+    {
+      "token": "sg.token.component.fixture-button.bg.default",
+      "transform": {
+        "name": "css-variable",
+        "params": {
+          "name": "--component-fixture-button-bg-default"
+        }
+      },
+      "direction": "bidirectional",
+      "reversibility": "reversible",
+      "fidelity": "exact",
+      "verification": {
+        "status": "pending"
+      }
+    },
+    {
+      "token": "sg.token.component.fixture-button.bg.default-hover",
+      "transform": {
+        "name": "css-derived"
+      },
+      "direction": "to-platform",
+      "reversibility": "lossy",
+      "fidelity": "exact",
+      "verification": {
+        "status": "pending"
+      }
+    },
+    {
+      "token": "sg.token.component.fixture-button.bg.outline",
+      "transform": {
+        "name": "css-variable",
+        "params": {
+          "name": "--component-fixture-button-bg-outline"
+        }
+      },
+      "direction": "bidirectional",
+      "reversibility": "reversible",
+      "fidelity": "exact",
+      "verification": {
+        "status": "pending"
+      }
+    },
+    {
+      "token": "sg.token.component.fixture-button.bg.none",
+      "transform": {
+        "name": "css-derived"
+      },
+      "direction": "to-platform",
+      "reversibility": "lossy",
+      "fidelity": "exact",
+      "verification": {
+        "status": "pending"
+      }
+    },
+    {
+      "token": "sg.token.component.fixture-button.height.default",
+      "transform": {
+        "name": "css-variable",
+        "params": {
+          "name": "--component-fixture-button-height-default"
+        }
+      },
+      "direction": "bidirectional",
+      "reversibility": "reversible",
+      "fidelity": "exact",
+      "verification": {
+        "status": "pending"
+      }
+    },
+    {
+      "token": "sg.token.component.fixture-button.height.icon",
+      "transform": {
+        "name": "css-variable",
+        "params": {
+          "name": "--component-fixture-button-height-icon"
+        }
+      },
+      "direction": "bidirectional",
+      "reversibility": "reversible",
+      "fidelity": "exact",
+      "verification": {
+        "status": "pending"
+      }
+    },
+    {
+      "token": "sg.token.component.fixture-button.radius",
+      "transform": {
+        "name": "css-variable",
+        "params": {
+          "name": "--component-fixture-button-radius"
+        }
+      },
+      "direction": "bidirectional",
+      "reversibility": "reversible",
+      "fidelity": "exact",
+      "verification": {
+        "status": "pending"
+      }
+    },
+    {
+      "token": "sg.token.component.fixture-button.opacity.full",
+      "transform": {
+        "name": "css-variable",
+        "params": {
+          "name": "--component-fixture-button-opacity-full"
+        }
+      },
+      "direction": "bidirectional",
+      "reversibility": "reversible",
+      "fidelity": "exact",
+      "verification": {
+        "status": "pending"
+      }
+    },
+    {
+      "token": "sg.token.component.fixture-button.opacity.disabled",
+      "transform": {
+        "name": "css-variable",
+        "params": {
+          "name": "--component-fixture-button-opacity-disabled"
+        }
+      },
+      "direction": "bidirectional",
+      "reversibility": "reversible",
+      "fidelity": "exact",
+      "verification": {
+        "status": "pending"
+      }
+    },
+    {
+      "token": "sg.token.spacing.field-gap",
+      "transform": {
+        "name": "css-variable",
+        "params": {
+          "name": "--spacing-field-gap"
+        }
+      },
+      "direction": "bidirectional",
+      "reversibility": "reversible",
+      "fidelity": "exact",
+      "verification": {
+        "status": "pending"
+      }
+    }
+  ],
+  "modes": [
+    {
+      "axis": "sg.config.axis.color-mode",
+      "values": {
+        "sg.config.color-mode.light": ":root",
+        "sg.config.color-mode.dark": ".dark"
+      }
+    }
+  ],
+  "components": [
+    {
+      "use": {
+        "contract": "sg.component.fixture-button",
+        "range": "~0.1.0"
+      },
+      "module": "@/components/ui/button",
+      "exports": [
+        {
+          "name": "Button",
+          "role": "component"
+        },
+        {
+          "name": "buttonVariants",
+          "role": "styling-api",
+          "covers": [
+            "prop.variant",
+            "prop.size"
+          ]
+        }
+      ],
+      "nativeProps": {
+        "typeRef": "ButtonPrimitive.Props"
+      },
+      "props": [
+        {
+          "name": "variant",
+          "target": {
+            "prop": "prop.variant"
+          },
+          "transform": {
+            "name": "passthrough"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          }
+        },
+        {
+          "name": "size",
+          "target": {
+            "prop": "prop.size"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "default"
+              ],
+              "platform": [
+                "default"
+              ]
+            },
+            {
+              "canonical": [
+                "icon"
+              ],
+              "platform": [
+                "icon"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "disabled",
+          "target": {
+            "prop": "prop.disabled"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                true
+              ],
+              "platform": [
+                true
+              ]
+            },
+            {
+              "canonical": [
+                false
+              ],
+              "platform": [
+                false
+              ]
+            }
+          ]
+        },
+        {
+          "name": "children",
+          "target": {
+            "prop": "prop.children"
+          },
+          "transform": {
+            "name": "passthrough"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          }
+        }
+      ],
+      "states": [
+        {
+          "target": {
+            "state": "state.hover"
+          },
+          "transform": {
+            "name": "selector",
+            "params": {
+              "pseudo": "hover"
+            }
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          }
+        },
+        {
+          "target": {
+            "state": "state.focus-visible"
+          },
+          "transform": {
+            "name": "selector",
+            "params": {
+              "pseudo": "focus-visible"
+            }
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          }
+        },
+        {
+          "target": {
+            "state": "state.invalid"
+          },
+          "transform": {
+            "name": "selector",
+            "params": {
+              "aria": {
+                "name": "aria-invalid",
+                "value": "true"
+              }
+            }
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "target": {
+            "part": "part.root"
+          },
+          "transform": {
+            "name": "selector",
+            "params": {
+              "data": {
+                "name": "data-slot",
+                "value": "button"
+              }
+            }
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          }
+        },
+        {
+          "target": {
+            "part": "part.icon-start"
+          },
+          "transform": {
+            "name": "selector",
+            "params": {
+              "data": {
+                "name": "data-icon",
+                "value": "inline-start"
+              }
+            }
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          }
+        }
+      ],
+      "contexts": [
+        {
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "selector",
+            "params": {
+              "attribute": {
+                "name": "dir"
+              }
+            }
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "notRepresented": [
+        {
+          "ref": "sg.config.axis.color-mode",
+          "reason": "not-applicable",
+          "note": "Realized by token modes."
+        }
+      ]
+    }
+  ]
+}

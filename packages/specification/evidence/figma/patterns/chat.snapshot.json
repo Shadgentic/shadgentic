@@ -1,0 +1,1897 @@
+{
+  "snapshotVersion": 1,
+  "snapshotKind": "composition",
+  "capturedAt": "2026-12-08T21:24:23Z",
+  "source": {
+    "tool": "figma-console-mcp",
+    "method": "Desktop Bridge plugin, read-only traversal of the Chat component set (Step 6g-2): visible nodes only; each instance with its main component's set and variant, its text property and, for icon instances, the swapped icon's name. Hidden layers are not drawn and are omitted.",
+    "rawCaptureSha256": "1d17c1a408bc4a4b6bf445029e83f653671aed2943e1fee941182e578edbfe12"
+  },
+  "completeness": {
+    "variants": 4,
+    "expected": 4,
+    "cartesian": true
+  },
+  "componentSet": {
+    "name": "Chat",
+    "description": "Chat: the thread of a conversation with the agent. Slots: header, children (MessageScroller with turns, or Empty), footer (InputGroup).",
+    "defaultVariant": "state=conversation, dir=ltr",
+    "properties": {
+      "header#638:6": {
+        "type": "SLOT"
+      },
+      "children#638:11": {
+        "type": "SLOT"
+      },
+      "footer#638:16": {
+        "type": "SLOT"
+      },
+      "state": {
+        "type": "VARIANT",
+        "defaultValue": "conversation",
+        "variantOptions": [
+          "conversation",
+          "empty"
+        ]
+      },
+      "dir": {
+        "type": "VARIANT",
+        "defaultValue": "ltr",
+        "variantOptions": [
+          "ltr",
+          "rtl"
+        ]
+      }
+    },
+    "private": {
+      "nodeId": "635:1353",
+      "key": "2068fcf4af63202169124ae0db1c02906dc0dad1"
+    }
+  },
+  "variants": [
+    {
+      "props": {
+        "state": "conversation",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "635:1349"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 1,
+        "strokes": 0,
+        "radius": 0
+      },
+      "children": [
+        {
+          "name": "header",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "flex-col gap-1",
+              "type": "FRAME",
+              "children": [
+                {
+                  "name": "CardTitle",
+                  "set": "CardTitle",
+                  "variant": "size=default, dir=ltr",
+                  "text": "New Thread",
+                  "children": [
+                    {
+                      "name": "title",
+                      "type": "TEXT"
+                    }
+                  ]
+                },
+                {
+                  "name": "CardDescription",
+                  "set": "CardDescription",
+                  "variant": "dir=ltr",
+                  "text": "Ask the agent to change your code.",
+                  "children": [
+                    {
+                      "name": "description",
+                      "type": "TEXT"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Button (reset)",
+              "set": "Button",
+              "variant": "variant=outline, size=icon, state=enabled, dir=ltr",
+              "text": "Label",
+              "children": [
+                {
+                  "name": "icon",
+                  "set": "Icon",
+                  "variant": "size=16, strokeWidth=2, color=foreground",
+                  "icon": "rotate-cw"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "children",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "MessageScroller",
+              "set": "MessageScroller",
+              "children": [
+                {
+                  "name": "children",
+                  "type": "SLOT",
+                  "children": [
+                    {
+                      "name": "MessageScrollerViewport",
+                      "set": "MessageScrollerViewport",
+                      "variant": "position=end",
+                      "children": [
+                        {
+                          "name": "children",
+                          "type": "SLOT",
+                          "children": [
+                            {
+                              "name": "MessageScrollerContent",
+                              "set": "MessageScrollerContent",
+                              "children": [
+                                {
+                                  "name": "children",
+                                  "type": "SLOT",
+                                  "children": [
+                                    {
+                                      "name": "MessageScrollerItem (user)",
+                                      "set": "MessageScrollerItem",
+                                      "variant": "scrollAnchor=true",
+                                      "children": [
+                                        {
+                                          "name": "children",
+                                          "type": "SLOT",
+                                          "children": [
+                                            {
+                                              "name": "Message",
+                                              "set": "Message",
+                                              "variant": "align=end, dir=ltr",
+                                              "children": [
+                                                {
+                                                  "name": "MessageContent",
+                                                  "set": "MessageContent",
+                                                  "variant": "align=end, dir=ltr",
+                                                  "children": [
+                                                    {
+                                                      "name": "children",
+                                                      "type": "SLOT",
+                                                      "children": [
+                                                        {
+                                                          "name": "Bubble",
+                                                          "set": "Bubble",
+                                                          "variant": "variant=muted, align=end, dir=ltr",
+                                                          "text": "Add a dark mode toggle to the settings page.",
+                                                          "children": [
+                                                            {
+                                                              "name": "BubbleContent",
+                                                              "type": "FRAME",
+                                                              "children": [
+                                                                {
+                                                                  "name": "content",
+                                                                  "type": "TEXT",
+                                                                  "characters": "Add a dark mode toggle to the settings page."
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "MessageScrollerItem (assistant)",
+                                      "set": "MessageScrollerItem",
+                                      "variant": "scrollAnchor=false",
+                                      "children": [
+                                        {
+                                          "name": "children",
+                                          "type": "SLOT",
+                                          "children": [
+                                            {
+                                              "name": "Message",
+                                              "set": "Message",
+                                              "variant": "align=start, dir=ltr",
+                                              "children": [
+                                                {
+                                                  "name": "MessageContent",
+                                                  "set": "MessageContent",
+                                                  "variant": "align=start, dir=ltr",
+                                                  "children": [
+                                                    {
+                                                      "name": "children",
+                                                      "type": "SLOT",
+                                                      "children": [
+                                                        {
+                                                          "name": "Trace",
+                                                          "set": "Trace",
+                                                          "variant": "dir=ltr",
+                                                          "children": [
+                                                            {
+                                                              "name": "children",
+                                                              "type": "SLOT",
+                                                              "children": [
+                                                                {
+                                                                  "name": "TraceCollapsible",
+                                                                  "set": "TraceCollapsible",
+                                                                  "variant": "open=false, dir=ltr",
+                                                                  "children": [
+                                                                    {
+                                                                      "name": "TraceCollapsibleTrigger",
+                                                                      "set": "TraceCollapsibleTrigger",
+                                                                      "variant": "open=false, dir=ltr",
+                                                                      "children": [
+                                                                        {
+                                                                          "name": "TraceLine",
+                                                                          "set": "TraceLine",
+                                                                          "variant": "status=default, dir=ltr",
+                                                                          "children": [
+                                                                            {
+                                                                              "name": "TraceIcon",
+                                                                              "set": "TraceIcon",
+                                                                              "children": [
+                                                                                {
+                                                                                  "name": "Icon",
+                                                                                  "set": "Icon",
+                                                                                  "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                                                  "icon": "circle-check"
+                                                                                }
+                                                                              ]
+                                                                            },
+                                                                            {
+                                                                              "name": "TraceTitle",
+                                                                              "set": "TraceTitle",
+                                                                              "variant": "dir=ltr",
+                                                                              "text": "Thought",
+                                                                              "children": [
+                                                                                {
+                                                                                  "name": "text",
+                                                                                  "type": "TEXT"
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        },
+                                                                        {
+                                                                          "name": "TraceIcon chevron",
+                                                                          "set": "TraceIcon",
+                                                                          "children": [
+                                                                            {
+                                                                              "name": "Icon",
+                                                                              "set": "Icon",
+                                                                              "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                                              "icon": "chevron-right"
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "name": "TraceCollapsible",
+                                                                  "set": "TraceCollapsible",
+                                                                  "variant": "open=false, dir=ltr",
+                                                                  "children": [
+                                                                    {
+                                                                      "name": "TraceCollapsibleTrigger",
+                                                                      "set": "TraceCollapsibleTrigger",
+                                                                      "variant": "open=false, dir=ltr",
+                                                                      "children": [
+                                                                        {
+                                                                          "name": "TraceLine",
+                                                                          "set": "TraceLine",
+                                                                          "variant": "status=default, dir=ltr",
+                                                                          "children": [
+                                                                            {
+                                                                              "name": "TraceIcon",
+                                                                              "set": "TraceIcon",
+                                                                              "children": [
+                                                                                {
+                                                                                  "name": "Icon",
+                                                                                  "set": "Icon",
+                                                                                  "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                                                  "icon": "terminal"
+                                                                                }
+                                                                              ]
+                                                                            },
+                                                                            {
+                                                                              "name": "TraceTitle",
+                                                                              "set": "TraceTitle",
+                                                                              "variant": "dir=ltr",
+                                                                              "text": "Ran rg -l ThemeProvider app",
+                                                                              "children": [
+                                                                                {
+                                                                                  "name": "text",
+                                                                                  "type": "TEXT"
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        },
+                                                                        {
+                                                                          "name": "TraceIcon chevron",
+                                                                          "set": "TraceIcon",
+                                                                          "children": [
+                                                                            {
+                                                                              "name": "Icon",
+                                                                              "set": "Icon",
+                                                                              "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                                              "icon": "chevron-right"
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "name": "Markdown",
+                                                          "set": "Markdown",
+                                                          "variant": "dir=ltr",
+                                                          "text": "next-themes is already set up in app/layout.tsx, so the toggle only has to call setTheme.",
+                                                          "children": [
+                                                            {
+                                                              "name": "text",
+                                                              "type": "TEXT"
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "MessageScrollerItem (user)",
+                                      "set": "MessageScrollerItem",
+                                      "variant": "scrollAnchor=true",
+                                      "children": [
+                                        {
+                                          "name": "children",
+                                          "type": "SLOT",
+                                          "children": [
+                                            {
+                                              "name": "Message",
+                                              "set": "Message",
+                                              "variant": "align=end, dir=ltr",
+                                              "children": [
+                                                {
+                                                  "name": "MessageContent",
+                                                  "set": "MessageContent",
+                                                  "variant": "align=end, dir=ltr",
+                                                  "children": [
+                                                    {
+                                                      "name": "children",
+                                                      "type": "SLOT",
+                                                      "children": [
+                                                        {
+                                                          "name": "Bubble",
+                                                          "set": "Bubble",
+                                                          "variant": "variant=muted, align=end, dir=ltr",
+                                                          "text": "Make it follow the system setting by default.",
+                                                          "children": [
+                                                            {
+                                                              "name": "BubbleContent",
+                                                              "type": "FRAME",
+                                                              "children": [
+                                                                {
+                                                                  "name": "content",
+                                                                  "type": "TEXT",
+                                                                  "characters": "Make it follow the system setting by default."
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "MessageScrollerItem (assistant)",
+                                      "set": "MessageScrollerItem",
+                                      "variant": "scrollAnchor=false",
+                                      "children": [
+                                        {
+                                          "name": "children",
+                                          "type": "SLOT",
+                                          "children": [
+                                            {
+                                              "name": "Message",
+                                              "set": "Message",
+                                              "variant": "align=start, dir=ltr",
+                                              "children": [
+                                                {
+                                                  "name": "MessageContent",
+                                                  "set": "MessageContent",
+                                                  "variant": "align=start, dir=ltr",
+                                                  "children": [
+                                                    {
+                                                      "name": "children",
+                                                      "type": "SLOT",
+                                                      "children": [
+                                                        {
+                                                          "name": "Trace",
+                                                          "set": "Trace",
+                                                          "variant": "dir=ltr",
+                                                          "children": [
+                                                            {
+                                                              "name": "children",
+                                                              "type": "SLOT",
+                                                              "children": [
+                                                                {
+                                                                  "name": "TraceCollapsible",
+                                                                  "set": "TraceCollapsible",
+                                                                  "variant": "open=false, dir=ltr",
+                                                                  "children": [
+                                                                    {
+                                                                      "name": "TraceCollapsibleTrigger",
+                                                                      "set": "TraceCollapsibleTrigger",
+                                                                      "variant": "open=false, dir=ltr",
+                                                                      "children": [
+                                                                        {
+                                                                          "name": "TraceLine",
+                                                                          "set": "TraceLine",
+                                                                          "variant": "status=default, dir=ltr",
+                                                                          "children": [
+                                                                            {
+                                                                              "name": "TraceIcon",
+                                                                              "set": "TraceIcon",
+                                                                              "children": [
+                                                                                {
+                                                                                  "name": "Icon",
+                                                                                  "set": "Icon",
+                                                                                  "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                                                  "icon": "circle-check"
+                                                                                }
+                                                                              ]
+                                                                            },
+                                                                            {
+                                                                              "name": "TraceTitle",
+                                                                              "set": "TraceTitle",
+                                                                              "variant": "dir=ltr",
+                                                                              "text": "Thought",
+                                                                              "children": [
+                                                                                {
+                                                                                  "name": "text",
+                                                                                  "type": "TEXT"
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        },
+                                                                        {
+                                                                          "name": "TraceIcon chevron",
+                                                                          "set": "TraceIcon",
+                                                                          "children": [
+                                                                            {
+                                                                              "name": "Icon",
+                                                                              "set": "Icon",
+                                                                              "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                                              "icon": "chevron-right"
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "name": "TraceCollapsible",
+                                                                  "set": "TraceCollapsible",
+                                                                  "variant": "open=false, dir=ltr",
+                                                                  "children": [
+                                                                    {
+                                                                      "name": "TraceCollapsibleTrigger",
+                                                                      "set": "TraceCollapsibleTrigger",
+                                                                      "variant": "open=false, dir=ltr",
+                                                                      "children": [
+                                                                        {
+                                                                          "name": "TraceLine",
+                                                                          "set": "TraceLine",
+                                                                          "variant": "status=default, dir=ltr",
+                                                                          "children": [
+                                                                            {
+                                                                              "name": "TraceIcon",
+                                                                              "set": "TraceIcon",
+                                                                              "children": [
+                                                                                {
+                                                                                  "name": "Icon",
+                                                                                  "set": "Icon",
+                                                                                  "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                                                  "icon": "terminal"
+                                                                                }
+                                                                              ]
+                                                                            },
+                                                                            {
+                                                                              "name": "TraceTitle",
+                                                                              "set": "TraceTitle",
+                                                                              "variant": "dir=ltr",
+                                                                              "text": "Ran rg -n defaultTheme app/layout.tsx",
+                                                                              "children": [
+                                                                                {
+                                                                                  "name": "text",
+                                                                                  "type": "TEXT"
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        },
+                                                                        {
+                                                                          "name": "TraceIcon chevron",
+                                                                          "set": "TraceIcon",
+                                                                          "children": [
+                                                                            {
+                                                                              "name": "Icon",
+                                                                              "set": "Icon",
+                                                                              "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                                              "icon": "chevron-right"
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "name": "Markdown",
+                                                          "set": "Markdown",
+                                                          "variant": "dir=ltr",
+                                                          "text": "It was set to light. I updated the ThemeProvider in app/layout.tsx:",
+                                                          "children": [
+                                                            {
+                                                              "name": "text",
+                                                              "type": "TEXT"
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "name": "CodeBlock",
+                                                          "set": "CodeBlock",
+                                                          "variant": "variant=default, size=sm, header=false, dir=ltr",
+                                                          "children": [
+                                                            {
+                                                              "name": "CodeBlockContent",
+                                                              "set": "CodeBlockContent",
+                                                              "variant": "size=sm, header=false",
+                                                              "children": [
+                                                                {
+                                                                  "name": "children",
+                                                                  "type": "SLOT",
+                                                                  "children": [
+                                                                    {
+                                                                      "name": "CodeBlockLine",
+                                                                      "set": "CodeBlockLine",
+                                                                      "variant": "variant=default, numbered=false, size=sm",
+                                                                      "text": "<ThemeProvider attribute=\"class\" defaultTheme=\"system\" enableSystem>",
+                                                                      "children": [
+                                                                        {
+                                                                          "name": "content",
+                                                                          "type": "TEXT"
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "name": "Markdown",
+                                                          "set": "Markdown",
+                                                          "variant": "dir=ltr",
+                                                          "text": "New visitors now get the theme from their OS. The toggle also has a System option, so anyone who picked Light or Dark can switch back.",
+                                                          "children": [
+                                                            {
+                                                              "name": "text",
+                                                              "type": "TEXT"
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "name": "scroll-fade-b",
+                          "type": "RECTANGLE"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "footer",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "InputGroup",
+              "set": "InputGroup",
+              "variant": "control=textarea, state=default, dir=ltr",
+              "children": [
+                {
+                  "name": "row",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "InputGroupTextarea",
+                      "set": "InputGroupTextarea",
+                      "variant": "Content=placeholder, dir=ltr",
+                      "text": "Ask the agent...",
+                      "children": [
+                        {
+                          "name": "value",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "InputGroupAddon (block-end)",
+                  "set": "InputGroupAddon",
+                  "variant": "align=block-end, dir=ltr",
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "flex",
+                          "type": "FRAME",
+                          "children": [
+                            {
+                              "name": "InputGroupButton (add)",
+                              "set": "InputGroupButton",
+                              "variant": "size=icon-sm, variant=outline",
+                              "children": [
+                                {
+                                  "name": "Button",
+                                  "set": "Button",
+                                  "variant": "variant=outline, size=icon, state=enabled, dir=ltr",
+                                  "text": "Label",
+                                  "children": [
+                                    {
+                                      "name": "icon",
+                                      "set": "Icon",
+                                      "variant": "size=16, strokeWidth=2, color=foreground",
+                                      "icon": "copy"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "name": "InputGroupButton (send)",
+                              "set": "InputGroupButton",
+                              "variant": "size=icon-sm, variant=default",
+                              "children": [
+                                {
+                                  "name": "Button",
+                                  "set": "Button",
+                                  "variant": "variant=default, size=icon, state=enabled, dir=ltr",
+                                  "text": "Label",
+                                  "children": [
+                                    {
+                                      "name": "icon",
+                                      "set": "Icon",
+                                      "variant": "size=16, strokeWidth=2, color=primary-foreground",
+                                      "icon": "copy"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "state": "empty",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "635:1350"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 1,
+        "strokes": 0,
+        "radius": 0
+      },
+      "children": [
+        {
+          "name": "header",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "flex-col gap-1",
+              "type": "FRAME",
+              "children": [
+                {
+                  "name": "CardTitle",
+                  "set": "CardTitle",
+                  "variant": "size=default, dir=ltr",
+                  "text": "New Thread",
+                  "children": [
+                    {
+                      "name": "title",
+                      "type": "TEXT"
+                    }
+                  ]
+                },
+                {
+                  "name": "CardDescription",
+                  "set": "CardDescription",
+                  "variant": "dir=ltr",
+                  "text": "Ask the agent to change your code.",
+                  "children": [
+                    {
+                      "name": "description",
+                      "type": "TEXT"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Button (reset)",
+              "set": "Button",
+              "variant": "variant=outline, size=icon, state=enabled, dir=ltr",
+              "text": "Label",
+              "children": [
+                {
+                  "name": "icon",
+                  "set": "Icon",
+                  "variant": "size=16, strokeWidth=2, color=foreground",
+                  "icon": "rotate-cw"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "children",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "Empty",
+              "set": "Empty",
+              "variant": "media=icon, content=none, dir=ltr",
+              "children": [
+                {
+                  "name": "EmptyHeader",
+                  "set": "EmptyHeader",
+                  "variant": "dir=ltr",
+                  "children": [
+                    {
+                      "name": "EmptyMedia",
+                      "set": "EmptyMedia",
+                      "variant": "variant=icon",
+                      "children": [
+                        {
+                          "name": "EmptyMediaIcon",
+                          "type": "FRAME",
+                          "children": [
+                            {
+                              "name": "icon",
+                              "set": "Icon",
+                              "variant": "size=16, strokeWidth=2, color=foreground",
+                              "icon": "message-circle-dashed"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "EmptyTitle",
+                      "set": "EmptyTitle",
+                      "variant": "dir=ltr",
+                      "text": "What should we build?",
+                      "children": [
+                        {
+                          "name": "title",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "EmptyDescription",
+                      "set": "EmptyDescription",
+                      "variant": "dir=ltr",
+                      "text": "The agent can read your code, run commands and make changes. Press send to start.",
+                      "children": [
+                        {
+                          "name": "description",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "footer",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "InputGroup",
+              "set": "InputGroup",
+              "variant": "control=textarea, state=default, dir=ltr",
+              "children": [
+                {
+                  "name": "row",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "InputGroupTextarea",
+                      "set": "InputGroupTextarea",
+                      "variant": "Content=filled, dir=ltr",
+                      "text": "Add a dark mode toggle to the settings page.",
+                      "children": [
+                        {
+                          "name": "value",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "InputGroupAddon (block-end)",
+                  "set": "InputGroupAddon",
+                  "variant": "align=block-end, dir=ltr",
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "flex",
+                          "type": "FRAME",
+                          "children": [
+                            {
+                              "name": "InputGroupButton (add)",
+                              "set": "InputGroupButton",
+                              "variant": "size=icon-sm, variant=outline",
+                              "children": [
+                                {
+                                  "name": "Button",
+                                  "set": "Button",
+                                  "variant": "variant=outline, size=icon, state=enabled, dir=ltr",
+                                  "text": "Label",
+                                  "children": [
+                                    {
+                                      "name": "icon",
+                                      "set": "Icon",
+                                      "variant": "size=16, strokeWidth=2, color=foreground",
+                                      "icon": "copy"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "name": "InputGroupButton (send)",
+                              "set": "InputGroupButton",
+                              "variant": "size=icon-sm, variant=default",
+                              "children": [
+                                {
+                                  "name": "Button",
+                                  "set": "Button",
+                                  "variant": "variant=default, size=icon, state=enabled, dir=ltr",
+                                  "text": "Label",
+                                  "children": [
+                                    {
+                                      "name": "icon",
+                                      "set": "Icon",
+                                      "variant": "size=16, strokeWidth=2, color=primary-foreground",
+                                      "icon": "copy"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "state": "conversation",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "635:1351"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 1,
+        "strokes": 0,
+        "radius": 0
+      },
+      "children": [
+        {
+          "name": "header",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "Button (reset)",
+              "set": "Button",
+              "variant": "variant=outline, size=icon, state=enabled, dir=rtl",
+              "text": "Label",
+              "children": [
+                {
+                  "name": "icon",
+                  "set": "Icon",
+                  "variant": "size=16, strokeWidth=2, color=foreground",
+                  "icon": "rotate-cw"
+                }
+              ]
+            },
+            {
+              "name": "flex-col gap-1",
+              "type": "FRAME",
+              "children": [
+                {
+                  "name": "CardTitle",
+                  "set": "CardTitle",
+                  "variant": "size=default, dir=rtl",
+                  "text": "محادثة جديدة",
+                  "children": [
+                    {
+                      "name": "title",
+                      "type": "TEXT"
+                    }
+                  ]
+                },
+                {
+                  "name": "CardDescription",
+                  "set": "CardDescription",
+                  "variant": "dir=rtl",
+                  "text": "اطلب من الوكيل تعديل الكود الخاص بك.",
+                  "children": [
+                    {
+                      "name": "description",
+                      "type": "TEXT"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "children",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "MessageScroller",
+              "set": "MessageScroller",
+              "children": [
+                {
+                  "name": "children",
+                  "type": "SLOT",
+                  "children": [
+                    {
+                      "name": "MessageScrollerViewport",
+                      "set": "MessageScrollerViewport",
+                      "variant": "position=end",
+                      "children": [
+                        {
+                          "name": "children",
+                          "type": "SLOT",
+                          "children": [
+                            {
+                              "name": "MessageScrollerContent",
+                              "set": "MessageScrollerContent",
+                              "children": [
+                                {
+                                  "name": "children",
+                                  "type": "SLOT",
+                                  "children": [
+                                    {
+                                      "name": "MessageScrollerItem (user)",
+                                      "set": "MessageScrollerItem",
+                                      "variant": "scrollAnchor=true",
+                                      "children": [
+                                        {
+                                          "name": "children",
+                                          "type": "SLOT",
+                                          "children": [
+                                            {
+                                              "name": "Message",
+                                              "set": "Message",
+                                              "variant": "align=end, dir=rtl",
+                                              "children": [
+                                                {
+                                                  "name": "MessageContent",
+                                                  "set": "MessageContent",
+                                                  "variant": "align=end, dir=rtl",
+                                                  "children": [
+                                                    {
+                                                      "name": "children",
+                                                      "type": "SLOT",
+                                                      "children": [
+                                                        {
+                                                          "name": "Bubble",
+                                                          "set": "Bubble",
+                                                          "variant": "variant=muted, align=end, dir=rtl",
+                                                          "text": "أضف مفتاح تبديل الوضع الداكن إلى صفحة الإعدادات.",
+                                                          "children": [
+                                                            {
+                                                              "name": "BubbleContent",
+                                                              "type": "FRAME",
+                                                              "children": [
+                                                                {
+                                                                  "name": "content",
+                                                                  "type": "TEXT",
+                                                                  "characters": "أضف مفتاح تبديل الوضع الداكن إلى صفحة الإعدادات."
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "MessageScrollerItem (assistant)",
+                                      "set": "MessageScrollerItem",
+                                      "variant": "scrollAnchor=false",
+                                      "children": [
+                                        {
+                                          "name": "children",
+                                          "type": "SLOT",
+                                          "children": [
+                                            {
+                                              "name": "Message",
+                                              "set": "Message",
+                                              "variant": "align=start, dir=rtl",
+                                              "children": [
+                                                {
+                                                  "name": "MessageContent",
+                                                  "set": "MessageContent",
+                                                  "variant": "align=start, dir=rtl",
+                                                  "children": [
+                                                    {
+                                                      "name": "children",
+                                                      "type": "SLOT",
+                                                      "children": [
+                                                        {
+                                                          "name": "Trace",
+                                                          "set": "Trace",
+                                                          "variant": "dir=rtl",
+                                                          "children": [
+                                                            {
+                                                              "name": "children",
+                                                              "type": "SLOT",
+                                                              "children": [
+                                                                {
+                                                                  "name": "TraceCollapsible",
+                                                                  "set": "TraceCollapsible",
+                                                                  "variant": "open=false, dir=rtl",
+                                                                  "children": [
+                                                                    {
+                                                                      "name": "TraceCollapsibleTrigger",
+                                                                      "set": "TraceCollapsibleTrigger",
+                                                                      "variant": "open=false, dir=rtl",
+                                                                      "children": [
+                                                                        {
+                                                                          "name": "TraceIcon chevron",
+                                                                          "set": "TraceIcon",
+                                                                          "children": [
+                                                                            {
+                                                                              "name": "Icon",
+                                                                              "set": "Icon",
+                                                                              "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                                              "icon": "chevron-right"
+                                                                            }
+                                                                          ]
+                                                                        },
+                                                                        {
+                                                                          "name": "TraceLine",
+                                                                          "set": "TraceLine",
+                                                                          "variant": "status=default, dir=rtl",
+                                                                          "children": [
+                                                                            {
+                                                                              "name": "TraceTitle",
+                                                                              "set": "TraceTitle",
+                                                                              "variant": "dir=rtl",
+                                                                              "text": "فكّر",
+                                                                              "children": [
+                                                                                {
+                                                                                  "name": "text",
+                                                                                  "type": "TEXT"
+                                                                                }
+                                                                              ]
+                                                                            },
+                                                                            {
+                                                                              "name": "TraceIcon",
+                                                                              "set": "TraceIcon",
+                                                                              "children": [
+                                                                                {
+                                                                                  "name": "Icon",
+                                                                                  "set": "Icon",
+                                                                                  "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                                                  "icon": "circle-check"
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "name": "TraceCollapsible",
+                                                                  "set": "TraceCollapsible",
+                                                                  "variant": "open=false, dir=rtl",
+                                                                  "children": [
+                                                                    {
+                                                                      "name": "TraceCollapsibleTrigger",
+                                                                      "set": "TraceCollapsibleTrigger",
+                                                                      "variant": "open=false, dir=rtl",
+                                                                      "children": [
+                                                                        {
+                                                                          "name": "TraceIcon chevron",
+                                                                          "set": "TraceIcon",
+                                                                          "children": [
+                                                                            {
+                                                                              "name": "Icon",
+                                                                              "set": "Icon",
+                                                                              "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                                              "icon": "chevron-right"
+                                                                            }
+                                                                          ]
+                                                                        },
+                                                                        {
+                                                                          "name": "TraceLine",
+                                                                          "set": "TraceLine",
+                                                                          "variant": "status=default, dir=rtl",
+                                                                          "children": [
+                                                                            {
+                                                                              "name": "TraceTitle",
+                                                                              "set": "TraceTitle",
+                                                                              "variant": "dir=rtl",
+                                                                              "text": "شغّل rg -l ThemeProvider app",
+                                                                              "children": [
+                                                                                {
+                                                                                  "name": "text",
+                                                                                  "type": "TEXT"
+                                                                                }
+                                                                              ]
+                                                                            },
+                                                                            {
+                                                                              "name": "TraceIcon",
+                                                                              "set": "TraceIcon",
+                                                                              "children": [
+                                                                                {
+                                                                                  "name": "Icon",
+                                                                                  "set": "Icon",
+                                                                                  "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                                                  "icon": "terminal"
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "name": "Markdown",
+                                                          "set": "Markdown",
+                                                          "variant": "dir=rtl",
+                                                          "text": "next-themes مُعدّ مسبقًا في app/layout.tsx، لذا يكفي أن يستدعي المفتاح setTheme.",
+                                                          "children": [
+                                                            {
+                                                              "name": "text",
+                                                              "type": "TEXT"
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "MessageScrollerItem (user)",
+                                      "set": "MessageScrollerItem",
+                                      "variant": "scrollAnchor=true",
+                                      "children": [
+                                        {
+                                          "name": "children",
+                                          "type": "SLOT",
+                                          "children": [
+                                            {
+                                              "name": "Message",
+                                              "set": "Message",
+                                              "variant": "align=end, dir=rtl",
+                                              "children": [
+                                                {
+                                                  "name": "MessageContent",
+                                                  "set": "MessageContent",
+                                                  "variant": "align=end, dir=rtl",
+                                                  "children": [
+                                                    {
+                                                      "name": "children",
+                                                      "type": "SLOT",
+                                                      "children": [
+                                                        {
+                                                          "name": "Bubble",
+                                                          "set": "Bubble",
+                                                          "variant": "variant=muted, align=end, dir=rtl",
+                                                          "text": "اجعله يتبع إعداد النظام افتراضيًا.",
+                                                          "children": [
+                                                            {
+                                                              "name": "BubbleContent",
+                                                              "type": "FRAME",
+                                                              "children": [
+                                                                {
+                                                                  "name": "content",
+                                                                  "type": "TEXT",
+                                                                  "characters": "اجعله يتبع إعداد النظام افتراضيًا."
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "MessageScrollerItem (assistant)",
+                                      "set": "MessageScrollerItem",
+                                      "variant": "scrollAnchor=false",
+                                      "children": [
+                                        {
+                                          "name": "children",
+                                          "type": "SLOT",
+                                          "children": [
+                                            {
+                                              "name": "Message",
+                                              "set": "Message",
+                                              "variant": "align=start, dir=rtl",
+                                              "children": [
+                                                {
+                                                  "name": "MessageContent",
+                                                  "set": "MessageContent",
+                                                  "variant": "align=start, dir=rtl",
+                                                  "children": [
+                                                    {
+                                                      "name": "children",
+                                                      "type": "SLOT",
+                                                      "children": [
+                                                        {
+                                                          "name": "Trace",
+                                                          "set": "Trace",
+                                                          "variant": "dir=rtl",
+                                                          "children": [
+                                                            {
+                                                              "name": "children",
+                                                              "type": "SLOT",
+                                                              "children": [
+                                                                {
+                                                                  "name": "TraceCollapsible",
+                                                                  "set": "TraceCollapsible",
+                                                                  "variant": "open=false, dir=rtl",
+                                                                  "children": [
+                                                                    {
+                                                                      "name": "TraceCollapsibleTrigger",
+                                                                      "set": "TraceCollapsibleTrigger",
+                                                                      "variant": "open=false, dir=rtl",
+                                                                      "children": [
+                                                                        {
+                                                                          "name": "TraceIcon chevron",
+                                                                          "set": "TraceIcon",
+                                                                          "children": [
+                                                                            {
+                                                                              "name": "Icon",
+                                                                              "set": "Icon",
+                                                                              "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                                              "icon": "chevron-right"
+                                                                            }
+                                                                          ]
+                                                                        },
+                                                                        {
+                                                                          "name": "TraceLine",
+                                                                          "set": "TraceLine",
+                                                                          "variant": "status=default, dir=rtl",
+                                                                          "children": [
+                                                                            {
+                                                                              "name": "TraceTitle",
+                                                                              "set": "TraceTitle",
+                                                                              "variant": "dir=rtl",
+                                                                              "text": "فكّر",
+                                                                              "children": [
+                                                                                {
+                                                                                  "name": "text",
+                                                                                  "type": "TEXT"
+                                                                                }
+                                                                              ]
+                                                                            },
+                                                                            {
+                                                                              "name": "TraceIcon",
+                                                                              "set": "TraceIcon",
+                                                                              "children": [
+                                                                                {
+                                                                                  "name": "Icon",
+                                                                                  "set": "Icon",
+                                                                                  "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                                                  "icon": "circle-check"
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "name": "TraceCollapsible",
+                                                                  "set": "TraceCollapsible",
+                                                                  "variant": "open=false, dir=rtl",
+                                                                  "children": [
+                                                                    {
+                                                                      "name": "TraceCollapsibleTrigger",
+                                                                      "set": "TraceCollapsibleTrigger",
+                                                                      "variant": "open=false, dir=rtl",
+                                                                      "children": [
+                                                                        {
+                                                                          "name": "TraceIcon chevron",
+                                                                          "set": "TraceIcon",
+                                                                          "children": [
+                                                                            {
+                                                                              "name": "Icon",
+                                                                              "set": "Icon",
+                                                                              "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                                              "icon": "chevron-right"
+                                                                            }
+                                                                          ]
+                                                                        },
+                                                                        {
+                                                                          "name": "TraceLine",
+                                                                          "set": "TraceLine",
+                                                                          "variant": "status=default, dir=rtl",
+                                                                          "children": [
+                                                                            {
+                                                                              "name": "TraceTitle",
+                                                                              "set": "TraceTitle",
+                                                                              "variant": "dir=rtl",
+                                                                              "text": "شغّل rg -n defaultTheme app/layout.tsx",
+                                                                              "children": [
+                                                                                {
+                                                                                  "name": "text",
+                                                                                  "type": "TEXT"
+                                                                                }
+                                                                              ]
+                                                                            },
+                                                                            {
+                                                                              "name": "TraceIcon",
+                                                                              "set": "TraceIcon",
+                                                                              "children": [
+                                                                                {
+                                                                                  "name": "Icon",
+                                                                                  "set": "Icon",
+                                                                                  "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                                                  "icon": "terminal"
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "name": "Markdown",
+                                                          "set": "Markdown",
+                                                          "variant": "dir=rtl",
+                                                          "text": "كان مضبوطًا على light. حدّثتُ ThemeProvider في app/layout.tsx:",
+                                                          "children": [
+                                                            {
+                                                              "name": "text",
+                                                              "type": "TEXT"
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "name": "CodeBlock",
+                                                          "set": "CodeBlock",
+                                                          "variant": "variant=default, size=sm, header=false, dir=ltr",
+                                                          "children": [
+                                                            {
+                                                              "name": "CodeBlockContent",
+                                                              "set": "CodeBlockContent",
+                                                              "variant": "size=sm, header=false",
+                                                              "children": [
+                                                                {
+                                                                  "name": "children",
+                                                                  "type": "SLOT",
+                                                                  "children": [
+                                                                    {
+                                                                      "name": "CodeBlockLine",
+                                                                      "set": "CodeBlockLine",
+                                                                      "variant": "variant=default, numbered=false, size=sm",
+                                                                      "text": "<ThemeProvider attribute=\"class\" defaultTheme=\"system\" enableSystem>",
+                                                                      "children": [
+                                                                        {
+                                                                          "name": "content",
+                                                                          "type": "TEXT"
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "name": "Markdown",
+                                                          "set": "Markdown",
+                                                          "variant": "dir=rtl",
+                                                          "text": "يحصل الزوار الجدد الآن على السمة من نظام التشغيل. ويضم المفتاح أيضًا خيار النظام، فيمكن لمن اختار الفاتح أو الداكن العودة إليه.",
+                                                          "children": [
+                                                            {
+                                                              "name": "text",
+                                                              "type": "TEXT"
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "name": "scroll-fade-b",
+                          "type": "RECTANGLE"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "footer",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "InputGroup",
+              "set": "InputGroup",
+              "variant": "control=textarea, state=default, dir=rtl",
+              "children": [
+                {
+                  "name": "row",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "InputGroupTextarea",
+                      "set": "InputGroupTextarea",
+                      "variant": "Content=placeholder, dir=rtl",
+                      "text": "اسأل الوكيل...",
+                      "children": [
+                        {
+                          "name": "value",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "InputGroupAddon (block-end)",
+                  "set": "InputGroupAddon",
+                  "variant": "align=block-end, dir=rtl",
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "flex",
+                          "type": "FRAME",
+                          "children": [
+                            {
+                              "name": "InputGroupButton (send)",
+                              "set": "InputGroupButton",
+                              "variant": "size=icon-sm, variant=default",
+                              "children": [
+                                {
+                                  "name": "Button",
+                                  "set": "Button",
+                                  "variant": "variant=default, size=icon, state=enabled, dir=ltr",
+                                  "text": "Label",
+                                  "children": [
+                                    {
+                                      "name": "icon",
+                                      "set": "Icon",
+                                      "variant": "size=16, strokeWidth=2, color=primary-foreground",
+                                      "icon": "copy"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "name": "InputGroupButton (add)",
+                              "set": "InputGroupButton",
+                              "variant": "size=icon-sm, variant=outline",
+                              "children": [
+                                {
+                                  "name": "Button",
+                                  "set": "Button",
+                                  "variant": "variant=outline, size=icon, state=enabled, dir=ltr",
+                                  "text": "Label",
+                                  "children": [
+                                    {
+                                      "name": "icon",
+                                      "set": "Icon",
+                                      "variant": "size=16, strokeWidth=2, color=foreground",
+                                      "icon": "copy"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "state": "empty",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "635:1352"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 1,
+        "strokes": 0,
+        "radius": 0
+      },
+      "children": [
+        {
+          "name": "header",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "Button (reset)",
+              "set": "Button",
+              "variant": "variant=outline, size=icon, state=enabled, dir=rtl",
+              "text": "Label",
+              "children": [
+                {
+                  "name": "icon",
+                  "set": "Icon",
+                  "variant": "size=16, strokeWidth=2, color=foreground",
+                  "icon": "rotate-cw"
+                }
+              ]
+            },
+            {
+              "name": "flex-col gap-1",
+              "type": "FRAME",
+              "children": [
+                {
+                  "name": "CardTitle",
+                  "set": "CardTitle",
+                  "variant": "size=default, dir=rtl",
+                  "text": "محادثة جديدة",
+                  "children": [
+                    {
+                      "name": "title",
+                      "type": "TEXT"
+                    }
+                  ]
+                },
+                {
+                  "name": "CardDescription",
+                  "set": "CardDescription",
+                  "variant": "dir=rtl",
+                  "text": "اطلب من الوكيل تعديل الكود الخاص بك.",
+                  "children": [
+                    {
+                      "name": "description",
+                      "type": "TEXT"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "children",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "Empty",
+              "set": "Empty",
+              "variant": "media=icon, content=none, dir=rtl",
+              "children": [
+                {
+                  "name": "EmptyHeader",
+                  "set": "EmptyHeader",
+                  "variant": "dir=rtl",
+                  "children": [
+                    {
+                      "name": "EmptyMedia",
+                      "set": "EmptyMedia",
+                      "variant": "variant=icon",
+                      "children": [
+                        {
+                          "name": "EmptyMediaIcon",
+                          "type": "FRAME",
+                          "children": [
+                            {
+                              "name": "icon",
+                              "set": "Icon",
+                              "variant": "size=16, strokeWidth=2, color=foreground",
+                              "icon": "message-circle-dashed"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "EmptyTitle",
+                      "set": "EmptyTitle",
+                      "variant": "dir=rtl",
+                      "text": "ماذا نبني؟",
+                      "children": [
+                        {
+                          "name": "title",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "EmptyDescription",
+                      "set": "EmptyDescription",
+                      "variant": "dir=rtl",
+                      "text": "يمكن للوكيل قراءة الكود وتشغيل الأوامر وإجراء التغييرات. اضغط إرسال للبدء.",
+                      "children": [
+                        {
+                          "name": "description",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "footer",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "InputGroup",
+              "set": "InputGroup",
+              "variant": "control=textarea, state=default, dir=rtl",
+              "children": [
+                {
+                  "name": "row",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "InputGroupTextarea",
+                      "set": "InputGroupTextarea",
+                      "variant": "Content=filled, dir=rtl",
+                      "text": "أضف مفتاح تبديل الوضع الداكن إلى صفحة الإعدادات.",
+                      "children": [
+                        {
+                          "name": "value",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "InputGroupAddon (block-end)",
+                  "set": "InputGroupAddon",
+                  "variant": "align=block-end, dir=rtl",
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "flex",
+                          "type": "FRAME",
+                          "children": [
+                            {
+                              "name": "InputGroupButton (send)",
+                              "set": "InputGroupButton",
+                              "variant": "size=icon-sm, variant=default",
+                              "children": [
+                                {
+                                  "name": "Button",
+                                  "set": "Button",
+                                  "variant": "variant=default, size=icon, state=enabled, dir=ltr",
+                                  "text": "Label",
+                                  "children": [
+                                    {
+                                      "name": "icon",
+                                      "set": "Icon",
+                                      "variant": "size=16, strokeWidth=2, color=primary-foreground",
+                                      "icon": "copy"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "name": "InputGroupButton (add)",
+                              "set": "InputGroupButton",
+                              "variant": "size=icon-sm, variant=outline",
+                              "children": [
+                                {
+                                  "name": "Button",
+                                  "set": "Button",
+                                  "variant": "variant=outline, size=icon, state=enabled, dir=ltr",
+                                  "text": "Label",
+                                  "children": [
+                                    {
+                                      "name": "icon",
+                                      "set": "Icon",
+                                      "variant": "size=16, strokeWidth=2, color=foreground",
+                                      "icon": "copy"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

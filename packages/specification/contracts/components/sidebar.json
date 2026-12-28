@@ -1,0 +1,1693 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.sidebar",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Sidebar",
+  "description": "A collapsible application sidebar: a provider that owns the expanded state (controlled or not, persisted to a cookie and toggled with Cmd or Ctrl and B), a sidebar at either side in three variants (sidebar, floating, inset) that collapses off-canvas, to icons or not at all, its header, scrolling content, groups, menus, actions, badges, skeletons, submenus and footer, a rail and a trigger that toggle it, and the inset main area beside it. Below 768 px it renders in a Sheet. Canonical behavior follows the pinned shadcn/ui base-nova sidebar.tsx, which composes Button, Input, Separator, Skeleton, Sheet and Tooltip. Navigation content, counts, nesting, links and the persisted state's restoration are the consumer's.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/sidebar.tsx",
+        "license": "MIT"
+      },
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/hooks/use-mobile.ts",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream). The use-mobile hook (a 768 px media query measured on the client) is the item's registry dependency, installed and locked with it."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "sidebar",
+    "docs": "https://ui.shadcn.com/docs/components/base/sidebar"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.open",
+      "title": "Open",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Whether the sidebar is expanded (SidebarProvider open; controlled with onOpenChange). Collapsed sets data-state=collapsed and data-collapsible to the collapsible mode on the root. Every change writes the sidebar_state cookie (path=/, max-age 7 days, no SameSite or Secure attribute); the component never reads it back."
+    },
+    {
+      "id": "prop.default-open",
+      "title": "Default open",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "The uncontrolled initial state (SidebarProvider defaultOpen); the application restores a persisted state by passing the cookie's value here.",
+      "default": true
+    },
+    {
+      "id": "prop.side",
+      "title": "Side",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The edge the sidebar sits on (Sidebar side; data-side): the container's border, the rail's position and the off-canvas direction follow it.",
+      "values": [
+        "left",
+        "right"
+      ],
+      "default": "left"
+    },
+    {
+      "id": "prop.variant",
+      "title": "Variant",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The sidebar's presentation (Sidebar variant; data-variant): sidebar (a bordered column at the edge), floating (a rounded, ringed panel inset by 8 px) or inset (an unbordered column beside a rounded main area on the sidebar background).",
+      "values": [
+        "sidebar",
+        "floating",
+        "inset"
+      ],
+      "default": "sidebar"
+    },
+    {
+      "id": "prop.collapsible",
+      "title": "Collapsible",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "How the sidebar collapses (Sidebar collapsible; data-collapsible while collapsed): offcanvas (slides out, its gap shrinks to 0), icon (narrows to the icon width, menu buttons become 32 px squares and labels, actions, badges and submenus hide) or none (a static column without collapse, gap or fixed container).",
+      "values": [
+        "offcanvas",
+        "icon",
+        "none"
+      ],
+      "default": "offcanvas"
+    },
+    {
+      "id": "prop.menu-button-variant",
+      "title": "Menu button variant",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "A menu button's style (SidebarMenuButton variant): default, or outline (a background-colored button with a 1 px sidebar-border shadow).",
+      "values": [
+        "default",
+        "outline"
+      ],
+      "default": "default"
+    },
+    {
+      "id": "prop.menu-button-size",
+      "title": "Menu button size",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "A menu button's size (SidebarMenuButton size; data-size): sm (28 px, extra-small text), default (32 px) or lg (48 px, for two-line content such as a team switcher).",
+      "values": [
+        "default",
+        "sm",
+        "lg"
+      ],
+      "default": "default"
+    },
+    {
+      "id": "prop.is-active",
+      "title": "Is active",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Marks a menu button as the current item (SidebarMenuButton isActive; data-active): accent background, medium weight. Presentational only: aria-current is the consumer's.",
+      "default": false
+    },
+    {
+      "id": "prop.disabled",
+      "title": "Disabled",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "A menu button's native disabled attribute (or aria-disabled): half opacity, no pointer events.",
+      "default": false
+    },
+    {
+      "id": "prop.tooltip",
+      "title": "Tooltip",
+      "origin": "upstream",
+      "type": "content",
+      "description": "A menu button's tooltip (SidebarMenuButton tooltip: a string or TooltipContent props), shown on the right only while the sidebar is collapsed and not on mobile."
+    },
+    {
+      "id": "prop.show-on-hover",
+      "title": "Show on hover",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "A menu action shown only while its item is hovered, holds focus or the action is expanded, at and above the md breakpoint (SidebarMenuAction showOnHover).",
+      "default": false
+    },
+    {
+      "id": "prop.show-icon",
+      "title": "Show icon",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Whether a menu skeleton shows an icon placeholder (SidebarMenuSkeleton showIcon).",
+      "default": false
+    },
+    {
+      "id": "prop.sub-button-size",
+      "title": "Sub-button size",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "A submenu button's text size (SidebarMenuSubButton size; data-size): md (small text) or sm (extra-small text).",
+      "values": [
+        "md",
+        "sm"
+      ],
+      "default": "md"
+    },
+    {
+      "id": "prop.sub-button-is-active",
+      "title": "Sub-button is active",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Marks a submenu button as the current item (SidebarMenuSubButton isActive; data-active): accent background and foreground (state.sub-active).",
+      "default": false
+    },
+    {
+      "id": "prop.render",
+      "title": "Render",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The element a group label, group action, menu button, menu action or submenu button renders (Base UI useRender render), for example a link; its props and classes are merged."
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Consumer content: the sidebar's header, groups, menus, items, submenus and footer, the page in SidebarInset, and the icons and labels of buttons. Counts, nesting and labels are consumer data."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.collapsed",
+      "kind": "semantic",
+      "description": "The sidebar is collapsed (open is false; data-state=collapsed and data-collapsible set on the root). Ignored by collapsible=none, which renders no state."
+    },
+    {
+      "id": "state.active",
+      "kind": "semantic",
+      "description": "The menu button is the current item (isActive; data-active)."
+    },
+    {
+      "id": "state.hover",
+      "kind": "interaction",
+      "description": "The pointer is over the menu button (and its item, so a show-on-hover action appears); other controls show their own hover."
+    },
+    {
+      "id": "state.focus-visible",
+      "kind": "interaction",
+      "description": "Keyboard focus on the menu button: a 2 px sidebar-ring ring."
+    },
+    {
+      "id": "state.sub-active",
+      "kind": "semantic",
+      "description": "The submenu button is the current item (SidebarMenuSubButton isActive; data-active): accent background and foreground."
+    },
+    {
+      "id": "state.disabled",
+      "kind": "derived",
+      "description": "The menu button is disabled (the native disabled attribute): half opacity, no pointer events.",
+      "derivedFrom": {
+        "prop": "prop.disabled",
+        "in": [
+          true
+        ]
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.wrapper",
+      "role": "element",
+      "cardinality": "1",
+      "description": "SidebarProvider (data-slot=sidebar-wrapper): the layout root, a full-width flex row at least the viewport's height (group/sidebar-wrapper) that sets --sidebar-width (16rem) and --sidebar-width-icon (3rem) inline; with an inset sidebar it takes the sidebar background."
+    },
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "Sidebar (data-slot=sidebar): on desktop the group peer element carrying data-state, data-collapsible, data-variant and data-side, hidden below md; with collapsible=none a static column with the sidebar background and width; on mobile the Sheet content (data-mobile), 18rem wide, with a screen-reader title and description."
+    },
+    {
+      "id": "part.gap",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The gap (data-slot=sidebar-gap): an empty element that reserves the sidebar's width in the page flow and animates it. Rendered on desktop when collapsible is not none (with none, the root is a single static column holding the content)."
+    },
+    {
+      "id": "part.container",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The container (data-slot=sidebar-container): fixed to the viewport's height at the sidebar's side, offset off-canvas while collapsed, bordered on its inner edge (sidebar variant) or padded by 8 px (floating and inset). Rendered on desktop when collapsible is not none (with none, the root is a single static column holding the content)."
+    },
+    {
+      "id": "part.inner",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The panel (data-slot=sidebar-inner, data-sidebar=sidebar): the full-size column with the sidebar background; floating rounds it and adds a ring and shadow. Rendered on desktop when collapsible is not none (with none, the root is a single static column holding the content)."
+    },
+    {
+      "id": "part.header",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "SidebarHeader (data-slot=sidebar-header): a padded column at the top."
+    },
+    {
+      "id": "part.input",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "SidebarInput (data-slot=sidebar-input): the Input component at 32 px on the background color, without shadow."
+    },
+    {
+      "id": "part.content",
+      "role": "element",
+      "cardinality": "1",
+      "description": "SidebarContent (data-slot=sidebar-content): the scrolling column between header and footer; its scrollbar is hidden (no-scrollbar) and it clips in icon mode."
+    },
+    {
+      "id": "part.group",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "SidebarGroup (data-slot=sidebar-group): a padded section of the content."
+    },
+    {
+      "id": "part.group-label",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "SidebarGroupLabel (data-slot=sidebar-group-label): the group's 32 px label in extra-small medium text at 70 % sidebar foreground; it fades out and slides up in icon mode."
+    },
+    {
+      "id": "part.group-action",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "SidebarGroupAction (data-slot=sidebar-group-action): a 20 px square button at the group's top end, hidden in icon mode; its hit area extends 8 px below md."
+    },
+    {
+      "id": "part.group-content",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "SidebarGroupContent (data-slot=sidebar-group-content): the group's body in small text."
+    },
+    {
+      "id": "part.menu",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "SidebarMenu (data-slot=sidebar-menu): a list of menu items.",
+      "ariaRole": "list"
+    },
+    {
+      "id": "part.menu-item",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "SidebarMenuItem (data-slot=sidebar-menu-item): a list item (group/menu-item) holding a menu button and optionally an action, a badge and a submenu.",
+      "ariaRole": "listitem"
+    },
+    {
+      "id": "part.menu-button",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "SidebarMenuButton (data-slot=sidebar-menu-button, data-size, data-active; peer/menu-button): the item's button or link (render), a full-width row with an icon and a truncated label; a 32 px square in icon mode; wrapped in a Tooltip when tooltip is set."
+    },
+    {
+      "id": "part.menu-button-icon",
+      "role": "slot",
+      "cardinality": "0..n",
+      "description": "The menu button's icon (an svg), 16 px."
+    },
+    {
+      "id": "part.menu-action",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "SidebarMenuAction (data-slot=sidebar-menu-action): a 20 px square button at the item's end that follows its menu button's size, hover and active state; with an action, the menu button reserves 32 px at its end. Hidden in icon mode."
+    },
+    {
+      "id": "part.menu-badge",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "SidebarMenuBadge (data-slot=sidebar-menu-badge): a 20 px tabular count at the item's end, colored with its menu button's hover and active state, hidden in icon mode."
+    },
+    {
+      "id": "part.menu-skeleton",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "SidebarMenuSkeleton (data-slot=sidebar-menu-skeleton): a loading row of Skeleton placeholders, an optional 16 px icon and a text bar of a random 50 to 90 % width."
+    },
+    {
+      "id": "part.menu-sub",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "SidebarMenuSub (data-slot=sidebar-menu-sub): a nested list indented under its menu button with a sidebar-border start line, hidden in icon mode.",
+      "ariaRole": "list"
+    },
+    {
+      "id": "part.menu-sub-item",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "SidebarMenuSubItem (data-slot=sidebar-menu-sub-item): a nested list item (group/menu-sub-item).",
+      "ariaRole": "listitem"
+    },
+    {
+      "id": "part.menu-sub-button",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "SidebarMenuSubButton (data-slot=sidebar-menu-sub-button, data-size, data-active): a 28 px link (render) in a submenu, hidden in icon mode."
+    },
+    {
+      "id": "part.separator",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "SidebarSeparator (data-slot=sidebar-separator): the Separator component in the sidebar border color, inset by 8 px."
+    },
+    {
+      "id": "part.footer",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "SidebarFooter (data-slot=sidebar-footer): a padded column at the bottom."
+    },
+    {
+      "id": "part.rail",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "SidebarRail (data-slot=sidebar-rail): a 16 px invisible button along the sidebar's inner edge that toggles it (aria-label and title Toggle Sidebar, out of the tab order), with a 2 px line on hover and resize cursors; shown from sm."
+    },
+    {
+      "id": "part.inset",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "SidebarInset (data-slot=sidebar-inset): the page's main element beside the sidebar; beside an inset sidebar it is inset by 8 px, rounded and shadowed (at and above md).",
+      "ariaRole": "main"
+    },
+    {
+      "id": "part.trigger",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "SidebarTrigger (data-slot=sidebar-trigger): the Button component (ghost, icon-sm) with a panel icon and the screen-reader label Toggle Sidebar, toggling the sidebar (the mobile sheet on mobile)."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.wrapper-bg",
+      "part": "part.wrapper",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.wrapper-bg-inset",
+      "part": "part.wrapper",
+      "property": "background-color",
+      "priority": 10,
+      "token": "sg.token.component.sidebar.bg",
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "inset"
+            ]
+          },
+          {
+            "not": {
+              "prop": "prop.collapsible",
+              "in": [
+                "none"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.root-bg",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.root-bg-static",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 10,
+      "token": "sg.token.component.sidebar.bg",
+      "when": {
+        "prop": "prop.collapsible",
+        "in": [
+          "none"
+        ]
+      }
+    },
+    {
+      "id": "binding.root-fg",
+      "part": "part.root",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.fg"
+    },
+    {
+      "id": "binding.root-width-static",
+      "part": "part.root",
+      "property": "width",
+      "priority": 10,
+      "token": "sg.token.component.sidebar.width",
+      "when": {
+        "prop": "prop.collapsible",
+        "in": [
+          "none"
+        ]
+      }
+    },
+    {
+      "id": "binding.gap-width",
+      "part": "part.gap",
+      "property": "width",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.width"
+    },
+    {
+      "id": "binding.gap-width-offcanvas",
+      "part": "part.gap",
+      "property": "width",
+      "priority": 10,
+      "token": "sg.token.base.spacing.0",
+      "when": {
+        "all": [
+          {
+            "state": "state.collapsed"
+          },
+          {
+            "prop": "prop.collapsible",
+            "in": [
+              "offcanvas"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.gap-width-icon",
+      "part": "part.gap",
+      "property": "width",
+      "priority": 10,
+      "token": "sg.token.component.sidebar.width-icon",
+      "when": {
+        "all": [
+          {
+            "state": "state.collapsed"
+          },
+          {
+            "prop": "prop.collapsible",
+            "in": [
+              "icon"
+            ]
+          },
+          {
+            "prop": "prop.variant",
+            "in": [
+              "sidebar"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.container-width",
+      "part": "part.container",
+      "property": "width",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.width"
+    },
+    {
+      "id": "binding.container-width-icon",
+      "part": "part.container",
+      "property": "width",
+      "priority": 10,
+      "token": "sg.token.component.sidebar.width-icon",
+      "when": {
+        "all": [
+          {
+            "state": "state.collapsed"
+          },
+          {
+            "prop": "prop.collapsible",
+            "in": [
+              "icon"
+            ]
+          },
+          {
+            "prop": "prop.variant",
+            "in": [
+              "sidebar"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.container-padding-start",
+      "part": "part.container",
+      "property": "padding-inline-start",
+      "priority": 10,
+      "token": "sg.token.base.spacing.2",
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "floating",
+          "inset"
+        ]
+      }
+    },
+    {
+      "id": "binding.container-padding-end",
+      "part": "part.container",
+      "property": "padding-inline-end",
+      "priority": 10,
+      "token": "sg.token.base.spacing.2",
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "floating",
+          "inset"
+        ]
+      }
+    },
+    {
+      "id": "binding.container-padding-block",
+      "part": "part.container",
+      "property": "padding-block",
+      "priority": 10,
+      "token": "sg.token.base.spacing.2",
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "floating",
+          "inset"
+        ]
+      }
+    },
+    {
+      "id": "binding.inner-bg",
+      "part": "part.inner",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.bg"
+    },
+    {
+      "id": "binding.inner-radius-floating",
+      "part": "part.inner",
+      "property": "radius",
+      "priority": 10,
+      "token": "sg.token.component.sidebar.inner-radius-floating",
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "floating"
+        ]
+      }
+    },
+    {
+      "id": "binding.inner-ring-width-floating",
+      "part": "part.inner",
+      "property": "ring-width",
+      "priority": 10,
+      "token": "sg.token.component.sidebar.border-width",
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "floating"
+        ]
+      }
+    },
+    {
+      "id": "binding.inner-ring-color-floating",
+      "part": "part.inner",
+      "property": "ring-color",
+      "priority": 10,
+      "token": "sg.token.component.sidebar.border",
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "floating"
+        ]
+      }
+    },
+    {
+      "id": "binding.header-gap",
+      "part": "part.header",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.gap"
+    },
+    {
+      "id": "binding.header-padding-start",
+      "part": "part.header",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.header-padding-start"
+    },
+    {
+      "id": "binding.header-padding-end",
+      "part": "part.header",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.header-padding-end"
+    },
+    {
+      "id": "binding.header-padding-block",
+      "part": "part.header",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.header-padding-block"
+    },
+    {
+      "id": "binding.input-height",
+      "part": "part.input",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.base.spacing.8"
+    },
+    {
+      "id": "binding.input-bg",
+      "part": "part.input",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.input-bg"
+    },
+    {
+      "id": "binding.input-bg-dark",
+      "part": "part.input",
+      "property": "background-color",
+      "priority": 10,
+      "token": "sg.token.component.sidebar.input-bg",
+      "when": {
+        "context": "sg.config.axis.color-mode",
+        "in": [
+          "sg.config.color-mode.dark"
+        ]
+      }
+    },
+    {
+      "id": "binding.content-gap",
+      "part": "part.content",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.content-gap"
+    },
+    {
+      "id": "binding.group-padding-start",
+      "part": "part.group",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.group-padding-start"
+    },
+    {
+      "id": "binding.group-padding-end",
+      "part": "part.group",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.group-padding-end"
+    },
+    {
+      "id": "binding.group-padding-block",
+      "part": "part.group",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.padding"
+    },
+    {
+      "id": "binding.group-label-height",
+      "part": "part.group-label",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.label-height"
+    },
+    {
+      "id": "binding.group-label-padding-start",
+      "part": "part.group-label",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.group-label-padding-start"
+    },
+    {
+      "id": "binding.group-label-padding-end",
+      "part": "part.group-label",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.group-label-padding-end"
+    },
+    {
+      "id": "binding.group-label-radius",
+      "part": "part.group-label",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.radius"
+    },
+    {
+      "id": "binding.group-label-font-size",
+      "part": "part.group-label",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.font-size-xs"
+    },
+    {
+      "id": "binding.group-label-font-weight",
+      "part": "part.group-label",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.group-label-font-weight"
+    },
+    {
+      "id": "binding.group-label-fg",
+      "part": "part.group-label",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.label-fg"
+    },
+    {
+      "id": "binding.group-label-opacity-icon",
+      "part": "part.group-label",
+      "property": "opacity",
+      "priority": 10,
+      "token": "sg.token.base.opacity.0",
+      "when": {
+        "all": [
+          {
+            "state": "state.collapsed"
+          },
+          {
+            "prop": "prop.collapsible",
+            "in": [
+              "icon"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.group-action-width",
+      "part": "part.group-action",
+      "property": "width",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.action-size"
+    },
+    {
+      "id": "binding.group-action-radius",
+      "part": "part.group-action",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.radius"
+    },
+    {
+      "id": "binding.group-action-fg",
+      "part": "part.group-action",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.fg"
+    },
+    {
+      "id": "binding.group-action-fg-hover",
+      "part": "part.group-action",
+      "property": "foreground-color",
+      "priority": 10,
+      "token": "sg.token.component.sidebar.accent-fg",
+      "when": {
+        "state": "state.hover"
+      }
+    },
+    {
+      "id": "binding.group-action-bg",
+      "part": "part.group-action",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.group-action-bg-hover",
+      "part": "part.group-action",
+      "property": "background-color",
+      "priority": 10,
+      "token": "sg.token.component.sidebar.accent-bg",
+      "when": {
+        "state": "state.hover"
+      }
+    },
+    {
+      "id": "binding.group-content-font-size",
+      "part": "part.group-content",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.font-size"
+    },
+    {
+      "id": "binding.menu-gap",
+      "part": "part.menu",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.menu-gap"
+    },
+    {
+      "id": "binding.menu-button-height",
+      "part": "part.menu-button",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.height-default"
+    },
+    {
+      "id": "binding.menu-button-height-sm",
+      "part": "part.menu-button",
+      "property": "height",
+      "priority": 10,
+      "token": "sg.token.component.sidebar.height-sm",
+      "when": {
+        "prop": "prop.menu-button-size",
+        "in": [
+          "sm"
+        ]
+      }
+    },
+    {
+      "id": "binding.menu-button-height-lg",
+      "part": "part.menu-button",
+      "property": "height",
+      "priority": 10,
+      "token": "sg.token.component.sidebar.height-lg",
+      "when": {
+        "prop": "prop.menu-button-size",
+        "in": [
+          "lg"
+        ]
+      }
+    },
+    {
+      "id": "binding.menu-button-height-icon",
+      "part": "part.menu-button",
+      "property": "height",
+      "priority": 20,
+      "token": "sg.token.base.spacing.8",
+      "when": {
+        "all": [
+          {
+            "state": "state.collapsed"
+          },
+          {
+            "prop": "prop.collapsible",
+            "in": [
+              "icon"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.menu-button-width-icon",
+      "part": "part.menu-button",
+      "property": "width",
+      "priority": 10,
+      "token": "sg.token.base.spacing.8",
+      "when": {
+        "all": [
+          {
+            "state": "state.collapsed"
+          },
+          {
+            "prop": "prop.collapsible",
+            "in": [
+              "icon"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.menu-button-padding-start",
+      "part": "part.menu-button",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.menu-button-padding-start"
+    },
+    {
+      "id": "binding.menu-button-padding-end",
+      "part": "part.menu-button",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.menu-button-padding-end"
+    },
+    {
+      "id": "binding.menu-button-padding-end-action",
+      "part": "part.menu-button",
+      "property": "padding-inline-end",
+      "priority": 10,
+      "token": "sg.token.base.spacing.8",
+      "when": {
+        "all": [
+          {
+            "part": "part.menu-action",
+            "present": true
+          },
+          {
+            "not": {
+              "context": "sg.config.axis.direction",
+              "in": [
+                "sg.config.direction.rtl"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.menu-button-padding-start-action-rtl",
+      "part": "part.menu-button",
+      "property": "padding-inline-start",
+      "priority": 10,
+      "token": "sg.token.base.spacing.8",
+      "when": {
+        "all": [
+          {
+            "part": "part.menu-action",
+            "present": true
+          },
+          {
+            "context": "sg.config.axis.direction",
+            "in": [
+              "sg.config.direction.rtl"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.menu-button-padding-block",
+      "part": "part.menu-button",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.item-padding"
+    },
+    {
+      "id": "binding.menu-button-radius",
+      "part": "part.menu-button",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.menu-button-radius"
+    },
+    {
+      "id": "binding.menu-button-gap",
+      "part": "part.menu-button",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.gap"
+    },
+    {
+      "id": "binding.menu-button-font-size",
+      "part": "part.menu-button",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.font-size"
+    },
+    {
+      "id": "binding.menu-button-font-size-sm",
+      "part": "part.menu-button",
+      "property": "font-size",
+      "priority": 10,
+      "token": "sg.token.component.sidebar.font-size-xs",
+      "when": {
+        "prop": "prop.menu-button-size",
+        "in": [
+          "sm"
+        ]
+      }
+    },
+    {
+      "id": "binding.menu-button-font-weight-active",
+      "part": "part.menu-button",
+      "property": "font-weight",
+      "priority": 10,
+      "token": "sg.token.base.font-weight.medium",
+      "when": {
+        "state": "state.active"
+      }
+    },
+    {
+      "id": "binding.menu-button-bg",
+      "part": "part.menu-button",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.menu-button-bg-outline",
+      "part": "part.menu-button",
+      "property": "background-color",
+      "priority": 5,
+      "token": "sg.token.component.sidebar.outline-bg",
+      "when": {
+        "prop": "prop.menu-button-variant",
+        "in": [
+          "outline"
+        ]
+      }
+    },
+    {
+      "id": "binding.menu-button-bg-hover",
+      "part": "part.menu-button",
+      "property": "background-color",
+      "priority": 10,
+      "token": "sg.token.component.sidebar.accent-bg",
+      "when": {
+        "state": "state.hover"
+      }
+    },
+    {
+      "id": "binding.menu-button-bg-active",
+      "part": "part.menu-button",
+      "property": "background-color",
+      "priority": 20,
+      "token": "sg.token.component.sidebar.accent-bg",
+      "when": {
+        "state": "state.active"
+      }
+    },
+    {
+      "id": "binding.menu-button-fg",
+      "part": "part.menu-button",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.fg"
+    },
+    {
+      "id": "binding.menu-button-fg-hover",
+      "part": "part.menu-button",
+      "property": "foreground-color",
+      "priority": 10,
+      "token": "sg.token.component.sidebar.accent-fg",
+      "when": {
+        "state": "state.hover"
+      }
+    },
+    {
+      "id": "binding.menu-button-fg-active",
+      "part": "part.menu-button",
+      "property": "foreground-color",
+      "priority": 20,
+      "token": "sg.token.component.sidebar.accent-fg",
+      "when": {
+        "state": "state.active"
+      }
+    },
+    {
+      "id": "binding.menu-button-ring-width-focus",
+      "part": "part.menu-button",
+      "property": "ring-width",
+      "priority": 10,
+      "token": "sg.token.component.sidebar.menu-button-ring-width-focus",
+      "when": {
+        "state": "state.focus-visible"
+      }
+    },
+    {
+      "id": "binding.menu-button-ring-color-focus",
+      "part": "part.menu-button",
+      "property": "ring-color",
+      "priority": 10,
+      "token": "sg.token.component.sidebar.ring",
+      "when": {
+        "state": "state.focus-visible"
+      }
+    },
+    {
+      "id": "binding.menu-button-opacity-disabled",
+      "part": "part.menu-button",
+      "property": "opacity",
+      "priority": 10,
+      "token": "sg.token.base.opacity.50",
+      "when": {
+        "state": "state.disabled"
+      }
+    },
+    {
+      "id": "binding.menu-button-icon-size",
+      "part": "part.menu-button-icon",
+      "property": "icon-size",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.icon-size"
+    },
+    {
+      "id": "binding.menu-action-width",
+      "part": "part.menu-action",
+      "property": "width",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.action-size"
+    },
+    {
+      "id": "binding.menu-action-radius",
+      "part": "part.menu-action",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.menu-action-radius"
+    },
+    {
+      "id": "binding.menu-action-fg",
+      "part": "part.menu-action",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.fg"
+    },
+    {
+      "id": "binding.menu-action-fg-hover",
+      "part": "part.menu-action",
+      "property": "foreground-color",
+      "priority": 10,
+      "token": "sg.token.component.sidebar.accent-fg",
+      "when": {
+        "state": "state.hover"
+      }
+    },
+    {
+      "id": "binding.menu-action-bg",
+      "part": "part.menu-action",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.menu-action-bg-hover",
+      "part": "part.menu-action",
+      "property": "background-color",
+      "priority": 10,
+      "token": "sg.token.component.sidebar.accent-bg",
+      "when": {
+        "state": "state.hover"
+      }
+    },
+    {
+      "id": "binding.menu-badge-height",
+      "part": "part.menu-badge",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.badge-height"
+    },
+    {
+      "id": "binding.menu-badge-padding-start",
+      "part": "part.menu-badge",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.base.spacing.1"
+    },
+    {
+      "id": "binding.menu-badge-padding-end",
+      "part": "part.menu-badge",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.base.spacing.1"
+    },
+    {
+      "id": "binding.menu-badge-radius",
+      "part": "part.menu-badge",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.badge-radius"
+    },
+    {
+      "id": "binding.menu-badge-font-size",
+      "part": "part.menu-badge",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.font-size-xs"
+    },
+    {
+      "id": "binding.menu-badge-font-weight",
+      "part": "part.menu-badge",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.base.font-weight.medium"
+    },
+    {
+      "id": "binding.menu-badge-fg",
+      "part": "part.menu-badge",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.fg"
+    },
+    {
+      "id": "binding.menu-badge-fg-hover",
+      "part": "part.menu-badge",
+      "property": "foreground-color",
+      "priority": 10,
+      "token": "sg.token.component.sidebar.accent-fg",
+      "when": {
+        "state": "state.hover"
+      }
+    },
+    {
+      "id": "binding.menu-badge-fg-active",
+      "part": "part.menu-badge",
+      "property": "foreground-color",
+      "priority": 20,
+      "token": "sg.token.component.sidebar.accent-fg",
+      "when": {
+        "state": "state.active"
+      }
+    },
+    {
+      "id": "binding.menu-skeleton-height",
+      "part": "part.menu-skeleton",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.menu-skeleton-height"
+    },
+    {
+      "id": "binding.menu-skeleton-gap",
+      "part": "part.menu-skeleton",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.gap"
+    },
+    {
+      "id": "binding.menu-skeleton-radius",
+      "part": "part.menu-skeleton",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.radius"
+    },
+    {
+      "id": "binding.menu-skeleton-padding-start",
+      "part": "part.menu-skeleton",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.base.spacing.2"
+    },
+    {
+      "id": "binding.menu-skeleton-padding-end",
+      "part": "part.menu-skeleton",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.base.spacing.2"
+    },
+    {
+      "id": "binding.menu-sub-gap",
+      "part": "part.menu-sub",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.base.spacing.1"
+    },
+    {
+      "id": "binding.menu-sub-padding-start",
+      "part": "part.menu-sub",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.base.spacing.2-5"
+    },
+    {
+      "id": "binding.menu-sub-padding-end",
+      "part": "part.menu-sub",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.base.spacing.2-5"
+    },
+    {
+      "id": "binding.menu-sub-padding-block",
+      "part": "part.menu-sub",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.base.spacing.0-5"
+    },
+    {
+      "id": "binding.menu-sub-border-color",
+      "part": "part.menu-sub",
+      "property": "border-color",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.border"
+    },
+    {
+      "id": "binding.menu-sub-button-height",
+      "part": "part.menu-sub-button",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.menu-sub-button-height"
+    },
+    {
+      "id": "binding.menu-sub-button-padding-start",
+      "part": "part.menu-sub-button",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.menu-sub-button-padding-start"
+    },
+    {
+      "id": "binding.menu-sub-button-padding-end",
+      "part": "part.menu-sub-button",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.menu-sub-button-padding-end"
+    },
+    {
+      "id": "binding.menu-sub-button-radius",
+      "part": "part.menu-sub-button",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.radius"
+    },
+    {
+      "id": "binding.menu-sub-button-gap",
+      "part": "part.menu-sub-button",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.gap"
+    },
+    {
+      "id": "binding.menu-sub-button-font-size",
+      "part": "part.menu-sub-button",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.font-size"
+    },
+    {
+      "id": "binding.menu-sub-button-fg",
+      "part": "part.menu-sub-button",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.fg"
+    },
+    {
+      "id": "binding.menu-sub-button-font-size-sm",
+      "part": "part.menu-sub-button",
+      "property": "font-size",
+      "priority": 10,
+      "token": "sg.token.component.sidebar.font-size-xs",
+      "when": {
+        "prop": "prop.sub-button-size",
+        "in": [
+          "sm"
+        ]
+      }
+    },
+    {
+      "id": "binding.menu-sub-button-fg-hover",
+      "part": "part.menu-sub-button",
+      "property": "foreground-color",
+      "priority": 10,
+      "token": "sg.token.component.sidebar.accent-fg",
+      "when": {
+        "state": "state.hover"
+      }
+    },
+    {
+      "id": "binding.menu-sub-button-fg-active",
+      "part": "part.menu-sub-button",
+      "property": "foreground-color",
+      "priority": 20,
+      "token": "sg.token.component.sidebar.accent-fg",
+      "when": {
+        "state": "state.sub-active"
+      }
+    },
+    {
+      "id": "binding.menu-sub-button-bg",
+      "part": "part.menu-sub-button",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.menu-sub-button-bg-hover",
+      "part": "part.menu-sub-button",
+      "property": "background-color",
+      "priority": 10,
+      "token": "sg.token.component.sidebar.accent-bg",
+      "when": {
+        "state": "state.hover"
+      }
+    },
+    {
+      "id": "binding.menu-sub-button-bg-active",
+      "part": "part.menu-sub-button",
+      "property": "background-color",
+      "priority": 20,
+      "token": "sg.token.component.sidebar.accent-bg",
+      "when": {
+        "state": "state.sub-active"
+      }
+    },
+    {
+      "id": "binding.separator-bg",
+      "part": "part.separator",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.border"
+    },
+    {
+      "id": "binding.footer-gap",
+      "part": "part.footer",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.gap"
+    },
+    {
+      "id": "binding.footer-padding-start",
+      "part": "part.footer",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.footer-padding-start"
+    },
+    {
+      "id": "binding.footer-padding-end",
+      "part": "part.footer",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.footer-padding-end"
+    },
+    {
+      "id": "binding.footer-padding-block",
+      "part": "part.footer",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.sidebar.footer-padding-block"
+    },
+    {
+      "id": "binding.rail-width",
+      "part": "part.rail",
+      "property": "width",
+      "priority": 0,
+      "token": "sg.token.base.spacing.4"
+    },
+    {
+      "id": "binding.rail-bg",
+      "part": "part.rail",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.rail-bg-offcanvas-hover",
+      "part": "part.rail",
+      "property": "background-color",
+      "priority": 10,
+      "token": "sg.token.component.sidebar.bg",
+      "when": {
+        "all": [
+          {
+            "state": "state.collapsed"
+          },
+          {
+            "prop": "prop.collapsible",
+            "in": [
+              "offcanvas"
+            ]
+          },
+          {
+            "state": "state.hover"
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.inset-bg",
+      "part": "part.inset",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.semantic.background"
+    },
+    {
+      "id": "binding.inset-radius",
+      "part": "part.inset",
+      "property": "radius",
+      "priority": 10,
+      "token": "sg.token.component.sidebar.inset-radius",
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "inset"
+            ]
+          },
+          {
+            "not": {
+              "prop": "prop.collapsible",
+              "in": [
+                "none"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "required": [
+    {
+      "part": "part.inner",
+      "property": "background-color"
+    },
+    {
+      "part": "part.menu-button",
+      "property": "height"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.trigger-name",
+      "requirement": "The trigger's accessible name is Toggle Sidebar (a screen-reader label beside its icon); the rail is named Toggle Sidebar (aria-label and title) and is out of the tab order (tabIndex -1), so the trigger is the keyboard control.",
+      "source": "upstream",
+      "wcag": [
+        "4.1.2",
+        "2.1.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.keyboard-shortcut",
+      "requirement": "Cmd or Ctrl with B toggles the sidebar from anywhere in the page (a window keydown listener that prevents the default action), including inside text fields and rich-text editors where it replaces Bold; the shortcut is not configurable and is not announced (runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1",
+        "2.1.4"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.focus-visible",
+      "requirement": "Menu buttons, menu and group actions, group labels rendered as controls, submenu buttons and the trigger show a visible 2 px focus ring (sidebar ring); verified in the browser (Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.4.7"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.navigation-semantics",
+      "requirement": "Navigation semantics are the consumer's: a nav landmark with a name around the menus, aria-current on the current page's link (isActive is presentational only) and links rendered through render where items navigate.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.1",
+        "2.4.8",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.collapsed-names",
+      "requirement": "In icon mode the labels are hidden visually but stay in the accessible name; a tooltip shows each menu button's label on hover and focus while collapsed (not on mobile). The consumer provides tooltip text for every icon-only button (runtime, Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "1.1.1",
+        "2.5.3",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.mobile-sheet",
+      "requirement": "Below 768 px the sidebar renders in a modal Sheet with a screen-reader title (Sidebar) and description; the Sheet traps focus, closes on Escape and returns focus to the trigger; its close button is hidden, so the trigger and Escape close it (runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.2",
+        "2.4.3",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.hydration",
+      "requirement": "The server renders the desktop layout; mobile clients switch to the sheet after mounting (useIsMobile measures the viewport on the client), a layout change verified in the browser (Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "1.3.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.reduced-motion",
+      "requirement": "Width, position and opacity transitions (200 ms, linear) run on expand and collapse; reduced-motion preferences are verified in the browser (Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "2.3.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.overflow",
+      "requirement": "The content scrolls with its scrollbar hidden (no-scrollbar); keyboard users reach every item by focus and the consumer keeps items focusable (runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1",
+        "1.4.10"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.direction",
+      "requirement": "Sides, borders, the rail and the off-canvas offset follow the side prop, and the rail's translation and resize cursors follow the document's direction (ltr and rtl variants); verified in the browser (Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "1.3.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.contrast",
+      "requirement": "The sidebar foreground and accent colors and the 70 % group label meet text contrast on the sidebar background in both color modes (Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "1.4.3",
+        "1.4.11"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.persistence",
+      "requirement": "The expanded state is written to the sidebar_state cookie (a non-sensitive preference without SameSite or Secure, sent with every same-site request under /); restoring it, and any consent the application requires, is the application's.",
+      "source": "shadgentic",
+      "wcag": [
+        "3.2.3"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.demo",
+    "example.controlled",
+    "example.header",
+    "example.footer",
+    "example.group",
+    "example.group-collapsible",
+    "example.menu",
+    "example.menu-action",
+    "example.menu-badge",
+    "example.menu-collapsible",
+    "example.menu-sub",
+    "example.rsc"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "base": "component-library",
+  "files": {
+    "field.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/layouts/0/region",
+          "value": "region.missing"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-C004"
+    ]
+  }
+}

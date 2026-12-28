@@ -1,0 +1,650 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.navigation-menu",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Navigation Menu",
+  "description": "A site navigation bar whose items open panels of links. Canonical behavior follows the pinned shadcn/ui base-nova Navigation Menu on Base UI 1.9.0 NavigationMenu: the root is a nav with a list of items, each with a trigger that opens its content or with a link (optionally styled with navigationMenuTriggerStyle); NavigationMenu renders one portal, positioner, popup and viewport into which Base UI mounts the open item's content. Opening on hover and press, focus movement, keyboard navigation, transitions and positioning are Base UI runtime; the evaluator only reads the declared styles. Distinct from Menubar (application menus of commands) and from Tabs.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/navigation-menu.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream). NavigationMenuIndicator wraps Base UI's trigger icon, not a positional indicator (DSC-131)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "navigation-menu",
+    "docs": "https://ui.shadcn.com/docs/components/navigation-menu"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.value",
+      "title": "Value",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The open item's value when controlled (NavigationMenu value, with onValueChange); null while every item is closed. Not a navigation destination."
+    },
+    {
+      "id": "prop.default-value",
+      "title": "Default value",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The initially open item's value when uncontrolled (NavigationMenu defaultValue)."
+    },
+    {
+      "id": "prop.align",
+      "title": "Align",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "How the popup aligns with the open item's trigger (NavigationMenu align, passed to the positioner it renders; data-align).",
+      "values": [
+        "start",
+        "center",
+        "end"
+      ],
+      "default": "start"
+    },
+    {
+      "id": "prop.orientation",
+      "title": "Orientation",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The arrangement of the items for keyboard navigation (NavigationMenu orientation).",
+      "values": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal"
+    },
+    {
+      "id": "prop.delay",
+      "title": "Delay",
+      "origin": "upstream",
+      "type": "number",
+      "description": "Milliseconds before an item opens on hover (NavigationMenu delay).",
+      "default": 50
+    },
+    {
+      "id": "prop.close-delay",
+      "title": "Close delay",
+      "origin": "upstream",
+      "type": "number",
+      "description": "Milliseconds before an item closes after the pointer leaves (NavigationMenu closeDelay).",
+      "default": 50
+    },
+    {
+      "id": "prop.item-value",
+      "title": "Item value",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Each item's value (NavigationMenuItem value), matched by the menu's value; consumer-defined."
+    },
+    {
+      "id": "prop.trigger-disabled",
+      "title": "Trigger disabled",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Disable a trigger (NavigationMenuTrigger disabled; data-disabled and aria-disabled, not the native disabled attribute): it does not open its content.",
+      "default": false
+    },
+    {
+      "id": "prop.link-active",
+      "title": "Link active",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Mark a link as the current page (NavigationMenuLink active; data-active and aria-current=page).",
+      "default": false
+    },
+    {
+      "id": "prop.close-on-click",
+      "title": "Close on click",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Close the menu when the link is activated (NavigationMenuLink closeOnClick).",
+      "default": false
+    },
+    {
+      "id": "prop.href",
+      "title": "Link destination",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The link's destination (NavigationMenuLink href, or a router link through render); consumer-defined."
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Consumer-composed content: the list of items, each with a trigger and its content or a link, and the links (with titles, descriptions and icons) inside the content; any number of each."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.open",
+      "kind": "semantic",
+      "description": "An item is open: its trigger carries data-popup-open, data-pressed and aria-expanded=true, the root and list data-open, and the popup is mounted with its content. While closing, the content carries data-ending-style until its exit transition ends."
+    },
+    {
+      "id": "state.hover",
+      "kind": "interaction",
+      "description": "The pointer is over the trigger or the link (:hover); hovering a trigger also opens its item after the delay (runtime)."
+    },
+    {
+      "id": "state.trigger-focus-visible",
+      "kind": "interaction",
+      "description": "The trigger has keyboard focus (:focus and :focus-visible)."
+    },
+    {
+      "id": "state.link-focus-visible",
+      "kind": "interaction",
+      "description": "A link has keyboard focus (:focus-visible and :focus; the styles key on :focus)."
+    },
+    {
+      "id": "state.trigger-disabled",
+      "kind": "derived",
+      "description": "A trigger is disabled (data-disabled, aria-disabled=true); no declared style changes (DSC-132).",
+      "derivedFrom": {
+        "prop": "prop.trigger-disabled",
+        "in": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "state.link-active",
+      "kind": "derived",
+      "description": "A link is the current page (data-active, aria-current=page).",
+      "derivedFrom": {
+        "prop": "prop.link-active",
+        "in": [
+          true
+        ]
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "NavigationMenu (data-slot=navigation-menu): the nav landmark (Base UI NavigationMenu.Root; data-open while an item is open), which also renders the portal, positioner, popup and viewport."
+    },
+    {
+      "id": "part.list",
+      "role": "element",
+      "cardinality": "1",
+      "description": "NavigationMenuList (data-slot=navigation-menu-list): the list of items (a ul; data-open while an item is open)."
+    },
+    {
+      "id": "part.item",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "NavigationMenuItem (data-slot=navigation-menu-item): one entry (an li) with a trigger and its content, or a link."
+    },
+    {
+      "id": "part.trigger",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "NavigationMenuTrigger (data-slot=navigation-menu-trigger): a button (navigationMenuTriggerStyle) that opens its item's content (aria-expanded; data-popup-open and data-pressed while open; data-disabled and aria-disabled when disabled)."
+    },
+    {
+      "id": "part.trigger-icon",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The trigger's trailing ChevronDownIcon svg (aria-hidden), rotated while its item is open."
+    },
+    {
+      "id": "part.positioner",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The Positioner NavigationMenu renders (side bottom, sideOffset 8, align from the root): places the popup with runtime geometry (data-side, data-align, data-instant). Rendered through the portal NavigationMenu renders at the end of the document body, and mounted only while an item is open."
+    },
+    {
+      "id": "part.popup",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The Popup (a nav): the surface holding the viewport, sized by Base UI's popup variables (data-open, data-side, data-align). Rendered through the portal NavigationMenu renders at the end of the document body, and mounted only while an item is open."
+    },
+    {
+      "id": "part.viewport",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The Viewport (relative size-full overflow-hidden) into which Base UI mounts the open item's content. Rendered through the portal NavigationMenu renders at the end of the document body, and mounted only while an item is open."
+    },
+    {
+      "id": "part.content",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "NavigationMenuContent (data-slot=navigation-menu-content): the open item's panel inside the viewport (data-open, data-starting-style, data-ending-style, data-activation-direction)."
+    },
+    {
+      "id": "part.link",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "NavigationMenuLink (data-slot=navigation-menu-link): a link (an a; data-active and aria-current=page when active), inside the content or, styled with navigationMenuTriggerStyle, directly in an item."
+    },
+    {
+      "id": "part.indicator",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "NavigationMenuIndicator (data-slot=navigation-menu-indicator): renders Base UI's NavigationMenu.Icon, an aria-hidden span marked data-popup-open while its item is open; it must be inside an item (DSC-131)."
+    },
+    {
+      "id": "part.indicator-arrow",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The indicator's rotated square (a div)."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.list-gap",
+      "part": "part.list",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.base.spacing.0"
+    },
+    {
+      "id": "binding.trigger-height",
+      "part": "part.trigger",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.base.spacing.9"
+    },
+    {
+      "id": "binding.trigger-radius",
+      "part": "part.trigger",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.navigation-menu.trigger-radius"
+    },
+    {
+      "id": "binding.trigger-padding-start",
+      "part": "part.trigger",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.navigation-menu.trigger-padding-start"
+    },
+    {
+      "id": "binding.trigger-padding-end",
+      "part": "part.trigger",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.navigation-menu.trigger-padding-end"
+    },
+    {
+      "id": "binding.trigger-padding-block",
+      "part": "part.trigger",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.navigation-menu.trigger-padding-block"
+    },
+    {
+      "id": "binding.trigger-font-size",
+      "part": "part.trigger",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.navigation-menu.text.sm"
+    },
+    {
+      "id": "binding.trigger-font-weight",
+      "part": "part.trigger",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.base.font-weight.medium"
+    },
+    {
+      "id": "binding.trigger-bg",
+      "part": "part.trigger",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.trigger-bg-hover",
+      "part": "part.trigger",
+      "property": "background-color",
+      "priority": 10,
+      "token": "sg.token.semantic.muted",
+      "when": {
+        "state": "state.hover"
+      }
+    },
+    {
+      "id": "binding.trigger-bg-focus",
+      "part": "part.trigger",
+      "property": "background-color",
+      "priority": 15,
+      "token": "sg.token.semantic.muted",
+      "when": {
+        "state": "state.trigger-focus-visible"
+      }
+    },
+    {
+      "id": "binding.trigger-bg-open",
+      "part": "part.trigger",
+      "property": "background-color",
+      "priority": 20,
+      "token": "sg.token.semantic.alpha.muted.50",
+      "when": {
+        "state": "state.open"
+      }
+    },
+    {
+      "id": "binding.trigger-bg-open-hover",
+      "part": "part.trigger",
+      "property": "background-color",
+      "priority": 30,
+      "token": "sg.token.semantic.muted",
+      "when": {
+        "all": [
+          {
+            "state": "state.open"
+          },
+          {
+            "state": "state.hover"
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.trigger-ring-width-focus",
+      "part": "part.trigger",
+      "property": "ring-width",
+      "priority": 10,
+      "token": "sg.token.component.navigation-menu.trigger-ring-width-focus",
+      "when": {
+        "state": "state.trigger-focus-visible"
+      }
+    },
+    {
+      "id": "binding.trigger-ring-color-focus",
+      "part": "part.trigger",
+      "property": "ring-color",
+      "priority": 10,
+      "token": "sg.token.semantic.alpha.ring.50",
+      "when": {
+        "state": "state.trigger-focus-visible"
+      }
+    },
+    {
+      "id": "binding.trigger-icon-size",
+      "part": "part.trigger-icon",
+      "property": "icon-size",
+      "priority": 0,
+      "token": "sg.token.base.spacing.3"
+    },
+    {
+      "id": "binding.popup-bg",
+      "part": "part.popup",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.semantic.popover"
+    },
+    {
+      "id": "binding.popup-fg",
+      "part": "part.popup",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.semantic.popover-foreground"
+    },
+    {
+      "id": "binding.popup-radius",
+      "part": "part.popup",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.navigation-menu.popup-radius"
+    },
+    {
+      "id": "binding.popup-ring-width",
+      "part": "part.popup",
+      "property": "ring-width",
+      "priority": 0,
+      "token": "sg.token.base.ring-width.1"
+    },
+    {
+      "id": "binding.popup-ring-color",
+      "part": "part.popup",
+      "property": "ring-color",
+      "priority": 0,
+      "token": "sg.token.semantic.alpha.foreground.10"
+    },
+    {
+      "id": "binding.content-padding-start",
+      "part": "part.content",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.navigation-menu.content-padding-start"
+    },
+    {
+      "id": "binding.content-padding-end",
+      "part": "part.content",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.navigation-menu.content-padding-end"
+    },
+    {
+      "id": "binding.content-padding-block",
+      "part": "part.content",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.navigation-menu.content-padding-block"
+    },
+    {
+      "id": "binding.link-padding-start",
+      "part": "part.link",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.navigation-menu.link-padding-start"
+    },
+    {
+      "id": "binding.link-padding-end",
+      "part": "part.link",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.navigation-menu.link-padding-end"
+    },
+    {
+      "id": "binding.link-padding-block",
+      "part": "part.link",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.navigation-menu.link-padding-block"
+    },
+    {
+      "id": "binding.link-gap",
+      "part": "part.link",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.navigation-menu.link-gap"
+    },
+    {
+      "id": "binding.link-radius",
+      "part": "part.link",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.navigation-menu.link-radius"
+    },
+    {
+      "id": "binding.link-font-size",
+      "part": "part.link",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.navigation-menu.text.sm"
+    },
+    {
+      "id": "binding.link-bg",
+      "part": "part.link",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.link-bg-active",
+      "part": "part.link",
+      "property": "background-color",
+      "priority": 10,
+      "token": "sg.token.semantic.alpha.muted.50",
+      "when": {
+        "state": "state.link-active"
+      }
+    },
+    {
+      "id": "binding.link-bg-hover",
+      "part": "part.link",
+      "property": "background-color",
+      "priority": 20,
+      "token": "sg.token.semantic.muted",
+      "when": {
+        "state": "state.hover"
+      }
+    },
+    {
+      "id": "binding.link-bg-focus",
+      "part": "part.link",
+      "property": "background-color",
+      "priority": 25,
+      "token": "sg.token.semantic.muted",
+      "when": {
+        "state": "state.link-focus-visible"
+      }
+    },
+    {
+      "id": "binding.link-ring-width-focus",
+      "part": "part.link",
+      "property": "ring-width",
+      "priority": 10,
+      "token": "sg.token.base.ring-width.0",
+      "when": {
+        "state": "state.link-focus-visible"
+      }
+    },
+    {
+      "id": "binding.link-ring-color-focus",
+      "part": "part.link",
+      "property": "ring-color",
+      "priority": 10,
+      "token": "sg.token.semantic.alpha.ring.50",
+      "when": {
+        "state": "state.link-focus-visible"
+      }
+    },
+    {
+      "id": "binding.indicator-height",
+      "part": "part.indicator",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.base.spacing.1-5"
+    },
+    {
+      "id": "binding.indicator-arrow-bg",
+      "part": "part.indicator-arrow",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.semantic.border"
+    }
+  ],
+  "required": [],
+  "accessibility": [
+    {
+      "id": "a11y.landmark",
+      "requirement": "The root is a nav landmark; name it (aria-label) when a page has more than one navigation landmark.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.1",
+        "2.4.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.trigger",
+      "requirement": "Each trigger is a button exposing its state with aria-expanded; its content follows it in the focus order when opened (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "4.1.2",
+        "2.4.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.keyboard",
+      "requirement": "Enter, Space and the arrow keys open an item and move between triggers and into the content; Escape closes it and returns focus to the trigger; Tab leaves the menu (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1",
+        "2.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.current",
+      "requirement": "Mark the link to the current page with active (aria-current=page).",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.focus-visible",
+      "requirement": "Every focused trigger and link must show a visible focus indicator; inside the content upstream removes the links' focus ring and keeps only a background change (DSC-133), whose contrast is unverified.",
+      "source": "shadgentic",
+      "wcag": [
+        "2.4.7",
+        "1.4.11"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.disabled",
+      "requirement": "A disabled trigger is exposed with aria-disabled and does not open; upstream does not dim it (DSC-132).",
+      "source": "upstream",
+      "wcag": [
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.hover",
+      "requirement": "Content opened on hover must stay open while the pointer moves to it and be dismissible without moving the pointer (closeDelay, Escape; runtime, Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "1.4.13"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.motion",
+      "requirement": "The content's transitions respect reduced motion (runtime, unverified, Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "2.3.3"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.links",
+    "example.icons",
+    "example.trigger-style-link",
+    "example.disabled"
+  ]
+}

@@ -1,0 +1,20 @@
+--- a/apps/website/src/components/ui/carousel.tsx
++++ b/apps/website/src/components/ui/carousel.tsx
+@@ -185,7 +185,7 @@
+       variant={variant}
+       size={size}
+       className={cn(
+-        "absolute touch-manipulation rounded-full",
++        "absolute touch-manipulation rounded-carousel-previous-radius",
+         orientation === "horizontal"
+           ? "inset-y-0 -left-12 my-auto"
+           : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
+@@ -215,7 +215,7 @@
+       variant={variant}
+       size={size}
+       className={cn(
+-        "absolute touch-manipulation rounded-full",
++        "absolute touch-manipulation rounded-carousel-next-radius",
+         orientation === "horizontal"
+           ? "inset-y-0 -right-12 my-auto"
+           : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",

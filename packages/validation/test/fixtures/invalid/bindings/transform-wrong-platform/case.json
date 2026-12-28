@@ -1,0 +1,24 @@
+{
+  "base": "bindings",
+  "files": {
+    "binding-figma.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/variables/0/transform",
+          "value": {
+            "name": "css-variable",
+            "params": {
+              "name": "--x"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-B009"
+    ]
+  }
+}

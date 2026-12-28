@@ -1,0 +1,72 @@
+{
+  "base": "bindings",
+  "files": {
+    "binding-figma.json": {
+      "patch": [
+        {
+          "op": "add",
+          "path": "/components/0/properties/-",
+          "value": {
+            "figma": {
+              "name": "variant",
+              "type": "VARIANT",
+              "options": [
+                "default",
+                "outline",
+                "link"
+              ]
+            },
+            "target": {
+              "prop": "prop.variant"
+            },
+            "transform": {
+              "name": "value-map"
+            },
+            "cardinality": "one-to-one",
+            "direction": "bidirectional",
+            "reversibility": "reversible",
+            "fidelity": "exact",
+            "verification": {
+              "status": "pending"
+            },
+            "values": [
+              {
+                "canonical": [
+                  "default"
+                ],
+                "platform": [
+                  "default"
+                ]
+              },
+              {
+                "canonical": [
+                  "outline"
+                ],
+                "platform": [
+                  "outline"
+                ]
+              },
+              {
+                "canonical": [
+                  "link"
+                ],
+                "platform": [
+                  "link"
+                ]
+              }
+            ],
+            "private": {
+              "propertyId": "variant#1:7"
+            },
+            "priority": 1
+          }
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-B013"
+    ]
+  }
+}

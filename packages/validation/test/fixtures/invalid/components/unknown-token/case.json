@@ -1,0 +1,19 @@
+{
+  "base": "component-library",
+  "files": {
+    "button.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/tokenBindings/6/token",
+          "value": "sg.token.component.fixture-button.missing"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-C010"
+    ]
+  }
+}

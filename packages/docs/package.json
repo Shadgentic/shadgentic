@@ -1,0 +1,33 @@
+{
+  "name": "@shadgentic/docs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Deterministic documentation dataset generator. Pure core (no file system or environment); the CLI wrapper handles audience enforcement and files.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "generate": "node scripts/generate.ts",
+    "check": "node scripts/generate.ts --check",
+    "release:dry-run": "node scripts/release.ts",
+    "golden:check": "node scripts/golden.ts --check",
+    "golden:write": "node scripts/golden.ts --write"
+  },
+  "dependencies": {
+    "@shadgentic/contracts": "workspace:*",
+    "@shadgentic/tokens": "workspace:*",
+    "@shadgentic/validation": "workspace:*"
+  },
+  "devDependencies": {
+    "@shadgentic/specification": "workspace:*",
+    "@shadgentic/upstream": "workspace:*",
+    "@types/node": "26.6.6",
+    "ajv": "8.20.0",
+    "typescript": "5.9.3",
+    "vitest": "5.1.0"
+  }
+}

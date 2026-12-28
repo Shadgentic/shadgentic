@@ -1,0 +1,627 @@
+{
+ "snapshotVersion": 1,
+ "capturedAt": "2026-12-17T15:10:00Z",
+ "source": {
+  "tool": "figma-console-mcp",
+  "method": "Desktop Bridge plugin, read-only traversal of the AttachmentGroup component set",
+  "rawCaptureSha256": "470fa8219309f34b0f36c03bdf30f3df8eaadfe598d3554a262c31bdb12d28d0",
+  "variableSnapshot": "evidence/figma/variables.snapshot.json"
+ },
+ "completeness": {
+  "variants": 2,
+  "expected": 2,
+  "cartesian": true,
+  "unresolvedVariables": 0
+ },
+ "componentSet": {
+  "name": "AttachmentGroup",
+  "description": "AttachmentGroup — shadcn attachment.tsx: a horizontally scrolling row (gap-3 py-1, snap-x, scroll-fade-x). Clips at its width like the scroll container; four exposed Attachment instances, items 3 and 4 toggleable. Slot children: Attachments (add or remove freely).",
+  "documentationLinks": [],
+  "defaultVariant": "dir=ltr",
+  "properties": {
+   "children#701:7": {
+    "type": "SLOT",
+    "description": null,
+    "preferredValues": []
+   },
+   "dir": {
+    "type": "VARIANT",
+    "defaultValue": "ltr",
+    "variantOptions": [
+     "ltr",
+     "rtl"
+    ]
+   }
+  },
+  "private": {
+   "nodeId": "370:533",
+   "key": "1ae3b2010f94c2562b0f9e5a530066982b1859bc"
+  }
+ },
+ "variants": [
+  {
+   "props": {
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 384,
+    "height": 66,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     4,
+     4
+    ],
+    "gap": 12,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/3"
+     ],
+     "paddingTop": [
+      "Primitives/spacing/1"
+     ],
+     "paddingBottom": [
+      "Primitives/spacing/1"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 384,
+     "height": 58,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 12,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Primitives/spacing/3"
+      ]
+     },
+     "propertyRefs": {
+      "slotContentId": "children#701:7"
+     },
+     "text": {
+      "width": 154,
+      "height": 18,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/attachment/title-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/attachment/title-fg"
+       ],
+       "fontSize": [
+        "Style/attachment/text/sm"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/attachment/leading/sm-17_5"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Title#369:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 17.5
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 256,
+      "height": 58,
+      "layout": "HORIZONTAL",
+      "padding": [
+       10,
+       10,
+       8,
+       8
+      ],
+      "gap": 8,
+      "radius": [
+       14,
+       14,
+       14,
+       14
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": "Style/attachment/bg"
+       }
+      ],
+      "strokes": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.8980392217636108,
+         0.8980392217636108,
+         0.8980392217636108,
+         1
+        ],
+        "variable": "Style/attachment/border"
+       }
+      ],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Primitives/spacing/2"
+       ],
+       "paddingLeft": [
+        "Primitives/spacing/2-5"
+       ],
+       "paddingTop": [
+        "Primitives/spacing/2"
+       ],
+       "paddingRight": [
+        "Primitives/spacing/2-5"
+       ],
+       "paddingBottom": [
+        "Primitives/spacing/2"
+       ],
+       "topLeftRadius": [
+        "Style/attachment/radius"
+       ],
+       "topRightRadius": [
+        "Style/attachment/radius"
+       ],
+       "bottomLeftRadius": [
+        "Style/attachment/radius"
+       ],
+       "bottomRightRadius": [
+        "Style/attachment/radius"
+       ],
+       "strokeTopWeight": [
+        "Style/attachment/border-width"
+       ],
+       "strokeBottomWeight": [
+        "Style/attachment/border-width"
+       ],
+       "strokeLeftWeight": [
+        "Style/attachment/border-width"
+       ],
+       "strokeRightWeight": [
+        "Style/attachment/border-width"
+       ],
+       "fills": [
+        "Style/attachment/bg"
+       ],
+       "strokes": [
+        "Style/attachment/border"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "size=default, orientation=horizontal, state=done, dir=ltr",
+      "vector": {
+       "strokeWeight": 1.5,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0,
+          0,
+          0,
+          1
+         ],
+         "variable": null
+        }
+       ],
+       "variables": {
+        "strokeWeight": [
+         "Primitives/icon/border/regular"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "370:409"
+   }
+  },
+  {
+   "props": {
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 384,
+    "height": 66,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     4,
+     4
+    ],
+    "gap": 12,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/3"
+     ],
+     "paddingTop": [
+      "Primitives/spacing/1"
+     ],
+     "paddingBottom": [
+      "Primitives/spacing/1"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 384,
+     "height": 58,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 12,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Primitives/spacing/3"
+      ]
+     },
+     "propertyRefs": {
+      "slotContentId": "children#701:7"
+     },
+     "text": {
+      "width": 154,
+      "height": 18,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/attachment/title-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/attachment/title-fg"
+       ],
+       "fontSize": [
+        "Style/attachment/text/sm"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/attachment/leading/sm-17_5"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Title#369:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 17.5
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 256,
+      "height": 58,
+      "layout": "HORIZONTAL",
+      "padding": [
+       10,
+       10,
+       8,
+       8
+      ],
+      "gap": 8,
+      "radius": [
+       14,
+       14,
+       14,
+       14
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": "Style/attachment/bg"
+       }
+      ],
+      "strokes": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.8980392217636108,
+         0.8980392217636108,
+         0.8980392217636108,
+         1
+        ],
+        "variable": "Style/attachment/border"
+       }
+      ],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Primitives/spacing/2"
+       ],
+       "paddingLeft": [
+        "Primitives/spacing/2-5"
+       ],
+       "paddingTop": [
+        "Primitives/spacing/2"
+       ],
+       "paddingRight": [
+        "Primitives/spacing/2-5"
+       ],
+       "paddingBottom": [
+        "Primitives/spacing/2"
+       ],
+       "topLeftRadius": [
+        "Style/attachment/radius"
+       ],
+       "topRightRadius": [
+        "Style/attachment/radius"
+       ],
+       "bottomLeftRadius": [
+        "Style/attachment/radius"
+       ],
+       "bottomRightRadius": [
+        "Style/attachment/radius"
+       ],
+       "strokeTopWeight": [
+        "Style/attachment/border-width"
+       ],
+       "strokeBottomWeight": [
+        "Style/attachment/border-width"
+       ],
+       "strokeLeftWeight": [
+        "Style/attachment/border-width"
+       ],
+       "strokeRightWeight": [
+        "Style/attachment/border-width"
+       ],
+       "fills": [
+        "Style/attachment/bg"
+       ],
+       "strokes": [
+        "Style/attachment/border"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "size=default, orientation=horizontal, state=done, dir=rtl",
+      "vector": {
+       "strokeWeight": 1,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Mode/foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/foreground"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "370:471"
+   }
+  }
+ ]
+}

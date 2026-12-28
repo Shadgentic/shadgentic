@@ -1,0 +1,365 @@
+{
+ "snapshotVersion": 1,
+ "capturedAt": "2026-12-17T15:10:00Z",
+ "source": {
+  "tool": "figma-console-mcp",
+  "method": "Desktop Bridge plugin, read-only traversal of the TableRow component set",
+  "rawCaptureSha256": "0b0a4485ade018305c64b260e897c604c99df1db850ac00ef236895dd552d011",
+  "variableSnapshot": "evidence/figma/variables.snapshot.json"
+ },
+ "completeness": {
+  "variants": 3,
+  "expected": 3,
+  "cartesian": true,
+  "unresolvedVariables": 0
+ },
+ "componentSet": {
+  "name": "TableRow",
+  "description": "Table row, <tr> (shadcn table.tsx TableRow). state default|hover|selected; cells go in the children slot.",
+  "documentationLinks": [],
+  "defaultVariant": "state=default",
+  "properties": {
+   "children#282:12": {
+    "type": "SLOT",
+    "description": null,
+    "preferredValues": []
+   },
+   "state": {
+    "type": "VARIANT",
+    "defaultValue": "default",
+    "variantOptions": [
+     "default",
+     "hover",
+     "selected"
+    ]
+   }
+  },
+  "private": {
+   "nodeId": "282:543",
+   "key": "a7157b8cf715d64b68733a5d86ae1b005abdd92f"
+  }
+ },
+ "variants": [
+  {
+   "props": {
+    "state": "default"
+   },
+   "root": {
+    "width": 640,
+    "height": 36,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     0,
+     0,
+     1,
+     0
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/table/border"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "height": [
+      "Primitives/spacing/9"
+     ],
+     "strokes": [
+      "Style/table/border"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 640,
+     "height": 35,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "slotContentId": "children#282:12"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "282:540"
+   }
+  },
+  {
+   "props": {
+    "state": "hover"
+   },
+   "root": {
+    "width": 640,
+    "height": 36,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     0,
+     0,
+     1,
+     0
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9607999920845032,
+       0.9607999920845032,
+       0.9607999920845032,
+       0.5
+      ],
+      "variable": "Style/table/row-hover-bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/table/border"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "height": [
+      "Primitives/spacing/9"
+     ],
+     "fills": [
+      "Style/table/row-hover-bg"
+     ],
+     "strokes": [
+      "Style/table/border"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 640,
+     "height": 35,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "slotContentId": "children#282:12"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "282:541"
+   }
+  },
+  {
+   "props": {
+    "state": "selected"
+   },
+   "root": {
+    "width": 640,
+    "height": 36,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     0,
+     0,
+     1,
+     0
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9607843160629272,
+       0.9607843160629272,
+       0.9607843160629272,
+       1
+      ],
+      "variable": "Style/table/selected-bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/table/border"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "height": [
+      "Primitives/spacing/9"
+     ],
+     "fills": [
+      "Style/table/selected-bg"
+     ],
+     "strokes": [
+      "Style/table/border"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 640,
+     "height": 35,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "slotContentId": "children#282:12"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "282:542"
+   }
+  }
+ ]
+}

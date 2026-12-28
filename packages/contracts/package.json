@@ -1,0 +1,43 @@
+{
+  "name": "@shadgentic/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shadgentic contract schemas, generated types, strict JSON parsing and canonical hashing. Contains no contract data.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schemas/*": "./schemas/*",
+    "./vocabularies/*": "./vocabularies/*"
+  },
+  "scripts": {
+    "generate": "node scripts/generate-types.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "node scripts/generate-types.ts && tsc -p tsconfig.build.json"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "json-schema-to-typescript": "16.0.0",
+    "typescript": "5.9.3",
+    "vitest": "5.1.0"
+  },
+  "files": [
+    "dist",
+    "schemas",
+    "vocabularies",
+    "publication",
+    "README.md"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./schemas/*": "./schemas/*",
+      "./vocabularies/*": "./vocabularies/*"
+    }
+  }
+}

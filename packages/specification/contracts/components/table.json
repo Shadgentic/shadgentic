@@ -1,0 +1,332 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.table",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Table",
+  "description": "A native HTML table. Canonical behavior follows the pinned shadcn/ui base-nova Table: Table (a scroll container and the table), TableHeader, TableBody, TableFooter, TableRow, TableHead (th), TableCell (td) and TableCaption. Rows, cells and content are consumer data; a selected row is the consumer's data-state=selected. Sorting, filtering, selection logic and pagination are not part of Table (the Data Table pattern, Step 6h).",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/table.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "table",
+    "docs": "https://ui.shadcn.com/docs/components/table"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Sections, rows, cells and the caption."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.hover",
+      "kind": "interaction",
+      "description": "Pointer over a row."
+    },
+    {
+      "id": "state.selected",
+      "kind": "semantic",
+      "description": "The consumer marks a row selected (data-state=selected)."
+    },
+    {
+      "id": "state.expanded",
+      "kind": "semantic",
+      "description": "A row contains an expanded control (has-aria-expanded)."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.container",
+      "role": "element",
+      "cardinality": "1",
+      "description": "A horizontally scrolling container around the table."
+    },
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The table element."
+    },
+    {
+      "id": "part.header",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "TableHeader (thead)."
+    },
+    {
+      "id": "part.body",
+      "role": "element",
+      "cardinality": "1",
+      "description": "TableBody (tbody)."
+    },
+    {
+      "id": "part.footer",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "TableFooter (tfoot)."
+    },
+    {
+      "id": "part.row",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "TableRow (tr)."
+    },
+    {
+      "id": "part.head",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "TableHead (th)."
+    },
+    {
+      "id": "part.cell",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "TableCell (td)."
+    },
+    {
+      "id": "part.caption",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "TableCaption (caption, below the table)."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.font-size",
+      "part": "part.root",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.table.font-size"
+    },
+    {
+      "id": "binding.line-height",
+      "part": "part.root",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.component.table.line-height"
+    },
+    {
+      "id": "binding.row-border-width",
+      "part": "part.row",
+      "property": "border-block-end-width",
+      "priority": 0,
+      "token": "sg.token.component.table.border-width"
+    },
+    {
+      "id": "binding.row-border",
+      "part": "part.row",
+      "property": "border-color",
+      "priority": 0,
+      "token": "sg.token.component.table.border"
+    },
+    {
+      "id": "binding.row-bg",
+      "part": "part.row",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.row-bg-hover",
+      "part": "part.row",
+      "property": "background-color",
+      "priority": 10,
+      "when": {
+        "state": "state.hover"
+      },
+      "token": "sg.token.component.table.row-hover-bg"
+    },
+    {
+      "id": "binding.row-bg-expanded",
+      "part": "part.row",
+      "property": "background-color",
+      "priority": 15,
+      "when": {
+        "state": "state.expanded"
+      },
+      "token": "sg.token.component.table.row-hover-bg"
+    },
+    {
+      "id": "binding.row-bg-selected",
+      "part": "part.row",
+      "property": "background-color",
+      "priority": 20,
+      "when": {
+        "state": "state.selected"
+      },
+      "token": "sg.token.component.table.selected-bg"
+    },
+    {
+      "id": "binding.head-height",
+      "part": "part.head",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.component.table.head-height"
+    },
+    {
+      "id": "binding.head-padding-start",
+      "part": "part.head",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.table.cell-padding"
+    },
+    {
+      "id": "binding.head-padding-end",
+      "part": "part.head",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.table.cell-padding"
+    },
+    {
+      "id": "binding.head-font-weight",
+      "part": "part.head",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.base.font-weight.medium"
+    },
+    {
+      "id": "binding.head-fg",
+      "part": "part.head",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.table.head-fg"
+    },
+    {
+      "id": "binding.cell-padding-start",
+      "part": "part.cell",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.table.cell-padding"
+    },
+    {
+      "id": "binding.cell-padding-end",
+      "part": "part.cell",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.table.cell-padding"
+    },
+    {
+      "id": "binding.cell-padding-block",
+      "part": "part.cell",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.table.cell-padding"
+    },
+    {
+      "id": "binding.footer-bg",
+      "part": "part.footer",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.table.footer-bg"
+    },
+    {
+      "id": "binding.footer-border-width",
+      "part": "part.footer",
+      "property": "border-block-start-width",
+      "priority": 0,
+      "token": "sg.token.component.table.border-width"
+    },
+    {
+      "id": "binding.footer-font-weight",
+      "part": "part.footer",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.base.font-weight.medium"
+    },
+    {
+      "id": "binding.caption-font-size",
+      "part": "part.caption",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.table.font-size"
+    },
+    {
+      "id": "binding.caption-fg",
+      "part": "part.caption",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.table.muted-fg"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.row",
+      "property": "border-block-end-width"
+    },
+    {
+      "part": "part.cell",
+      "property": "padding-block"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.headers",
+      "requirement": "Header cells are th elements; scope and header associations for complex tables are the consumer's (runtime and assistive technology, Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.caption",
+      "requirement": "A caption names the table; without one, name it with aria-label or aria-labelledby.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.1",
+        "2.4.6"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.selected",
+      "requirement": "A selected row is styled through data-state=selected only; announce selection with aria-selected on a grid or a control in the row.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.scroll",
+      "requirement": "The container scrolls horizontally; a focusable container or another way to reach overflowing content is the consumer's (runtime, Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "1.4.10",
+        "2.1.1"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.footer",
+    "example.selected",
+    "example.caption"
+  ]
+}

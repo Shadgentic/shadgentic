@@ -1,0 +1,19 @@
+{
+  "base": "component-library",
+  "files": {
+    "button.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/exclusions/0/evidence/verification",
+          "value": "unverified"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-C014"
+    ]
+  }
+}

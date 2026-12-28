@@ -1,0 +1,1561 @@
+{
+ "snapshotVersion": 1,
+ "capturedAt": "2026-12-17T15:10:00Z",
+ "source": {
+  "tool": "figma-console-mcp",
+  "method": "Desktop Bridge plugin, read-only traversal of the AttachmentMedia component set",
+  "rawCaptureSha256": "d22b6c9ee1c7f84e0d9945cdc8baf2325201ec6d884a66ca527854d121034167",
+  "variableSnapshot": "evidence/figma/variables.snapshot.json"
+ },
+ "completeness": {
+  "variants": 12,
+  "expected": 24,
+  "cartesian": false,
+  "unresolvedVariables": 0,
+  "missing": [
+   "icon|sm|vertical|false",
+   "icon|sm|vertical|true",
+   "icon|xs|vertical|false",
+   "icon|xs|vertical|true",
+   "image|default|horizontal|true",
+   "image|default|vertical|true",
+   "image|sm|horizontal|true",
+   "image|sm|vertical|false",
+   "image|sm|vertical|true",
+   "image|xs|horizontal|true",
+   "image|xs|vertical|false",
+   "image|xs|vertical|true"
+  ]
+ },
+ "componentSet": {
+  "name": "AttachmentMedia",
+  "description": "AttachmentMedia — shadcn attachment.tsx (Nova): aspect-square bg-muted rounded-lg, w-10 (default), w-8 (sm), w-7 rounded-md (xs), w-full in vertical attachments; icons size-4 (xs 3.5, vertical 6). error=true is the parent state=error look (bg-destructive/10 text-destructive). variant=image holds an Image layer: drop your image fill into it. Swap Icon for any Lucide icon or the Spinner.",
+  "documentationLinks": [],
+  "defaultVariant": "variant=icon, size=default, orientation=horizontal, error=false",
+  "properties": {
+   "Icon#368:0": {
+    "type": "INSTANCE_SWAP",
+    "defaultValue": "7:3715",
+    "preferredValues": []
+   },
+   "variant": {
+    "type": "VARIANT",
+    "defaultValue": "icon",
+    "variantOptions": [
+     "icon",
+     "image"
+    ]
+   },
+   "size": {
+    "type": "VARIANT",
+    "defaultValue": "default",
+    "variantOptions": [
+     "default",
+     "sm",
+     "xs"
+    ]
+   },
+   "orientation": {
+    "type": "VARIANT",
+    "defaultValue": "horizontal",
+    "variantOptions": [
+     "horizontal",
+     "vertical"
+    ]
+   },
+   "error": {
+    "type": "VARIANT",
+    "defaultValue": "false",
+    "variantOptions": [
+     "false",
+     "true"
+    ]
+   }
+  },
+  "private": {
+   "nodeId": "368:37635",
+   "key": "330ec9df4cbadabbd8dd973892fdd793115fa2dd"
+  }
+ },
+ "variants": [
+  {
+   "props": {
+    "variant": "icon",
+    "size": "default",
+    "orientation": "horizontal",
+    "error": "false"
+   },
+   "root": {
+    "width": 40,
+    "height": 40,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9607843160629272,
+       0.9607843160629272,
+       0.9607843160629272,
+       1
+      ],
+      "variable": "Style/attachment/media-bg"
+     }
+    ],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "height": [
+      "Primitives/spacing/10"
+     ],
+     "topLeftRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "topRightRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "fills": [
+      "Style/attachment/media-bg"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "Icon",
+     "type": "INSTANCE",
+     "width": 16,
+     "height": 16,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": false,
+       "color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "variable": null
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "mainComponent": "Icon#368:0"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "368:37603"
+   }
+  },
+  {
+   "props": {
+    "variant": "icon",
+    "size": "default",
+    "orientation": "horizontal",
+    "error": "true"
+   },
+   "root": {
+    "width": 40,
+    "height": 40,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9058823585510254,
+       0,
+       0.04313725605607033,
+       0.10000000149011612
+      ],
+      "variable": "Style/attachment/error-media-bg"
+     }
+    ],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "height": [
+      "Primitives/spacing/10"
+     ],
+     "topLeftRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "topRightRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "fills": [
+      "Style/attachment/error-media-bg"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "Icon",
+     "type": "INSTANCE",
+     "width": 16,
+     "height": 16,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": false,
+       "color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "variable": null
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "mainComponent": "Icon#368:0"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "368:37606"
+   }
+  },
+  {
+   "props": {
+    "variant": "icon",
+    "size": "default",
+    "orientation": "vertical",
+    "error": "false"
+   },
+   "root": {
+    "width": 100,
+    "height": 100,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9607843160629272,
+       0.9607843160629272,
+       0.9607843160629272,
+       1
+      ],
+      "variable": "Style/attachment/media-bg"
+     }
+    ],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "topLeftRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "topRightRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "fills": [
+      "Style/attachment/media-bg"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "Icon",
+     "type": "INSTANCE",
+     "width": 24,
+     "height": 24,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": false,
+       "color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "variable": null
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "mainComponent": "Icon#368:0"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "368:37621"
+   }
+  },
+  {
+   "props": {
+    "variant": "icon",
+    "size": "default",
+    "orientation": "vertical",
+    "error": "true"
+   },
+   "root": {
+    "width": 100,
+    "height": 100,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9058823585510254,
+       0,
+       0.04313725605607033,
+       0.10000000149011612
+      ],
+      "variable": "Style/attachment/error-media-bg"
+     }
+    ],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "topLeftRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "topRightRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "fills": [
+      "Style/attachment/error-media-bg"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "Icon",
+     "type": "INSTANCE",
+     "width": 24,
+     "height": 24,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": false,
+       "color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "variable": null
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "mainComponent": "Icon#368:0"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "368:37624"
+   }
+  },
+  {
+   "props": {
+    "variant": "icon",
+    "size": "sm",
+    "orientation": "horizontal",
+    "error": "false"
+   },
+   "root": {
+    "width": 32,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9607843160629272,
+       0.9607843160629272,
+       0.9607843160629272,
+       1
+      ],
+      "variable": "Style/attachment/media-bg"
+     }
+    ],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "height": [
+      "Primitives/spacing/8"
+     ],
+     "topLeftRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "topRightRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "fills": [
+      "Style/attachment/media-bg"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "Icon",
+     "type": "INSTANCE",
+     "width": 16,
+     "height": 16,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": false,
+       "color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "variable": null
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "mainComponent": "Icon#368:0"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "368:37609"
+   }
+  },
+  {
+   "props": {
+    "variant": "icon",
+    "size": "sm",
+    "orientation": "horizontal",
+    "error": "true"
+   },
+   "root": {
+    "width": 32,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9058823585510254,
+       0,
+       0.04313725605607033,
+       0.10000000149011612
+      ],
+      "variable": "Style/attachment/error-media-bg"
+     }
+    ],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "height": [
+      "Primitives/spacing/8"
+     ],
+     "topLeftRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "topRightRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "fills": [
+      "Style/attachment/error-media-bg"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "Icon",
+     "type": "INSTANCE",
+     "width": 16,
+     "height": 16,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": false,
+       "color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "variable": null
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "mainComponent": "Icon#368:0"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "368:37612"
+   }
+  },
+  {
+   "props": {
+    "variant": "icon",
+    "size": "xs",
+    "orientation": "horizontal",
+    "error": "false"
+   },
+   "root": {
+    "width": 28,
+    "height": 28,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     8,
+     8,
+     8,
+     8
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9607843160629272,
+       0.9607843160629272,
+       0.9607843160629272,
+       1
+      ],
+      "variable": "Style/attachment/media-bg"
+     }
+    ],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "height": [
+      "Primitives/spacing/7"
+     ],
+     "topLeftRadius": [
+      "Style/attachment/media-radius-xs"
+     ],
+     "topRightRadius": [
+      "Style/attachment/media-radius-xs"
+     ],
+     "bottomLeftRadius": [
+      "Style/attachment/media-radius-xs"
+     ],
+     "bottomRightRadius": [
+      "Style/attachment/media-radius-xs"
+     ],
+     "fills": [
+      "Style/attachment/media-bg"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "Icon",
+     "type": "INSTANCE",
+     "width": 14,
+     "height": 14,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": false,
+       "color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "variable": null
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "mainComponent": "Icon#368:0"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "368:37615"
+   }
+  },
+  {
+   "props": {
+    "variant": "icon",
+    "size": "xs",
+    "orientation": "horizontal",
+    "error": "true"
+   },
+   "root": {
+    "width": 28,
+    "height": 28,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     8,
+     8,
+     8,
+     8
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9058823585510254,
+       0,
+       0.04313725605607033,
+       0.10000000149011612
+      ],
+      "variable": "Style/attachment/error-media-bg"
+     }
+    ],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "height": [
+      "Primitives/spacing/7"
+     ],
+     "topLeftRadius": [
+      "Style/attachment/media-radius-xs"
+     ],
+     "topRightRadius": [
+      "Style/attachment/media-radius-xs"
+     ],
+     "bottomLeftRadius": [
+      "Style/attachment/media-radius-xs"
+     ],
+     "bottomRightRadius": [
+      "Style/attachment/media-radius-xs"
+     ],
+     "fills": [
+      "Style/attachment/error-media-bg"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "Icon",
+     "type": "INSTANCE",
+     "width": 14,
+     "height": 14,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": false,
+       "color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "variable": null
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "mainComponent": "Icon#368:0"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "368:37618"
+   }
+  },
+  {
+   "props": {
+    "variant": "image",
+    "size": "default",
+    "orientation": "horizontal",
+    "error": "false"
+   },
+   "root": {
+    "width": 40,
+    "height": 40,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9607843160629272,
+       0.9607843160629272,
+       0.9607843160629272,
+       1
+      ],
+      "variable": "Style/attachment/media-bg"
+     }
+    ],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "height": [
+      "Primitives/spacing/10"
+     ],
+     "topLeftRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "topRightRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "fills": [
+      "Style/attachment/media-bg"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "Image",
+     "type": "RECTANGLE",
+     "width": 40,
+     "height": 40,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.9607843160629272,
+        0.9607843160629272,
+        0.9607843160629272,
+        1
+       ],
+       "variable": "Style/attachment/media-bg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/attachment/media-bg"
+      ]
+     },
+     "propertyRefs": {}
+    }
+   ],
+   "private": {
+    "nodeId": "368:37627"
+   }
+  },
+  {
+   "props": {
+    "variant": "image",
+    "size": "default",
+    "orientation": "vertical",
+    "error": "false"
+   },
+   "root": {
+    "width": 100,
+    "height": 100,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9607843160629272,
+       0.9607843160629272,
+       0.9607843160629272,
+       1
+      ],
+      "variable": "Style/attachment/media-bg"
+     }
+    ],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "topLeftRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "topRightRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "fills": [
+      "Style/attachment/media-bg"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "Image",
+     "type": "RECTANGLE",
+     "width": 100,
+     "height": 100,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.9607843160629272,
+        0.9607843160629272,
+        0.9607843160629272,
+        1
+       ],
+       "variable": "Style/attachment/media-bg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/attachment/media-bg"
+      ]
+     },
+     "propertyRefs": {}
+    }
+   ],
+   "private": {
+    "nodeId": "368:37633"
+   }
+  },
+  {
+   "props": {
+    "variant": "image",
+    "size": "sm",
+    "orientation": "horizontal",
+    "error": "false"
+   },
+   "root": {
+    "width": 32,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9607843160629272,
+       0.9607843160629272,
+       0.9607843160629272,
+       1
+      ],
+      "variable": "Style/attachment/media-bg"
+     }
+    ],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "height": [
+      "Primitives/spacing/8"
+     ],
+     "topLeftRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "topRightRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/attachment/media-radius"
+     ],
+     "fills": [
+      "Style/attachment/media-bg"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "Image",
+     "type": "RECTANGLE",
+     "width": 32,
+     "height": 32,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.9607843160629272,
+        0.9607843160629272,
+        0.9607843160629272,
+        1
+       ],
+       "variable": "Style/attachment/media-bg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/attachment/media-bg"
+      ]
+     },
+     "propertyRefs": {}
+    }
+   ],
+   "private": {
+    "nodeId": "368:37629"
+   }
+  },
+  {
+   "props": {
+    "variant": "image",
+    "size": "xs",
+    "orientation": "horizontal",
+    "error": "false"
+   },
+   "root": {
+    "width": 28,
+    "height": 28,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     8,
+     8,
+     8,
+     8
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9607843160629272,
+       0.9607843160629272,
+       0.9607843160629272,
+       1
+      ],
+      "variable": "Style/attachment/media-bg"
+     }
+    ],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "height": [
+      "Primitives/spacing/7"
+     ],
+     "topLeftRadius": [
+      "Style/attachment/media-radius-xs"
+     ],
+     "topRightRadius": [
+      "Style/attachment/media-radius-xs"
+     ],
+     "bottomLeftRadius": [
+      "Style/attachment/media-radius-xs"
+     ],
+     "bottomRightRadius": [
+      "Style/attachment/media-radius-xs"
+     ],
+     "fills": [
+      "Style/attachment/media-bg"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "Image",
+     "type": "RECTANGLE",
+     "width": 28,
+     "height": 28,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.9607843160629272,
+        0.9607843160629272,
+        0.9607843160629272,
+        1
+       ],
+       "variable": "Style/attachment/media-bg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/attachment/media-bg"
+      ]
+     },
+     "propertyRefs": {}
+    }
+   ],
+   "private": {
+    "nodeId": "368:37631"
+   }
+  }
+ ]
+}

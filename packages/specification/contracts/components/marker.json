@@ -1,0 +1,241 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.marker",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Marker",
+  "description": "An inline line of a conversation: a status, a note, a bordered row or a labelled separator, with an optional decorative icon. Canonical behavior follows the pinned shadcn/ui base-nova Marker (Base UI useRender: a div by default, replaceable through the render prop). MarkerIcon and MarkerContent are parts; the separator variant's rules are pseudo-elements of the root. Animated text effects (such as the shimmer utility) are consumer classes, not variants.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/marker.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "marker",
+    "docs": "https://ui.shadcn.com/docs/components/base/marker"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.variant",
+      "title": "Variant",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The marker's style (Marker variant; data-variant): default (an inline row), separator (the content centered between two 1 px rules) or border (a 1 px rule below with padding).",
+      "values": [
+        "default",
+        "separator",
+        "border"
+      ],
+      "default": "default"
+    },
+    {
+      "id": "prop.render",
+      "title": "Render",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Base UI render prop: replaces the default div, for example with a link (underlined, foreground on hover) or a button."
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Consumer content: an optional icon and the marker's text."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "Marker (data-slot=marker, data-variant; Base UI useRender, a div by default): a full-width row of muted text-sm with an 8 px gap, such as a status, a note, a bordered row or a labelled separator."
+    },
+    {
+      "id": "part.icon",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "The icon (an svg, 16 px unless sized) in MarkerIcon (data-slot=marker-icon, aria-hidden), a decorative 16 px box at the row's start."
+    },
+    {
+      "id": "part.content",
+      "role": "element",
+      "cardinality": "1",
+      "description": "MarkerContent (data-slot=marker-content): the marker's text; long words wrap; centered between the rules in the separator variant."
+    },
+    {
+      "id": "part.rule",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "The separator variant's rule: each side of the content draws a 1 px line in the border color that grows to fill the row (the ::before and ::after pseudo-elements, declared identically; the evaluator reads ::after)."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.root-gap",
+      "part": "part.root",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.base.spacing.2"
+    },
+    {
+      "id": "binding.root-fg",
+      "part": "part.root",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.marker.fg"
+    },
+    {
+      "id": "binding.root-font-size",
+      "part": "part.root",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.marker.text.sm"
+    },
+    {
+      "id": "binding.root-line-height",
+      "part": "part.root",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.component.marker.leading.sm"
+    },
+    {
+      "id": "binding.root-border-end-width",
+      "part": "part.root",
+      "property": "border-block-end-width",
+      "priority": 10,
+      "token": "sg.token.base.border-width.1",
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "border"
+        ]
+      }
+    },
+    {
+      "id": "binding.root-border-color",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 10,
+      "token": "sg.token.component.marker.line",
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "border"
+        ]
+      }
+    },
+    {
+      "id": "binding.root-padding-end",
+      "part": "part.root",
+      "property": "padding-block-end",
+      "priority": 10,
+      "token": "sg.token.base.spacing.2",
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "border"
+        ]
+      }
+    },
+    {
+      "id": "binding.icon-size",
+      "part": "part.icon",
+      "property": "icon-size",
+      "priority": 0,
+      "token": "sg.token.component.marker.icon-size"
+    },
+    {
+      "id": "binding.rule-bg",
+      "part": "part.rule",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.marker.line"
+    },
+    {
+      "id": "binding.rule-height",
+      "part": "part.rule",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.base.border-width.1"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.root",
+      "property": "foreground-color"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.icon",
+      "requirement": "MarkerIcon is aria-hidden: an icon that conveys information needs the information in the marker's text.",
+      "source": "upstream",
+      "wcag": [
+        "1.1.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.separator",
+      "requirement": "The separator variant draws decorative rules; when the marker separates sections of a conversation (for example a date), the application conveys that structure (for example a heading or role=separator with a label).",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.link",
+      "requirement": "A marker rendered as a link (render prop) is underlined and needs a descriptive name; a marker rendered as a button needs a name and its keyboard behavior.",
+      "source": "shadgentic",
+      "wcag": [
+        "2.4.4",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.status",
+      "requirement": "A marker that reports progress (for example a running step) is not a live region by itself; announcing changes is the application's conversation-level decision. Animated effects (such as a shimmer class) must respect reduced motion (runtime, Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "4.1.3",
+        "2.3.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.contrast",
+      "requirement": "The muted foreground at 14 px has unverified contrast against the conversation's background (Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "1.4.3"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.separator",
+    "example.border",
+    "example.link"
+  ]
+}

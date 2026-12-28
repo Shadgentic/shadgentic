@@ -1,0 +1,181 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/pattern.schema.json",
+  "schemaVersion": "0.1.1",
+  "kind": "pattern",
+  "id": "sg.pattern.ai.stack-trace",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Stack Trace",
+  "description": "Shows an error and where it happened, collapsed behind the error. A composition of Trace (sg.component.trace), with parts of its own: a TraceCollapsible whose trigger is an error TraceLine reading \"Failed: …\", which truncates; its content holds the full error as an error part, a Trace with one TraceLine per frame of the application (the function and its file and line), and a TraceCollapsible holding the framework frames, a list part with one frame per line that scrolls along the inline axis. The error and the frames are untrusted text, rendered as text; file paths are not links unless the consumer makes them safe ones. Expansion, keyboard behavior and accessibility are Trace's and Collapsible's, unchanged; the pattern adds no state.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "vercel/ai-elements",
+        "revision": "ca8be600bfd01b3131f9bf6134b51602a71f4374",
+        "path": "packages/elements/src/stack-trace.tsx",
+        "license": "Apache-2.0"
+      }
+    ],
+    "notes": "Purpose and content from AI Elements' Stack Trace; structure from the Shadgentic library's Stack Trace page, a Trace composition with parts of its own (ADR S6-95, S6-101). AI Elements builds a Collapsible with copy and expand Buttons; the library composes Trace. No AI Elements code is used."
+  },
+  "uses": [
+    {
+      "contract": "sg.component.trace",
+      "range": "~0.1.0"
+    }
+  ],
+  "regions": [
+    {
+      "id": "region.trigger",
+      "title": "Trigger",
+      "cardinality": "1",
+      "accepts": [
+        "sg.component.trace"
+      ]
+    },
+    {
+      "id": "region.content",
+      "title": "Content",
+      "cardinality": "0..1",
+      "accepts": [
+        "sg.component.trace"
+      ]
+    },
+    {
+      "id": "region.app-frames",
+      "title": "App frames",
+      "cardinality": "0..1",
+      "accepts": [
+        "sg.component.trace"
+      ]
+    },
+    {
+      "id": "region.framework",
+      "title": "Framework frames",
+      "cardinality": "0..1",
+      "accepts": [
+        "sg.component.trace"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.error",
+      "title": "Error",
+      "role": "content",
+      "cardinality": "1",
+      "parent": "region.content",
+      "description": "The full error message; the trigger's title truncates it."
+    },
+    {
+      "id": "part.frames",
+      "title": "Frame list",
+      "role": "element",
+      "cardinality": "1",
+      "parent": "region.framework",
+      "overflow": "scroll-inline",
+      "description": "The framework frames, one per line; lines never wrap and the list scrolls along the inline axis."
+    },
+    {
+      "id": "part.frame",
+      "title": "Frame",
+      "role": "content",
+      "cardinality": "1..n",
+      "parent": "part.frames"
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.error-foreground-color",
+      "part": "part.error",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.semantic.destructive"
+    },
+    {
+      "id": "binding.error-font-size",
+      "part": "part.error",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.base.font-size.xs"
+    },
+    {
+      "id": "binding.error-font-weight",
+      "part": "part.error",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.font.weight.normal"
+    },
+    {
+      "id": "binding.frames-background-color",
+      "part": "part.frames",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.semantic.muted"
+    },
+    {
+      "id": "binding.frames-radius",
+      "part": "part.frames",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.radius.md"
+    },
+    {
+      "id": "binding.frames-padding-block",
+      "part": "part.frames",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.base.spacing.3"
+    },
+    {
+      "id": "binding.frames-padding-inline-start",
+      "part": "part.frames",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.base.spacing.3"
+    },
+    {
+      "id": "binding.frames-padding-inline-end",
+      "part": "part.frames",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.base.spacing.3"
+    },
+    {
+      "id": "binding.frames-gap",
+      "part": "part.frames",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.base.spacing.1"
+    },
+    {
+      "id": "binding.frame-foreground-color",
+      "part": "part.frame",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.semantic.muted-foreground"
+    },
+    {
+      "id": "binding.frame-font-size",
+      "part": "part.frame",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.base.font-size.xs"
+    },
+    {
+      "id": "binding.frame-font-weight",
+      "part": "part.frame",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.font.weight.normal"
+    }
+  ],
+  "required": []
+}

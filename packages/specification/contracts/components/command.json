@@ -1,0 +1,846 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.command",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Command",
+  "description": "A searchable list of actions, as in a command palette. Canonical behavior follows the pinned shadcn/ui base-nova Command on cmdk 1.1.1 (not Base UI): Command is cmdk's root, CommandInput puts cmdk's input in an Input Group (sg.component.input-group) with a search icon, and CommandList, CommandEmpty, CommandGroup (with its heading), CommandItem (with a trailing check icon), CommandSeparator and CommandShortcut render cmdk's parts. CommandDialog renders the menu inside a Dialog (sg.component.dialog). The active item is cmdk's 'selected' item, distinct from any persistent application value; items run the consumer's onSelect, and shortcuts are displayed hints only. Filtering and ranking (cmdk's command-score, a custom filter, or none with shouldFilter false), the active item, keyboard navigation and focus are cmdk runtime; the evaluator only reads the declared styles. Distinct from Combobox, Select and the menus.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/command.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream). Runtime dependency cmdk 1.1.1 (MIT, reviewed: docs/discovery/0014-step6e6-command-cmdk.md)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "command",
+    "docs": "https://ui.shadcn.com/docs/components/command"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.value",
+      "title": "Value",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The active (cmdk 'selected') item's value when controlled (Command value, with defaultValue and onValueChange): cmdk's keyboard and pointer highlight, not a persistent application value."
+    },
+    {
+      "id": "prop.should-filter",
+      "title": "Should filter",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Filter and sort items by the search (Command shouldFilter); false leaves the consumer to supply already-filtered items.",
+      "default": true
+    },
+    {
+      "id": "prop.filter",
+      "title": "Filter",
+      "origin": "upstream",
+      "type": "content",
+      "description": "A custom ranking function (Command filter) returning a score per item; consumer-defined. The default is cmdk's command-score."
+    },
+    {
+      "id": "prop.loop",
+      "title": "Loop",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Arrow keys wrap from the last item to the first (Command loop).",
+      "default": false
+    },
+    {
+      "id": "prop.vim-bindings",
+      "title": "Vim bindings",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Ctrl+N, Ctrl+J, Ctrl+P and Ctrl+K move the active item (Command vimBindings).",
+      "default": true
+    },
+    {
+      "id": "prop.disable-pointer-selection",
+      "title": "Disable pointer selection",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Pointer movement does not change the active item (Command disablePointerSelection).",
+      "default": false
+    },
+    {
+      "id": "prop.label",
+      "title": "Label",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The accessible label of the command menu (Command label), rendered in a visually hidden label element."
+    },
+    {
+      "id": "prop.search",
+      "title": "Search",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The input's query when controlled (CommandInput value and onValueChange): distinct from the active item's value."
+    },
+    {
+      "id": "prop.placeholder",
+      "title": "Placeholder",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The input's placeholder (CommandInput placeholder): not an accessible name."
+    },
+    {
+      "id": "prop.input-disabled",
+      "title": "Input disabled",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Disable the input (CommandInput disabled).",
+      "default": false
+    },
+    {
+      "id": "prop.heading",
+      "title": "Heading",
+      "origin": "upstream",
+      "type": "content",
+      "description": "A group's heading (CommandGroup heading), rendered as cmdk's group heading."
+    },
+    {
+      "id": "prop.item-value",
+      "title": "Item value",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Each item's value (CommandItem value; its text content by default), with keywords that also match the search; consumer-defined."
+    },
+    {
+      "id": "prop.on-select",
+      "title": "On select",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The consumer's action for an item (CommandItem onSelect): Command does not execute commands itself."
+    },
+    {
+      "id": "prop.item-disabled",
+      "title": "Item disabled",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Disable one item (CommandItem disabled; data-disabled=true): it cannot become active or be selected and is dimmed.",
+      "default": false
+    },
+    {
+      "id": "prop.force-mount",
+      "title": "Force mount",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Keep an item or group rendered while the search filters it out (CommandItem and CommandGroup forceMount).",
+      "default": false
+    },
+    {
+      "id": "prop.dialog-open",
+      "title": "Dialog open",
+      "origin": "upstream",
+      "type": "content",
+      "description": "CommandDialog's open state (Dialog open, defaultOpen and onOpenChange): the dialog's visibility, distinct from Command's own state."
+    },
+    {
+      "id": "prop.dialog-title",
+      "title": "Dialog title",
+      "origin": "upstream",
+      "type": "content",
+      "description": "CommandDialog's visually hidden title and description (title, description)."
+    },
+    {
+      "id": "prop.show-close-button",
+      "title": "Show close button",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Render the dialog's close button (CommandDialog showCloseButton).",
+      "default": false
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Consumer-composed content: the input, the list with groups, items (with icons, text and shortcuts), separators and the empty message; any number of each."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.selected",
+      "kind": "interaction",
+      "description": "The active item (cmdk's 'selected': data-selected=true, aria-selected=true), moved by arrow keys and the pointer while focus stays in the input. Not a persistent application value."
+    },
+    {
+      "id": "state.checked",
+      "kind": "semantic",
+      "description": "The consumer marks an item checked by passing data-checked=\"true\" to CommandItem (an attribute, not a prop; cmdk does not set it): its check icon is shown."
+    },
+    {
+      "id": "state.item-disabled",
+      "kind": "derived",
+      "description": "An item is disabled (data-disabled=true): it cannot become active and is dimmed.",
+      "derivedFrom": {
+        "prop": "prop.item-disabled",
+        "in": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "state.input-disabled",
+      "kind": "derived",
+      "description": "The input is disabled: dimmed and not editable.",
+      "derivedFrom": {
+        "prop": "prop.input-disabled",
+        "in": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "state.focus-visible",
+      "kind": "interaction",
+      "description": "The input has keyboard focus. Input Group's focus border and ring key on its InputGroupInput control (data-slot=input-group-control), which CommandInput does not render (DSC-127), so focus changes no declared style."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.dialog",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "CommandDialog: a Dialog (sg.component.dialog) whose content (data-slot=dialog-content) holds the command menu, with a visually hidden header (title, description) and the content's classes overridden (top-1/3 translate-y-0 overflow-hidden rounded-xl! p-0).",
+      "accepts": [
+        "sg.component.dialog"
+      ]
+    },
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "Command (data-slot=command, cmdk-root): the command menu surface."
+    },
+    {
+      "id": "part.label",
+      "role": "element",
+      "cardinality": "1",
+      "description": "cmdk's visually hidden label element (cmdk-label) naming the input."
+    },
+    {
+      "id": "part.input-wrapper",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "CommandInput's wrapper (data-slot=command-input-wrapper)."
+    },
+    {
+      "id": "part.input-group",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "CommandInput's Input Group (sg.component.input-group) with Command's overrides (h-8!, rounded-lg!, border-input/30, bg-input/30, shadow-none!, addon pl-2!).",
+      "accepts": [
+        "sg.component.input-group"
+      ]
+    },
+    {
+      "id": "part.input",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "The search input (data-slot=command-input, cmdk-input; role=combobox, aria-autocomplete=list, aria-controls the list)."
+    },
+    {
+      "id": "part.search-icon",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "The input's SearchIcon svg in the Input Group addon."
+    },
+    {
+      "id": "part.list",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "CommandList (data-slot=command-list, cmdk-list): the listbox (role=listbox) with cmdk's sizer element."
+    },
+    {
+      "id": "part.empty",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "CommandEmpty (data-slot=command-empty, cmdk-empty): the consumer's no-results message, rendered by cmdk only while the search matches no item."
+    },
+    {
+      "id": "part.group",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "CommandGroup (data-slot=command-group, cmdk-group): a group of items (cmdk-group-items, role=group)."
+    },
+    {
+      "id": "part.heading",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "A group's heading (cmdk-group-heading, aria-hidden; labels the group), styled by the group's **:[[cmdk-group-heading]] rules."
+    },
+    {
+      "id": "part.item",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "CommandItem (data-slot=command-item, cmdk-item): an option (role=option, aria-selected, data-selected=true|false, data-disabled=true|false) with consumer-defined content and action."
+    },
+    {
+      "id": "part.item-icon",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "A consumer icon (svg) inside an item."
+    },
+    {
+      "id": "part.item-check",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The item's trailing CheckIcon (rendered in every item; visible while the consumer sets data-checked=\"true\"; hidden when the item has a shortcut)."
+    },
+    {
+      "id": "part.shortcut",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "CommandShortcut (data-slot=command-shortcut): a displayed key hint at the item's end; presentation only, it registers no key binding."
+    },
+    {
+      "id": "part.separator",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "CommandSeparator (data-slot=command-separator, cmdk-separator): a 1 px rule (role=separator)."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.root-bg",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.command.bg"
+    },
+    {
+      "id": "binding.root-fg",
+      "part": "part.root",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.command.fg"
+    },
+    {
+      "id": "binding.root-radius",
+      "part": "part.root",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.command.radius"
+    },
+    {
+      "id": "binding.root-padding-start",
+      "part": "part.root",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.command.padding"
+    },
+    {
+      "id": "binding.root-padding-end",
+      "part": "part.root",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.command.padding"
+    },
+    {
+      "id": "binding.root-padding-block",
+      "part": "part.root",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.command.padding"
+    },
+    {
+      "id": "binding.dialog-radius",
+      "part": "part.dialog",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.command.radius"
+    },
+    {
+      "id": "binding.dialog-padding-start",
+      "part": "part.dialog",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.base.spacing.0"
+    },
+    {
+      "id": "binding.dialog-padding-end",
+      "part": "part.dialog",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.base.spacing.0"
+    },
+    {
+      "id": "binding.dialog-padding-block",
+      "part": "part.dialog",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.base.spacing.0"
+    },
+    {
+      "id": "binding.input-wrapper-padding-start",
+      "part": "part.input-wrapper",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.command.padding"
+    },
+    {
+      "id": "binding.input-wrapper-padding-end",
+      "part": "part.input-wrapper",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.command.padding"
+    },
+    {
+      "id": "binding.input-wrapper-padding-block-start",
+      "part": "part.input-wrapper",
+      "property": "padding-block-start",
+      "priority": 0,
+      "token": "sg.token.component.command.padding"
+    },
+    {
+      "id": "binding.input-wrapper-padding-block-end",
+      "part": "part.input-wrapper",
+      "property": "padding-block-end",
+      "priority": 0,
+      "token": "sg.token.component.command.input-wrapper-padding-block-end"
+    },
+    {
+      "id": "binding.input-group-height",
+      "part": "part.input-group",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.component.command.input-height"
+    },
+    {
+      "id": "binding.input-group-radius",
+      "part": "part.input-group",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.command.input-radius"
+    },
+    {
+      "id": "binding.input-group-border-width",
+      "part": "part.input-group",
+      "property": "border-width",
+      "priority": 0,
+      "token": "sg.token.component.command.border-width"
+    },
+    {
+      "id": "binding.input-group-border",
+      "part": "part.input-group",
+      "property": "border-color",
+      "priority": 0,
+      "token": "sg.token.semantic.alpha.input.30"
+    },
+    {
+      "id": "binding.input-group-bg",
+      "part": "part.input-group",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.semantic.alpha.input.30"
+    },
+    {
+      "id": "binding.input-group-bg-disabled",
+      "part": "part.input-group",
+      "property": "background-color",
+      "priority": 10,
+      "token": "sg.token.semantic.alpha.input.50",
+      "when": {
+        "state": "state.input-disabled"
+      }
+    },
+    {
+      "id": "binding.input-group-bg-disabled-dark",
+      "part": "part.input-group",
+      "property": "background-color",
+      "priority": 20,
+      "token": "sg.token.semantic.alpha.input.80",
+      "when": {
+        "all": [
+          {
+            "state": "state.input-disabled"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.input-font-size",
+      "part": "part.input",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.command.font-size"
+    },
+    {
+      "id": "binding.input-opacity-disabled",
+      "part": "part.input",
+      "property": "opacity",
+      "priority": 10,
+      "token": "sg.token.base.opacity.50",
+      "when": {
+        "state": "state.input-disabled"
+      }
+    },
+    {
+      "id": "binding.search-icon-size",
+      "part": "part.search-icon",
+      "property": "icon-size",
+      "priority": 0,
+      "token": "sg.token.component.command.icon-size"
+    },
+    {
+      "id": "binding.search-icon-opacity",
+      "part": "part.search-icon",
+      "property": "opacity",
+      "priority": 0,
+      "token": "sg.token.base.opacity.50"
+    },
+    {
+      "id": "binding.empty-font-size",
+      "part": "part.empty",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.command.font-size"
+    },
+    {
+      "id": "binding.empty-padding-block",
+      "part": "part.empty",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.command.empty-py"
+    },
+    {
+      "id": "binding.group-padding-start",
+      "part": "part.group",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.command.group-padding"
+    },
+    {
+      "id": "binding.group-padding-end",
+      "part": "part.group",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.command.group-padding"
+    },
+    {
+      "id": "binding.group-padding-block",
+      "part": "part.group",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.command.group-padding"
+    },
+    {
+      "id": "binding.group-fg",
+      "part": "part.group",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.command.group-fg"
+    },
+    {
+      "id": "binding.heading-padding-start",
+      "part": "part.heading",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.command.group-heading-px"
+    },
+    {
+      "id": "binding.heading-padding-end",
+      "part": "part.heading",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.command.group-heading-px"
+    },
+    {
+      "id": "binding.heading-padding-block",
+      "part": "part.heading",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.command.group-heading-py"
+    },
+    {
+      "id": "binding.heading-font-size",
+      "part": "part.heading",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.command.heading-font-size"
+    },
+    {
+      "id": "binding.heading-font-weight",
+      "part": "part.heading",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.component.command.heading-font-weight"
+    },
+    {
+      "id": "binding.heading-fg",
+      "part": "part.heading",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.command.heading-fg"
+    },
+    {
+      "id": "binding.item-padding-start",
+      "part": "part.item",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.command.item-px"
+    },
+    {
+      "id": "binding.item-padding-end",
+      "part": "part.item",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.command.item-px"
+    },
+    {
+      "id": "binding.item-padding-block",
+      "part": "part.item",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.command.item-py"
+    },
+    {
+      "id": "binding.item-gap",
+      "part": "part.item",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.command.item-gap"
+    },
+    {
+      "id": "binding.item-radius",
+      "part": "part.item",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.command.item-radius"
+    },
+    {
+      "id": "binding.item-radius-dialog",
+      "part": "part.item",
+      "property": "radius",
+      "priority": 10,
+      "token": "sg.token.component.command.item-radius-dialog",
+      "when": {
+        "part": "part.dialog",
+        "present": true
+      }
+    },
+    {
+      "id": "binding.item-font-size",
+      "part": "part.item",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.command.text.sm"
+    },
+    {
+      "id": "binding.item-bg",
+      "part": "part.item",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.item-bg-selected",
+      "part": "part.item",
+      "property": "background-color",
+      "priority": 10,
+      "token": "sg.token.component.command.item-selected-bg",
+      "when": {
+        "state": "state.selected"
+      }
+    },
+    {
+      "id": "binding.item-fg",
+      "part": "part.item",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.command.item-fg"
+    },
+    {
+      "id": "binding.item-fg-selected",
+      "part": "part.item",
+      "property": "foreground-color",
+      "priority": 10,
+      "token": "sg.token.semantic.foreground",
+      "when": {
+        "state": "state.selected"
+      }
+    },
+    {
+      "id": "binding.item-opacity-disabled",
+      "part": "part.item",
+      "property": "opacity",
+      "priority": 10,
+      "token": "sg.token.base.opacity.50",
+      "when": {
+        "state": "state.item-disabled"
+      }
+    },
+    {
+      "id": "binding.item-icon-size",
+      "part": "part.item-icon",
+      "property": "icon-size",
+      "priority": 0,
+      "token": "sg.token.component.command.icon-size"
+    },
+    {
+      "id": "binding.item-check-opacity",
+      "part": "part.item-check",
+      "property": "opacity",
+      "priority": 0,
+      "token": "sg.token.base.opacity.0"
+    },
+    {
+      "id": "binding.item-check-opacity-checked",
+      "part": "part.item-check",
+      "property": "opacity",
+      "priority": 10,
+      "token": "sg.token.base.opacity.100",
+      "when": {
+        "state": "state.checked"
+      }
+    },
+    {
+      "id": "binding.shortcut-font-size",
+      "part": "part.shortcut",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.command.heading-font-size"
+    },
+    {
+      "id": "binding.shortcut-fg",
+      "part": "part.shortcut",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.command.shortcut-fg"
+    },
+    {
+      "id": "binding.shortcut-fg-selected",
+      "part": "part.shortcut",
+      "property": "foreground-color",
+      "priority": 10,
+      "token": "sg.token.semantic.foreground",
+      "when": {
+        "state": "state.selected"
+      }
+    },
+    {
+      "id": "binding.separator-bg",
+      "part": "part.separator",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.command.separator"
+    },
+    {
+      "id": "binding.separator-height",
+      "part": "part.separator",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.component.command.border-width"
+    }
+  ],
+  "required": [],
+  "accessibility": [
+    {
+      "id": "a11y.roles",
+      "requirement": "The input is a combobox (role=combobox, aria-autocomplete=list, aria-expanded, aria-controls the list, aria-activedescendant the active item) labelled by cmdk's hidden label; the list is a listbox (role=listbox) of options (role=option, aria-selected, aria-disabled) in groups (role=group, labelled by the heading); separators are role=separator (cmdk; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.name",
+      "requirement": "Name the command menu (Command label) and, in CommandDialog, keep the dialog's title and description meaningful.",
+      "source": "shadgentic",
+      "wcag": [
+        "2.4.6",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.keyboard",
+      "requirement": "Typing filters and ranks items; ArrowDown and ArrowUp move the active item (looping with loop), Home and End jump to the first and last, Alt+ArrowUp and Alt+ArrowDown move between groups, vim bindings move with Ctrl keys, and Enter runs the active item's onSelect (cmdk; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1",
+        "2.4.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.announcements",
+      "requirement": "The active item is exposed through aria-activedescendant; the empty message and the number of results should be announced (runtime, Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "4.1.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.disabled",
+      "requirement": "Disabled items cannot become active or be selected and are exposed with aria-disabled (cmdk; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.dialog",
+      "requirement": "CommandDialog is a modal dialog: opening moves focus into the input, Escape closes it and focus returns to the invoking control (Base UI Dialog; runtime, Step 7); any global shortcut that opens it is the consumer's.",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1",
+        "2.4.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.shortcuts",
+      "requirement": "CommandShortcut only displays a key hint; the consumer must implement any shortcut and keep the hint accurate.",
+      "source": "shadgentic",
+      "wcag": [
+        "3.3.5"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.ime",
+      "requirement": "Text composition (IME) must not filter or run items prematurely (runtime, Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "3.3.2"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.groups",
+    "example.empty",
+    "example.disabled-item",
+    "example.dialog"
+  ]
+}

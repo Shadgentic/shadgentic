@@ -1,0 +1,1165 @@
+{
+  "snapshotVersion": 1,
+  "snapshotKind": "composition",
+  "capturedAt": "2026-12-09T20:22:47Z",
+  "source": {
+    "tool": "figma-console-mcp",
+    "method": "Desktop Bridge plugin, read-only traversal of the DataTableToolbar component set (Step 6h-2, the Step 6g-3b traversal): visible nodes only; each instance with its main component's set and variant, its text property and, for icon instances, the swapped icon's name; an instance whose main component is on an icon-infrastructure page (Icons, Lucide) is recorded with infrastructure icon-infrastructure and without its content (decision E2); for each node drawn outside an instance, and for the variant root, the variables its visible fills and strokes are bound to (paints); for each node outside a foreign instance, the variables each field is bound to, as Collection::name (vars). Hidden layers are not drawn and are omitted.",
+    "rawCaptureSha256": "ee1318c8893a77b8e0654b49eec882c7a97820fb8a01f02fb0f79e54385fc59a"
+  },
+  "completeness": {
+    "variants": 4,
+    "expected": 4,
+    "cartesian": true
+  },
+  "componentSet": {
+    "name": "DataTableToolbar",
+    "description": "Toolbar for a TanStack data table (shadcn data-table-toolbar.tsx): filter Input, DataTableFacetedFilter per column, Reset when isFiltered, DataTableViewOptions and a primary action. dir ltr|rtl. Slot \"filters\": the search Input and DataTableFacetedFilters (any number).",
+    "defaultVariant": "isFiltered=false, dir=ltr",
+    "properties": {
+      "filters#702:588": {
+        "type": "SLOT"
+      },
+      "isFiltered": {
+        "type": "VARIANT",
+        "defaultValue": "false",
+        "variantOptions": [
+          "false",
+          "true"
+        ]
+      },
+      "dir": {
+        "type": "VARIANT",
+        "defaultValue": "ltr",
+        "variantOptions": [
+          "ltr",
+          "rtl"
+        ]
+      }
+    },
+    "private": {
+      "nodeId": "289:3534",
+      "key": "60d99e27254635f5ddcceb1bb34d3aaaeb4c195a"
+    }
+  },
+  "variants": [
+    {
+      "props": {
+        "isFiltered": "false",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "289:3340"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "HORIZONTAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "height": "Primitives::spacing/8"
+        }
+      },
+      "children": [
+        {
+          "name": "filters",
+          "type": "SLOT",
+          "vars": {
+            "itemSpacing": "Primitives::spacing/2"
+          },
+          "children": [
+            {
+              "name": "Input",
+              "set": "Input",
+              "variant": "State=enabled, Content=placeholder, dir=ltr",
+              "text": "Filter tasks...",
+              "children": [
+                {
+                  "name": "value",
+                  "type": "TEXT"
+                }
+              ]
+            },
+            {
+              "name": "DataTableFacetedFilter",
+              "set": "DataTableFacetedFilter",
+              "variant": "selected=none, Open=false",
+              "text": "Status",
+              "vars": {
+                "itemSpacing": "Primitives::spacing/1"
+              },
+              "children": [
+                {
+                  "name": "PopoverTrigger",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "Button",
+                      "type": "FRAME",
+                      "paints": [
+                        "Style::button/outline/bg",
+                        "Style::button/outline/border"
+                      ],
+                      "vars": {
+                        "itemSpacing": "Style::button/gap/sm",
+                        "paddingLeft": "Style::button/padding-x/sm",
+                        "paddingRight": "Style::button/padding-x/sm",
+                        "height": "Style::button/height/sm",
+                        "topLeftRadius": "Style::button/radius/sm",
+                        "topRightRadius": "Style::button/radius/sm",
+                        "bottomLeftRadius": "Style::button/radius/sm",
+                        "bottomRightRadius": "Style::button/radius/sm",
+                        "strokeTopWeight": "Style::button/border-width",
+                        "strokeBottomWeight": "Style::button/border-width",
+                        "strokeLeftWeight": "Style::button/border-width",
+                        "strokeRightWeight": "Style::button/border-width",
+                        "fills": [
+                          "Style::button/outline/bg"
+                        ],
+                        "strokes": [
+                          "Style::button/outline/border"
+                        ]
+                      },
+                      "children": [
+                        {
+                          "name": "icon-left",
+                          "set": "circle-plus",
+                          "infrastructure": "icon-infrastructure"
+                        },
+                        {
+                          "name": "label",
+                          "type": "TEXT",
+                          "vars": {
+                            "fontSize": "Style::table/font-size",
+                            "fontFamily": "Font::font/sans",
+                            "fontWeight": "Font::font/weight/medium",
+                            "fills": [
+                              "Style::button/outline/fg"
+                            ]
+                          },
+                          "characters": "Status"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "DataTableFacetedFilter",
+              "set": "DataTableFacetedFilter",
+              "variant": "selected=none, Open=false",
+              "text": "Priority",
+              "vars": {
+                "itemSpacing": "Primitives::spacing/1"
+              },
+              "children": [
+                {
+                  "name": "PopoverTrigger",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "Button",
+                      "type": "FRAME",
+                      "paints": [
+                        "Style::button/outline/bg",
+                        "Style::button/outline/border"
+                      ],
+                      "vars": {
+                        "itemSpacing": "Style::button/gap/sm",
+                        "paddingLeft": "Style::button/padding-x/sm",
+                        "paddingRight": "Style::button/padding-x/sm",
+                        "height": "Style::button/height/sm",
+                        "topLeftRadius": "Style::button/radius/sm",
+                        "topRightRadius": "Style::button/radius/sm",
+                        "bottomLeftRadius": "Style::button/radius/sm",
+                        "bottomRightRadius": "Style::button/radius/sm",
+                        "strokeTopWeight": "Style::button/border-width",
+                        "strokeBottomWeight": "Style::button/border-width",
+                        "strokeLeftWeight": "Style::button/border-width",
+                        "strokeRightWeight": "Style::button/border-width",
+                        "fills": [
+                          "Style::button/outline/bg"
+                        ],
+                        "strokes": [
+                          "Style::button/outline/border"
+                        ]
+                      },
+                      "children": [
+                        {
+                          "name": "icon-left",
+                          "set": "circle-plus",
+                          "infrastructure": "icon-infrastructure"
+                        },
+                        {
+                          "name": "label",
+                          "type": "TEXT",
+                          "vars": {
+                            "fontSize": "Style::table/font-size",
+                            "fontFamily": "Font::font/sans",
+                            "fontWeight": "Font::font/weight/medium",
+                            "fills": [
+                              "Style::button/outline/fg"
+                            ]
+                          },
+                          "characters": "Priority"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "actions",
+          "type": "FRAME",
+          "vars": {
+            "itemSpacing": "Primitives::spacing/2"
+          },
+          "children": [
+            {
+              "name": "DataTableViewOptions",
+              "set": "DataTableViewOptions",
+              "variant": "Open=false",
+              "vars": {
+                "itemSpacing": "Primitives::spacing/1"
+              },
+              "children": [
+                {
+                  "name": "DropdownMenuTrigger",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "Button",
+                      "set": "Button",
+                      "variant": "variant=outline, size=sm, state=enabled, dir=ltr",
+                      "text": "View",
+                      "children": [
+                        {
+                          "name": "icon-left",
+                          "set": "Icon",
+                          "variant": "size=14, strokeWidth=2, color=foreground",
+                          "icon": "settings-2"
+                        },
+                        {
+                          "name": "label",
+                          "type": "FRAME",
+                          "children": [
+                            {
+                              "name": "text",
+                              "type": "TEXT",
+                              "characters": "View"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Button",
+              "set": "Button",
+              "variant": "variant=default, size=sm, state=enabled, dir=ltr",
+              "text": "Add Task",
+              "children": [
+                {
+                  "name": "label",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "text",
+                      "type": "TEXT",
+                      "characters": "Add Task"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "isFiltered": "true",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "289:3377"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "HORIZONTAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "height": "Primitives::spacing/8"
+        }
+      },
+      "children": [
+        {
+          "name": "filters",
+          "type": "SLOT",
+          "vars": {
+            "itemSpacing": "Primitives::spacing/2"
+          },
+          "children": [
+            {
+              "name": "Input",
+              "set": "Input",
+              "variant": "State=enabled, Content=placeholder, dir=ltr",
+              "text": "Filter tasks...",
+              "children": [
+                {
+                  "name": "value",
+                  "type": "TEXT"
+                }
+              ]
+            },
+            {
+              "name": "DataTableFacetedFilter",
+              "set": "DataTableFacetedFilter",
+              "variant": "selected=some, Open=false",
+              "text": "Status",
+              "vars": {
+                "itemSpacing": "Primitives::spacing/1"
+              },
+              "children": [
+                {
+                  "name": "PopoverTrigger",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "Button",
+                      "type": "FRAME",
+                      "paints": [
+                        "Style::button/outline/bg",
+                        "Style::button/outline/border"
+                      ],
+                      "vars": {
+                        "itemSpacing": "Style::button/gap/sm",
+                        "paddingLeft": "Style::button/padding-x/sm",
+                        "paddingRight": "Style::button/padding-x/sm",
+                        "height": "Style::button/height/sm",
+                        "topLeftRadius": "Style::button/radius/sm",
+                        "topRightRadius": "Style::button/radius/sm",
+                        "bottomLeftRadius": "Style::button/radius/sm",
+                        "bottomRightRadius": "Style::button/radius/sm",
+                        "strokeTopWeight": "Style::button/border-width",
+                        "strokeBottomWeight": "Style::button/border-width",
+                        "strokeLeftWeight": "Style::button/border-width",
+                        "strokeRightWeight": "Style::button/border-width",
+                        "fills": [
+                          "Style::button/outline/bg"
+                        ],
+                        "strokes": [
+                          "Style::button/outline/border"
+                        ]
+                      },
+                      "children": [
+                        {
+                          "name": "icon-left",
+                          "set": "circle-plus",
+                          "infrastructure": "icon-infrastructure"
+                        },
+                        {
+                          "name": "label",
+                          "type": "TEXT",
+                          "vars": {
+                            "fontSize": "Style::table/font-size",
+                            "fontFamily": "Font::font/sans",
+                            "fontWeight": "Font::font/weight/medium",
+                            "fills": [
+                              "Style::button/outline/fg"
+                            ]
+                          },
+                          "characters": "Status"
+                        },
+                        {
+                          "name": "Separator",
+                          "set": "Separator",
+                          "variant": "orientation=vertical, dir=ltr"
+                        },
+                        {
+                          "name": "badges",
+                          "type": "FRAME",
+                          "vars": {
+                            "itemSpacing": "Primitives::spacing/1"
+                          },
+                          "children": [
+                            {
+                              "name": "Badge",
+                              "set": "Badge",
+                              "variant": "variant=secondary, dir=ltr",
+                              "text": "In Progress",
+                              "children": [
+                                {
+                                  "name": "label",
+                                  "type": "FRAME",
+                                  "children": [
+                                    {
+                                      "name": "text",
+                                      "type": "TEXT",
+                                      "characters": "In Progress"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Badge",
+                              "set": "Badge",
+                              "variant": "variant=secondary, dir=ltr",
+                              "text": "Todo",
+                              "children": [
+                                {
+                                  "name": "label",
+                                  "type": "FRAME",
+                                  "children": [
+                                    {
+                                      "name": "text",
+                                      "type": "TEXT",
+                                      "characters": "Todo"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "DataTableFacetedFilter",
+              "set": "DataTableFacetedFilter",
+              "variant": "selected=none, Open=false",
+              "text": "Priority",
+              "vars": {
+                "itemSpacing": "Primitives::spacing/1"
+              },
+              "children": [
+                {
+                  "name": "PopoverTrigger",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "Button",
+                      "type": "FRAME",
+                      "paints": [
+                        "Style::button/outline/bg",
+                        "Style::button/outline/border"
+                      ],
+                      "vars": {
+                        "itemSpacing": "Style::button/gap/sm",
+                        "paddingLeft": "Style::button/padding-x/sm",
+                        "paddingRight": "Style::button/padding-x/sm",
+                        "height": "Style::button/height/sm",
+                        "topLeftRadius": "Style::button/radius/sm",
+                        "topRightRadius": "Style::button/radius/sm",
+                        "bottomLeftRadius": "Style::button/radius/sm",
+                        "bottomRightRadius": "Style::button/radius/sm",
+                        "strokeTopWeight": "Style::button/border-width",
+                        "strokeBottomWeight": "Style::button/border-width",
+                        "strokeLeftWeight": "Style::button/border-width",
+                        "strokeRightWeight": "Style::button/border-width",
+                        "fills": [
+                          "Style::button/outline/bg"
+                        ],
+                        "strokes": [
+                          "Style::button/outline/border"
+                        ]
+                      },
+                      "children": [
+                        {
+                          "name": "icon-left",
+                          "set": "circle-plus",
+                          "infrastructure": "icon-infrastructure"
+                        },
+                        {
+                          "name": "label",
+                          "type": "TEXT",
+                          "vars": {
+                            "fontSize": "Style::table/font-size",
+                            "fontFamily": "Font::font/sans",
+                            "fontWeight": "Font::font/weight/medium",
+                            "fills": [
+                              "Style::button/outline/fg"
+                            ]
+                          },
+                          "characters": "Priority"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Button",
+              "set": "Button",
+              "variant": "variant=ghost, size=sm, state=enabled, dir=ltr",
+              "text": "Reset",
+              "children": [
+                {
+                  "name": "label",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "text",
+                      "type": "TEXT",
+                      "characters": "Reset"
+                    }
+                  ]
+                },
+                {
+                  "name": "icon-right",
+                  "set": "Icon",
+                  "variant": "size=14, strokeWidth=2, color=foreground",
+                  "icon": "x"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "actions",
+          "type": "FRAME",
+          "vars": {
+            "itemSpacing": "Primitives::spacing/2"
+          },
+          "children": [
+            {
+              "name": "DataTableViewOptions",
+              "set": "DataTableViewOptions",
+              "variant": "Open=false",
+              "vars": {
+                "itemSpacing": "Primitives::spacing/1"
+              },
+              "children": [
+                {
+                  "name": "DropdownMenuTrigger",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "Button",
+                      "set": "Button",
+                      "variant": "variant=outline, size=sm, state=enabled, dir=ltr",
+                      "text": "View",
+                      "children": [
+                        {
+                          "name": "icon-left",
+                          "set": "Icon",
+                          "variant": "size=14, strokeWidth=2, color=foreground",
+                          "icon": "settings-2"
+                        },
+                        {
+                          "name": "label",
+                          "type": "FRAME",
+                          "children": [
+                            {
+                              "name": "text",
+                              "type": "TEXT",
+                              "characters": "View"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Button",
+              "set": "Button",
+              "variant": "variant=default, size=sm, state=enabled, dir=ltr",
+              "text": "Add Task",
+              "children": [
+                {
+                  "name": "label",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "text",
+                      "type": "TEXT",
+                      "characters": "Add Task"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "isFiltered": "false",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "289:3441"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "HORIZONTAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "height": "Primitives::spacing/8"
+        }
+      },
+      "children": [
+        {
+          "name": "actions",
+          "type": "FRAME",
+          "vars": {
+            "itemSpacing": "Primitives::spacing/2"
+          },
+          "children": [
+            {
+              "name": "Button",
+              "set": "Button",
+              "variant": "variant=default, size=sm, state=enabled, dir=ltr",
+              "text": "إضافة مهمة",
+              "children": [
+                {
+                  "name": "label",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "text",
+                      "type": "TEXT",
+                      "characters": "إضافة مهمة"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "DataTableViewOptions",
+              "set": "DataTableViewOptions",
+              "variant": "Open=false",
+              "vars": {
+                "itemSpacing": "Primitives::spacing/1"
+              },
+              "children": [
+                {
+                  "name": "DropdownMenuTrigger",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "Button",
+                      "set": "Button",
+                      "variant": "variant=outline, size=sm, state=enabled, dir=ltr",
+                      "text": "عرض",
+                      "children": [
+                        {
+                          "name": "icon-left",
+                          "set": "Icon",
+                          "variant": "size=14, strokeWidth=2, color=foreground",
+                          "icon": "settings-2"
+                        },
+                        {
+                          "name": "label",
+                          "type": "FRAME",
+                          "children": [
+                            {
+                              "name": "text",
+                              "type": "TEXT",
+                              "characters": "عرض"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "filters",
+          "type": "SLOT",
+          "vars": {
+            "itemSpacing": "Primitives::spacing/2"
+          },
+          "children": [
+            {
+              "name": "DataTableFacetedFilter",
+              "set": "DataTableFacetedFilter",
+              "variant": "selected=none, Open=false",
+              "text": "الأولوية",
+              "vars": {
+                "itemSpacing": "Primitives::spacing/1"
+              },
+              "children": [
+                {
+                  "name": "PopoverTrigger",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "Button",
+                      "type": "FRAME",
+                      "paints": [
+                        "Style::button/outline/bg",
+                        "Style::button/outline/border"
+                      ],
+                      "vars": {
+                        "itemSpacing": "Style::button/gap/sm",
+                        "paddingLeft": "Style::button/padding-x/sm",
+                        "paddingRight": "Style::button/padding-x/sm",
+                        "height": "Style::button/height/sm",
+                        "topLeftRadius": "Style::button/radius/sm",
+                        "topRightRadius": "Style::button/radius/sm",
+                        "bottomLeftRadius": "Style::button/radius/sm",
+                        "bottomRightRadius": "Style::button/radius/sm",
+                        "strokeTopWeight": "Style::button/border-width",
+                        "strokeBottomWeight": "Style::button/border-width",
+                        "strokeLeftWeight": "Style::button/border-width",
+                        "strokeRightWeight": "Style::button/border-width",
+                        "fills": [
+                          "Style::button/outline/bg"
+                        ],
+                        "strokes": [
+                          "Style::button/outline/border"
+                        ]
+                      },
+                      "children": [
+                        {
+                          "name": "icon-left",
+                          "set": "circle-plus",
+                          "infrastructure": "icon-infrastructure"
+                        },
+                        {
+                          "name": "label",
+                          "type": "TEXT",
+                          "vars": {
+                            "fontSize": "Style::table/font-size",
+                            "fontFamily": "Font::font/sans",
+                            "fontWeight": "Font::font/weight/medium",
+                            "fills": [
+                              "Style::button/outline/fg"
+                            ]
+                          },
+                          "characters": "الأولوية"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "DataTableFacetedFilter",
+              "set": "DataTableFacetedFilter",
+              "variant": "selected=none, Open=false",
+              "text": "الحالة",
+              "vars": {
+                "itemSpacing": "Primitives::spacing/1"
+              },
+              "children": [
+                {
+                  "name": "PopoverTrigger",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "Button",
+                      "type": "FRAME",
+                      "paints": [
+                        "Style::button/outline/bg",
+                        "Style::button/outline/border"
+                      ],
+                      "vars": {
+                        "itemSpacing": "Style::button/gap/sm",
+                        "paddingLeft": "Style::button/padding-x/sm",
+                        "paddingRight": "Style::button/padding-x/sm",
+                        "height": "Style::button/height/sm",
+                        "topLeftRadius": "Style::button/radius/sm",
+                        "topRightRadius": "Style::button/radius/sm",
+                        "bottomLeftRadius": "Style::button/radius/sm",
+                        "bottomRightRadius": "Style::button/radius/sm",
+                        "strokeTopWeight": "Style::button/border-width",
+                        "strokeBottomWeight": "Style::button/border-width",
+                        "strokeLeftWeight": "Style::button/border-width",
+                        "strokeRightWeight": "Style::button/border-width",
+                        "fills": [
+                          "Style::button/outline/bg"
+                        ],
+                        "strokes": [
+                          "Style::button/outline/border"
+                        ]
+                      },
+                      "children": [
+                        {
+                          "name": "icon-left",
+                          "set": "circle-plus",
+                          "infrastructure": "icon-infrastructure"
+                        },
+                        {
+                          "name": "label",
+                          "type": "TEXT",
+                          "vars": {
+                            "fontSize": "Style::table/font-size",
+                            "fontFamily": "Font::font/sans",
+                            "fontWeight": "Font::font/weight/medium",
+                            "fills": [
+                              "Style::button/outline/fg"
+                            ]
+                          },
+                          "characters": "الحالة"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Input",
+              "set": "Input",
+              "variant": "State=enabled, Content=placeholder, dir=ltr",
+              "text": "تصفية المهام...",
+              "children": [
+                {
+                  "name": "value",
+                  "type": "TEXT"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "isFiltered": "true",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "289:3478"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "HORIZONTAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "height": "Primitives::spacing/8"
+        }
+      },
+      "children": [
+        {
+          "name": "actions",
+          "type": "FRAME",
+          "vars": {
+            "itemSpacing": "Primitives::spacing/2"
+          },
+          "children": [
+            {
+              "name": "Button",
+              "set": "Button",
+              "variant": "variant=default, size=sm, state=enabled, dir=ltr",
+              "text": "إضافة مهمة",
+              "children": [
+                {
+                  "name": "label",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "text",
+                      "type": "TEXT",
+                      "characters": "إضافة مهمة"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "DataTableViewOptions",
+              "set": "DataTableViewOptions",
+              "variant": "Open=false",
+              "vars": {
+                "itemSpacing": "Primitives::spacing/1"
+              },
+              "children": [
+                {
+                  "name": "DropdownMenuTrigger",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "Button",
+                      "set": "Button",
+                      "variant": "variant=outline, size=sm, state=enabled, dir=ltr",
+                      "text": "عرض",
+                      "children": [
+                        {
+                          "name": "icon-left",
+                          "set": "Icon",
+                          "variant": "size=14, strokeWidth=2, color=foreground",
+                          "icon": "settings-2"
+                        },
+                        {
+                          "name": "label",
+                          "type": "FRAME",
+                          "children": [
+                            {
+                              "name": "text",
+                              "type": "TEXT",
+                              "characters": "عرض"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "filters",
+          "type": "SLOT",
+          "vars": {
+            "itemSpacing": "Primitives::spacing/2"
+          },
+          "children": [
+            {
+              "name": "Button",
+              "set": "Button",
+              "variant": "variant=ghost, size=sm, state=enabled, dir=ltr",
+              "text": "إعادة تعيين",
+              "children": [
+                {
+                  "name": "label",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "text",
+                      "type": "TEXT",
+                      "characters": "إعادة تعيين"
+                    }
+                  ]
+                },
+                {
+                  "name": "icon-right",
+                  "set": "Icon",
+                  "variant": "size=14, strokeWidth=2, color=foreground",
+                  "icon": "x"
+                }
+              ]
+            },
+            {
+              "name": "DataTableFacetedFilter",
+              "set": "DataTableFacetedFilter",
+              "variant": "selected=none, Open=false",
+              "text": "الأولوية",
+              "vars": {
+                "itemSpacing": "Primitives::spacing/1"
+              },
+              "children": [
+                {
+                  "name": "PopoverTrigger",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "Button",
+                      "type": "FRAME",
+                      "paints": [
+                        "Style::button/outline/bg",
+                        "Style::button/outline/border"
+                      ],
+                      "vars": {
+                        "itemSpacing": "Style::button/gap/sm",
+                        "paddingLeft": "Style::button/padding-x/sm",
+                        "paddingRight": "Style::button/padding-x/sm",
+                        "height": "Style::button/height/sm",
+                        "topLeftRadius": "Style::button/radius/sm",
+                        "topRightRadius": "Style::button/radius/sm",
+                        "bottomLeftRadius": "Style::button/radius/sm",
+                        "bottomRightRadius": "Style::button/radius/sm",
+                        "strokeTopWeight": "Style::button/border-width",
+                        "strokeBottomWeight": "Style::button/border-width",
+                        "strokeLeftWeight": "Style::button/border-width",
+                        "strokeRightWeight": "Style::button/border-width",
+                        "fills": [
+                          "Style::button/outline/bg"
+                        ],
+                        "strokes": [
+                          "Style::button/outline/border"
+                        ]
+                      },
+                      "children": [
+                        {
+                          "name": "icon-left",
+                          "set": "circle-plus",
+                          "infrastructure": "icon-infrastructure"
+                        },
+                        {
+                          "name": "label",
+                          "type": "TEXT",
+                          "vars": {
+                            "fontSize": "Style::table/font-size",
+                            "fontFamily": "Font::font/sans",
+                            "fontWeight": "Font::font/weight/medium",
+                            "fills": [
+                              "Style::button/outline/fg"
+                            ]
+                          },
+                          "characters": "الأولوية"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "DataTableFacetedFilter",
+              "set": "DataTableFacetedFilter",
+              "variant": "selected=some, Open=false",
+              "text": "الحالة",
+              "vars": {
+                "itemSpacing": "Primitives::spacing/1"
+              },
+              "children": [
+                {
+                  "name": "PopoverTrigger",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "Button",
+                      "type": "FRAME",
+                      "paints": [
+                        "Style::button/outline/bg",
+                        "Style::button/outline/border"
+                      ],
+                      "vars": {
+                        "itemSpacing": "Style::button/gap/sm",
+                        "paddingLeft": "Style::button/padding-x/sm",
+                        "paddingRight": "Style::button/padding-x/sm",
+                        "height": "Style::button/height/sm",
+                        "topLeftRadius": "Style::button/radius/sm",
+                        "topRightRadius": "Style::button/radius/sm",
+                        "bottomLeftRadius": "Style::button/radius/sm",
+                        "bottomRightRadius": "Style::button/radius/sm",
+                        "strokeTopWeight": "Style::button/border-width",
+                        "strokeBottomWeight": "Style::button/border-width",
+                        "strokeLeftWeight": "Style::button/border-width",
+                        "strokeRightWeight": "Style::button/border-width",
+                        "fills": [
+                          "Style::button/outline/bg"
+                        ],
+                        "strokes": [
+                          "Style::button/outline/border"
+                        ]
+                      },
+                      "children": [
+                        {
+                          "name": "icon-left",
+                          "set": "circle-plus",
+                          "infrastructure": "icon-infrastructure"
+                        },
+                        {
+                          "name": "label",
+                          "type": "TEXT",
+                          "vars": {
+                            "fontSize": "Style::table/font-size",
+                            "fontFamily": "Font::font/sans",
+                            "fontWeight": "Font::font/weight/medium",
+                            "fills": [
+                              "Style::button/outline/fg"
+                            ]
+                          },
+                          "characters": "الحالة"
+                        },
+                        {
+                          "name": "Separator",
+                          "set": "Separator",
+                          "variant": "orientation=vertical, dir=ltr"
+                        },
+                        {
+                          "name": "badges",
+                          "type": "FRAME",
+                          "vars": {
+                            "itemSpacing": "Primitives::spacing/1"
+                          },
+                          "children": [
+                            {
+                              "name": "Badge",
+                              "set": "Badge",
+                              "variant": "variant=secondary, dir=ltr",
+                              "text": "In Progress",
+                              "children": [
+                                {
+                                  "name": "label",
+                                  "type": "FRAME",
+                                  "children": [
+                                    {
+                                      "name": "text",
+                                      "type": "TEXT",
+                                      "characters": "In Progress"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Badge",
+                              "set": "Badge",
+                              "variant": "variant=secondary, dir=ltr",
+                              "text": "Todo",
+                              "children": [
+                                {
+                                  "name": "label",
+                                  "type": "FRAME",
+                                  "children": [
+                                    {
+                                      "name": "text",
+                                      "type": "TEXT",
+                                      "characters": "Todo"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Input",
+              "set": "Input",
+              "variant": "State=enabled, Content=placeholder, dir=ltr",
+              "text": "تصفية المهام...",
+              "children": [
+                {
+                  "name": "value",
+                  "type": "TEXT"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

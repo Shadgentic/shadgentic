@@ -1,0 +1,23 @@
+{
+  "name": "@shadgentic/bench",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Benchmark harness for generation, validation, parity and publication tooling. Measurement only: never part of production outputs or CI gating.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "bench": "node scripts/bench.ts"
+  },
+  "dependencies": {
+    "@shadgentic/docs": "workspace:*",
+    "@shadgentic/specification": "workspace:*",
+    "@shadgentic/validation": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "typescript": "5.9.3",
+    "vitest": "5.1.0"
+  }
+}

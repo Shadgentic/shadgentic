@@ -1,0 +1,27 @@
+{
+  "base": "bindings",
+  "files": {
+    "binding-figma-acme.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/owner",
+          "value": {
+            "kind": "shadgentic",
+            "id": "sg"
+          }
+        },
+        {
+          "op": "replace",
+          "path": "/library/name",
+          "value": "Fixture Library"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-B013"
+    ]
+  }
+}

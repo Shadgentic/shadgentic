@@ -1,0 +1,618 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.tabs",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Tabs",
+  "description": "A set of layered panels, one shown at a time. Canonical behavior follows the pinned shadcn/ui base-nova Tabs on Base UI Tabs: Tabs (the root: value, orientation), TabsList (the tablist: variant default or line, activateOnFocus, loopFocus), TabsTrigger (a tab with its value, disabled) and TabsContent (the panel for a value). Values, labels and panels are consumer data; selection is the active tab, distinct from keyboard focus.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/tabs.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "tabs",
+    "docs": "https://ui.shadcn.com/docs/components/tabs"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.value",
+      "title": "Value",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Controlled value of the active tab."
+    },
+    {
+      "id": "prop.default-value",
+      "title": "Default value",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Uncontrolled initial value (Base UI default 0)."
+    },
+    {
+      "id": "prop.orientation",
+      "title": "Orientation",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "Layout and keyboard axis (Tabs orientation).",
+      "values": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal"
+    },
+    {
+      "id": "prop.variant",
+      "title": "Variant",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "TabsList style.",
+      "values": [
+        "default",
+        "line"
+      ],
+      "default": "default"
+    },
+    {
+      "id": "prop.activate-on-focus",
+      "title": "Activate on focus",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "TabsList: moving focus with the arrow keys also selects the tab.",
+      "default": false
+    },
+    {
+      "id": "prop.loop-focus",
+      "title": "Loop focus",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "TabsList: arrow keys wrap.",
+      "default": true
+    },
+    {
+      "id": "prop.disabled",
+      "title": "Disabled",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "TabsTrigger: the tab cannot be selected.",
+      "default": false
+    },
+    {
+      "id": "prop.trigger-value",
+      "title": "Trigger value",
+      "origin": "upstream",
+      "type": "content",
+      "description": "TabsTrigger and TabsContent: the value that pairs a tab with its panel."
+    },
+    {
+      "id": "prop.keep-mounted",
+      "title": "Keep mounted",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "TabsContent: keep an inactive panel in the DOM (hidden).",
+      "default": false
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The list, its triggers and the panels."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.active",
+      "kind": "semantic",
+      "description": "The tab is selected: data-active and aria-selected=true (focus is separate)."
+    },
+    {
+      "id": "state.hover",
+      "kind": "interaction",
+      "description": "Pointer over a tab."
+    },
+    {
+      "id": "state.focus-visible",
+      "kind": "interaction",
+      "description": "Keyboard focus on a tab (focused tabs need not be selected unless activateOnFocus)."
+    },
+    {
+      "id": "state.disabled",
+      "kind": "derived",
+      "description": "The tab is disabled: aria-disabled=true and data-disabled (it stays focusable).",
+      "derivedFrom": {
+        "prop": "prop.disabled",
+        "in": [
+          true
+        ]
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The root: lays out the list and the panels."
+    },
+    {
+      "id": "part.list",
+      "role": "element",
+      "cardinality": "1",
+      "description": "TabsList: the tablist."
+    },
+    {
+      "id": "part.trigger",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "TabsTrigger: one tab.",
+      "ariaRole": "tab"
+    },
+    {
+      "id": "part.icon-start",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "An icon before a tab's label (data-icon=inline-start)."
+    },
+    {
+      "id": "part.icon-end",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "An icon after a tab's label (data-icon=inline-end)."
+    },
+    {
+      "id": "part.content",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "TabsContent: the panel of a value, mounted while its tab is active (or kept mounted).",
+      "ariaRole": "tabpanel"
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.root-gap",
+      "part": "part.root",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.tabs.gap"
+    },
+    {
+      "id": "binding.list-bg",
+      "part": "part.list",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.tabs.list-bg"
+    },
+    {
+      "id": "binding.list-bg-line",
+      "part": "part.list",
+      "property": "background-color",
+      "priority": 10,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "line"
+        ]
+      },
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.list-radius",
+      "part": "part.list",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.tabs.list-radius"
+    },
+    {
+      "id": "binding.list-radius-line",
+      "part": "part.list",
+      "property": "radius",
+      "priority": 10,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "line"
+        ]
+      },
+      "token": "sg.token.base.spacing.0"
+    },
+    {
+      "id": "binding.list-padding-start",
+      "part": "part.list",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.tabs.list-padding-3"
+    },
+    {
+      "id": "binding.list-padding-end",
+      "part": "part.list",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.tabs.list-padding-3"
+    },
+    {
+      "id": "binding.list-padding-block",
+      "part": "part.list",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.tabs.list-padding-3"
+    },
+    {
+      "id": "binding.list-height",
+      "part": "part.list",
+      "property": "height",
+      "priority": 0,
+      "when": {
+        "prop": "prop.orientation",
+        "in": [
+          "horizontal"
+        ]
+      },
+      "token": "sg.token.component.tabs.list-height"
+    },
+    {
+      "id": "binding.list-gap-line",
+      "part": "part.list",
+      "property": "gap",
+      "priority": 0,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "line"
+        ]
+      },
+      "token": "sg.token.base.spacing.1"
+    },
+    {
+      "id": "binding.trigger-radius",
+      "part": "part.trigger",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.tabs.trigger-radius"
+    },
+    {
+      "id": "binding.trigger-border-width",
+      "part": "part.trigger",
+      "property": "border-width",
+      "priority": 0,
+      "token": "sg.token.component.tabs.border-width"
+    },
+    {
+      "id": "binding.trigger-border",
+      "part": "part.trigger",
+      "property": "border-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.trigger-border-focus",
+      "part": "part.trigger",
+      "property": "border-color",
+      "priority": 20,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.component.input.border-focus"
+    },
+    {
+      "id": "binding.trigger-border-active-dark",
+      "part": "part.trigger",
+      "property": "border-color",
+      "priority": 10,
+      "when": {
+        "all": [
+          {
+            "state": "state.active"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          },
+          {
+            "prop": "prop.variant",
+            "in": [
+              "default"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.component.input.border"
+    },
+    {
+      "id": "binding.trigger-padding-start",
+      "part": "part.trigger",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.base.spacing.1-5"
+    },
+    {
+      "id": "binding.trigger-padding-end",
+      "part": "part.trigger",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.base.spacing.1-5"
+    },
+    {
+      "id": "binding.trigger-padding-start-icon",
+      "part": "part.trigger",
+      "property": "padding-inline-start",
+      "priority": 10,
+      "when": {
+        "part": "part.icon-start",
+        "present": true
+      },
+      "token": "sg.token.base.spacing.1"
+    },
+    {
+      "id": "binding.trigger-padding-end-icon",
+      "part": "part.trigger",
+      "property": "padding-inline-end",
+      "priority": 10,
+      "when": {
+        "part": "part.icon-end",
+        "present": true
+      },
+      "token": "sg.token.base.spacing.1"
+    },
+    {
+      "id": "binding.trigger-padding-block",
+      "part": "part.trigger",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.tabs.trigger-padding-block"
+    },
+    {
+      "id": "binding.trigger-gap",
+      "part": "part.trigger",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.tabs.trigger-gap"
+    },
+    {
+      "id": "binding.trigger-font-size",
+      "part": "part.trigger",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.tabs.trigger-font-size"
+    },
+    {
+      "id": "binding.trigger-font-weight",
+      "part": "part.trigger",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.component.tabs.trigger-font-weight"
+    },
+    {
+      "id": "binding.trigger-fg",
+      "part": "part.trigger",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.tabs.trigger-fg"
+    },
+    {
+      "id": "binding.trigger-fg-dark",
+      "part": "part.trigger",
+      "property": "foreground-color",
+      "priority": 10,
+      "when": {
+        "context": "sg.config.axis.color-mode",
+        "in": [
+          "sg.config.color-mode.dark"
+        ]
+      },
+      "token": "sg.token.component.tabs.trigger-fg"
+    },
+    {
+      "id": "binding.trigger-fg-hover",
+      "part": "part.trigger",
+      "property": "foreground-color",
+      "priority": 20,
+      "when": {
+        "state": "state.hover"
+      },
+      "token": "sg.token.component.tabs.trigger-active-fg"
+    },
+    {
+      "id": "binding.trigger-fg-active",
+      "part": "part.trigger",
+      "property": "foreground-color",
+      "priority": 30,
+      "when": {
+        "state": "state.active"
+      },
+      "token": "sg.token.component.tabs.trigger-active-fg"
+    },
+    {
+      "id": "binding.trigger-bg",
+      "part": "part.trigger",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.trigger-bg-active",
+      "part": "part.trigger",
+      "property": "background-color",
+      "priority": 10,
+      "when": {
+        "all": [
+          {
+            "state": "state.active"
+          },
+          {
+            "prop": "prop.variant",
+            "in": [
+              "default"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.component.tabs.trigger-active-bg"
+    },
+    {
+      "id": "binding.trigger-bg-active-dark",
+      "part": "part.trigger",
+      "property": "background-color",
+      "priority": 20,
+      "when": {
+        "all": [
+          {
+            "state": "state.active"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          },
+          {
+            "prop": "prop.variant",
+            "in": [
+              "default"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.component.tabs.trigger-active-bg"
+    },
+    {
+      "id": "binding.trigger-ring-width",
+      "part": "part.trigger",
+      "property": "ring-width",
+      "priority": 10,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.base.ring-width.3"
+    },
+    {
+      "id": "binding.trigger-ring-color",
+      "part": "part.trigger",
+      "property": "ring-color",
+      "priority": 10,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.semantic.alpha.ring.50"
+    },
+    {
+      "id": "binding.trigger-opacity-disabled",
+      "part": "part.trigger",
+      "property": "opacity",
+      "priority": 10,
+      "when": {
+        "state": "state.disabled"
+      },
+      "token": "sg.token.base.opacity.50"
+    },
+    {
+      "id": "binding.icon-start-size",
+      "part": "part.icon-start",
+      "property": "icon-size",
+      "priority": 0,
+      "token": "sg.token.component.tabs.icon-size"
+    },
+    {
+      "id": "binding.icon-end-size",
+      "part": "part.icon-end",
+      "property": "icon-size",
+      "priority": 0,
+      "token": "sg.token.component.tabs.icon-size"
+    },
+    {
+      "id": "binding.content-font-size",
+      "part": "part.content",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.tabs.text.sm"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.trigger",
+      "property": "font-size"
+    },
+    {
+      "part": "part.list",
+      "property": "background-color"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.roles",
+      "requirement": "The list is a tablist, triggers are tabs with aria-selected and aria-controls, panels are tabpanels labelled by their tab (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.keyboard",
+      "requirement": "Arrow keys along the orientation move focus between tabs (wrapping with loopFocus), Home and End to the ends; Enter and Space select unless activateOnFocus selects on focus (runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.focus",
+      "requirement": "Only the active tab is in the tab order (roving tabindex); a panel is focusable when it has no focusable content (runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.4.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.disabled",
+      "requirement": "A disabled tab stays focusable (aria-disabled) and cannot be selected.",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.orientation",
+      "requirement": "aria-orientation and arrow-key axis follow Base UI's orientation; the pinned Tabs does not forward its orientation prop to Base UI (DSC; runtime, Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.1",
+        "2.1.1"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.line",
+    "example.vertical",
+    "example.disabled",
+    "example.icons",
+    "example.controlled"
+  ]
+}

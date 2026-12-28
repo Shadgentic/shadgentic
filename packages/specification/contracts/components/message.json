@@ -1,0 +1,300 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.message",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Message",
+  "description": "Lays out one message of a conversation: an optional avatar beside a column holding an optional header, the message body and an optional footer, aligned to the start or the end. Canonical behavior follows the pinned shadcn/ui base-nova Message (plain divs). MessageAvatar, MessageContent, MessageHeader and MessageFooter are parts. MessageGroup stacks consecutive messages (composition: a column with a gap, checked in representative scenarios). The body is consumer content, usually Bubble (sg.component.bubble), Marker or Attachment, composed, never owned: Message governs layout only. Sending, delivery, persistence, streaming, history and roles are the application's.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/message.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream). Chat interfaces are compositions of Message, Bubble, Marker and Message Scroller, not a component (docs/discovery/0016)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "message",
+    "docs": "https://ui.shadcn.com/docs/components/base/message"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.align",
+      "title": "Align",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The side the message sits on (Message align; data-align): end reverses the row, so the avatar follows the content, and pushes the content's children and the footer to the end. Which side a sender uses is the application's decision; the component knows no author or role.",
+      "values": [
+        "start",
+        "end"
+      ],
+      "default": "start"
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Consumer content: the avatar and the content, which holds the header, any number of bubbles, attachments or other components, and the footer."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "Message (data-slot=message, data-align): one message row of text-sm, its avatar and content side by side with a gap."
+    },
+    {
+      "id": "part.avatar",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "MessageAvatar (data-slot=message-avatar): a round, muted box at least 32 px wide, aligned to the bottom of the row, holding an Avatar or an icon; left empty to align earlier messages of a group. Lifted by 32 px when the message has a footer (layout, not compared)."
+    },
+    {
+      "id": "part.content",
+      "role": "slot",
+      "cardinality": "1",
+      "description": "MessageContent (data-slot=message-content): the column holding the header, the message body (bubbles, attachments, any component) and the footer; long words wrap."
+    },
+    {
+      "id": "part.header",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "MessageHeader (data-slot=message-header): a small, medium-weight, muted line above the body, such as the sender's name; inset by 12 px, unless the message holds a ghost Bubble."
+    },
+    {
+      "id": "part.footer",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "MessageFooter (data-slot=message-footer): a small, medium-weight, muted line below the body, such as a delivery status or actions; inset by 12 px, unless the message holds a ghost Bubble, and at the end of an end-aligned message."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.root-gap",
+      "part": "part.root",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.message.root-gap"
+    },
+    {
+      "id": "binding.root-font-size",
+      "part": "part.root",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.message.root-font-size"
+    },
+    {
+      "id": "binding.root-line-height",
+      "part": "part.root",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.component.message.root-line-height"
+    },
+    {
+      "id": "binding.avatar-bg",
+      "part": "part.avatar",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.semantic.muted"
+    },
+    {
+      "id": "binding.avatar-radius",
+      "part": "part.avatar",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.radius.full"
+    },
+    {
+      "id": "binding.content-gap",
+      "part": "part.content",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.message.content-gap"
+    },
+    {
+      "id": "binding.header-padding-start",
+      "part": "part.header",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.message.header-padding-start"
+    },
+    {
+      "id": "binding.header-padding-end",
+      "part": "part.header",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.message.header-padding-end"
+    },
+    {
+      "id": "binding.header-font-size",
+      "part": "part.header",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.message.text.xs"
+    },
+    {
+      "id": "binding.header-line-height",
+      "part": "part.header",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.component.message.leading.xs"
+    },
+    {
+      "id": "binding.header-font-weight",
+      "part": "part.header",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.base.font-weight.medium"
+    },
+    {
+      "id": "binding.header-fg",
+      "part": "part.header",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.message.header-fg"
+    },
+    {
+      "id": "binding.footer-padding-start",
+      "part": "part.footer",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.message.footer-padding-start"
+    },
+    {
+      "id": "binding.footer-padding-end",
+      "part": "part.footer",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.message.footer-padding-end"
+    },
+    {
+      "id": "binding.footer-font-size",
+      "part": "part.footer",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.message.text.xs"
+    },
+    {
+      "id": "binding.footer-line-height",
+      "part": "part.footer",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.component.message.leading.xs"
+    },
+    {
+      "id": "binding.footer-font-weight",
+      "part": "part.footer",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.base.font-weight.medium"
+    },
+    {
+      "id": "binding.footer-fg",
+      "part": "part.footer",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.message.footer-fg"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.root",
+      "property": "gap"
+    },
+    {
+      "part": "part.content",
+      "property": "gap"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.author",
+      "requirement": "Identify who sent each message in text (a visible header, or text available to assistive technology): alignment, color and the avatar alone do not convey the sender.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.1",
+        "1.4.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.avatar",
+      "requirement": "An avatar that only repeats the sender's name is decorative; an image avatar that adds information needs a text alternative (the Avatar component's requirement).",
+      "source": "shadgentic",
+      "wcag": [
+        "1.1.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.structure",
+      "requirement": "Message is a div with no role: when a conversation needs list or article semantics, the application supplies them (for example role=list on the transcript and role=listitem on each message, or articles with headings).",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.reading-order",
+      "requirement": "Reading order follows the DOM: end alignment reverses the row visually (flex-row-reverse) without changing the order in which the avatar and content are read.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.announcements",
+      "requirement": "A message is not a live region. Announcing new messages is a conversation-level decision of the application (for example one polite live region for incoming messages), not a requirement of each message.",
+      "source": "shadgentic",
+      "wcag": [
+        "4.1.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.text",
+      "requirement": "Message text stays selectable, wraps long words (wrap-break-word) and must not be truncated; bidirectional content follows the document's direction (runtime, Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "1.4.10",
+        "1.4.12"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.contrast",
+      "requirement": "The header and footer use the muted foreground at 12 px; their contrast against the conversation's background is unverified (Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "1.4.3"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.aligned",
+    "example.header-footer",
+    "example.group",
+    "example.ghost"
+  ]
+}

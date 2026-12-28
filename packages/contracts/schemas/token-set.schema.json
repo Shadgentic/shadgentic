@@ -1,0 +1,459 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shadgentic.com/schemas/contracts/0.1/token-set.schema.json",
+  "title": "Shadgentic token set contract",
+  "description": "Platform-independent token definitions. Values are literals, aliases or derived expressions. How a token is realized on a platform (CSS variable, Figma variable) belongs to bindings, not here.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/header"
+    }
+  ],
+  "properties": {
+    "kind": {
+      "const": "token-set"
+    },
+    "tokens": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5000,
+      "items": {
+        "$ref": "#/$defs/token"
+      }
+    }
+  },
+  "required": [
+    "tokens"
+  ],
+  "unevaluatedProperties": false,
+  "$defs": {
+    "tokenType": {
+      "enum": [
+        "color",
+        "dimension",
+        "number",
+        "string",
+        "fontFamily",
+        "fontWeight"
+      ]
+    },
+    "tier": {
+      "enum": [
+        "primitive",
+        "semantic",
+        "component"
+      ]
+    },
+    "colorLiteral": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "type": "object",
+          "properties": {
+            "space": {
+              "description": "srgb: gamma-encoded sRGB components in [0, 1]. oklch: L in [0, 1], C >= 0, H in [0, 360).",
+              "enum": [
+                "srgb",
+                "oklch"
+              ]
+            },
+            "components": {
+              "description": "Exactly three non-negative components; per-space ranges are checked semantically.",
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "alpha": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "space",
+            "components",
+            "alpha"
+          ],
+          "unevaluatedProperties": false
+        }
+      },
+      "required": [
+        "color"
+      ],
+      "unevaluatedProperties": false
+    },
+    "dimensionLiteral": {
+      "type": "object",
+      "properties": {
+        "dimension": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number"
+            },
+            "unit": {
+              "enum": [
+                "px",
+                "rem",
+                "em",
+                "%"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "unit"
+          ],
+          "unevaluatedProperties": false
+        }
+      },
+      "required": [
+        "dimension"
+      ],
+      "unevaluatedProperties": false
+    },
+    "numberLiteral": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "number"
+      ],
+      "unevaluatedProperties": false
+    },
+    "stringLiteral": {
+      "type": "object",
+      "properties": {
+        "string": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "string"
+      ],
+      "unevaluatedProperties": false
+    },
+    "fontFamilyLiteral": {
+      "type": "object",
+      "properties": {
+        "fontFamily": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        }
+      },
+      "required": [
+        "fontFamily"
+      ],
+      "unevaluatedProperties": false
+    },
+    "fontWeightLiteral": {
+      "type": "object",
+      "properties": {
+        "fontWeight": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        }
+      },
+      "required": [
+        "fontWeight"
+      ],
+      "unevaluatedProperties": false
+    },
+    "literal": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/colorLiteral"
+        },
+        {
+          "$ref": "#/$defs/dimensionLiteral"
+        },
+        {
+          "$ref": "#/$defs/numberLiteral"
+        },
+        {
+          "$ref": "#/$defs/stringLiteral"
+        },
+        {
+          "$ref": "#/$defs/fontFamilyLiteral"
+        },
+        {
+          "$ref": "#/$defs/fontWeightLiteral"
+        }
+      ]
+    },
+    "reference": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "$ref": "common.schema.json#/$defs/tokenId"
+        }
+      },
+      "required": [
+        "ref"
+      ],
+      "unevaluatedProperties": false
+    },
+    "keyword": {
+      "type": "object",
+      "properties": {
+        "keyword": {
+          "enum": [
+            "transparent"
+          ]
+        }
+      },
+      "required": [
+        "keyword"
+      ],
+      "unevaluatedProperties": false
+    },
+    "operand": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/literal"
+        },
+        {
+          "$ref": "#/$defs/reference"
+        },
+        {
+          "$ref": "#/$defs/keyword"
+        },
+        {
+          "$ref": "#/$defs/expression"
+        }
+      ]
+    },
+    "expression": {
+      "description": "Derived value. Semantics are defined in docs/specs/token-expressions.md. No string evaluation.",
+      "type": "object",
+      "properties": {
+        "op": {
+          "enum": [
+            "alpha",
+            "color-mix",
+            "multiply",
+            "add",
+            "min",
+            "max"
+          ]
+        },
+        "space": {
+          "description": "Interpolation space. Required for color-mix, forbidden otherwise.",
+          "enum": [
+            "oklab",
+            "oklch",
+            "srgb"
+          ]
+        },
+        "args": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/operand"
+          }
+        }
+      },
+      "required": [
+        "op",
+        "args"
+      ],
+      "if": {
+        "properties": {
+          "op": {
+            "const": "color-mix"
+          }
+        },
+        "required": [
+          "op"
+        ]
+      },
+      "then": {
+        "properties": {
+          "space": true
+        },
+        "required": [
+          "space"
+        ]
+      },
+      "else": {
+        "not": {
+          "properties": {
+            "space": true
+          },
+          "required": [
+            "space"
+          ]
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "value": {
+      "description": "Exactly one of a literal, an alias to another token, or a derived expression.",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "literal": {
+              "$ref": "#/$defs/literal"
+            }
+          },
+          "required": [
+            "literal"
+          ],
+          "unevaluatedProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "alias": {
+              "$ref": "common.schema.json#/$defs/tokenId"
+            }
+          },
+          "required": [
+            "alias"
+          ],
+          "unevaluatedProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "derive": {
+              "$ref": "#/$defs/expression"
+            }
+          },
+          "required": [
+            "derive"
+          ],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "selection": {
+      "description": "Axis id to axis value id. Must name exactly the token's axes.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "common.schema.json#/$defs/configId"
+      },
+      "additionalProperties": {
+        "$ref": "common.schema.json#/$defs/configId"
+      },
+      "minProperties": 1,
+      "maxProperties": 16
+    },
+    "variant": {
+      "type": "object",
+      "properties": {
+        "select": {
+          "$ref": "#/$defs/selection"
+        },
+        "value": {
+          "$ref": "#/$defs/value"
+        }
+      },
+      "required": [
+        "select",
+        "value"
+      ],
+      "unevaluatedProperties": false
+    },
+    "token": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/tokenId"
+        },
+        "type": {
+          "$ref": "#/$defs/tokenType"
+        },
+        "tier": {
+          "$ref": "#/$defs/tier"
+        },
+        "description": {
+          "$ref": "common.schema.json#/$defs/description"
+        },
+        "provenance": {
+          "description": "Token-level provenance. Overrides the token set's provenance for this token; absent means the set's provenance applies.",
+          "$ref": "common.schema.json#/$defs/provenance"
+        },
+        "license": {
+          "description": "Token-level license. Allowed only where the token's effective provenance is upstream material under that license; absent means the token set's license applies.",
+          "$ref": "common.schema.json#/$defs/license"
+        },
+        "axes": {
+          "description": "Axes this token varies over. Empty or absent: one value. The model allows several axes; the 0.1 validator resolves at most one.",
+          "type": "array",
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/configId"
+          }
+        },
+        "value": {
+          "$ref": "#/$defs/value"
+        },
+        "values": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1024,
+          "items": {
+            "$ref": "#/$defs/variant"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "tier"
+      ],
+      "unevaluatedProperties": false,
+      "if": {
+        "properties": {
+          "values": true
+        },
+        "required": [
+          "values"
+        ]
+      },
+      "then": {
+        "properties": {
+          "axes": true
+        },
+        "required": [
+          "axes"
+        ],
+        "not": {
+          "properties": {
+            "value": true
+          },
+          "required": [
+            "value"
+          ]
+        }
+      },
+      "else": {
+        "properties": {
+          "value": true
+        },
+        "required": [
+          "value"
+        ]
+      }
+    }
+  }
+}

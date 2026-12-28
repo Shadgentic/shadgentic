@@ -1,0 +1,4356 @@
+{
+ "snapshotVersion": 1,
+ "capturedAt": "2026-12-21T22:30:00.000Z",
+ "source": {
+  "tool": "figma-console-mcp",
+  "method": "Desktop Bridge plugin, read-only traversal of the Textarea component set",
+  "rawCaptureSha256": "9edd9416b3e74287968862acaf9d1d61e967c1903cb4e5f634679c926c4f37e7",
+  "variableSnapshot": "evidence/figma/variables.snapshot.json"
+ },
+ "completeness": {
+  "variants": 16,
+  "expected": 16,
+  "cartesian": true,
+  "unresolvedVariables": 0
+ },
+ "componentSet": {
+  "name": "Textarea",
+  "description": "",
+  "documentationLinks": [],
+  "defaultVariant": "state=enabled, content=placeholder, dir=ltr",
+  "properties": {
+   "Value#42:62": {
+    "type": "TEXT",
+    "defaultValue": "The quick brown fox jumps over the lazy dog."
+   },
+   "Placeholder#42:71": {
+    "type": "TEXT",
+    "defaultValue": "Placeholder"
+   },
+   "state": {
+    "type": "VARIANT",
+    "defaultValue": "enabled",
+    "variantOptions": [
+     "enabled",
+     "focus",
+     "disabled",
+     "invalid"
+    ]
+   },
+   "content": {
+    "type": "VARIANT",
+    "defaultValue": "placeholder",
+    "variantOptions": [
+     "placeholder",
+     "filled"
+    ]
+   },
+   "dir": {
+    "type": "VARIANT",
+    "defaultValue": "ltr",
+    "variantOptions": [
+     "ltr",
+     "rtl"
+    ]
+   }
+  },
+  "private": {
+   "nodeId": "42:11026",
+   "key": "bc1a0e226b15c91c0641976c0972a81727020f1b"
+  }
+ },
+ "variants": [
+  {
+   "props": {
+    "state": "enabled",
+    "content": "placeholder",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 320,
+    "height": 64,
+    "layout": "VERTICAL",
+    "padding": [
+     10,
+     10,
+     8,
+     8
+    ],
+    "gap": 0,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/textarea/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/textarea/border"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "paddingLeft": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingTop": [
+      "Style/textarea/padding-y"
+     ],
+     "paddingRight": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingBottom": [
+      "Style/textarea/padding-y"
+     ],
+     "height": [
+      "Style/textarea/min-height"
+     ],
+     "topLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "topRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/textarea/border-width"
+     ],
+     "minHeight": [
+      "Style/textarea/min-height"
+     ],
+     "fills": [
+      "Style/textarea/bg"
+     ],
+     "strokes": [
+      "Style/textarea/border"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "value",
+     "type": "TEXT",
+     "width": 298,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.45098039507865906,
+        0.45098039507865906,
+        0.45098039507865906,
+        1
+       ],
+       "variable": "Style/textarea/placeholder"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/textarea/placeholder"
+      ],
+      "fontSize": [
+       "Style/textarea/font-size"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Style/textarea/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Placeholder#42:71"
+     },
+     "text": {
+      "width": 298,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Style/textarea/placeholder"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/textarea/placeholder"
+       ],
+       "fontSize": [
+        "Style/textarea/font-size"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/textarea/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Placeholder#42:71"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "42:11010"
+   }
+  },
+  {
+   "props": {
+    "state": "enabled",
+    "content": "placeholder",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 320,
+    "height": 64,
+    "layout": "VERTICAL",
+    "padding": [
+     10,
+     10,
+     8,
+     8
+    ],
+    "gap": 0,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/textarea/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/textarea/border"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "paddingLeft": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingTop": [
+      "Style/textarea/padding-y"
+     ],
+     "paddingRight": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingBottom": [
+      "Style/textarea/padding-y"
+     ],
+     "height": [
+      "Style/textarea/min-height"
+     ],
+     "topLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "topRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/textarea/border-width"
+     ],
+     "minHeight": [
+      "Style/textarea/min-height"
+     ],
+     "fills": [
+      "Style/textarea/bg"
+     ],
+     "strokes": [
+      "Style/textarea/border"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "value",
+     "type": "TEXT",
+     "width": 298,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.45098039507865906,
+        0.45098039507865906,
+        0.45098039507865906,
+        1
+       ],
+       "variable": "Style/textarea/placeholder"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/textarea/placeholder"
+      ],
+      "fontSize": [
+       "Style/textarea/font-size"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/noto-sans-arabic"
+      ],
+      "lineHeight": [
+       "Style/textarea/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Placeholder#42:71"
+     },
+     "text": {
+      "width": 298,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Style/textarea/placeholder"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/textarea/placeholder"
+       ],
+       "fontSize": [
+        "Style/textarea/font-size"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/textarea/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Placeholder#42:71"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Regular",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "601:2961"
+   }
+  },
+  {
+   "props": {
+    "state": "enabled",
+    "content": "filled",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 320,
+    "height": 64,
+    "layout": "VERTICAL",
+    "padding": [
+     10,
+     10,
+     8,
+     8
+    ],
+    "gap": 0,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/textarea/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/textarea/border"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "paddingLeft": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingTop": [
+      "Style/textarea/padding-y"
+     ],
+     "paddingRight": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingBottom": [
+      "Style/textarea/padding-y"
+     ],
+     "height": [
+      "Style/textarea/min-height"
+     ],
+     "topLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "topRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/textarea/border-width"
+     ],
+     "minHeight": [
+      "Style/textarea/min-height"
+     ],
+     "fills": [
+      "Style/textarea/bg"
+     ],
+     "strokes": [
+      "Style/textarea/border"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "value",
+     "type": "TEXT",
+     "width": 298,
+     "height": 40,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/textarea/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/textarea/fg"
+      ],
+      "fontSize": [
+       "Style/textarea/font-size"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Style/textarea/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Value#42:62"
+     },
+     "text": {
+      "width": 298,
+      "height": 40,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/textarea/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/textarea/fg"
+       ],
+       "fontSize": [
+        "Style/textarea/font-size"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/textarea/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Value#42:62"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "42:11012"
+   }
+  },
+  {
+   "props": {
+    "state": "enabled",
+    "content": "filled",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 320,
+    "height": 64,
+    "layout": "VERTICAL",
+    "padding": [
+     10,
+     10,
+     8,
+     8
+    ],
+    "gap": 0,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/textarea/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/textarea/border"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "paddingLeft": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingTop": [
+      "Style/textarea/padding-y"
+     ],
+     "paddingRight": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingBottom": [
+      "Style/textarea/padding-y"
+     ],
+     "height": [
+      "Style/textarea/min-height"
+     ],
+     "topLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "topRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/textarea/border-width"
+     ],
+     "minHeight": [
+      "Style/textarea/min-height"
+     ],
+     "fills": [
+      "Style/textarea/bg"
+     ],
+     "strokes": [
+      "Style/textarea/border"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "value",
+     "type": "TEXT",
+     "width": 298,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/textarea/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/textarea/fg"
+      ],
+      "fontSize": [
+       "Style/textarea/font-size"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/noto-sans-arabic"
+      ],
+      "lineHeight": [
+       "Style/textarea/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Value#42:62"
+     },
+     "text": {
+      "width": 298,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/textarea/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/textarea/fg"
+       ],
+       "fontSize": [
+        "Style/textarea/font-size"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/textarea/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Value#42:62"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Regular",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "601:2963"
+   }
+  },
+  {
+   "props": {
+    "state": "focus",
+    "content": "placeholder",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 320,
+    "height": 64,
+    "layout": "VERTICAL",
+    "padding": [
+     10,
+     10,
+     8,
+     8
+    ],
+    "gap": 0,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/textarea/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       1
+      ],
+      "variable": "Style/textarea/border-focus"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 3,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       0.5
+      ],
+      "variables": {
+       "color": "Style/textarea/ring",
+       "spread": "Style/textarea/ring-width"
+      }
+     }
+    ],
+    "effectStyle": "textarea/focus-ring",
+    "variables": {
+     "paddingLeft": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingTop": [
+      "Style/textarea/padding-y"
+     ],
+     "paddingRight": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingBottom": [
+      "Style/textarea/padding-y"
+     ],
+     "height": [
+      "Style/textarea/min-height"
+     ],
+     "topLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "topRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/textarea/border-width"
+     ],
+     "minHeight": [
+      "Style/textarea/min-height"
+     ],
+     "fills": [
+      "Style/textarea/bg"
+     ],
+     "strokes": [
+      "Style/textarea/border-focus"
+     ],
+     "effects": [
+      "Style/textarea/ring-width",
+      "Style/textarea/ring"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "value",
+     "type": "TEXT",
+     "width": 298,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.45098039507865906,
+        0.45098039507865906,
+        0.45098039507865906,
+        1
+       ],
+       "variable": "Style/textarea/placeholder"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/textarea/placeholder"
+      ],
+      "fontSize": [
+       "Style/textarea/font-size"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Style/textarea/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Placeholder#42:71"
+     },
+     "text": {
+      "width": 298,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Style/textarea/placeholder"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/textarea/placeholder"
+       ],
+       "fontSize": [
+        "Style/textarea/font-size"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/textarea/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Placeholder#42:71"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "42:11014"
+   }
+  },
+  {
+   "props": {
+    "state": "focus",
+    "content": "placeholder",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 320,
+    "height": 64,
+    "layout": "VERTICAL",
+    "padding": [
+     10,
+     10,
+     8,
+     8
+    ],
+    "gap": 0,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/textarea/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       1
+      ],
+      "variable": "Style/textarea/border-focus"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 3,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       0.5
+      ],
+      "variables": {
+       "color": "Style/textarea/ring",
+       "spread": "Style/textarea/ring-width"
+      }
+     }
+    ],
+    "effectStyle": "textarea/focus-ring",
+    "variables": {
+     "paddingLeft": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingTop": [
+      "Style/textarea/padding-y"
+     ],
+     "paddingRight": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingBottom": [
+      "Style/textarea/padding-y"
+     ],
+     "height": [
+      "Style/textarea/min-height"
+     ],
+     "topLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "topRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/textarea/border-width"
+     ],
+     "minHeight": [
+      "Style/textarea/min-height"
+     ],
+     "fills": [
+      "Style/textarea/bg"
+     ],
+     "strokes": [
+      "Style/textarea/border-focus"
+     ],
+     "effects": [
+      "Style/textarea/ring-width",
+      "Style/textarea/ring"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "value",
+     "type": "TEXT",
+     "width": 298,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.45098039507865906,
+        0.45098039507865906,
+        0.45098039507865906,
+        1
+       ],
+       "variable": "Style/textarea/placeholder"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/textarea/placeholder"
+      ],
+      "fontSize": [
+       "Style/textarea/font-size"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/noto-sans-arabic"
+      ],
+      "lineHeight": [
+       "Style/textarea/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Placeholder#42:71"
+     },
+     "text": {
+      "width": 298,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Style/textarea/placeholder"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/textarea/placeholder"
+       ],
+       "fontSize": [
+        "Style/textarea/font-size"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/textarea/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Placeholder#42:71"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Regular",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "601:2965"
+   }
+  },
+  {
+   "props": {
+    "state": "focus",
+    "content": "filled",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 320,
+    "height": 64,
+    "layout": "VERTICAL",
+    "padding": [
+     10,
+     10,
+     8,
+     8
+    ],
+    "gap": 0,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/textarea/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       1
+      ],
+      "variable": "Style/textarea/border-focus"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 3,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       0.5
+      ],
+      "variables": {
+       "color": "Style/textarea/ring",
+       "spread": "Style/textarea/ring-width"
+      }
+     }
+    ],
+    "effectStyle": "textarea/focus-ring",
+    "variables": {
+     "paddingLeft": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingTop": [
+      "Style/textarea/padding-y"
+     ],
+     "paddingRight": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingBottom": [
+      "Style/textarea/padding-y"
+     ],
+     "height": [
+      "Style/textarea/min-height"
+     ],
+     "topLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "topRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/textarea/border-width"
+     ],
+     "minHeight": [
+      "Style/textarea/min-height"
+     ],
+     "fills": [
+      "Style/textarea/bg"
+     ],
+     "strokes": [
+      "Style/textarea/border-focus"
+     ],
+     "effects": [
+      "Style/textarea/ring-width",
+      "Style/textarea/ring"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "value",
+     "type": "TEXT",
+     "width": 298,
+     "height": 40,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/textarea/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/textarea/fg"
+      ],
+      "fontSize": [
+       "Style/textarea/font-size"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Style/textarea/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Value#42:62"
+     },
+     "text": {
+      "width": 298,
+      "height": 40,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/textarea/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/textarea/fg"
+       ],
+       "fontSize": [
+        "Style/textarea/font-size"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/textarea/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Value#42:62"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "42:11016"
+   }
+  },
+  {
+   "props": {
+    "state": "focus",
+    "content": "filled",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 320,
+    "height": 64,
+    "layout": "VERTICAL",
+    "padding": [
+     10,
+     10,
+     8,
+     8
+    ],
+    "gap": 0,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/textarea/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       1
+      ],
+      "variable": "Style/textarea/border-focus"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 3,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       0.5
+      ],
+      "variables": {
+       "color": "Style/textarea/ring",
+       "spread": "Style/textarea/ring-width"
+      }
+     }
+    ],
+    "effectStyle": "textarea/focus-ring",
+    "variables": {
+     "paddingLeft": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingTop": [
+      "Style/textarea/padding-y"
+     ],
+     "paddingRight": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingBottom": [
+      "Style/textarea/padding-y"
+     ],
+     "height": [
+      "Style/textarea/min-height"
+     ],
+     "topLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "topRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/textarea/border-width"
+     ],
+     "minHeight": [
+      "Style/textarea/min-height"
+     ],
+     "fills": [
+      "Style/textarea/bg"
+     ],
+     "strokes": [
+      "Style/textarea/border-focus"
+     ],
+     "effects": [
+      "Style/textarea/ring-width",
+      "Style/textarea/ring"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "value",
+     "type": "TEXT",
+     "width": 298,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/textarea/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/textarea/fg"
+      ],
+      "fontSize": [
+       "Style/textarea/font-size"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/noto-sans-arabic"
+      ],
+      "lineHeight": [
+       "Style/textarea/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Value#42:62"
+     },
+     "text": {
+      "width": 298,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/textarea/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/textarea/fg"
+       ],
+       "fontSize": [
+        "Style/textarea/font-size"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/textarea/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Value#42:62"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Regular",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "601:2967"
+   }
+  },
+  {
+   "props": {
+    "state": "disabled",
+    "content": "placeholder",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 320,
+    "height": 64,
+    "layout": "VERTICAL",
+    "padding": [
+     10,
+     10,
+     8,
+     8
+    ],
+    "gap": 0,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 0.5,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       0.5
+      ],
+      "variable": "Style/textarea/bg-disabled"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/textarea/border"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "paddingLeft": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingTop": [
+      "Style/textarea/padding-y"
+     ],
+     "paddingRight": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingBottom": [
+      "Style/textarea/padding-y"
+     ],
+     "height": [
+      "Style/textarea/min-height"
+     ],
+     "topLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "topRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/textarea/border-width"
+     ],
+     "minHeight": [
+      "Style/textarea/min-height"
+     ],
+     "opacity": [
+      "Primitives/opacity/50"
+     ],
+     "fills": [
+      "Style/textarea/bg-disabled"
+     ],
+     "strokes": [
+      "Style/textarea/border"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "value",
+     "type": "TEXT",
+     "width": 298,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.45098039507865906,
+        0.45098039507865906,
+        0.45098039507865906,
+        1
+       ],
+       "variable": "Style/textarea/placeholder"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/textarea/placeholder"
+      ],
+      "fontSize": [
+       "Style/textarea/font-size"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Style/textarea/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Placeholder#42:71"
+     },
+     "text": {
+      "width": 298,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Style/textarea/placeholder"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/textarea/placeholder"
+       ],
+       "fontSize": [
+        "Style/textarea/font-size"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/textarea/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Placeholder#42:71"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "42:11018"
+   }
+  },
+  {
+   "props": {
+    "state": "disabled",
+    "content": "placeholder",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 320,
+    "height": 64,
+    "layout": "VERTICAL",
+    "padding": [
+     10,
+     10,
+     8,
+     8
+    ],
+    "gap": 0,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 0.5,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       0.5
+      ],
+      "variable": "Style/textarea/bg-disabled"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/textarea/border"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "paddingLeft": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingTop": [
+      "Style/textarea/padding-y"
+     ],
+     "paddingRight": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingBottom": [
+      "Style/textarea/padding-y"
+     ],
+     "height": [
+      "Style/textarea/min-height"
+     ],
+     "topLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "topRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/textarea/border-width"
+     ],
+     "minHeight": [
+      "Style/textarea/min-height"
+     ],
+     "opacity": [
+      "Primitives/opacity/50"
+     ],
+     "fills": [
+      "Style/textarea/bg-disabled"
+     ],
+     "strokes": [
+      "Style/textarea/border"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "value",
+     "type": "TEXT",
+     "width": 298,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.45098039507865906,
+        0.45098039507865906,
+        0.45098039507865906,
+        1
+       ],
+       "variable": "Style/textarea/placeholder"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/textarea/placeholder"
+      ],
+      "fontSize": [
+       "Style/textarea/font-size"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/noto-sans-arabic"
+      ],
+      "lineHeight": [
+       "Style/textarea/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Placeholder#42:71"
+     },
+     "text": {
+      "width": 298,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Style/textarea/placeholder"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/textarea/placeholder"
+       ],
+       "fontSize": [
+        "Style/textarea/font-size"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/textarea/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Placeholder#42:71"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Regular",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "601:2969"
+   }
+  },
+  {
+   "props": {
+    "state": "disabled",
+    "content": "filled",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 320,
+    "height": 64,
+    "layout": "VERTICAL",
+    "padding": [
+     10,
+     10,
+     8,
+     8
+    ],
+    "gap": 0,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 0.5,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       0.5
+      ],
+      "variable": "Style/textarea/bg-disabled"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/textarea/border"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "paddingLeft": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingTop": [
+      "Style/textarea/padding-y"
+     ],
+     "paddingRight": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingBottom": [
+      "Style/textarea/padding-y"
+     ],
+     "height": [
+      "Style/textarea/min-height"
+     ],
+     "topLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "topRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/textarea/border-width"
+     ],
+     "minHeight": [
+      "Style/textarea/min-height"
+     ],
+     "opacity": [
+      "Primitives/opacity/50"
+     ],
+     "fills": [
+      "Style/textarea/bg-disabled"
+     ],
+     "strokes": [
+      "Style/textarea/border"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "value",
+     "type": "TEXT",
+     "width": 298,
+     "height": 40,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/textarea/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/textarea/fg"
+      ],
+      "fontSize": [
+       "Style/textarea/font-size"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Style/textarea/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Value#42:62"
+     },
+     "text": {
+      "width": 298,
+      "height": 40,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/textarea/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/textarea/fg"
+       ],
+       "fontSize": [
+        "Style/textarea/font-size"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/textarea/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Value#42:62"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "42:11020"
+   }
+  },
+  {
+   "props": {
+    "state": "disabled",
+    "content": "filled",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 320,
+    "height": 64,
+    "layout": "VERTICAL",
+    "padding": [
+     10,
+     10,
+     8,
+     8
+    ],
+    "gap": 0,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 0.5,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       0.5
+      ],
+      "variable": "Style/textarea/bg-disabled"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/textarea/border"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "paddingLeft": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingTop": [
+      "Style/textarea/padding-y"
+     ],
+     "paddingRight": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingBottom": [
+      "Style/textarea/padding-y"
+     ],
+     "height": [
+      "Style/textarea/min-height"
+     ],
+     "topLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "topRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/textarea/border-width"
+     ],
+     "minHeight": [
+      "Style/textarea/min-height"
+     ],
+     "opacity": [
+      "Primitives/opacity/50"
+     ],
+     "fills": [
+      "Style/textarea/bg-disabled"
+     ],
+     "strokes": [
+      "Style/textarea/border"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "value",
+     "type": "TEXT",
+     "width": 298,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/textarea/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/textarea/fg"
+      ],
+      "fontSize": [
+       "Style/textarea/font-size"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/noto-sans-arabic"
+      ],
+      "lineHeight": [
+       "Style/textarea/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Value#42:62"
+     },
+     "text": {
+      "width": 298,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/textarea/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/textarea/fg"
+       ],
+       "fontSize": [
+        "Style/textarea/font-size"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/textarea/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Value#42:62"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Regular",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "601:2971"
+   }
+  },
+  {
+   "props": {
+    "state": "invalid",
+    "content": "placeholder",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 320,
+    "height": 64,
+    "layout": "VERTICAL",
+    "padding": [
+     10,
+     10,
+     8,
+     8
+    ],
+    "gap": 0,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/textarea/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9058823585510254,
+       0,
+       0.04313725605607033,
+       1
+      ],
+      "variable": "Style/textarea/border-invalid"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 3,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0.9058823585510254,
+       0,
+       0.04313725605607033,
+       0.20000000298023224
+      ],
+      "variables": {
+       "color": "Style/textarea/ring-invalid",
+       "spread": "Style/textarea/ring-width"
+      }
+     }
+    ],
+    "effectStyle": "textarea/focus-ring-invalid",
+    "variables": {
+     "paddingLeft": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingTop": [
+      "Style/textarea/padding-y"
+     ],
+     "paddingRight": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingBottom": [
+      "Style/textarea/padding-y"
+     ],
+     "height": [
+      "Style/textarea/min-height"
+     ],
+     "topLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "topRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/textarea/border-width"
+     ],
+     "minHeight": [
+      "Style/textarea/min-height"
+     ],
+     "fills": [
+      "Style/textarea/bg"
+     ],
+     "strokes": [
+      "Style/textarea/border-invalid"
+     ],
+     "effects": [
+      "Style/textarea/ring-width",
+      "Style/textarea/ring-invalid"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "value",
+     "type": "TEXT",
+     "width": 298,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.45098039507865906,
+        0.45098039507865906,
+        0.45098039507865906,
+        1
+       ],
+       "variable": "Style/textarea/placeholder"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/textarea/placeholder"
+      ],
+      "fontSize": [
+       "Style/textarea/font-size"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Style/textarea/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Placeholder#42:71"
+     },
+     "text": {
+      "width": 298,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Style/textarea/placeholder"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/textarea/placeholder"
+       ],
+       "fontSize": [
+        "Style/textarea/font-size"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/textarea/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Placeholder#42:71"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "42:11022"
+   }
+  },
+  {
+   "props": {
+    "state": "invalid",
+    "content": "placeholder",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 320,
+    "height": 64,
+    "layout": "VERTICAL",
+    "padding": [
+     10,
+     10,
+     8,
+     8
+    ],
+    "gap": 0,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/textarea/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9058823585510254,
+       0,
+       0.04313725605607033,
+       1
+      ],
+      "variable": "Style/textarea/border-invalid"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 3,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0.9058823585510254,
+       0,
+       0.04313725605607033,
+       0.20000000298023224
+      ],
+      "variables": {
+       "color": "Style/textarea/ring-invalid",
+       "spread": "Style/textarea/ring-width"
+      }
+     }
+    ],
+    "effectStyle": "textarea/focus-ring-invalid",
+    "variables": {
+     "paddingLeft": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingTop": [
+      "Style/textarea/padding-y"
+     ],
+     "paddingRight": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingBottom": [
+      "Style/textarea/padding-y"
+     ],
+     "height": [
+      "Style/textarea/min-height"
+     ],
+     "topLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "topRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/textarea/border-width"
+     ],
+     "minHeight": [
+      "Style/textarea/min-height"
+     ],
+     "fills": [
+      "Style/textarea/bg"
+     ],
+     "strokes": [
+      "Style/textarea/border-invalid"
+     ],
+     "effects": [
+      "Style/textarea/ring-width",
+      "Style/textarea/ring-invalid"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "value",
+     "type": "TEXT",
+     "width": 298,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.45098039507865906,
+        0.45098039507865906,
+        0.45098039507865906,
+        1
+       ],
+       "variable": "Style/textarea/placeholder"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/textarea/placeholder"
+      ],
+      "fontSize": [
+       "Style/textarea/font-size"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/noto-sans-arabic"
+      ],
+      "lineHeight": [
+       "Style/textarea/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Placeholder#42:71"
+     },
+     "text": {
+      "width": 298,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Style/textarea/placeholder"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/textarea/placeholder"
+       ],
+       "fontSize": [
+        "Style/textarea/font-size"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/textarea/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Placeholder#42:71"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Regular",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "601:2973"
+   }
+  },
+  {
+   "props": {
+    "state": "invalid",
+    "content": "filled",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 320,
+    "height": 64,
+    "layout": "VERTICAL",
+    "padding": [
+     10,
+     10,
+     8,
+     8
+    ],
+    "gap": 0,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/textarea/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9058823585510254,
+       0,
+       0.04313725605607033,
+       1
+      ],
+      "variable": "Style/textarea/border-invalid"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 3,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0.9058823585510254,
+       0,
+       0.04313725605607033,
+       0.20000000298023224
+      ],
+      "variables": {
+       "color": "Style/textarea/ring-invalid",
+       "spread": "Style/textarea/ring-width"
+      }
+     }
+    ],
+    "effectStyle": "textarea/focus-ring-invalid",
+    "variables": {
+     "paddingLeft": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingTop": [
+      "Style/textarea/padding-y"
+     ],
+     "paddingRight": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingBottom": [
+      "Style/textarea/padding-y"
+     ],
+     "height": [
+      "Style/textarea/min-height"
+     ],
+     "topLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "topRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/textarea/border-width"
+     ],
+     "minHeight": [
+      "Style/textarea/min-height"
+     ],
+     "fills": [
+      "Style/textarea/bg"
+     ],
+     "strokes": [
+      "Style/textarea/border-invalid"
+     ],
+     "effects": [
+      "Style/textarea/ring-width",
+      "Style/textarea/ring-invalid"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "value",
+     "type": "TEXT",
+     "width": 298,
+     "height": 40,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/textarea/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/textarea/fg"
+      ],
+      "fontSize": [
+       "Style/textarea/font-size"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Style/textarea/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Value#42:62"
+     },
+     "text": {
+      "width": 298,
+      "height": 40,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/textarea/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/textarea/fg"
+       ],
+       "fontSize": [
+        "Style/textarea/font-size"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/textarea/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Value#42:62"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "42:11024"
+   }
+  },
+  {
+   "props": {
+    "state": "invalid",
+    "content": "filled",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 320,
+    "height": 64,
+    "layout": "VERTICAL",
+    "padding": [
+     10,
+     10,
+     8,
+     8
+    ],
+    "gap": 0,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/textarea/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9058823585510254,
+       0,
+       0.04313725605607033,
+       1
+      ],
+      "variable": "Style/textarea/border-invalid"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 3,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0.9058823585510254,
+       0,
+       0.04313725605607033,
+       0.20000000298023224
+      ],
+      "variables": {
+       "color": "Style/textarea/ring-invalid",
+       "spread": "Style/textarea/ring-width"
+      }
+     }
+    ],
+    "effectStyle": "textarea/focus-ring-invalid",
+    "variables": {
+     "paddingLeft": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingTop": [
+      "Style/textarea/padding-y"
+     ],
+     "paddingRight": [
+      "Style/textarea/padding-x"
+     ],
+     "paddingBottom": [
+      "Style/textarea/padding-y"
+     ],
+     "height": [
+      "Style/textarea/min-height"
+     ],
+     "topLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "topRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/textarea/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/textarea/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/textarea/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/textarea/border-width"
+     ],
+     "minHeight": [
+      "Style/textarea/min-height"
+     ],
+     "fills": [
+      "Style/textarea/bg"
+     ],
+     "strokes": [
+      "Style/textarea/border-invalid"
+     ],
+     "effects": [
+      "Style/textarea/ring-width",
+      "Style/textarea/ring-invalid"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "value",
+     "type": "TEXT",
+     "width": 298,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/textarea/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/textarea/fg"
+      ],
+      "fontSize": [
+       "Style/textarea/font-size"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/noto-sans-arabic"
+      ],
+      "lineHeight": [
+       "Style/textarea/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Value#42:62"
+     },
+     "text": {
+      "width": 298,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/textarea/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/textarea/fg"
+       ],
+       "fontSize": [
+        "Style/textarea/font-size"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/textarea/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Value#42:62"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Regular",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "601:2975"
+   }
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shadgentic.com/schemas/docs/1/docs-manifest.schema.json",
+  "title": "Shadgentic documentation dataset manifest",
+  "type": "object",
+  "properties": {
+    "manifestVersion": {
+      "const": "1"
+    },
+    "audience": {
+      "enum": [
+        "public",
+        "internal"
+      ]
+    },
+    "generator": {
+      "$ref": "../2/docs-dataset.schema.json#/$defs/generator"
+    },
+    "datasetDigest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "cacheKey": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "$ref": "../2/docs-dataset.schema.json#/$defs/ref"
+      }
+    },
+    "internal": {
+      "type": "object",
+      "description": "Internal manifests only: source inputs."
+    }
+  },
+  "required": [
+    "manifestVersion",
+    "audience",
+    "generator",
+    "datasetDigest",
+    "cacheKey",
+    "documents"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "audience": {
+        "const": "public"
+      }
+    },
+    "required": [
+      "audience"
+    ]
+  },
+  "then": {
+    "not": {
+      "type": "object",
+      "properties": {
+        "internal": true
+      },
+      "required": [
+        "internal"
+      ]
+    }
+  }
+}

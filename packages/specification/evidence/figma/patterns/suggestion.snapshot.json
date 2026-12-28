@@ -1,0 +1,108 @@
+{
+  "snapshotVersion": 1,
+  "snapshotKind": "composition",
+  "capturedAt": "2026-12-09T16:37:24Z",
+  "source": {
+    "tool": "figma-console-mcp",
+    "method": "Desktop Bridge plugin, read-only traversal of the Suggestion component set (Step 6g-3b): visible nodes only; each instance with its main component's set and variant, its text property and, for icon instances, the swapped icon's name; for each node drawn outside an instance, and for the variant root, the variables its visible fills and strokes are bound to (paints); for each node outside a foreign instance (nodes the pattern draws, its own sets' instances and their content), the variables each field is bound to, as Collection::name (vars). Hidden layers are not drawn and are omitted.",
+    "rawCaptureSha256": "2cb5ebcf546ce411e8f57c05e98e9caba0c8ce7c4790f8dfe7f3be9427239809"
+  },
+  "completeness": {
+    "variants": 2,
+    "expected": 2,
+    "cartesian": true
+  },
+  "componentSet": {
+    "name": "Suggestion",
+    "description": "Suggestion: a Button with variant=\"outline\", size=\"sm\" and className=\"shrink-0\", whose label is the prompt. onClick sends the label as the message. The Button is exposed, so its Label is edited from here.",
+    "defaultVariant": "dir=ltr",
+    "properties": {
+      "dir": {
+        "type": "VARIANT",
+        "defaultValue": "ltr",
+        "variantOptions": [
+          "ltr",
+          "rtl"
+        ]
+      }
+    },
+    "private": {
+      "nodeId": "680:5619",
+      "key": "d46a4c8015fac32e1100ad58bc213aa1bea9ba30"
+    }
+  },
+  "variants": [
+    {
+      "props": {
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "680:5592"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "HORIZONTAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0
+      },
+      "children": [
+        {
+          "name": "Button",
+          "set": "Button",
+          "variant": "variant=outline, size=sm, state=enabled, dir=ltr",
+          "text": "Add a dark mode toggle",
+          "children": [
+            {
+              "name": "label",
+              "type": "FRAME",
+              "children": [
+                {
+                  "name": "text",
+                  "type": "TEXT",
+                  "characters": "Add a dark mode toggle"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "680:5605"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "HORIZONTAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0
+      },
+      "children": [
+        {
+          "name": "Button",
+          "set": "Button",
+          "variant": "variant=outline, size=sm, state=enabled, dir=rtl",
+          "text": "أضف زر الوضع الداكن",
+          "children": [
+            {
+              "name": "label",
+              "type": "FRAME",
+              "children": [
+                {
+                  "name": "text",
+                  "type": "TEXT",
+                  "characters": "أضف زر الوضع الداكن"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

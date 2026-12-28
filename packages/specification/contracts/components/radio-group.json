@@ -1,0 +1,426 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.radio-group",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Radio Group",
+  "description": "A set of options of which at most one is selected. Canonical behavior follows the pinned shadcn/ui base-nova RadioGroup (Base UI RadioGroup) and RadioGroupItem (Base UI Radio root, a span with role=radio, and its indicator). Selection is exclusive at group level: the group's value (controlled) or defaultValue (uncontrolled) names one item; multiple selected items are not a valid state. Item values are consumer data. States below are those of one evaluated item within a representative group.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/radio-group.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "radio-group",
+    "docs": "https://ui.shadcn.com/docs/components/radio-group"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.value",
+      "title": "Value",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Controlled selected value (consumer data)."
+    },
+    {
+      "id": "prop.default-value",
+      "title": "Default value",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Uncontrolled initial value."
+    },
+    {
+      "id": "prop.disabled",
+      "title": "Disabled",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Disables the group, or one item (RadioGroupItem disabled).",
+      "default": false
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The RadioGroupItem elements, typically each with a label."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.checked",
+      "kind": "semantic",
+      "description": "This item is the selected one (data-checked, aria-checked=true); at most one item in the group."
+    },
+    {
+      "id": "state.focus-visible",
+      "kind": "interaction",
+      "description": "Keyboard focus on this item."
+    },
+    {
+      "id": "state.disabled",
+      "kind": "derived",
+      "description": "This item is disabled (data-disabled), by its own or the group's disabled prop.",
+      "derivedFrom": {
+        "prop": "prop.disabled",
+        "in": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "state.invalid",
+      "kind": "semantic",
+      "description": "External form state: aria-invalid."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The group (a grid with a gap)."
+    },
+    {
+      "id": "part.item",
+      "role": "element",
+      "cardinality": "1",
+      "description": "One RadioGroupItem (repeated); the evaluated item of the representative group."
+    },
+    {
+      "id": "part.indicator",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "The item's indicator and its dot, rendered while the item is checked."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.gap",
+      "part": "part.root",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.radio-group.gap"
+    },
+    {
+      "id": "binding.bg",
+      "part": "part.item",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.bg-dark",
+      "part": "part.item",
+      "property": "background-color",
+      "priority": 10,
+      "when": {
+        "context": "sg.config.axis.color-mode",
+        "in": [
+          "sg.config.color-mode.dark"
+        ]
+      },
+      "token": "sg.token.semantic.alpha.input.30"
+    },
+    {
+      "id": "binding.bg-checked",
+      "part": "part.item",
+      "property": "background-color",
+      "priority": 20,
+      "when": {
+        "state": "state.checked"
+      },
+      "token": "sg.token.component.radio.checked-bg"
+    },
+    {
+      "id": "binding.border-color",
+      "part": "part.item",
+      "property": "border-color",
+      "priority": 0,
+      "token": "sg.token.component.radio.border"
+    },
+    {
+      "id": "binding.border-checked",
+      "part": "part.item",
+      "property": "border-color",
+      "priority": 10,
+      "when": {
+        "state": "state.checked"
+      },
+      "token": "sg.token.component.radio.checked-border"
+    },
+    {
+      "id": "binding.border-focus",
+      "part": "part.item",
+      "property": "border-color",
+      "priority": 20,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.semantic.ring"
+    },
+    {
+      "id": "binding.border-invalid",
+      "part": "part.item",
+      "property": "border-color",
+      "priority": 30,
+      "when": {
+        "state": "state.invalid"
+      },
+      "token": "sg.token.semantic.destructive"
+    },
+    {
+      "id": "binding.border-invalid-dark",
+      "part": "part.item",
+      "property": "border-color",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "state": "state.invalid"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.semantic.alpha.destructive.50"
+    },
+    {
+      "id": "binding.border-invalid-checked",
+      "part": "part.item",
+      "property": "border-color",
+      "priority": 40,
+      "when": {
+        "all": [
+          {
+            "state": "state.invalid"
+          },
+          {
+            "state": "state.checked"
+          }
+        ]
+      },
+      "token": "sg.token.component.radio.checked-border"
+    },
+    {
+      "id": "binding.border-width",
+      "part": "part.item",
+      "property": "border-width",
+      "priority": 0,
+      "token": "sg.token.component.radio.border-width"
+    },
+    {
+      "id": "binding.focus-ring-width",
+      "part": "part.item",
+      "property": "ring-width",
+      "priority": 10,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.component.radio-group.focus-ring-width"
+    },
+    {
+      "id": "binding.focus-ring-color",
+      "part": "part.item",
+      "property": "ring-color",
+      "priority": 10,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.semantic.alpha.ring.50"
+    },
+    {
+      "id": "binding.invalid-ring-width",
+      "part": "part.item",
+      "property": "ring-width",
+      "priority": 20,
+      "when": {
+        "state": "state.invalid"
+      },
+      "token": "sg.token.component.radio-group.invalid-ring-width"
+    },
+    {
+      "id": "binding.invalid-ring-color",
+      "part": "part.item",
+      "property": "ring-color",
+      "priority": 20,
+      "when": {
+        "state": "state.invalid"
+      },
+      "token": "sg.token.semantic.alpha.destructive.20"
+    },
+    {
+      "id": "binding.invalid-ring-color-dark",
+      "part": "part.item",
+      "property": "ring-color",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "state": "state.invalid"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.semantic.alpha.destructive.40"
+    },
+    {
+      "id": "binding.disabled-opacity",
+      "part": "part.item",
+      "property": "opacity",
+      "priority": 10,
+      "when": {
+        "state": "state.disabled"
+      },
+      "token": "sg.token.base.opacity.50"
+    },
+    {
+      "id": "binding.radius",
+      "part": "part.item",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.radio.radius"
+    },
+    {
+      "id": "binding.width",
+      "part": "part.item",
+      "property": "width",
+      "priority": 0,
+      "token": "sg.token.component.radio.size"
+    },
+    {
+      "id": "binding.height",
+      "part": "part.item",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.component.radio.size"
+    },
+    {
+      "id": "binding.dot-size",
+      "part": "part.indicator",
+      "property": "width",
+      "priority": 0,
+      "token": "sg.token.component.radio-group.dot-size"
+    },
+    {
+      "id": "binding.dot-height",
+      "part": "part.indicator",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.component.radio-group.dot-height"
+    },
+    {
+      "id": "binding.dot-bg",
+      "part": "part.indicator",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.radio.indicator"
+    },
+    {
+      "id": "binding.dot-radius",
+      "part": "part.indicator",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.radio.radius"
+    }
+  ],
+  "required": [],
+  "accessibility": [
+    {
+      "id": "a11y.name",
+      "requirement": "Every radio group and item has an accessible name, normally a visible associated label; the primitive exposes role and checked state, verified at runtime (Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1",
+        "2.5.3",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.keyboard",
+      "requirement": "Arrow keys move selection within the group; Tab enters and leaves the group; disabled items are skipped. Focus management is Base UI behavior, verified at runtime (Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1",
+        "2.4.7"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.form",
+      "requirement": "Form integration (name, value, required, the hidden native input) and its validation are Base UI behavior, verified at runtime (Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "3.3.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.invalid",
+      "requirement": "An invalid state is described by an error message; color is not the only signal.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.4.1",
+        "3.3.1"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.disabled-item",
+    "example.invalid"
+  ],
+  "rules": [
+    {
+      "id": "rule.indicator-rendered",
+      "when": {
+        "state": "state.checked"
+      },
+      "require": {
+        "partPresent": "part.indicator"
+      },
+      "description": "Base UI renders the indicator while the item is checked."
+    },
+    {
+      "id": "rule.indicator-unmounted",
+      "when": {
+        "not": {
+          "state": "state.checked"
+        }
+      },
+      "require": {
+        "partAbsent": "part.indicator"
+      },
+      "description": "The indicator is unmounted otherwise."
+    }
+  ]
+}

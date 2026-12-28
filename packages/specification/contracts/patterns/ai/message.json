@@ -1,0 +1,78 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/pattern.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "pattern",
+  "id": "sg.pattern.ai.message",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Message",
+  "description": "One turn of a conversation with an agent: the user's prompt or the assistant's reply, with actions on it. A composition of Message (sg.component.message), Bubble (sg.component.bubble), Code Block (sg.component.code-block), Tooltip (sg.component.tooltip) and Button (sg.component.button), with no component of its own. The user's turn is a Message aligned to the end, whose content is a muted Bubble with the prompt; the assistant's reply is a Message aligned to the start, whose content is the reply text as consumer content, with code in Code Blocks. A MessageFooter below holds icon Buttons, each with a Tooltip naming the action: copy and edit for the user, copy, good, bad and retry for the assistant. The reply is untrusted model output, rendered by the consumer as text. Alignment, layout, keyboard behavior and accessibility are the composed components', unchanged; the pattern adds no state, token or styling.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "vercel/ai-elements",
+        "revision": "ca8be600bfd01b3131f9bf6134b51602a71f4374",
+        "path": "packages/elements/src/message.tsx",
+        "license": "Apache-2.0"
+      }
+    ],
+    "notes": "Purpose and content from AI Elements' Message; structure from the Shadgentic library's Message (AI) page, a composition of house components (ADR S6-95). No AI Elements code is used."
+  },
+  "uses": [
+    {
+      "contract": "sg.component.message",
+      "range": "~0.1.0"
+    },
+    {
+      "contract": "sg.component.bubble",
+      "range": "~0.1.0"
+    },
+    {
+      "contract": "sg.component.code-block",
+      "range": "~0.1.0"
+    },
+    {
+      "contract": "sg.component.tooltip",
+      "range": "~0.1.0"
+    },
+    {
+      "contract": "sg.component.button",
+      "range": "~0.1.0"
+    }
+  ],
+  "regions": [
+    {
+      "id": "region.message",
+      "title": "Message",
+      "cardinality": "1",
+      "accepts": [
+        "sg.component.message"
+      ]
+    },
+    {
+      "id": "region.bubble",
+      "title": "Bubble",
+      "cardinality": "0..1",
+      "accepts": [
+        "sg.component.bubble"
+      ]
+    },
+    {
+      "id": "region.actions",
+      "title": "Actions",
+      "cardinality": "1",
+      "accepts": [
+        "sg.component.message"
+      ]
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [],
+  "required": []
+}

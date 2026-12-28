@@ -1,0 +1,2796 @@
+{
+ "snapshotVersion": 1,
+ "capturedAt": "2026-12-17T15:10:00Z",
+ "source": {
+  "tool": "figma-console-mcp",
+  "method": "Desktop Bridge plugin, read-only traversal of the CommandItem component set",
+  "rawCaptureSha256": "d3818aa5c15f21c5489738ce3b40465fb8073a3b02e447413fb26cc7f3250008",
+  "variableSnapshot": "evidence/figma/variables.snapshot.json"
+ },
+ "completeness": {
+  "variants": 6,
+  "expected": 6,
+  "cartesian": true,
+  "unresolvedVariables": 0
+ },
+ "componentSet": {
+  "name": "CommandItem",
+  "description": "<CommandItem>: px-2 py-1.5, gap-2, rounded-sm, text-sm; selected = data-selected (bg-muted). Show Icon toggles the 16px leading icon, Shortcut is <CommandShortcut> (text-xs muted, ml-auto), Checked shows the check indicator (data-checked). State=disabled is opacity-50. Dir=rtl mirrors the row.",
+  "documentationLinks": [],
+  "defaultVariant": "state=default, dir=ltr",
+  "properties": {
+   "Label#76:75": {
+    "type": "TEXT",
+    "defaultValue": "Calendar"
+   },
+   "Shortcut#76:78": {
+    "type": "TEXT",
+    "defaultValue": "⌘K"
+   },
+   "Show Shortcut#76:81": {
+    "type": "BOOLEAN",
+    "defaultValue": true
+   },
+   "Icon#76:84": {
+    "type": "INSTANCE_SWAP",
+    "defaultValue": "7:3201",
+    "preferredValues": []
+   },
+   "Show Icon#258:12": {
+    "type": "BOOLEAN",
+    "defaultValue": true
+   },
+   "checked#258:15": {
+    "type": "BOOLEAN",
+    "defaultValue": false
+   },
+   "state": {
+    "type": "VARIANT",
+    "defaultValue": "default",
+    "variantOptions": [
+     "default",
+     "selected",
+     "disabled"
+    ]
+   },
+   "dir": {
+    "type": "VARIANT",
+    "defaultValue": "ltr",
+    "variantOptions": [
+     "ltr",
+     "rtl"
+    ]
+   }
+  },
+  "private": {
+   "nodeId": "76:7396",
+   "key": "eadd63f045078a94763f4f5a9c20c3bd4919150e"
+  }
+ },
+ "variants": [
+  {
+   "props": {
+    "state": "default",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 360,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     8,
+     8,
+     6,
+     6
+    ],
+    "gap": 8,
+    "radius": [
+     6,
+     6,
+     6,
+     6
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Style/command/item-gap"
+     ],
+     "paddingLeft": [
+      "Style/command/item-px"
+     ],
+     "paddingTop": [
+      "Style/command/item-py"
+     ],
+     "paddingRight": [
+      "Style/command/item-px"
+     ],
+     "paddingBottom": [
+      "Style/command/item-py"
+     ],
+     "topLeftRadius": [
+      "Style/command/item-radius"
+     ],
+     "topRightRadius": [
+      "Style/command/item-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/command/item-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/command/item-radius"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "icon",
+     "type": "INSTANCE",
+     "width": 16,
+     "height": 16,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": false,
+       "color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "variable": null
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "width": [
+       "Style/command/icon-size"
+      ],
+      "height": [
+       "Style/command/icon-size"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Icon#258:12",
+      "mainComponent": "Icon#76:84"
+     }
+    },
+    {
+     "name": "label",
+     "type": "TEXT",
+     "width": 291,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/command/item-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/command/item-fg"
+      ],
+      "fontSize": [
+       "Primitives/font-size/sm",
+       "Style/command/text/sm"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Primitives/line-height/sm",
+       "Style/command/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Label#76:75"
+     },
+     "text": {
+      "width": 291,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/command/item-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/command/item-fg"
+       ],
+       "fontSize": [
+        "Primitives/font-size/sm",
+        "Style/command/text/sm"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/sm",
+        "Style/command/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#76:75"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": "Text/sm"
+     }
+    },
+    {
+     "name": "CommandShortcut",
+     "type": "TEXT",
+     "width": 21,
+     "height": 15,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.45098039507865906,
+        0.45098039507865906,
+        0.45098039507865906,
+        1
+       ],
+       "variable": "Style/command/shortcut-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/command/shortcut-fg"
+      ],
+      "fontSize": [
+       "Style/command/heading-font-size"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Shortcut#76:81",
+      "characters": "Shortcut#76:78"
+     },
+     "text": {
+      "width": 21,
+      "height": 15,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Style/command/shortcut-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/command/shortcut-fg"
+       ],
+       "fontSize": [
+        "Style/command/heading-font-size"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Shortcut#76:81",
+       "characters": "Shortcut#76:78"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "AUTO"
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "check",
+     "type": "INSTANCE",
+     "width": 16,
+     "height": 16,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": false,
+       "color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "variable": null
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "visible": "checked#258:15"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "76:7386"
+   }
+  },
+  {
+   "props": {
+    "state": "default",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 360,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     8,
+     8,
+     6,
+     6
+    ],
+    "gap": 8,
+    "radius": [
+     6,
+     6,
+     6,
+     6
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Style/command/item-gap"
+     ],
+     "paddingLeft": [
+      "Style/command/item-px"
+     ],
+     "paddingTop": [
+      "Style/command/item-py"
+     ],
+     "paddingRight": [
+      "Style/command/item-px"
+     ],
+     "paddingBottom": [
+      "Style/command/item-py"
+     ],
+     "topLeftRadius": [
+      "Style/command/item-radius"
+     ],
+     "topRightRadius": [
+      "Style/command/item-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/command/item-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/command/item-radius"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "check",
+     "type": "INSTANCE",
+     "width": 16,
+     "height": 16,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": false,
+       "color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "variable": null
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "visible": "checked#258:15"
+     }
+    },
+    {
+     "name": "CommandShortcut",
+     "type": "TEXT",
+     "width": 21,
+     "height": 15,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.45098039507865906,
+        0.45098039507865906,
+        0.45098039507865906,
+        1
+       ],
+       "variable": "Style/command/shortcut-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/command/shortcut-fg"
+      ],
+      "fontSize": [
+       "Style/command/heading-font-size"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Shortcut#76:81",
+      "characters": "Shortcut#76:78"
+     },
+     "text": {
+      "width": 21,
+      "height": 15,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Style/command/shortcut-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/command/shortcut-fg"
+       ],
+       "fontSize": [
+        "Style/command/heading-font-size"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Shortcut#76:81",
+       "characters": "Shortcut#76:78"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "AUTO"
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "label",
+     "type": "TEXT",
+     "width": 291,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/command/item-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/command/item-fg"
+      ],
+      "fontSize": [
+       "Style/command/text/sm"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/noto-sans-arabic"
+      ],
+      "lineHeight": [
+       "Style/command/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Label#76:75"
+     },
+     "text": {
+      "width": 291,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/command/item-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/command/item-fg"
+       ],
+       "fontSize": [
+        "Style/command/text/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/command/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#76:75"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Regular",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "icon",
+     "type": "INSTANCE",
+     "width": 16,
+     "height": 16,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": false,
+       "color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "variable": null
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "width": [
+       "Style/command/icon-size"
+      ],
+      "height": [
+       "Style/command/icon-size"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Icon#258:12",
+      "mainComponent": "Icon#76:84"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "258:403"
+   }
+  },
+  {
+   "props": {
+    "state": "selected",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 360,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     8,
+     8,
+     6,
+     6
+    ],
+    "gap": 8,
+    "radius": [
+     6,
+     6,
+     6,
+     6
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9607843160629272,
+       0.9607843160629272,
+       0.9607843160629272,
+       1
+      ],
+      "variable": "Style/command/item-selected-bg"
+     }
+    ],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Style/command/item-gap"
+     ],
+     "paddingLeft": [
+      "Style/command/item-px"
+     ],
+     "paddingTop": [
+      "Style/command/item-py"
+     ],
+     "paddingRight": [
+      "Style/command/item-px"
+     ],
+     "paddingBottom": [
+      "Style/command/item-py"
+     ],
+     "topLeftRadius": [
+      "Style/command/item-radius"
+     ],
+     "topRightRadius": [
+      "Style/command/item-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/command/item-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/command/item-radius"
+     ],
+     "fills": [
+      "Style/command/item-selected-bg"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "icon",
+     "type": "INSTANCE",
+     "width": 16,
+     "height": 16,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": false,
+       "color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "variable": null
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "width": [
+       "Style/command/icon-size"
+      ],
+      "height": [
+       "Style/command/icon-size"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Icon#258:12",
+      "mainComponent": "Icon#76:84"
+     }
+    },
+    {
+     "name": "label",
+     "type": "TEXT",
+     "width": 291,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/command/item-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/command/item-fg"
+      ],
+      "fontSize": [
+       "Primitives/font-size/sm",
+       "Style/command/text/sm"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Primitives/line-height/sm",
+       "Style/command/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Label#76:75"
+     },
+     "text": {
+      "width": 291,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/command/item-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/command/item-fg"
+       ],
+       "fontSize": [
+        "Primitives/font-size/sm",
+        "Style/command/text/sm"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/sm",
+        "Style/command/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#76:75"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": "Text/sm"
+     }
+    },
+    {
+     "name": "CommandShortcut",
+     "type": "TEXT",
+     "width": 21,
+     "height": 15,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ],
+      "fontSize": [
+       "Style/command/heading-font-size"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Shortcut#76:81",
+      "characters": "Shortcut#76:78"
+     },
+     "text": {
+      "width": 21,
+      "height": 15,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Mode/foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/foreground"
+       ],
+       "fontSize": [
+        "Style/command/heading-font-size"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Shortcut#76:81",
+       "characters": "Shortcut#76:78"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "AUTO"
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "check",
+     "type": "INSTANCE",
+     "width": 16,
+     "height": 16,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": false,
+       "color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "variable": null
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "visible": "checked#258:15"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "76:7391"
+   }
+  },
+  {
+   "props": {
+    "state": "selected",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 360,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     8,
+     8,
+     6,
+     6
+    ],
+    "gap": 8,
+    "radius": [
+     6,
+     6,
+     6,
+     6
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9607843160629272,
+       0.9607843160629272,
+       0.9607843160629272,
+       1
+      ],
+      "variable": "Style/command/item-selected-bg"
+     }
+    ],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Style/command/item-gap"
+     ],
+     "paddingLeft": [
+      "Style/command/item-px"
+     ],
+     "paddingTop": [
+      "Style/command/item-py"
+     ],
+     "paddingRight": [
+      "Style/command/item-px"
+     ],
+     "paddingBottom": [
+      "Style/command/item-py"
+     ],
+     "topLeftRadius": [
+      "Style/command/item-radius"
+     ],
+     "topRightRadius": [
+      "Style/command/item-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/command/item-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/command/item-radius"
+     ],
+     "fills": [
+      "Style/command/item-selected-bg"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "check",
+     "type": "INSTANCE",
+     "width": 16,
+     "height": 16,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": false,
+       "color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "variable": null
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "visible": "checked#258:15"
+     }
+    },
+    {
+     "name": "CommandShortcut",
+     "type": "TEXT",
+     "width": 21,
+     "height": 15,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ],
+      "fontSize": [
+       "Style/command/heading-font-size"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Shortcut#76:81",
+      "characters": "Shortcut#76:78"
+     },
+     "text": {
+      "width": 21,
+      "height": 15,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Mode/foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/foreground"
+       ],
+       "fontSize": [
+        "Style/command/heading-font-size"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Shortcut#76:81",
+       "characters": "Shortcut#76:78"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "AUTO"
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "label",
+     "type": "TEXT",
+     "width": 291,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/command/item-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/command/item-fg"
+      ],
+      "fontSize": [
+       "Style/command/text/sm"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/noto-sans-arabic"
+      ],
+      "lineHeight": [
+       "Style/command/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Label#76:75"
+     },
+     "text": {
+      "width": 291,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/command/item-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/command/item-fg"
+       ],
+       "fontSize": [
+        "Style/command/text/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/command/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#76:75"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Regular",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "icon",
+     "type": "INSTANCE",
+     "width": 16,
+     "height": 16,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": false,
+       "color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "variable": null
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "width": [
+       "Style/command/icon-size"
+      ],
+      "height": [
+       "Style/command/icon-size"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Icon#258:12",
+      "mainComponent": "Icon#76:84"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "258:409"
+   }
+  },
+  {
+   "props": {
+    "state": "disabled",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 360,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     8,
+     8,
+     6,
+     6
+    ],
+    "gap": 8,
+    "radius": [
+     6,
+     6,
+     6,
+     6
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 0.5,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Style/command/item-gap"
+     ],
+     "paddingLeft": [
+      "Style/command/item-px"
+     ],
+     "paddingTop": [
+      "Style/command/item-py"
+     ],
+     "paddingRight": [
+      "Style/command/item-px"
+     ],
+     "paddingBottom": [
+      "Style/command/item-py"
+     ],
+     "topLeftRadius": [
+      "Style/command/item-radius"
+     ],
+     "topRightRadius": [
+      "Style/command/item-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/command/item-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/command/item-radius"
+     ],
+     "opacity": [
+      "Primitives/opacity/50"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "icon",
+     "type": "INSTANCE",
+     "width": 16,
+     "height": 16,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": false,
+       "color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "variable": null
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "width": [
+       "Style/command/icon-size"
+      ],
+      "height": [
+       "Style/command/icon-size"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Icon#258:12",
+      "mainComponent": "Icon#76:84"
+     }
+    },
+    {
+     "name": "label",
+     "type": "TEXT",
+     "width": 291,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/command/item-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/command/item-fg"
+      ],
+      "fontSize": [
+       "Primitives/font-size/sm",
+       "Style/command/text/sm"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Primitives/line-height/sm",
+       "Style/command/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Label#76:75"
+     },
+     "text": {
+      "width": 291,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/command/item-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/command/item-fg"
+       ],
+       "fontSize": [
+        "Primitives/font-size/sm",
+        "Style/command/text/sm"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/sm",
+        "Style/command/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#76:75"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": "Text/sm"
+     }
+    },
+    {
+     "name": "CommandShortcut",
+     "type": "TEXT",
+     "width": 21,
+     "height": 15,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.45098039507865906,
+        0.45098039507865906,
+        0.45098039507865906,
+        1
+       ],
+       "variable": "Style/command/shortcut-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/command/shortcut-fg"
+      ],
+      "fontSize": [
+       "Style/command/heading-font-size"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Shortcut#76:81",
+      "characters": "Shortcut#76:78"
+     },
+     "text": {
+      "width": 21,
+      "height": 15,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Style/command/shortcut-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/command/shortcut-fg"
+       ],
+       "fontSize": [
+        "Style/command/heading-font-size"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Shortcut#76:81",
+       "characters": "Shortcut#76:78"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "AUTO"
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "check",
+     "type": "INSTANCE",
+     "width": 16,
+     "height": 16,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": false,
+       "color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "variable": null
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "visible": "checked#258:15"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "258:396"
+   }
+  },
+  {
+   "props": {
+    "state": "disabled",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 360,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     8,
+     8,
+     6,
+     6
+    ],
+    "gap": 8,
+    "radius": [
+     6,
+     6,
+     6,
+     6
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 0.5,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Style/command/item-gap"
+     ],
+     "paddingLeft": [
+      "Style/command/item-px"
+     ],
+     "paddingTop": [
+      "Style/command/item-py"
+     ],
+     "paddingRight": [
+      "Style/command/item-px"
+     ],
+     "paddingBottom": [
+      "Style/command/item-py"
+     ],
+     "topLeftRadius": [
+      "Style/command/item-radius"
+     ],
+     "topRightRadius": [
+      "Style/command/item-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/command/item-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/command/item-radius"
+     ],
+     "opacity": [
+      "Primitives/opacity/50"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "check",
+     "type": "INSTANCE",
+     "width": 16,
+     "height": 16,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": false,
+       "color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "variable": null
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "visible": "checked#258:15"
+     }
+    },
+    {
+     "name": "CommandShortcut",
+     "type": "TEXT",
+     "width": 21,
+     "height": 15,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.45098039507865906,
+        0.45098039507865906,
+        0.45098039507865906,
+        1
+       ],
+       "variable": "Style/command/shortcut-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/command/shortcut-fg"
+      ],
+      "fontSize": [
+       "Style/command/heading-font-size"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Shortcut#76:81",
+      "characters": "Shortcut#76:78"
+     },
+     "text": {
+      "width": 21,
+      "height": 15,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Style/command/shortcut-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/command/shortcut-fg"
+       ],
+       "fontSize": [
+        "Style/command/heading-font-size"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Shortcut#76:81",
+       "characters": "Shortcut#76:78"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "AUTO"
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "label",
+     "type": "TEXT",
+     "width": 291,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/command/item-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/command/item-fg"
+      ],
+      "fontSize": [
+       "Style/command/text/sm"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/noto-sans-arabic"
+      ],
+      "lineHeight": [
+       "Style/command/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Label#76:75"
+     },
+     "text": {
+      "width": 291,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/command/item-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/command/item-fg"
+       ],
+       "fontSize": [
+        "Style/command/text/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/command/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#76:75"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Regular",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "icon",
+     "type": "INSTANCE",
+     "width": 16,
+     "height": 16,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": false,
+       "color": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "variable": null
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "width": [
+       "Style/command/icon-size"
+      ],
+      "height": [
+       "Style/command/icon-size"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Icon#258:12",
+      "mainComponent": "Icon#76:84"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "258:416"
+   }
+  }
+ ]
+}

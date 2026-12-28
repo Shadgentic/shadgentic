@@ -1,0 +1,31 @@
+{
+  "base": "bindings",
+  "files": {
+    "binding-figma.json": {
+      "patch": [
+        {
+          "op": "add",
+          "path": "/components/0/properties/0/figma/options/-",
+          "value": "ghost"
+        },
+        {
+          "op": "add",
+          "path": "/components/0/properties/0/values/-",
+          "value": {
+            "canonical": [
+              "ghost"
+            ],
+            "platform": [
+              "ghost"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-B003"
+    ]
+  }
+}

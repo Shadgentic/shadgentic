@@ -1,0 +1,30 @@
+{
+  "base": "bindings",
+  "files": {
+    "binding-figma.json": {
+      "patch": [
+        { "op": "replace", "path": "/variables/0/transform", "value": { "name": "srgb-clip" } },
+        { "op": "replace", "path": "/variables/0/direction", "value": "to-platform" },
+        { "op": "replace", "path": "/variables/0/reversibility", "value": "lossy" },
+        { "op": "replace", "path": "/variables/0/fidelity", "value": "approximation" },
+        { "op": "replace", "path": "/variables/0/verification", "value": { "status": "pending" } },
+        { "op": "add", "path": "/variables/0/deviation", "value": "dev.srgb-clip" },
+        {
+          "op": "add",
+          "path": "/deviations",
+          "value": [
+            {
+              "id": "dev.srgb-clip",
+              "ref": "sg.token.base.gray-900",
+              "kind": "approximation",
+              "description": "Synthetic: the platform stores the channel-clipped color.",
+              "status": "approved",
+              "approval": { "by": "github:fixture-reviewer", "at": "2026-11-24", "evidence": { "kind": "pull-request-review", "url": "https://github.com/example/fixture/pull/1" } }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "expected": { "codes": [] }
+}

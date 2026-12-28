@@ -1,0 +1,24 @@
+{
+  "name": "@shadgentic/explorer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Token exploration and configuration logic over documentation data. Pure and browser-safe; reusable by the documentation site and, later, Studio.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@shadgentic/tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "@shadgentic/docs": "workspace:*",
+    "@types/node": "26.6.6",
+    "typescript": "5.9.3",
+    "vitest": "5.1.0"
+  }
+}

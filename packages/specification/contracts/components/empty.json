@@ -1,0 +1,335 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.empty",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Empty",
+  "description": "Presents an empty state: optional media, a title, a description and content such as actions. Canonical behavior follows the pinned shadcn/ui base-nova Empty. EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription and EmptyContent are parts of this contract; none needs independent governance. Every part is optional. Empty is visual presentation only: whether data is empty is application state, and Empty neither announces itself nor carries a role.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/empty.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "empty",
+    "docs": "https://ui.shadcn.com/docs/components/empty"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.media-variant",
+      "title": "Media variant",
+      "origin": "upstream",
+      "type": "enum",
+      "values": [
+        "default",
+        "icon"
+      ],
+      "default": "default",
+      "description": "EmptyMedia's variant prop: default leaves the media transparent and content-sized (an avatar or an image, consumer content); icon draws a small muted tile around an icon."
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The composed parts and consumer content."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The centered container. Its dashed border style shows only when the consumer adds a border width; a background is consumer styling."
+    },
+    {
+      "id": "part.header",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "EmptyHeader: stacks media, title and description."
+    },
+    {
+      "id": "part.media",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "EmptyMedia (data-slot empty-icon): media above the title, separated by a bottom margin."
+    },
+    {
+      "id": "part.icon",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "An icon in the media (any svg without a size class)."
+    },
+    {
+      "id": "part.title",
+      "role": "content",
+      "cardinality": "0..1",
+      "description": "EmptyTitle. Its color is inherited from the document."
+    },
+    {
+      "id": "part.description",
+      "role": "content",
+      "cardinality": "0..1",
+      "description": "EmptyDescription: secondary text, which may contain links (consumer content)."
+    },
+    {
+      "id": "part.content",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "EmptyContent: consumer content such as actions or an input."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.padding-start",
+      "part": "part.root",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.empty.padding-start"
+    },
+    {
+      "id": "binding.padding-end",
+      "part": "part.root",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.empty.padding-end"
+    },
+    {
+      "id": "binding.padding-block",
+      "part": "part.root",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.empty.padding-block"
+    },
+    {
+      "id": "binding.gap",
+      "part": "part.root",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.base.spacing.4"
+    },
+    {
+      "id": "binding.radius",
+      "part": "part.root",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.empty.radius"
+    },
+    {
+      "id": "binding.header-gap",
+      "part": "part.header",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.empty.header-gap"
+    },
+    {
+      "id": "binding.media-bg",
+      "part": "part.media",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.media-bg-icon",
+      "part": "part.media",
+      "property": "background-color",
+      "priority": 10,
+      "when": {
+        "prop": "prop.media-variant",
+        "in": [
+          "icon"
+        ]
+      },
+      "token": "sg.token.component.empty.media-bg"
+    },
+    {
+      "id": "binding.media-fg-icon",
+      "part": "part.media",
+      "property": "foreground-color",
+      "priority": 10,
+      "when": {
+        "prop": "prop.media-variant",
+        "in": [
+          "icon"
+        ]
+      },
+      "token": "sg.token.component.empty.fg"
+    },
+    {
+      "id": "binding.media-radius-icon",
+      "part": "part.media",
+      "property": "radius",
+      "priority": 10,
+      "when": {
+        "prop": "prop.media-variant",
+        "in": [
+          "icon"
+        ]
+      },
+      "token": "sg.token.component.empty.media-radius"
+    },
+    {
+      "id": "binding.media-width-icon",
+      "part": "part.media",
+      "property": "width",
+      "priority": 10,
+      "when": {
+        "prop": "prop.media-variant",
+        "in": [
+          "icon"
+        ]
+      },
+      "token": "sg.token.component.empty.media-width-icon"
+    },
+    {
+      "id": "binding.media-height-icon",
+      "part": "part.media",
+      "property": "height",
+      "priority": 10,
+      "when": {
+        "prop": "prop.media-variant",
+        "in": [
+          "icon"
+        ]
+      },
+      "token": "sg.token.component.empty.media-height-icon"
+    },
+    {
+      "id": "binding.icon-size",
+      "part": "part.icon",
+      "property": "icon-size",
+      "priority": 10,
+      "when": {
+        "prop": "prop.media-variant",
+        "in": [
+          "icon"
+        ]
+      },
+      "token": "sg.token.component.empty.icon-size"
+    },
+    {
+      "id": "binding.title-font-size",
+      "part": "part.title",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.empty.title-font-size"
+    },
+    {
+      "id": "binding.title-line-height",
+      "part": "part.title",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.component.empty.leading.sm"
+    },
+    {
+      "id": "binding.title-font-weight",
+      "part": "part.title",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.component.empty.title-font-weight"
+    },
+    {
+      "id": "binding.description-fg",
+      "part": "part.description",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.empty.muted-fg"
+    },
+    {
+      "id": "binding.description-font-size",
+      "part": "part.description",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.empty.text.sm"
+    },
+    {
+      "id": "binding.description-line-height",
+      "part": "part.description",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.component.empty.leading.sm-22-75"
+    },
+    {
+      "id": "binding.content-gap",
+      "part": "part.content",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.empty.content-gap"
+    },
+    {
+      "id": "binding.content-font-size",
+      "part": "part.content",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.empty.text.sm"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.root",
+      "property": "radius"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.state",
+      "requirement": "Empty is presentation, not an announcement: when an empty state appears after an action, the application announces it (for example with a status message) where needed.",
+      "source": "shadgentic",
+      "wcag": [
+        "4.1.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.title",
+      "requirement": "EmptyTitle is a div; when it acts as a heading in the page outline, the consumer supplies heading semantics.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.media",
+      "requirement": "Decorative media is hidden from assistive technology; informative media needs a text alternative.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.1.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.actions",
+      "requirement": "Controls in EmptyContent are native or accessible controls with accessible names.",
+      "source": "shadgentic",
+      "wcag": [
+        "2.1.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.with-actions",
+    "example.outline"
+  ]
+}

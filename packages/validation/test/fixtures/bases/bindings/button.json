@@ -1,0 +1,301 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.fixture-button",
+  "version": "0.1.0",
+  "status": "draft",
+  "title": "Fixture",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "original",
+    "notes": "Synthetic test fixture. Not Shadgentic specification data."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "button"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.variant",
+      "origin": "upstream",
+      "type": "enum",
+      "values": [
+        "default",
+        "outline",
+        "link"
+      ],
+      "default": "default"
+    },
+    {
+      "id": "prop.size",
+      "origin": "upstream",
+      "type": "enum",
+      "values": [
+        "default",
+        "icon"
+      ],
+      "default": "default"
+    },
+    {
+      "id": "prop.disabled",
+      "origin": "upstream",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "prop.children",
+      "origin": "upstream",
+      "type": "content"
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "ariaRole": "button",
+      "cardinality": "1"
+    },
+    {
+      "id": "part.icon-start",
+      "role": "slot",
+      "cardinality": "0..1",
+      "accepts": [
+        "sg.component.fixture-icon"
+      ]
+    },
+    {
+      "id": "part.label",
+      "role": "content",
+      "cardinality": "0..1"
+    }
+  ],
+  "states": [
+    {
+      "id": "state.hover",
+      "kind": "interaction"
+    },
+    {
+      "id": "state.focus-visible",
+      "kind": "interaction"
+    },
+    {
+      "id": "state.disabled",
+      "kind": "derived",
+      "derivedFrom": {
+        "prop": "prop.disabled",
+        "in": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "state.invalid",
+      "kind": "semantic"
+    }
+  ],
+  "exclusions": [
+    {
+      "states": [
+        "state.disabled",
+        "state.hover"
+      ],
+      "evidence": {
+        "source": "upstream-style",
+        "reference": "Synthetic: disabled sets pointer-events to none.",
+        "verification": "verified"
+      }
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.direction",
+    "sg.config.axis.color-mode"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.bg-default",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 0,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "default"
+        ]
+      },
+      "token": "sg.token.component.fixture-button.bg.default"
+    },
+    {
+      "id": "binding.bg-outline",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 0,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "outline"
+        ]
+      },
+      "token": "sg.token.component.fixture-button.bg.outline"
+    },
+    {
+      "id": "binding.bg-link",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 0,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "link"
+        ]
+      },
+      "token": "sg.token.component.fixture-button.bg.none"
+    },
+    {
+      "id": "binding.bg-default-hover",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 10,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "default"
+            ]
+          },
+          {
+            "state": "state.hover"
+          }
+        ]
+      },
+      "token": "sg.token.component.fixture-button.bg.default-hover"
+    },
+    {
+      "id": "binding.height-default",
+      "part": "part.root",
+      "property": "height",
+      "priority": 0,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "default"
+        ]
+      },
+      "token": "sg.token.component.fixture-button.height.default"
+    },
+    {
+      "id": "binding.height-icon",
+      "part": "part.root",
+      "property": "height",
+      "priority": 0,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "icon"
+        ]
+      },
+      "token": "sg.token.component.fixture-button.height.icon"
+    },
+    {
+      "id": "binding.radius",
+      "part": "part.root",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.fixture-button.radius"
+    },
+    {
+      "id": "binding.opacity",
+      "part": "part.root",
+      "property": "opacity",
+      "priority": 0,
+      "token": "sg.token.component.fixture-button.opacity.full"
+    },
+    {
+      "id": "binding.opacity-disabled",
+      "part": "part.root",
+      "property": "opacity",
+      "priority": 10,
+      "when": {
+        "state": "state.disabled"
+      },
+      "token": "sg.token.component.fixture-button.opacity.disabled"
+    },
+    {
+      "id": "binding.decoration",
+      "part": "part.label",
+      "property": "text-decoration",
+      "priority": 0,
+      "keyword": "none"
+    },
+    {
+      "id": "binding.decoration-link-hover",
+      "part": "part.label",
+      "property": "text-decoration",
+      "priority": 10,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "link"
+            ]
+          },
+          {
+            "state": "state.hover"
+          }
+        ]
+      },
+      "keyword": "underline"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.root",
+      "property": "background-color"
+    },
+    {
+      "part": "part.root",
+      "property": "height"
+    },
+    {
+      "part": "part.root",
+      "property": "opacity"
+    },
+    {
+      "part": "part.label",
+      "property": "text-decoration"
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule.icon-only-name",
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "icon"
+        ]
+      },
+      "require": {
+        "accessibleName": true
+      }
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.accessible-name",
+      "requirement": "The button has an accessible name.",
+      "source": "upstream",
+      "wcag": [
+        "4.1.2"
+      ],
+      "verification": "automated"
+    }
+  ],
+  "examples": [
+    "example.basic"
+  ]
+}

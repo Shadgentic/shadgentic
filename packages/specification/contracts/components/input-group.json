@@ -1,0 +1,520 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.input-group",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Input Group",
+  "description": "Joins a text control with addons (text, icons, buttons) inside one bordered box. Canonical behavior follows the pinned shadcn/ui base-nova InputGroup module: InputGroup (role=group), InputGroupAddon (align inline-start, inline-end, block-start or block-end; a click outside a button focuses the input), InputGroupButton (a Button, sg.component.button, with group sizes), InputGroupText, InputGroupInput (the Input, sg.component.input) and InputGroupTextarea (the Textarea). The group owns the box: border, radius, height, focus ring and invalid and disabled presentation, which follow its control (:has()). The control's own border, background and ring are removed. Children are consumer composition.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/input-group.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "input-group",
+    "docs": "https://ui.shadcn.com/docs/components/input-group"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.align",
+      "title": "Align",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "InputGroupAddon: where the addon sits.",
+      "values": [
+        "inline-start",
+        "inline-end",
+        "block-start",
+        "block-end"
+      ],
+      "default": "inline-start"
+    },
+    {
+      "id": "prop.button-size",
+      "title": "Button size",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "InputGroupButton: group button size.",
+      "values": [
+        "xs",
+        "sm",
+        "icon-xs",
+        "icon-sm"
+      ],
+      "default": "xs"
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Consumer composition: addons and one control."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.focus-visible",
+      "kind": "interaction",
+      "description": "The group's control has keyboard focus: the group shows the ring."
+    },
+    {
+      "id": "state.invalid",
+      "kind": "semantic",
+      "description": "A control in the group has aria-invalid=true (consumer): the group shows the destructive border and ring."
+    },
+    {
+      "id": "state.disabled",
+      "kind": "semantic",
+      "description": "A control in the group is disabled: the group dims and fills."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "InputGroup: the bordered box (role=group)."
+    },
+    {
+      "id": "part.addon",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "InputGroupAddon: a row or a full-width block before or after the control; the evaluated addon of a representative group."
+    },
+    {
+      "id": "part.input",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "InputGroupInput: the Input (sg.component.input) with the group's resets.",
+      "accepts": [
+        "sg.component.input"
+      ]
+    },
+    {
+      "id": "part.textarea",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "InputGroupTextarea: the Textarea (sg.component.textarea) with the group's resets; the group grows to its height.",
+      "accepts": [
+        "sg.component.textarea"
+      ]
+    },
+    {
+      "id": "part.button",
+      "role": "slot",
+      "cardinality": "0..n",
+      "description": "InputGroupButton: a Button (sg.component.button) with a group size.",
+      "accepts": [
+        "sg.component.button"
+      ]
+    },
+    {
+      "id": "part.text",
+      "role": "content",
+      "cardinality": "0..n",
+      "description": "InputGroupText: muted text or an icon in an addon."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.height",
+      "part": "part.root",
+      "property": "height",
+      "priority": 0,
+      "when": {
+        "prop": "prop.align",
+        "in": [
+          "inline-start",
+          "inline-end"
+        ]
+      },
+      "token": "sg.token.component.input-group.height"
+    },
+    {
+      "id": "binding.radius",
+      "part": "part.root",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.input-group.root-radius"
+    },
+    {
+      "id": "binding.border-width",
+      "part": "part.root",
+      "property": "border-width",
+      "priority": 0,
+      "token": "sg.token.component.input-group.border-width"
+    },
+    {
+      "id": "binding.border",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 0,
+      "token": "sg.token.component.input.border"
+    },
+    {
+      "id": "binding.border-focus",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 10,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.component.input.border-focus"
+    },
+    {
+      "id": "binding.border-invalid",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 20,
+      "when": {
+        "state": "state.invalid"
+      },
+      "token": "sg.token.component.input.border-invalid"
+    },
+    {
+      "id": "binding.bg",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.bg-dark",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 10,
+      "when": {
+        "context": "sg.config.axis.color-mode",
+        "in": [
+          "sg.config.color-mode.dark"
+        ]
+      },
+      "token": "sg.token.semantic.alpha.input.30"
+    },
+    {
+      "id": "binding.bg-disabled",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 20,
+      "when": {
+        "state": "state.disabled"
+      },
+      "token": "sg.token.semantic.alpha.input.50"
+    },
+    {
+      "id": "binding.bg-disabled-dark",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "state": "state.disabled"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.semantic.alpha.input.80"
+    },
+    {
+      "id": "binding.focus-ring-width",
+      "part": "part.root",
+      "property": "ring-width",
+      "priority": 10,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.component.input-group.focus-ring-width"
+    },
+    {
+      "id": "binding.focus-ring-color",
+      "part": "part.root",
+      "property": "ring-color",
+      "priority": 10,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.semantic.alpha.ring.50"
+    },
+    {
+      "id": "binding.invalid-ring-width",
+      "part": "part.root",
+      "property": "ring-width",
+      "priority": 20,
+      "when": {
+        "state": "state.invalid"
+      },
+      "token": "sg.token.component.input-group.invalid-ring-width"
+    },
+    {
+      "id": "binding.invalid-ring-color",
+      "part": "part.root",
+      "property": "ring-color",
+      "priority": 20,
+      "when": {
+        "state": "state.invalid"
+      },
+      "token": "sg.token.semantic.alpha.destructive.20"
+    },
+    {
+      "id": "binding.invalid-ring-color-dark",
+      "part": "part.root",
+      "property": "ring-color",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "state": "state.invalid"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.semantic.alpha.destructive.40"
+    },
+    {
+      "id": "binding.disabled-opacity",
+      "part": "part.root",
+      "property": "opacity",
+      "priority": 10,
+      "when": {
+        "state": "state.disabled"
+      },
+      "token": "sg.token.base.opacity.50"
+    },
+    {
+      "id": "binding.addon-fg",
+      "part": "part.addon",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.input-group.muted-fg"
+    },
+    {
+      "id": "binding.addon-font-size",
+      "part": "part.addon",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.input-group.text.sm"
+    },
+    {
+      "id": "binding.addon-font-weight",
+      "part": "part.addon",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.base.font-weight.medium"
+    },
+    {
+      "id": "binding.addon-gap",
+      "part": "part.addon",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.input-group.addon-gap"
+    },
+    {
+      "id": "binding.addon-padding-start",
+      "part": "part.addon",
+      "property": "padding-inline-start",
+      "priority": 10,
+      "when": {
+        "prop": "prop.align",
+        "in": [
+          "inline-start"
+        ]
+      },
+      "token": "sg.token.base.spacing.2"
+    },
+    {
+      "id": "binding.addon-padding-end",
+      "part": "part.addon",
+      "property": "padding-inline-end",
+      "priority": 10,
+      "when": {
+        "prop": "prop.align",
+        "in": [
+          "inline-end"
+        ]
+      },
+      "token": "sg.token.base.spacing.2"
+    },
+    {
+      "id": "binding.addon-padding-start-block",
+      "part": "part.addon",
+      "property": "padding-inline-start",
+      "priority": 10,
+      "when": {
+        "prop": "prop.align",
+        "in": [
+          "block-start",
+          "block-end"
+        ]
+      },
+      "token": "sg.token.component.input-group.addon-padding-start-block"
+    },
+    {
+      "id": "binding.addon-padding-end-block",
+      "part": "part.addon",
+      "property": "padding-inline-end",
+      "priority": 10,
+      "when": {
+        "prop": "prop.align",
+        "in": [
+          "block-start",
+          "block-end"
+        ]
+      },
+      "token": "sg.token.component.input-group.addon-padding-end-block"
+    },
+    {
+      "id": "binding.input-border-width",
+      "part": "part.input",
+      "property": "border-width",
+      "priority": 0,
+      "token": "sg.token.base.border-width.0"
+    },
+    {
+      "id": "binding.input-bg",
+      "part": "part.input",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.input-ring",
+      "part": "part.input",
+      "property": "ring-width",
+      "priority": 0,
+      "token": "sg.token.base.ring-width.0"
+    },
+    {
+      "id": "binding.input-padding-start",
+      "part": "part.input",
+      "property": "padding-inline-start",
+      "priority": 10,
+      "when": {
+        "prop": "prop.align",
+        "in": [
+          "inline-start"
+        ]
+      },
+      "token": "sg.token.base.spacing.1-5"
+    },
+    {
+      "id": "binding.input-padding-end",
+      "part": "part.input",
+      "property": "padding-inline-end",
+      "priority": 10,
+      "when": {
+        "prop": "prop.align",
+        "in": [
+          "inline-end"
+        ]
+      },
+      "token": "sg.token.base.spacing.1-5"
+    },
+    {
+      "id": "binding.textarea-border-width",
+      "part": "part.textarea",
+      "property": "border-width",
+      "priority": 0,
+      "token": "sg.token.base.border-width.0"
+    },
+    {
+      "id": "binding.textarea-bg",
+      "part": "part.textarea",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.textarea-ring",
+      "part": "part.textarea",
+      "property": "ring-width",
+      "priority": 0,
+      "token": "sg.token.base.ring-width.0"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.root",
+      "property": "border-color"
+    },
+    {
+      "part": "part.root",
+      "property": "radius"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.label",
+      "requirement": "The control has an accessible name (a label or aria-label); addon text is not a label.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.focus",
+      "requirement": "The group shows the focus ring for its control; keyboard focus stays on the control and the group's buttons (runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.4.7"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.buttons",
+      "requirement": "Icon-only group buttons have an accessible name.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.1.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.addon-click",
+      "requirement": "Clicking an addon outside a button focuses the input (upstream handler); verified at runtime.",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.icon",
+    "example.button",
+    "example.textarea",
+    "example.invalid"
+  ]
+}

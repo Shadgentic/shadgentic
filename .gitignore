@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+.next/
+out/
+dist/
+build/
+
+# Turborepo
+.turbo/
+
+# Vercel
+.vercel/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Testing
+coverage/
+*.tsbuildinfo
+
+# Logs
+*.log
+
+# macOS
+.DS_Store
+
+# Generated contract types (packages/contracts/scripts/generate-types.ts)
+packages/contracts/src/generated/
+
+# Shadgentic Studio local data (proposals, registrations, pairing token)
+.shadgentic/
+
+# Local working notes
+/TODOS.md
+
+# Internal project documents (plans, specs, decisions, benchmarks): kept locally, never committed
+/docs/

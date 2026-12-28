@@ -1,0 +1,49 @@
+{
+  "name": "@shadgentic/cli",
+  "version": "0.1.5",
+  "private": true,
+  "description": "The shadgentic command for company repositories: `init` creates one from the Shadgentic design system, `check` verifies that its contracts, stylesheet and recorded Figma state agree.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "bin": {
+    "shadgentic": "./src/cli.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.build.json && node scripts/template.ts && node scripts/adopt-data.ts"
+  },
+  "dependencies": {
+    "@shadgentic/contracts": "workspace:*",
+    "@shadgentic/sync": "workspace:*",
+    "@shadgentic/tokens": "workspace:*",
+    "@shadgentic/validation": "workspace:*"
+  },
+  "devDependencies": {
+    "@shadgentic/specification": "workspace:*",
+    "@types/node": "26.6.6",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3",
+    "vitest": "5.1.0"
+  },
+  "files": [
+    "dist",
+    "template",
+    "adopt-data.json"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "bin": {
+      "shadgentic": "./dist/cli.js"
+    }
+  }
+}

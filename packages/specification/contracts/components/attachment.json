@@ -1,0 +1,803 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.attachment",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Attachment",
+  "description": "Presents one attached file: optional media (an icon or an image), the file name and a description, consumer-owned actions and an optional trigger covering the attachment, in one of five application-reported states, three sizes and two orientations. Canonical behavior follows the pinned shadcn/ui base-nova Attachment (AttachmentTrigger on Base UI useRender, AttachmentAction rendering the Button component). AttachmentMedia, AttachmentContent, AttachmentTitle, AttachmentDescription, AttachmentActions, AttachmentAction and AttachmentTrigger are parts; AttachmentGroup (a horizontally scrolling row) is composition. Uploading, storage, validation, type detection, previews, downloads and removal are the application's: the component presents the state it is given.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/attachment.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream). Distinct from AI Elements' Attachments, a separate identity (DSC-009)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "attachment",
+    "docs": "https://ui.shadcn.com/docs/components/base/attachment"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.state",
+      "title": "State",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The attachment's status as the application reports it (Attachment state; data-state): idle (not yet sent: a dashed border), uploading and processing (the title shimmers and an image is dimmed), error (destructive border, media and description) and done. The component only presents the status; uploading, processing and their progress are the application's.",
+      "values": [
+        "idle",
+        "uploading",
+        "processing",
+        "error",
+        "done"
+      ],
+      "default": "done"
+    },
+    {
+      "id": "prop.size",
+      "title": "Size",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The attachment's size (Attachment size; data-size): default (text-sm), sm and xs (text-xs, smaller media and padding; xs also a smaller radius).",
+      "values": [
+        "default",
+        "sm",
+        "xs"
+      ],
+      "default": "default"
+    },
+    {
+      "id": "prop.orientation",
+      "title": "Orientation",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The layout (Attachment orientation; data-orientation): horizontal (a row at least 160 px wide) or vertical (a card with full-width media, the actions pinned to the top end corner).",
+      "values": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal"
+    },
+    {
+      "id": "prop.media-variant",
+      "title": "Media variant",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "What the media holds (AttachmentMedia variant; data-variant): an icon or an image (the image is dimmed while the attachment is uploading or processing).",
+      "values": [
+        "icon",
+        "image"
+      ],
+      "default": "icon"
+    },
+    {
+      "id": "prop.render",
+      "title": "Render",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Base UI render prop of AttachmentTrigger: replaces its default button (for example with a link) that covers the attachment and makes it interactive."
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Consumer content: the media (an icon, an image or a Spinner), the title (the file name), the description (such as the type and size), the actions and the trigger."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "Attachment (data-slot=attachment, data-state, data-size, data-orientation): a card-colored, bordered, rounded box that wraps its media, content and actions; its padding depends on whether it holds content or only media."
+    },
+    {
+      "id": "part.media",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "AttachmentMedia (data-slot=attachment-media, data-variant): a square, muted, rounded box (40 px; sm 32, xs 28; the full width when vertical) holding an icon or an image."
+    },
+    {
+      "id": "part.icon",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "The icon (an svg) in icon media: 16 px (vertical 24; xs 14, which takes precedence over vertical) unless sized."
+    },
+    {
+      "id": "part.content",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "AttachmentContent (data-slot=attachment-content): the column holding the title and description, with tight leading."
+    },
+    {
+      "id": "part.title",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "AttachmentTitle (data-slot=attachment-title): the file name in medium weight, truncated to one line; it shimmers while the attachment is uploading or processing."
+    },
+    {
+      "id": "part.description",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "AttachmentDescription (data-slot=attachment-description): a smaller muted line (destructive in the error state), truncated, such as the file's type and size or the error."
+    },
+    {
+      "id": "part.actions",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "AttachmentActions (data-slot=attachment-actions): the actions' row, above the trigger; pinned to the top end corner when vertical."
+    },
+    {
+      "id": "part.action",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "AttachmentAction (data-slot=attachment-action): an action rendered as the Button component (variant ghost, size icon-xs by default), such as remove or retry; what it does is the application's."
+    },
+    {
+      "id": "part.trigger",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "AttachmentTrigger (data-slot=attachment-trigger; Base UI useRender, a button by default): a transparent control covering the attachment that opens or previews it; with it (or another direct link or button child) the attachment shows a muted hover fill (has-[>a,>button]:hover:bg-muted/50; unverified statically, DSC-143)."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.root-bg",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.attachment.bg"
+    },
+    {
+      "id": "binding.root-fg",
+      "part": "part.root",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.attachment.fg"
+    },
+    {
+      "id": "binding.root-border-width",
+      "part": "part.root",
+      "property": "border-width",
+      "priority": 0,
+      "token": "sg.token.component.attachment.border-width"
+    },
+    {
+      "id": "binding.root-border-color",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 0,
+      "token": "sg.token.component.attachment.border"
+    },
+    {
+      "id": "binding.root-border-color-error",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 10,
+      "token": "sg.token.component.attachment.error-border",
+      "when": {
+        "prop": "prop.state",
+        "in": [
+          "error"
+        ]
+      }
+    },
+    {
+      "id": "binding.root-radius",
+      "part": "part.root",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.attachment.radius"
+    },
+    {
+      "id": "binding.root-radius-xs",
+      "part": "part.root",
+      "property": "radius",
+      "priority": 10,
+      "token": "sg.token.component.attachment.radius-xs",
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "xs"
+        ]
+      }
+    },
+    {
+      "id": "binding.root-gap",
+      "part": "part.root",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.base.spacing.2"
+    },
+    {
+      "id": "binding.root-gap-sm",
+      "part": "part.root",
+      "property": "gap",
+      "priority": 10,
+      "token": "sg.token.base.spacing.2-5",
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      }
+    },
+    {
+      "id": "binding.root-gap-xs",
+      "part": "part.root",
+      "property": "gap",
+      "priority": 10,
+      "token": "sg.token.base.spacing.1-5",
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "xs"
+        ]
+      }
+    },
+    {
+      "id": "binding.root-font-size",
+      "part": "part.root",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.attachment.text.sm"
+    },
+    {
+      "id": "binding.root-inline-start",
+      "part": "part.root",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.attachment.root-inline-start"
+    },
+    {
+      "id": "binding.root-inline-start-sm",
+      "part": "part.root",
+      "property": "padding-inline-start",
+      "priority": 10,
+      "token": "sg.token.component.attachment.root-inline-start-sm",
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      }
+    },
+    {
+      "id": "binding.root-inline-start-xs",
+      "part": "part.root",
+      "property": "padding-inline-start",
+      "priority": 10,
+      "token": "sg.token.component.attachment.root-inline-start-xs",
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "xs"
+        ]
+      }
+    },
+    {
+      "id": "binding.root-inline-start-media",
+      "part": "part.root",
+      "property": "padding-inline-start",
+      "priority": 20,
+      "token": "sg.token.component.attachment.root-inline-start-media",
+      "when": {
+        "part": "part.media",
+        "present": true
+      }
+    },
+    {
+      "id": "binding.root-inline-start-media-sm",
+      "part": "part.root",
+      "property": "padding-inline-start",
+      "priority": 30,
+      "token": "sg.token.component.attachment.root-inline-start-media-sm",
+      "when": {
+        "all": [
+          {
+            "part": "part.media",
+            "present": true
+          },
+          {
+            "prop": "prop.size",
+            "in": [
+              "sm"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.root-inline-start-media-xs",
+      "part": "part.root",
+      "property": "padding-inline-start",
+      "priority": 30,
+      "token": "sg.token.component.attachment.root-inline-start-media-xs",
+      "when": {
+        "all": [
+          {
+            "part": "part.media",
+            "present": true
+          },
+          {
+            "prop": "prop.size",
+            "in": [
+              "xs"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.root-inline-end",
+      "part": "part.root",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.attachment.root-inline-end"
+    },
+    {
+      "id": "binding.root-inline-end-sm",
+      "part": "part.root",
+      "property": "padding-inline-end",
+      "priority": 10,
+      "token": "sg.token.component.attachment.root-inline-end-sm",
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      }
+    },
+    {
+      "id": "binding.root-inline-end-xs",
+      "part": "part.root",
+      "property": "padding-inline-end",
+      "priority": 10,
+      "token": "sg.token.component.attachment.root-inline-end-xs",
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "xs"
+        ]
+      }
+    },
+    {
+      "id": "binding.root-inline-end-media",
+      "part": "part.root",
+      "property": "padding-inline-end",
+      "priority": 20,
+      "token": "sg.token.component.attachment.root-inline-end-media",
+      "when": {
+        "part": "part.media",
+        "present": true
+      }
+    },
+    {
+      "id": "binding.root-inline-end-media-sm",
+      "part": "part.root",
+      "property": "padding-inline-end",
+      "priority": 30,
+      "token": "sg.token.component.attachment.root-inline-end-media-sm",
+      "when": {
+        "all": [
+          {
+            "part": "part.media",
+            "present": true
+          },
+          {
+            "prop": "prop.size",
+            "in": [
+              "sm"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.root-inline-end-media-xs",
+      "part": "part.root",
+      "property": "padding-inline-end",
+      "priority": 30,
+      "token": "sg.token.component.attachment.root-inline-end-media-xs",
+      "when": {
+        "all": [
+          {
+            "part": "part.media",
+            "present": true
+          },
+          {
+            "prop": "prop.size",
+            "in": [
+              "xs"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.root-block",
+      "part": "part.root",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.attachment.root-block"
+    },
+    {
+      "id": "binding.root-block-sm",
+      "part": "part.root",
+      "property": "padding-block",
+      "priority": 10,
+      "token": "sg.token.component.attachment.root-block-sm",
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      }
+    },
+    {
+      "id": "binding.root-block-xs",
+      "part": "part.root",
+      "property": "padding-block",
+      "priority": 10,
+      "token": "sg.token.component.attachment.root-block-xs",
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "xs"
+        ]
+      }
+    },
+    {
+      "id": "binding.root-block-media",
+      "part": "part.root",
+      "property": "padding-block",
+      "priority": 20,
+      "token": "sg.token.component.attachment.root-block-media",
+      "when": {
+        "part": "part.media",
+        "present": true
+      }
+    },
+    {
+      "id": "binding.root-block-media-sm",
+      "part": "part.root",
+      "property": "padding-block",
+      "priority": 30,
+      "token": "sg.token.component.attachment.root-block-media-sm",
+      "when": {
+        "all": [
+          {
+            "part": "part.media",
+            "present": true
+          },
+          {
+            "prop": "prop.size",
+            "in": [
+              "sm"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.root-block-media-xs",
+      "part": "part.root",
+      "property": "padding-block",
+      "priority": 30,
+      "token": "sg.token.component.attachment.root-block-media-xs",
+      "when": {
+        "all": [
+          {
+            "part": "part.media",
+            "present": true
+          },
+          {
+            "prop": "prop.size",
+            "in": [
+              "xs"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.root-font-size-small",
+      "part": "part.root",
+      "property": "font-size",
+      "priority": 10,
+      "token": "sg.token.base.font-size.xs",
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm",
+          "xs"
+        ]
+      }
+    },
+    {
+      "id": "binding.media-bg",
+      "part": "part.media",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.attachment.media-bg"
+    },
+    {
+      "id": "binding.media-bg-error",
+      "part": "part.media",
+      "property": "background-color",
+      "priority": 10,
+      "token": "sg.token.component.attachment.error-media-bg",
+      "when": {
+        "prop": "prop.state",
+        "in": [
+          "error"
+        ]
+      }
+    },
+    {
+      "id": "binding.media-fg",
+      "part": "part.media",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.attachment.media-fg"
+    },
+    {
+      "id": "binding.media-fg-error",
+      "part": "part.media",
+      "property": "foreground-color",
+      "priority": 10,
+      "token": "sg.token.component.attachment.error-fg",
+      "when": {
+        "prop": "prop.state",
+        "in": [
+          "error"
+        ]
+      }
+    },
+    {
+      "id": "binding.media-radius",
+      "part": "part.media",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.attachment.media-radius"
+    },
+    {
+      "id": "binding.media-radius-xs",
+      "part": "part.media",
+      "property": "radius",
+      "priority": 10,
+      "token": "sg.token.component.attachment.media-radius-xs",
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "xs"
+        ]
+      }
+    },
+    {
+      "id": "binding.media-opacity-image",
+      "part": "part.media",
+      "property": "opacity",
+      "priority": 5,
+      "token": "sg.token.base.opacity.100",
+      "when": {
+        "prop": "prop.media-variant",
+        "in": [
+          "image"
+        ]
+      }
+    },
+    {
+      "id": "binding.media-opacity-dimmed",
+      "part": "part.media",
+      "property": "opacity",
+      "priority": 10,
+      "token": "sg.token.base.opacity.60",
+      "when": {
+        "all": [
+          {
+            "prop": "prop.media-variant",
+            "in": [
+              "image"
+            ]
+          },
+          {
+            "prop": "prop.state",
+            "in": [
+              "uploading",
+              "processing",
+              "error"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.icon-size",
+      "part": "part.icon",
+      "property": "icon-size",
+      "priority": 0,
+      "token": "sg.token.base.spacing.4"
+    },
+    {
+      "id": "binding.icon-size-vertical",
+      "part": "part.icon",
+      "property": "icon-size",
+      "priority": 10,
+      "token": "sg.token.base.spacing.6",
+      "when": {
+        "prop": "prop.orientation",
+        "in": [
+          "vertical"
+        ]
+      }
+    },
+    {
+      "id": "binding.icon-size-xs",
+      "part": "part.icon",
+      "property": "icon-size",
+      "priority": 20,
+      "token": "sg.token.base.spacing.3-5",
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "xs"
+        ]
+      }
+    },
+    {
+      "id": "binding.title-font-weight",
+      "part": "part.title",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.base.font-weight.medium"
+    },
+    {
+      "id": "binding.description-font-size",
+      "part": "part.description",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.base.font-size.xs"
+    },
+    {
+      "id": "binding.description-fg",
+      "part": "part.description",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.attachment.desc-fg"
+    },
+    {
+      "id": "binding.description-fg-error",
+      "part": "part.description",
+      "property": "foreground-color",
+      "priority": 10,
+      "token": "sg.token.component.attachment.error-desc-fg",
+      "when": {
+        "prop": "prop.state",
+        "in": [
+          "error"
+        ]
+      }
+    },
+    {
+      "id": "binding.content-line-height",
+      "part": "part.content",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.base.leading.tight"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.root",
+      "property": "border-width"
+    },
+    {
+      "part": "part.root",
+      "property": "radius"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.file-name",
+      "requirement": "The title names the file in text; a truncated name stays available in full (for example in the trigger's accessible name or a tooltip).",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.1",
+        "2.4.6"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.state",
+      "requirement": "The state is conveyed in text, not only by the dashed border, the destructive color or the shimmer: say that the file is uploading, processing, failed or not yet sent (for example in the description).",
+      "source": "shadgentic",
+      "wcag": [
+        "1.4.1",
+        "1.3.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.actions",
+      "requirement": "Each action needs an accessible name (an icon-only Button has none by default), such as Remove report.pdf; actions stay above the trigger and reachable with the keyboard.",
+      "source": "shadgentic",
+      "wcag": [
+        "4.1.2",
+        "2.1.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.trigger",
+      "requirement": "A trigger that opens or previews the attachment needs an accessible name; it covers the attachment visually but is a separate focusable control from the actions.",
+      "source": "shadgentic",
+      "wcag": [
+        "4.1.2",
+        "2.4.4"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.focus",
+      "requirement": "Focus inside the attachment shows a 1 px ring around it (focus-within); the trigger itself draws no outline, and the actions show Button's focus ring.",
+      "source": "upstream",
+      "wcag": [
+        "2.4.7",
+        "1.4.11"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.announcements",
+      "requirement": "Status changes (uploaded, failed) are announced by the application where they matter (for example one polite live region for the upload list), not by each attachment.",
+      "source": "shadgentic",
+      "wcag": [
+        "4.1.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.removal",
+      "requirement": "When an action removes the attachment, focus moves to a sensible place (the next attachment or the group) rather than being lost (runtime, Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "2.4.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.motion",
+      "requirement": "The title's shimmer respects reduced motion (the shimmer utility removes its animation); the dimmed image is not the only progress signal.",
+      "source": "shadgentic",
+      "wcag": [
+        "2.3.3"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.states",
+    "example.sizes",
+    "example.vertical",
+    "example.image",
+    "example.group"
+  ]
+}

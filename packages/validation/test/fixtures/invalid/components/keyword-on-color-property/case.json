@@ -1,0 +1,23 @@
+{
+  "base": "component-library",
+  "files": {
+    "button.json": {
+      "patch": [
+        {
+          "op": "remove",
+          "path": "/tokenBindings/0/token"
+        },
+        {
+          "op": "add",
+          "path": "/tokenBindings/0/keyword",
+          "value": "underline"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-C009"
+    ]
+  }
+}

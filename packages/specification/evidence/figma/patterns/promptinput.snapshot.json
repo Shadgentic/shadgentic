@@ -1,0 +1,1021 @@
+{
+  "snapshotVersion": 1,
+  "snapshotKind": "composition",
+  "capturedAt": "2026-12-08T21:24:23Z",
+  "source": {
+    "tool": "figma-console-mcp",
+    "method": "Desktop Bridge plugin, read-only traversal of the PromptInput component set (Step 6g-2): visible nodes only; each instance with its main component's set and variant, its text property and, for icon instances, the swapped icon's name. Hidden layers are not drawn and are omitted.",
+    "rawCaptureSha256": "1d17c1a408bc4a4b6bf445029e83f653671aed2943e1fee941182e578edbfe12"
+  },
+  "completeness": {
+    "variants": 4,
+    "expected": 4,
+    "cartesian": true
+  },
+  "componentSet": {
+    "name": "PromptInput",
+    "description": "Prompt Input (AI Elements) has no component of its own in code: an InputGroup with a textarea (p-3), an optional block-start addon with Attachment chips (sm, with a remove action), and a block-end addon with the attach button, the Model Selector menus and the send button. The children slot holds the InputGroup, so every part is an instance you can change.",
+    "defaultVariant": "attachments=false, dir=ltr",
+    "properties": {
+      "children#664:0": {
+        "type": "SLOT"
+      },
+      "attachments": {
+        "type": "VARIANT",
+        "defaultValue": "false",
+        "variantOptions": [
+          "false",
+          "true"
+        ]
+      },
+      "dir": {
+        "type": "VARIANT",
+        "defaultValue": "ltr",
+        "variantOptions": [
+          "ltr",
+          "rtl"
+        ]
+      }
+    },
+    "private": {
+      "nodeId": "664:6754",
+      "key": "63886c3cf110a694c40768554de45966c1ab7271"
+    }
+  },
+  "variants": [
+    {
+      "props": {
+        "attachments": "false",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "664:6417"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0
+      },
+      "children": [
+        {
+          "name": "children",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "InputGroup",
+              "set": "InputGroup",
+              "variant": "control=textarea, state=default, dir=ltr",
+              "children": [
+                {
+                  "name": "row",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "InputGroupTextarea",
+                      "set": "InputGroupTextarea",
+                      "variant": "Content=placeholder, dir=ltr",
+                      "text": "Ask the agent to change your code...",
+                      "children": [
+                        {
+                          "name": "value",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "InputGroupAddon (block-end)",
+                  "set": "InputGroupAddon",
+                  "variant": "align=block-end, dir=ltr",
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "flex",
+                          "type": "FRAME",
+                          "children": [
+                            {
+                              "name": "InputGroupButton (attach)",
+                              "set": "InputGroupButton",
+                              "variant": "size=icon-sm, variant=outline",
+                              "children": [
+                                {
+                                  "name": "Button",
+                                  "set": "Button",
+                                  "variant": "variant=outline, size=icon, state=enabled, dir=ltr",
+                                  "text": "Label",
+                                  "children": [
+                                    {
+                                      "name": "icon",
+                                      "set": "Icon",
+                                      "variant": "size=16, strokeWidth=2, color=foreground",
+                                      "icon": "copy"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "name": "ml-auto",
+                              "type": "FRAME",
+                              "children": [
+                                {
+                                  "name": "DropdownMenuTrigger (model)",
+                                  "set": "InputGroupButton",
+                                  "variant": "size=sm, variant=outline",
+                                  "children": [
+                                    {
+                                      "name": "Button",
+                                      "set": "Button",
+                                      "variant": "variant=outline, size=sm, state=enabled, dir=ltr",
+                                      "text": "GPT-5",
+                                      "children": [
+                                        {
+                                          "name": "label",
+                                          "type": "FRAME",
+                                          "children": [
+                                            {
+                                              "name": "text",
+                                              "type": "TEXT",
+                                              "characters": "GPT-5"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "name": "icon (inline-end)",
+                                          "set": "Icon",
+                                          "variant": "size=14, strokeWidth=2, color=foreground",
+                                          "icon": "chevron-down"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "DropdownMenuTrigger (effort)",
+                                  "set": "InputGroupButton",
+                                  "variant": "size=sm, variant=outline",
+                                  "children": [
+                                    {
+                                      "name": "Button",
+                                      "set": "Button",
+                                      "variant": "variant=outline, size=sm, state=enabled, dir=ltr",
+                                      "text": "Effort Medium",
+                                      "children": [
+                                        {
+                                          "name": "label",
+                                          "type": "FRAME",
+                                          "children": [
+                                            {
+                                              "name": "text",
+                                              "type": "TEXT",
+                                              "characters": "Effort Medium"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "name": "icon (inline-end)",
+                                          "set": "Icon",
+                                          "variant": "size=14, strokeWidth=2, color=foreground",
+                                          "icon": "chevron-down"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "InputGroupButton (send)",
+                                  "set": "InputGroupButton",
+                                  "variant": "size=icon-sm, variant=default",
+                                  "children": [
+                                    {
+                                      "name": "Button",
+                                      "set": "Button",
+                                      "variant": "variant=default, size=icon-sm, state=disabled, dir=ltr",
+                                      "text": "Label",
+                                      "children": [
+                                        {
+                                          "name": "icon",
+                                          "set": "Icon",
+                                          "variant": "size=16, strokeWidth=2, color=primary-foreground",
+                                          "icon": "arrow-up"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "attachments": "false",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "664:6498"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0
+      },
+      "children": [
+        {
+          "name": "children",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "InputGroup",
+              "set": "InputGroup",
+              "variant": "control=textarea, state=default, dir=rtl",
+              "children": [
+                {
+                  "name": "row",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "InputGroupTextarea",
+                      "set": "InputGroupTextarea",
+                      "variant": "Content=placeholder, dir=rtl",
+                      "text": "اطلب من الوكيل تعديل الكود...",
+                      "children": [
+                        {
+                          "name": "value",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "InputGroupAddon (block-end)",
+                  "set": "InputGroupAddon",
+                  "variant": "align=block-end, dir=rtl",
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "flex",
+                          "type": "FRAME",
+                          "children": [
+                            {
+                              "name": "ml-auto",
+                              "type": "FRAME",
+                              "children": [
+                                {
+                                  "name": "InputGroupButton (send)",
+                                  "set": "InputGroupButton",
+                                  "variant": "size=icon-sm, variant=default",
+                                  "children": [
+                                    {
+                                      "name": "Button",
+                                      "set": "Button",
+                                      "variant": "variant=default, size=icon-sm, state=disabled, dir=rtl",
+                                      "text": "Label",
+                                      "children": [
+                                        {
+                                          "name": "icon",
+                                          "set": "Icon",
+                                          "variant": "size=16, strokeWidth=2, color=primary-foreground",
+                                          "icon": "arrow-up"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "DropdownMenuTrigger (effort)",
+                                  "set": "InputGroupButton",
+                                  "variant": "size=sm, variant=outline",
+                                  "children": [
+                                    {
+                                      "name": "Button",
+                                      "set": "Button",
+                                      "variant": "variant=outline, size=sm, state=enabled, dir=rtl",
+                                      "text": "الجهد متوسط",
+                                      "children": [
+                                        {
+                                          "name": "icon (inline-end)",
+                                          "set": "Icon",
+                                          "variant": "size=14, strokeWidth=2, color=foreground",
+                                          "icon": "chevron-down"
+                                        },
+                                        {
+                                          "name": "label",
+                                          "type": "FRAME",
+                                          "children": [
+                                            {
+                                              "name": "text",
+                                              "type": "TEXT",
+                                              "characters": "الجهد متوسط"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "DropdownMenuTrigger (model)",
+                                  "set": "InputGroupButton",
+                                  "variant": "size=sm, variant=outline",
+                                  "children": [
+                                    {
+                                      "name": "Button",
+                                      "set": "Button",
+                                      "variant": "variant=outline, size=sm, state=enabled, dir=rtl",
+                                      "text": "GPT-5",
+                                      "children": [
+                                        {
+                                          "name": "icon (inline-end)",
+                                          "set": "Icon",
+                                          "variant": "size=14, strokeWidth=2, color=foreground",
+                                          "icon": "chevron-down"
+                                        },
+                                        {
+                                          "name": "label",
+                                          "type": "FRAME",
+                                          "children": [
+                                            {
+                                              "name": "text",
+                                              "type": "TEXT",
+                                              "characters": "GPT-5"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "name": "InputGroupButton (attach)",
+                              "set": "InputGroupButton",
+                              "variant": "size=icon-sm, variant=outline",
+                              "children": [
+                                {
+                                  "name": "Button",
+                                  "set": "Button",
+                                  "variant": "variant=outline, size=icon-sm, state=enabled, dir=rtl",
+                                  "text": "Label",
+                                  "children": [
+                                    {
+                                      "name": "icon",
+                                      "set": "Icon",
+                                      "variant": "size=16, strokeWidth=2, color=foreground",
+                                      "icon": "plus"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "attachments": "true",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "664:6586"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0
+      },
+      "children": [
+        {
+          "name": "children",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "InputGroup",
+              "set": "InputGroup",
+              "variant": "control=textarea, state=default, dir=ltr",
+              "children": [
+                {
+                  "name": "InputGroupAddon (block-start)",
+                  "set": "InputGroupAddon",
+                  "variant": "align=block-start, dir=ltr",
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "Attachment",
+                          "set": "Attachment",
+                          "variant": "size=sm, orientation=horizontal, state=done, dir=ltr",
+                          "text": "report-2025.pdf",
+                          "children": [
+                            {
+                              "name": "AttachmentMedia",
+                              "set": "AttachmentMedia",
+                              "variant": "variant=icon, size=sm, orientation=horizontal, error=false",
+                              "icon": "file-text",
+                              "children": [
+                                {
+                                  "name": "file-text",
+                                  "set": "file-text",
+                                  "children": [
+                                    {
+                                      "name": "Vector",
+                                      "type": "VECTOR"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "name": "AttachmentContent",
+                              "type": "FRAME",
+                              "children": [
+                                {
+                                  "name": "AttachmentTitle",
+                                  "type": "TEXT",
+                                  "characters": "report-2025.pdf"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "AttachmentActions",
+                              "type": "FRAME",
+                              "children": [
+                                {
+                                  "name": "AttachmentAction 2",
+                                  "set": "Button",
+                                  "variant": "variant=ghost, size=icon-xs, state=enabled, dir=ltr",
+                                  "text": "Label",
+                                  "children": [
+                                    {
+                                      "name": "icon",
+                                      "set": "Icon",
+                                      "variant": "size=12, strokeWidth=2, color=foreground",
+                                      "icon": "x"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "name": "Attachment",
+                          "set": "Attachment",
+                          "variant": "size=sm, orientation=horizontal, state=done, dir=ltr",
+                          "text": "screenshot.png",
+                          "children": [
+                            {
+                              "name": "AttachmentMedia",
+                              "set": "AttachmentMedia",
+                              "variant": "variant=icon, size=sm, orientation=horizontal, error=false",
+                              "icon": "file-text",
+                              "children": [
+                                {
+                                  "name": "file-text",
+                                  "set": "file-text",
+                                  "children": [
+                                    {
+                                      "name": "Vector",
+                                      "type": "VECTOR"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "name": "AttachmentContent",
+                              "type": "FRAME",
+                              "children": [
+                                {
+                                  "name": "AttachmentTitle",
+                                  "type": "TEXT",
+                                  "characters": "screenshot.png"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "AttachmentActions",
+                              "type": "FRAME",
+                              "children": [
+                                {
+                                  "name": "AttachmentAction 2",
+                                  "set": "Button",
+                                  "variant": "variant=ghost, size=icon-xs, state=enabled, dir=ltr",
+                                  "text": "Label",
+                                  "children": [
+                                    {
+                                      "name": "icon",
+                                      "set": "Icon",
+                                      "variant": "size=12, strokeWidth=2, color=foreground",
+                                      "icon": "x"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "row",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "InputGroupTextarea",
+                      "set": "InputGroupTextarea",
+                      "variant": "Content=placeholder, dir=ltr",
+                      "text": "Ask the agent to change your code...",
+                      "children": [
+                        {
+                          "name": "value",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "InputGroupAddon (block-end)",
+                  "set": "InputGroupAddon",
+                  "variant": "align=block-end, dir=ltr",
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "flex",
+                          "type": "FRAME",
+                          "children": [
+                            {
+                              "name": "InputGroupButton (attach)",
+                              "set": "InputGroupButton",
+                              "variant": "size=icon-sm, variant=outline",
+                              "children": [
+                                {
+                                  "name": "Button",
+                                  "set": "Button",
+                                  "variant": "variant=outline, size=icon, state=enabled, dir=ltr",
+                                  "text": "Label",
+                                  "children": [
+                                    {
+                                      "name": "icon",
+                                      "set": "Icon",
+                                      "variant": "size=16, strokeWidth=2, color=foreground",
+                                      "icon": "copy"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "name": "ml-auto",
+                              "type": "FRAME",
+                              "children": [
+                                {
+                                  "name": "DropdownMenuTrigger (model)",
+                                  "set": "InputGroupButton",
+                                  "variant": "size=sm, variant=outline",
+                                  "children": [
+                                    {
+                                      "name": "Button",
+                                      "set": "Button",
+                                      "variant": "variant=outline, size=sm, state=enabled, dir=ltr",
+                                      "text": "GPT-5",
+                                      "children": [
+                                        {
+                                          "name": "label",
+                                          "type": "FRAME",
+                                          "children": [
+                                            {
+                                              "name": "text",
+                                              "type": "TEXT",
+                                              "characters": "GPT-5"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "name": "icon (inline-end)",
+                                          "set": "Icon",
+                                          "variant": "size=14, strokeWidth=2, color=foreground",
+                                          "icon": "chevron-down"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "DropdownMenuTrigger (effort)",
+                                  "set": "InputGroupButton",
+                                  "variant": "size=sm, variant=outline",
+                                  "children": [
+                                    {
+                                      "name": "Button",
+                                      "set": "Button",
+                                      "variant": "variant=outline, size=sm, state=enabled, dir=ltr",
+                                      "text": "Effort Medium",
+                                      "children": [
+                                        {
+                                          "name": "label",
+                                          "type": "FRAME",
+                                          "children": [
+                                            {
+                                              "name": "text",
+                                              "type": "TEXT",
+                                              "characters": "Effort Medium"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "name": "icon (inline-end)",
+                                          "set": "Icon",
+                                          "variant": "size=14, strokeWidth=2, color=foreground",
+                                          "icon": "chevron-down"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "InputGroupButton (send)",
+                                  "set": "InputGroupButton",
+                                  "variant": "size=icon-sm, variant=default",
+                                  "children": [
+                                    {
+                                      "name": "Button",
+                                      "set": "Button",
+                                      "variant": "variant=default, size=icon-sm, state=disabled, dir=ltr",
+                                      "text": "Label",
+                                      "children": [
+                                        {
+                                          "name": "icon",
+                                          "set": "Icon",
+                                          "variant": "size=16, strokeWidth=2, color=primary-foreground",
+                                          "icon": "arrow-up"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "attachments": "true",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "664:6670"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0
+      },
+      "children": [
+        {
+          "name": "children",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "InputGroup",
+              "set": "InputGroup",
+              "variant": "control=textarea, state=default, dir=rtl",
+              "children": [
+                {
+                  "name": "InputGroupAddon (block-start)",
+                  "set": "InputGroupAddon",
+                  "variant": "align=block-start, dir=rtl",
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "Attachment",
+                          "set": "Attachment",
+                          "variant": "size=sm, orientation=horizontal, state=done, dir=rtl",
+                          "text": "screenshot.png",
+                          "children": [
+                            {
+                              "name": "AttachmentActions",
+                              "type": "FRAME",
+                              "children": [
+                                {
+                                  "name": "AttachmentAction 2",
+                                  "set": "Button",
+                                  "variant": "variant=ghost, size=icon-xs, state=enabled, dir=ltr",
+                                  "text": "Label",
+                                  "children": [
+                                    {
+                                      "name": "icon",
+                                      "set": "Icon",
+                                      "variant": "size=12, strokeWidth=2, color=foreground",
+                                      "icon": "x"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "name": "AttachmentContent",
+                              "type": "FRAME",
+                              "children": [
+                                {
+                                  "name": "AttachmentTitle",
+                                  "type": "TEXT",
+                                  "characters": "screenshot.png"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "AttachmentMedia",
+                              "set": "AttachmentMedia",
+                              "variant": "variant=icon, size=sm, orientation=horizontal, error=false",
+                              "icon": "file-text",
+                              "children": [
+                                {
+                                  "name": "file-text",
+                                  "set": "file-text",
+                                  "children": [
+                                    {
+                                      "name": "Vector",
+                                      "type": "VECTOR"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "name": "Attachment",
+                          "set": "Attachment",
+                          "variant": "size=sm, orientation=horizontal, state=done, dir=rtl",
+                          "text": "report-2025.pdf",
+                          "children": [
+                            {
+                              "name": "AttachmentActions",
+                              "type": "FRAME",
+                              "children": [
+                                {
+                                  "name": "AttachmentAction 2",
+                                  "set": "Button",
+                                  "variant": "variant=ghost, size=icon-xs, state=enabled, dir=ltr",
+                                  "text": "Label",
+                                  "children": [
+                                    {
+                                      "name": "icon",
+                                      "set": "Icon",
+                                      "variant": "size=12, strokeWidth=2, color=foreground",
+                                      "icon": "x"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "name": "AttachmentContent",
+                              "type": "FRAME",
+                              "children": [
+                                {
+                                  "name": "AttachmentTitle",
+                                  "type": "TEXT",
+                                  "characters": "report-2025.pdf"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "AttachmentMedia",
+                              "set": "AttachmentMedia",
+                              "variant": "variant=icon, size=sm, orientation=horizontal, error=false",
+                              "icon": "file-text",
+                              "children": [
+                                {
+                                  "name": "file-text",
+                                  "set": "file-text",
+                                  "children": [
+                                    {
+                                      "name": "Vector",
+                                      "type": "VECTOR"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "row",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "InputGroupTextarea",
+                      "set": "InputGroupTextarea",
+                      "variant": "Content=placeholder, dir=rtl",
+                      "text": "اطلب من الوكيل تعديل الكود...",
+                      "children": [
+                        {
+                          "name": "value",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "InputGroupAddon (block-end)",
+                  "set": "InputGroupAddon",
+                  "variant": "align=block-end, dir=rtl",
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "flex",
+                          "type": "FRAME",
+                          "children": [
+                            {
+                              "name": "ml-auto",
+                              "type": "FRAME",
+                              "children": [
+                                {
+                                  "name": "InputGroupButton (send)",
+                                  "set": "InputGroupButton",
+                                  "variant": "size=icon-sm, variant=default",
+                                  "children": [
+                                    {
+                                      "name": "Button",
+                                      "set": "Button",
+                                      "variant": "variant=default, size=icon-sm, state=disabled, dir=rtl",
+                                      "text": "Label",
+                                      "children": [
+                                        {
+                                          "name": "icon",
+                                          "set": "Icon",
+                                          "variant": "size=16, strokeWidth=2, color=primary-foreground",
+                                          "icon": "arrow-up"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "DropdownMenuTrigger (effort)",
+                                  "set": "InputGroupButton",
+                                  "variant": "size=sm, variant=outline",
+                                  "children": [
+                                    {
+                                      "name": "Button",
+                                      "set": "Button",
+                                      "variant": "variant=outline, size=sm, state=enabled, dir=rtl",
+                                      "text": "الجهد متوسط",
+                                      "children": [
+                                        {
+                                          "name": "icon (inline-end)",
+                                          "set": "Icon",
+                                          "variant": "size=14, strokeWidth=2, color=foreground",
+                                          "icon": "chevron-down"
+                                        },
+                                        {
+                                          "name": "label",
+                                          "type": "FRAME",
+                                          "children": [
+                                            {
+                                              "name": "text",
+                                              "type": "TEXT",
+                                              "characters": "الجهد متوسط"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "DropdownMenuTrigger (model)",
+                                  "set": "InputGroupButton",
+                                  "variant": "size=sm, variant=outline",
+                                  "children": [
+                                    {
+                                      "name": "Button",
+                                      "set": "Button",
+                                      "variant": "variant=outline, size=sm, state=enabled, dir=rtl",
+                                      "text": "GPT-5",
+                                      "children": [
+                                        {
+                                          "name": "icon (inline-end)",
+                                          "set": "Icon",
+                                          "variant": "size=14, strokeWidth=2, color=foreground",
+                                          "icon": "chevron-down"
+                                        },
+                                        {
+                                          "name": "label",
+                                          "type": "FRAME",
+                                          "children": [
+                                            {
+                                              "name": "text",
+                                              "type": "TEXT",
+                                              "characters": "GPT-5"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "name": "InputGroupButton (attach)",
+                              "set": "InputGroupButton",
+                              "variant": "size=icon-sm, variant=outline",
+                              "children": [
+                                {
+                                  "name": "Button",
+                                  "set": "Button",
+                                  "variant": "variant=outline, size=icon-sm, state=enabled, dir=rtl",
+                                  "text": "Label",
+                                  "children": [
+                                    {
+                                      "name": "icon",
+                                      "set": "Icon",
+                                      "variant": "size=16, strokeWidth=2, color=foreground",
+                                      "icon": "plus"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

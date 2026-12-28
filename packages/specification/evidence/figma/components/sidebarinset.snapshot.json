@@ -1,0 +1,274 @@
+{
+ "snapshotVersion": 1,
+ "capturedAt": "2026-12-22T01:36:00.000Z",
+ "source": {
+  "tool": "figma-console-mcp",
+  "method": "Desktop Bridge plugin, read-only traversal of the SidebarInset component set",
+  "rawCaptureSha256": "b38fc78bfd31cc5084933a18f0350f4008b2e64b63eb36c87fa1054fe3292019",
+  "variableSnapshot": "evidence/figma/variables.snapshot.json"
+ },
+ "completeness": {
+  "variants": 2,
+  "expected": 2,
+  "cartesian": true,
+  "unresolvedVariables": 0
+ },
+ "componentSet": {
+  "name": "SidebarInset",
+  "description": "",
+  "documentationLinks": [],
+  "defaultVariant": "variant=default",
+  "properties": {
+   "children#276:40": {
+    "type": "SLOT",
+    "description": null,
+    "preferredValues": []
+   },
+   "variant": {
+    "type": "VARIANT",
+    "defaultValue": "default",
+    "variantOptions": [
+     "default",
+     "inset"
+    ]
+   }
+  },
+  "private": {
+   "nodeId": "276:561",
+   "key": "9ac1e4681a2018e4fe258e1acd30277c0b72de25"
+  }
+ },
+ "variants": [
+  {
+   "props": {
+    "variant": "default"
+   },
+   "root": {
+    "width": 640,
+    "height": 560,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Mode/background"
+     }
+    ],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "fills": [
+      "Mode/background"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 640,
+     "height": 560,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "slotContentId": "children#276:40"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "276:557"
+   }
+  },
+  {
+   "props": {
+    "variant": "inset"
+   },
+   "root": {
+    "width": 640,
+    "height": 560,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     14,
+     14,
+     14,
+     14
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Mode/background"
+     }
+    ],
+    "strokes": [],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 2,
+      "offset": {
+       "x": 0,
+       "y": 1
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.05000000074505806
+      ],
+      "variables": {
+       "color": "Primitives/shadow/xs/color",
+       "spread": "Primitives/shadow/xs/spread",
+       "offsetX": "Primitives/shadow/xs/x",
+       "offsetY": "Primitives/shadow/xs/y",
+       "radius": "Primitives/shadow/xs/blur"
+      }
+     }
+    ],
+    "effectStyle": "shadow/xs",
+    "variables": {
+     "topLeftRadius": [
+      "Style/sidebar/inset-radius"
+     ],
+     "topRightRadius": [
+      "Style/sidebar/inset-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/sidebar/inset-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/sidebar/inset-radius"
+     ],
+     "fills": [
+      "Mode/background"
+     ],
+     "effects": [
+      "Primitives/shadow/xs/x",
+      "Primitives/shadow/xs/y",
+      "Primitives/shadow/xs/blur",
+      "Primitives/shadow/xs/spread",
+      "Primitives/shadow/xs/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 640,
+     "height": 560,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "slotContentId": "children#276:40"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "276:559"
+   }
+  }
+ ]
+}

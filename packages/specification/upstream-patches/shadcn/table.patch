@@ -1,0 +1,74 @@
+--- a/apps/website/src/components/ui/table.tsx
++++ b/apps/website/src/components/ui/table.tsx
+@@ -1,7 +1,7 @@
+ "use client"
+ 
+ import * as React from "react"
+-import { cn } from "cn"
++import { cn } from "@/lib/cn"
+ 
+ function Table({ className, ...props }: React.ComponentProps<"table">) {
+   return (
+@@ -11,7 +11,7 @@
+     >
+       <table
+         data-slot="table"
+-        className={cn("w-full caption-bottom text-sm", className)}
++        className={cn("w-full caption-bottom text-table-font-size leading-table-line-height", className)}
+         {...props}
+       />
+     </div>
+@@ -22,7 +22,7 @@
+   return (
+     <thead
+       data-slot="table-header"
+-      className={cn("[&_tr]:border-b", className)}
++      className={cn("[&_tr]:border-b-table-border-width", className)}
+       {...props}
+     />
+   )
+@@ -43,7 +43,7 @@
+     <tfoot
+       data-slot="table-footer"
+       className={cn(
+-        "border-t bg-muted/50 font-medium [&>tr]:last:border-b-0",
++        "border-t-table-border-width bg-table-footer-bg font-medium [&>tr]:last:border-b-0",
+         className
+       )}
+       {...props}
+@@ -56,7 +56,7 @@
+     <tr
+       data-slot="table-row"
+       className={cn(
+-        "border-b transition-colors hover:bg-muted/50 has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted",
++        "border-b-table-border-width border-table-border transition-colors hover:bg-table-row-hover-bg has-aria-expanded:bg-table-row-hover-bg data-[state=selected]:bg-table-selected-bg",
+         className
+       )}
+       {...props}
+@@ -69,7 +69,7 @@
+     <th
+       data-slot="table-head"
+       className={cn(
+-        "h-10 px-2 text-left align-middle font-medium whitespace-nowrap text-foreground [&:has([role=checkbox])]:pr-0",
++        "h-table-head-height px-table-cell-padding text-left align-middle font-medium whitespace-nowrap text-table-head-fg [&:has([role=checkbox])]:pr-0",
+         className
+       )}
+       {...props}
+@@ -82,7 +82,7 @@
+     <td
+       data-slot="table-cell"
+       className={cn(
+-        "p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0",
++        "px-table-cell-padding py-table-cell-padding align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0",
+         className
+       )}
+       {...props}
+@@ -97,7 +97,7 @@
+   return (
+     <caption
+       data-slot="table-caption"
+-      className={cn("mt-4 text-sm text-muted-foreground", className)}
++      className={cn("mt-4 text-table-font-size leading-5 text-table-muted-fg", className)}
+       {...props}
+     />
+   )

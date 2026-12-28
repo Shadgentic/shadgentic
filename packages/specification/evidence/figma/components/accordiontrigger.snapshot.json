@@ -1,0 +1,5884 @@
+{
+ "snapshotVersion": 1,
+ "capturedAt": "2026-12-17T15:10:00Z",
+ "source": {
+  "tool": "figma-console-mcp",
+  "method": "Desktop Bridge plugin, read-only traversal of the AccordionTrigger component set",
+  "rawCaptureSha256": "8b7045d9d3b0152d54659e86acd00f9820ba2c193aa886af67863754ebc55bd5",
+  "variableSnapshot": "evidence/figma/variables.snapshot.json"
+ },
+ "completeness": {
+  "variants": 16,
+  "expected": 16,
+  "cartesian": true,
+  "unresolvedVariables": 0
+ },
+ "componentSet": {
+  "name": "AccordionTrigger",
+  "description": "AccordionTrigger — data-slot accordion-trigger inside AccordionPrimitive.Header. flex flex-1 items-start justify-between gap-4 rounded-lg py-2.5 text-left text-sm font-medium; hover:underline; focus-visible ring-[3px] ring-ring/50; disabled opacity-50. ChevronDownIcon size-4 translate-y-0.5 text-muted-foreground, rotate-180 when open.",
+  "documentationLinks": [],
+  "defaultVariant": "state=default, open=false, dir=ltr",
+  "properties": {
+   "Text#345:0": {
+    "type": "TEXT",
+    "defaultValue": "What are your shipping options?"
+   },
+   "state": {
+    "type": "VARIANT",
+    "defaultValue": "default",
+    "variantOptions": [
+     "default",
+     "hover",
+     "focus",
+     "disabled"
+    ]
+   },
+   "open": {
+    "type": "VARIANT",
+    "defaultValue": "false",
+    "variantOptions": [
+     "false",
+     "true"
+    ]
+   },
+   "dir": {
+    "type": "VARIANT",
+    "defaultValue": "ltr",
+    "variantOptions": [
+     "ltr",
+     "rtl"
+    ]
+   }
+  },
+  "private": {
+   "nodeId": "345:355",
+   "key": "661bfbcbe5ead53d8d3c11e7d4babecca605cb69"
+  }
+ },
+ "variants": [
+  {
+   "props": {
+    "state": "default",
+    "open": "false",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 512,
+    "height": 40,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "gap": 16,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/4"
+     ],
+     "paddingTop": [
+      "Style/accordion/trigger-py"
+     ],
+     "paddingBottom": [
+      "Style/accordion/trigger-py"
+     ],
+     "topLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "topRightRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/accordion/trigger-radius"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "label",
+     "type": "TEXT",
+     "width": 480,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/accordion/trigger-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/accordion/trigger-fg"
+      ],
+      "fontSize": [
+       "Style/accordion/font-size"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "fontWeight": [
+       "Font/font/weight/medium"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Text#345:0"
+     },
+     "text": {
+      "width": 480,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/accordion/trigger-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/accordion/trigger-fg"
+       ],
+       "fontSize": [
+        "Style/accordion/font-size"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#345:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "ChevronDownIcon",
+     "type": "FRAME",
+     "width": 16,
+     "height": 18,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      2,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingTop": [
+       "Primitives/spacing/0-5"
+      ]
+     },
+     "propertyRefs": {},
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {},
+      "main": "chevron-down",
+      "vector": {
+       "strokeWeight": 1.5,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Style/accordion/icon"
+        }
+       ],
+       "variables": {
+        "strokeWeight": [
+         "Primitives/icon/border/regular"
+        ],
+        "strokes": [
+         "Style/accordion/icon"
+        ]
+       }
+      }
+     },
+     "children": [
+      {
+       "name": "chevron-down",
+       "type": "INSTANCE",
+       "width": 16,
+       "height": 16,
+       "layout": "NONE",
+       "padding": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "gap": 0,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": false,
+         "color": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "variable": null
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {},
+       "propertyRefs": {}
+      }
+     ]
+    }
+   ],
+   "private": {
+    "nodeId": "345:275"
+   }
+  },
+  {
+   "props": {
+    "state": "default",
+    "open": "false",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 512,
+    "height": 40,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "gap": 16,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/4"
+     ],
+     "paddingTop": [
+      "Style/accordion/trigger-py"
+     ],
+     "paddingBottom": [
+      "Style/accordion/trigger-py"
+     ],
+     "topLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "topRightRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/accordion/trigger-radius"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "ChevronDownIcon",
+     "type": "FRAME",
+     "width": 16,
+     "height": 18,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      2,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingTop": [
+       "Primitives/spacing/0-5"
+      ]
+     },
+     "propertyRefs": {},
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {},
+      "main": "chevron-down",
+      "vector": {
+       "strokeWeight": 1.5,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Style/accordion/icon"
+        }
+       ],
+       "variables": {
+        "strokeWeight": [
+         "Primitives/icon/border/regular"
+        ],
+        "strokes": [
+         "Style/accordion/icon"
+        ]
+       }
+      }
+     },
+     "children": [
+      {
+       "name": "chevron-down",
+       "type": "INSTANCE",
+       "width": 16,
+       "height": 16,
+       "layout": "NONE",
+       "padding": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "gap": 0,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": false,
+         "color": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "variable": null
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {},
+       "propertyRefs": {}
+      }
+     ]
+    },
+    {
+     "name": "label",
+     "type": "TEXT",
+     "width": 480,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/accordion/trigger-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/accordion/trigger-fg"
+      ],
+      "fontSize": [
+       "Style/accordion/font-size"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/noto-sans-arabic"
+      ],
+      "fontWeight": [
+       "Font/font/weight/medium"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 480,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/accordion/trigger-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/accordion/trigger-fg"
+       ],
+       "fontSize": [
+        "Style/accordion/font-size"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {},
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "345:280"
+   }
+  },
+  {
+   "props": {
+    "state": "default",
+    "open": "true",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 512,
+    "height": 40,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "gap": 16,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/4"
+     ],
+     "paddingTop": [
+      "Style/accordion/trigger-py"
+     ],
+     "paddingBottom": [
+      "Style/accordion/trigger-py"
+     ],
+     "topLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "topRightRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/accordion/trigger-radius"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "label",
+     "type": "TEXT",
+     "width": 480,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/accordion/trigger-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/accordion/trigger-fg"
+      ],
+      "fontSize": [
+       "Style/accordion/font-size"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "fontWeight": [
+       "Font/font/weight/medium"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Text#345:0"
+     },
+     "text": {
+      "width": 480,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/accordion/trigger-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/accordion/trigger-fg"
+       ],
+       "fontSize": [
+        "Style/accordion/font-size"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#345:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "ChevronDownIcon",
+     "type": "FRAME",
+     "width": 16,
+     "height": 18,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      2,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingTop": [
+       "Primitives/spacing/0-5"
+      ]
+     },
+     "propertyRefs": {},
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {},
+      "main": "chevron-down",
+      "vector": {
+       "strokeWeight": 1.5,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Style/accordion/icon"
+        }
+       ],
+       "variables": {
+        "strokeWeight": [
+         "Primitives/icon/border/regular"
+        ],
+        "strokes": [
+         "Style/accordion/icon"
+        ]
+       }
+      }
+     },
+     "children": [
+      {
+       "name": "chevron-down",
+       "type": "INSTANCE",
+       "width": 16,
+       "height": 16,
+       "layout": "NONE",
+       "padding": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "gap": 0,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": false,
+         "color": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "variable": null
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {},
+       "propertyRefs": {}
+      }
+     ]
+    }
+   ],
+   "private": {
+    "nodeId": "345:285"
+   }
+  },
+  {
+   "props": {
+    "state": "default",
+    "open": "true",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 512,
+    "height": 40,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "gap": 16,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/4"
+     ],
+     "paddingTop": [
+      "Style/accordion/trigger-py"
+     ],
+     "paddingBottom": [
+      "Style/accordion/trigger-py"
+     ],
+     "topLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "topRightRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/accordion/trigger-radius"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "ChevronDownIcon",
+     "type": "FRAME",
+     "width": 16,
+     "height": 18,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      2,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingTop": [
+       "Primitives/spacing/0-5"
+      ]
+     },
+     "propertyRefs": {},
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {},
+      "main": "chevron-down",
+      "vector": {
+       "strokeWeight": 1.5,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Style/accordion/icon"
+        }
+       ],
+       "variables": {
+        "strokeWeight": [
+         "Primitives/icon/border/regular"
+        ],
+        "strokes": [
+         "Style/accordion/icon"
+        ]
+       }
+      }
+     },
+     "children": [
+      {
+       "name": "chevron-down",
+       "type": "INSTANCE",
+       "width": 16,
+       "height": 16,
+       "layout": "NONE",
+       "padding": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "gap": 0,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": false,
+         "color": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "variable": null
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {},
+       "propertyRefs": {}
+      }
+     ]
+    },
+    {
+     "name": "label",
+     "type": "TEXT",
+     "width": 480,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/accordion/trigger-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/accordion/trigger-fg"
+      ],
+      "fontSize": [
+       "Style/accordion/font-size"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/noto-sans-arabic"
+      ],
+      "fontWeight": [
+       "Font/font/weight/medium"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 480,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/accordion/trigger-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/accordion/trigger-fg"
+       ],
+       "fontSize": [
+        "Style/accordion/font-size"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {},
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "345:290"
+   }
+  },
+  {
+   "props": {
+    "state": "hover",
+    "open": "false",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 512,
+    "height": 40,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "gap": 16,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/4"
+     ],
+     "paddingTop": [
+      "Style/accordion/trigger-py"
+     ],
+     "paddingBottom": [
+      "Style/accordion/trigger-py"
+     ],
+     "topLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "topRightRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/accordion/trigger-radius"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "label",
+     "type": "TEXT",
+     "width": 480,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/accordion/trigger-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/accordion/trigger-fg"
+      ],
+      "fontSize": [
+       "Style/accordion/font-size"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "fontWeight": [
+       "Font/font/weight/medium"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Text#345:0"
+     },
+     "text": {
+      "width": 480,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/accordion/trigger-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/accordion/trigger-fg"
+       ],
+       "fontSize": [
+        "Style/accordion/font-size"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#345:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "UNDERLINE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "ChevronDownIcon",
+     "type": "FRAME",
+     "width": 16,
+     "height": 18,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      2,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingTop": [
+       "Primitives/spacing/0-5"
+      ]
+     },
+     "propertyRefs": {},
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {},
+      "main": "chevron-down",
+      "vector": {
+       "strokeWeight": 1.5,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Style/accordion/icon"
+        }
+       ],
+       "variables": {
+        "strokeWeight": [
+         "Primitives/icon/border/regular"
+        ],
+        "strokes": [
+         "Style/accordion/icon"
+        ]
+       }
+      }
+     },
+     "children": [
+      {
+       "name": "chevron-down",
+       "type": "INSTANCE",
+       "width": 16,
+       "height": 16,
+       "layout": "NONE",
+       "padding": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "gap": 0,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": false,
+         "color": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "variable": null
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {},
+       "propertyRefs": {}
+      }
+     ]
+    }
+   ],
+   "private": {
+    "nodeId": "345:295"
+   }
+  },
+  {
+   "props": {
+    "state": "hover",
+    "open": "false",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 512,
+    "height": 40,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "gap": 16,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/4"
+     ],
+     "paddingTop": [
+      "Style/accordion/trigger-py"
+     ],
+     "paddingBottom": [
+      "Style/accordion/trigger-py"
+     ],
+     "topLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "topRightRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/accordion/trigger-radius"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "ChevronDownIcon",
+     "type": "FRAME",
+     "width": 16,
+     "height": 18,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      2,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingTop": [
+       "Primitives/spacing/0-5"
+      ]
+     },
+     "propertyRefs": {},
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {},
+      "main": "chevron-down",
+      "vector": {
+       "strokeWeight": 1.5,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Style/accordion/icon"
+        }
+       ],
+       "variables": {
+        "strokeWeight": [
+         "Primitives/icon/border/regular"
+        ],
+        "strokes": [
+         "Style/accordion/icon"
+        ]
+       }
+      }
+     },
+     "children": [
+      {
+       "name": "chevron-down",
+       "type": "INSTANCE",
+       "width": 16,
+       "height": 16,
+       "layout": "NONE",
+       "padding": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "gap": 0,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": false,
+         "color": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "variable": null
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {},
+       "propertyRefs": {}
+      }
+     ]
+    },
+    {
+     "name": "label",
+     "type": "TEXT",
+     "width": 480,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/accordion/trigger-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/accordion/trigger-fg"
+      ],
+      "fontSize": [
+       "Style/accordion/font-size"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/noto-sans-arabic"
+      ],
+      "fontWeight": [
+       "Font/font/weight/medium"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 480,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/accordion/trigger-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/accordion/trigger-fg"
+       ],
+       "fontSize": [
+        "Style/accordion/font-size"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {},
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "UNDERLINE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "345:300"
+   }
+  },
+  {
+   "props": {
+    "state": "hover",
+    "open": "true",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 512,
+    "height": 40,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "gap": 16,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/4"
+     ],
+     "paddingTop": [
+      "Style/accordion/trigger-py"
+     ],
+     "paddingBottom": [
+      "Style/accordion/trigger-py"
+     ],
+     "topLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "topRightRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/accordion/trigger-radius"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "label",
+     "type": "TEXT",
+     "width": 480,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/accordion/trigger-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/accordion/trigger-fg"
+      ],
+      "fontSize": [
+       "Style/accordion/font-size"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "fontWeight": [
+       "Font/font/weight/medium"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Text#345:0"
+     },
+     "text": {
+      "width": 480,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/accordion/trigger-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/accordion/trigger-fg"
+       ],
+       "fontSize": [
+        "Style/accordion/font-size"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#345:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "UNDERLINE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "ChevronDownIcon",
+     "type": "FRAME",
+     "width": 16,
+     "height": 18,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      2,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingTop": [
+       "Primitives/spacing/0-5"
+      ]
+     },
+     "propertyRefs": {},
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {},
+      "main": "chevron-down",
+      "vector": {
+       "strokeWeight": 1.5,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Style/accordion/icon"
+        }
+       ],
+       "variables": {
+        "strokeWeight": [
+         "Primitives/icon/border/regular"
+        ],
+        "strokes": [
+         "Style/accordion/icon"
+        ]
+       }
+      }
+     },
+     "children": [
+      {
+       "name": "chevron-down",
+       "type": "INSTANCE",
+       "width": 16,
+       "height": 16,
+       "layout": "NONE",
+       "padding": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "gap": 0,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": false,
+         "color": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "variable": null
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {},
+       "propertyRefs": {}
+      }
+     ]
+    }
+   ],
+   "private": {
+    "nodeId": "345:305"
+   }
+  },
+  {
+   "props": {
+    "state": "hover",
+    "open": "true",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 512,
+    "height": 40,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "gap": 16,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/4"
+     ],
+     "paddingTop": [
+      "Style/accordion/trigger-py"
+     ],
+     "paddingBottom": [
+      "Style/accordion/trigger-py"
+     ],
+     "topLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "topRightRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/accordion/trigger-radius"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "ChevronDownIcon",
+     "type": "FRAME",
+     "width": 16,
+     "height": 18,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      2,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingTop": [
+       "Primitives/spacing/0-5"
+      ]
+     },
+     "propertyRefs": {},
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {},
+      "main": "chevron-down",
+      "vector": {
+       "strokeWeight": 1.5,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Style/accordion/icon"
+        }
+       ],
+       "variables": {
+        "strokeWeight": [
+         "Primitives/icon/border/regular"
+        ],
+        "strokes": [
+         "Style/accordion/icon"
+        ]
+       }
+      }
+     },
+     "children": [
+      {
+       "name": "chevron-down",
+       "type": "INSTANCE",
+       "width": 16,
+       "height": 16,
+       "layout": "NONE",
+       "padding": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "gap": 0,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": false,
+         "color": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "variable": null
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {},
+       "propertyRefs": {}
+      }
+     ]
+    },
+    {
+     "name": "label",
+     "type": "TEXT",
+     "width": 480,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/accordion/trigger-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/accordion/trigger-fg"
+      ],
+      "fontSize": [
+       "Style/accordion/font-size"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/noto-sans-arabic"
+      ],
+      "fontWeight": [
+       "Font/font/weight/medium"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 480,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/accordion/trigger-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/accordion/trigger-fg"
+       ],
+       "fontSize": [
+        "Style/accordion/font-size"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {},
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "UNDERLINE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "345:310"
+   }
+  },
+  {
+   "props": {
+    "state": "focus",
+    "open": "false",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 512,
+    "height": 40,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "gap": 16,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       1
+      ],
+      "variable": "Mode/ring"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 3,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       0.5
+      ],
+      "variables": {
+       "color": "Mode/alpha/ring/50",
+       "spread": "Style/accordion/ring-width"
+      }
+     }
+    ],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/4"
+     ],
+     "paddingTop": [
+      "Style/accordion/trigger-py"
+     ],
+     "paddingBottom": [
+      "Style/accordion/trigger-py"
+     ],
+     "topLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "topRightRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "strokeTopWeight": [
+      "Style/accordion/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/accordion/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/accordion/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/accordion/border-width"
+     ],
+     "strokes": [
+      "Mode/ring"
+     ],
+     "effects": [
+      "Style/accordion/ring-width",
+      "Mode/alpha/ring/50"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "label",
+     "type": "TEXT",
+     "width": 480,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/accordion/trigger-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/accordion/trigger-fg"
+      ],
+      "fontSize": [
+       "Style/accordion/font-size"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "fontWeight": [
+       "Font/font/weight/medium"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Text#345:0"
+     },
+     "text": {
+      "width": 480,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/accordion/trigger-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/accordion/trigger-fg"
+       ],
+       "fontSize": [
+        "Style/accordion/font-size"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#345:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "ChevronDownIcon",
+     "type": "FRAME",
+     "width": 16,
+     "height": 18,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      2,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingTop": [
+       "Primitives/spacing/0-5"
+      ]
+     },
+     "propertyRefs": {},
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {},
+      "main": "chevron-down",
+      "vector": {
+       "strokeWeight": 1.5,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Style/accordion/icon"
+        }
+       ],
+       "variables": {
+        "strokeWeight": [
+         "Primitives/icon/border/regular"
+        ],
+        "strokes": [
+         "Style/accordion/icon"
+        ]
+       }
+      }
+     },
+     "children": [
+      {
+       "name": "chevron-down",
+       "type": "INSTANCE",
+       "width": 16,
+       "height": 16,
+       "layout": "NONE",
+       "padding": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "gap": 0,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": false,
+         "color": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "variable": null
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {},
+       "propertyRefs": {}
+      }
+     ]
+    }
+   ],
+   "private": {
+    "nodeId": "345:315"
+   }
+  },
+  {
+   "props": {
+    "state": "focus",
+    "open": "false",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 512,
+    "height": 40,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "gap": 16,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       1
+      ],
+      "variable": "Mode/ring"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 3,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       0.5
+      ],
+      "variables": {
+       "color": "Mode/alpha/ring/50",
+       "spread": "Style/accordion/ring-width"
+      }
+     }
+    ],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/4"
+     ],
+     "paddingTop": [
+      "Style/accordion/trigger-py"
+     ],
+     "paddingBottom": [
+      "Style/accordion/trigger-py"
+     ],
+     "topLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "topRightRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "strokeTopWeight": [
+      "Style/accordion/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/accordion/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/accordion/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/accordion/border-width"
+     ],
+     "strokes": [
+      "Mode/ring"
+     ],
+     "effects": [
+      "Style/accordion/ring-width",
+      "Mode/alpha/ring/50"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "ChevronDownIcon",
+     "type": "FRAME",
+     "width": 16,
+     "height": 18,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      2,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingTop": [
+       "Primitives/spacing/0-5"
+      ]
+     },
+     "propertyRefs": {},
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {},
+      "main": "chevron-down",
+      "vector": {
+       "strokeWeight": 1.5,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Style/accordion/icon"
+        }
+       ],
+       "variables": {
+        "strokeWeight": [
+         "Primitives/icon/border/regular"
+        ],
+        "strokes": [
+         "Style/accordion/icon"
+        ]
+       }
+      }
+     },
+     "children": [
+      {
+       "name": "chevron-down",
+       "type": "INSTANCE",
+       "width": 16,
+       "height": 16,
+       "layout": "NONE",
+       "padding": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "gap": 0,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": false,
+         "color": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "variable": null
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {},
+       "propertyRefs": {}
+      }
+     ]
+    },
+    {
+     "name": "label",
+     "type": "TEXT",
+     "width": 480,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/accordion/trigger-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/accordion/trigger-fg"
+      ],
+      "fontSize": [
+       "Style/accordion/font-size"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/noto-sans-arabic"
+      ],
+      "fontWeight": [
+       "Font/font/weight/medium"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 480,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/accordion/trigger-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/accordion/trigger-fg"
+       ],
+       "fontSize": [
+        "Style/accordion/font-size"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {},
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "345:320"
+   }
+  },
+  {
+   "props": {
+    "state": "focus",
+    "open": "true",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 512,
+    "height": 40,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "gap": 16,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       1
+      ],
+      "variable": "Mode/ring"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 3,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       0.5
+      ],
+      "variables": {
+       "color": "Mode/alpha/ring/50",
+       "spread": "Style/accordion/ring-width"
+      }
+     }
+    ],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/4"
+     ],
+     "paddingTop": [
+      "Style/accordion/trigger-py"
+     ],
+     "paddingBottom": [
+      "Style/accordion/trigger-py"
+     ],
+     "topLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "topRightRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "strokeTopWeight": [
+      "Style/accordion/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/accordion/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/accordion/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/accordion/border-width"
+     ],
+     "strokes": [
+      "Mode/ring"
+     ],
+     "effects": [
+      "Style/accordion/ring-width",
+      "Mode/alpha/ring/50"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "label",
+     "type": "TEXT",
+     "width": 480,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/accordion/trigger-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/accordion/trigger-fg"
+      ],
+      "fontSize": [
+       "Style/accordion/font-size"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "fontWeight": [
+       "Font/font/weight/medium"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Text#345:0"
+     },
+     "text": {
+      "width": 480,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/accordion/trigger-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/accordion/trigger-fg"
+       ],
+       "fontSize": [
+        "Style/accordion/font-size"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#345:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "ChevronDownIcon",
+     "type": "FRAME",
+     "width": 16,
+     "height": 18,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      2,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingTop": [
+       "Primitives/spacing/0-5"
+      ]
+     },
+     "propertyRefs": {},
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {},
+      "main": "chevron-down",
+      "vector": {
+       "strokeWeight": 1.5,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Style/accordion/icon"
+        }
+       ],
+       "variables": {
+        "strokeWeight": [
+         "Primitives/icon/border/regular"
+        ],
+        "strokes": [
+         "Style/accordion/icon"
+        ]
+       }
+      }
+     },
+     "children": [
+      {
+       "name": "chevron-down",
+       "type": "INSTANCE",
+       "width": 16,
+       "height": 16,
+       "layout": "NONE",
+       "padding": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "gap": 0,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": false,
+         "color": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "variable": null
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {},
+       "propertyRefs": {}
+      }
+     ]
+    }
+   ],
+   "private": {
+    "nodeId": "345:325"
+   }
+  },
+  {
+   "props": {
+    "state": "focus",
+    "open": "true",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 512,
+    "height": 40,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "gap": 16,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       1
+      ],
+      "variable": "Mode/ring"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 3,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       0.5
+      ],
+      "variables": {
+       "color": "Mode/alpha/ring/50",
+       "spread": "Style/accordion/ring-width"
+      }
+     }
+    ],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/4"
+     ],
+     "paddingTop": [
+      "Style/accordion/trigger-py"
+     ],
+     "paddingBottom": [
+      "Style/accordion/trigger-py"
+     ],
+     "topLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "topRightRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "strokeTopWeight": [
+      "Style/accordion/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/accordion/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/accordion/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/accordion/border-width"
+     ],
+     "strokes": [
+      "Mode/ring"
+     ],
+     "effects": [
+      "Style/accordion/ring-width",
+      "Mode/alpha/ring/50"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "ChevronDownIcon",
+     "type": "FRAME",
+     "width": 16,
+     "height": 18,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      2,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingTop": [
+       "Primitives/spacing/0-5"
+      ]
+     },
+     "propertyRefs": {},
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {},
+      "main": "chevron-down",
+      "vector": {
+       "strokeWeight": 1.5,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Style/accordion/icon"
+        }
+       ],
+       "variables": {
+        "strokeWeight": [
+         "Primitives/icon/border/regular"
+        ],
+        "strokes": [
+         "Style/accordion/icon"
+        ]
+       }
+      }
+     },
+     "children": [
+      {
+       "name": "chevron-down",
+       "type": "INSTANCE",
+       "width": 16,
+       "height": 16,
+       "layout": "NONE",
+       "padding": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "gap": 0,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": false,
+         "color": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "variable": null
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {},
+       "propertyRefs": {}
+      }
+     ]
+    },
+    {
+     "name": "label",
+     "type": "TEXT",
+     "width": 480,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/accordion/trigger-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/accordion/trigger-fg"
+      ],
+      "fontSize": [
+       "Style/accordion/font-size"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/noto-sans-arabic"
+      ],
+      "fontWeight": [
+       "Font/font/weight/medium"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 480,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/accordion/trigger-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/accordion/trigger-fg"
+       ],
+       "fontSize": [
+        "Style/accordion/font-size"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {},
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "345:330"
+   }
+  },
+  {
+   "props": {
+    "state": "disabled",
+    "open": "false",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 512,
+    "height": 40,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "gap": 16,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 0.5,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/4"
+     ],
+     "paddingTop": [
+      "Style/accordion/trigger-py"
+     ],
+     "paddingBottom": [
+      "Style/accordion/trigger-py"
+     ],
+     "topLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "topRightRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/accordion/trigger-radius"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "label",
+     "type": "TEXT",
+     "width": 480,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/accordion/trigger-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/accordion/trigger-fg"
+      ],
+      "fontSize": [
+       "Style/accordion/font-size"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "fontWeight": [
+       "Font/font/weight/medium"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Text#345:0"
+     },
+     "text": {
+      "width": 480,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/accordion/trigger-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/accordion/trigger-fg"
+       ],
+       "fontSize": [
+        "Style/accordion/font-size"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#345:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "ChevronDownIcon",
+     "type": "FRAME",
+     "width": 16,
+     "height": 18,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      2,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingTop": [
+       "Primitives/spacing/0-5"
+      ]
+     },
+     "propertyRefs": {},
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {},
+      "main": "chevron-down",
+      "vector": {
+       "strokeWeight": 1.5,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Style/accordion/icon"
+        }
+       ],
+       "variables": {
+        "strokeWeight": [
+         "Primitives/icon/border/regular"
+        ],
+        "strokes": [
+         "Style/accordion/icon"
+        ]
+       }
+      }
+     },
+     "children": [
+      {
+       "name": "chevron-down",
+       "type": "INSTANCE",
+       "width": 16,
+       "height": 16,
+       "layout": "NONE",
+       "padding": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "gap": 0,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": false,
+         "color": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "variable": null
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {},
+       "propertyRefs": {}
+      }
+     ]
+    }
+   ],
+   "private": {
+    "nodeId": "345:335"
+   }
+  },
+  {
+   "props": {
+    "state": "disabled",
+    "open": "false",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 512,
+    "height": 40,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "gap": 16,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 0.5,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/4"
+     ],
+     "paddingTop": [
+      "Style/accordion/trigger-py"
+     ],
+     "paddingBottom": [
+      "Style/accordion/trigger-py"
+     ],
+     "topLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "topRightRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/accordion/trigger-radius"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "ChevronDownIcon",
+     "type": "FRAME",
+     "width": 16,
+     "height": 18,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      2,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingTop": [
+       "Primitives/spacing/0-5"
+      ]
+     },
+     "propertyRefs": {},
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {},
+      "main": "chevron-down",
+      "vector": {
+       "strokeWeight": 1.5,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Style/accordion/icon"
+        }
+       ],
+       "variables": {
+        "strokeWeight": [
+         "Primitives/icon/border/regular"
+        ],
+        "strokes": [
+         "Style/accordion/icon"
+        ]
+       }
+      }
+     },
+     "children": [
+      {
+       "name": "chevron-down",
+       "type": "INSTANCE",
+       "width": 16,
+       "height": 16,
+       "layout": "NONE",
+       "padding": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "gap": 0,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": false,
+         "color": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "variable": null
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {},
+       "propertyRefs": {}
+      }
+     ]
+    },
+    {
+     "name": "label",
+     "type": "TEXT",
+     "width": 480,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/accordion/trigger-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/accordion/trigger-fg"
+      ],
+      "fontSize": [
+       "Style/accordion/font-size"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/noto-sans-arabic"
+      ],
+      "fontWeight": [
+       "Font/font/weight/medium"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 480,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/accordion/trigger-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/accordion/trigger-fg"
+       ],
+       "fontSize": [
+        "Style/accordion/font-size"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {},
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "345:340"
+   }
+  },
+  {
+   "props": {
+    "state": "disabled",
+    "open": "true",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 512,
+    "height": 40,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "gap": 16,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 0.5,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/4"
+     ],
+     "paddingTop": [
+      "Style/accordion/trigger-py"
+     ],
+     "paddingBottom": [
+      "Style/accordion/trigger-py"
+     ],
+     "topLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "topRightRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/accordion/trigger-radius"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "label",
+     "type": "TEXT",
+     "width": 480,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/accordion/trigger-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/accordion/trigger-fg"
+      ],
+      "fontSize": [
+       "Style/accordion/font-size"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "fontWeight": [
+       "Font/font/weight/medium"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Text#345:0"
+     },
+     "text": {
+      "width": 480,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/accordion/trigger-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/accordion/trigger-fg"
+       ],
+       "fontSize": [
+        "Style/accordion/font-size"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#345:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "ChevronDownIcon",
+     "type": "FRAME",
+     "width": 16,
+     "height": 18,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      2,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingTop": [
+       "Primitives/spacing/0-5"
+      ]
+     },
+     "propertyRefs": {},
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {},
+      "main": "chevron-down",
+      "vector": {
+       "strokeWeight": 1.5,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Style/accordion/icon"
+        }
+       ],
+       "variables": {
+        "strokeWeight": [
+         "Primitives/icon/border/regular"
+        ],
+        "strokes": [
+         "Style/accordion/icon"
+        ]
+       }
+      }
+     },
+     "children": [
+      {
+       "name": "chevron-down",
+       "type": "INSTANCE",
+       "width": 16,
+       "height": 16,
+       "layout": "NONE",
+       "padding": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "gap": 0,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": false,
+         "color": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "variable": null
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {},
+       "propertyRefs": {}
+      }
+     ]
+    }
+   ],
+   "private": {
+    "nodeId": "345:345"
+   }
+  },
+  {
+   "props": {
+    "state": "disabled",
+    "open": "true",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 512,
+    "height": 40,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "gap": 16,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 0.5,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/4"
+     ],
+     "paddingTop": [
+      "Style/accordion/trigger-py"
+     ],
+     "paddingBottom": [
+      "Style/accordion/trigger-py"
+     ],
+     "topLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "topRightRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/accordion/trigger-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/accordion/trigger-radius"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "ChevronDownIcon",
+     "type": "FRAME",
+     "width": 16,
+     "height": 18,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      2,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingTop": [
+       "Primitives/spacing/0-5"
+      ]
+     },
+     "propertyRefs": {},
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {},
+      "main": "chevron-down",
+      "vector": {
+       "strokeWeight": 1.5,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Style/accordion/icon"
+        }
+       ],
+       "variables": {
+        "strokeWeight": [
+         "Primitives/icon/border/regular"
+        ],
+        "strokes": [
+         "Style/accordion/icon"
+        ]
+       }
+      }
+     },
+     "children": [
+      {
+       "name": "chevron-down",
+       "type": "INSTANCE",
+       "width": 16,
+       "height": 16,
+       "layout": "NONE",
+       "padding": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "gap": 0,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": false,
+         "color": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "variable": null
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {},
+       "propertyRefs": {}
+      }
+     ]
+    },
+    {
+     "name": "label",
+     "type": "TEXT",
+     "width": 480,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/accordion/trigger-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/accordion/trigger-fg"
+      ],
+      "fontSize": [
+       "Style/accordion/font-size"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/noto-sans-arabic"
+      ],
+      "fontWeight": [
+       "Font/font/weight/medium"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 480,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/accordion/trigger-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/accordion/trigger-fg"
+       ],
+       "fontSize": [
+        "Style/accordion/font-size"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {},
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "345:350"
+   }
+  }
+ ]
+}

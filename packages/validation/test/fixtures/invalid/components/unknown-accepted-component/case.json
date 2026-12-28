@@ -1,0 +1,19 @@
+{
+  "base": "component-library",
+  "files": {
+    "button.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/parts/1/accepts/0",
+          "value": "sg.component.missing"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-C005"
+    ]
+  }
+}

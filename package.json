@@ -1,0 +1,36 @@
+{
+  "name": "shadgentic",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": "26.x"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "contracts:validate": "pnpm --filter @shadgentic/validation validate ../specification/contracts ../specification/bindings --require-documents",
+    "upstream:verify": "pnpm --filter @shadgentic/upstream verify",
+    "tokens:bootstrap-check": "pnpm --filter @shadgentic/specification import:figma --check",
+    "tokens:report": "pnpm --filter @shadgentic/specification report",
+    "button:report": "pnpm --filter @shadgentic/specification button:report",
+    "button:figma": "pnpm --filter @shadgentic/specification button:figma",
+    "button:slice": "pnpm --filter @shadgentic/specification button:slice",
+    "button:technical": "pnpm --filter @shadgentic/specification button:technical",
+    "docs:generate": "pnpm --filter @shadgentic/docs generate",
+    "docs:check": "pnpm --filter @shadgentic/docs check",
+    "tracking:check": "node tools/tracking/check.mts",
+    "release:dry-run": "pnpm --filter @shadgentic/docs release:dry-run",
+    "turbo:check-cache": "node tools/turbo/check-cache-boundaries.mts",
+    "inventory:write": "pnpm --filter @shadgentic/specification inventory:write",
+    "inventory:check": "pnpm --filter @shadgentic/specification inventory:check",
+    "golden:check": "pnpm --filter @shadgentic/docs golden:check",
+    "golden:write": "pnpm --filter @shadgentic/docs golden:write"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.13"
+  }
+}

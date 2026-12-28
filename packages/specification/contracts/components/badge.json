@@ -1,0 +1,673 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.badge",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Badge",
+  "description": "Displays a short status or category. Canonical behavior follows the pinned shadcn/ui base-nova Badge (Base UI useRender).",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/badge.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "badge",
+    "docs": "https://ui.shadcn.com/docs/components/badge"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.variant",
+      "title": "Variant",
+      "origin": "upstream",
+      "type": "enum",
+      "values": [
+        "default",
+        "secondary",
+        "destructive",
+        "outline",
+        "ghost",
+        "link"
+      ],
+      "default": "default"
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content"
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The badge. A span by default; Base UI useRender can render another element."
+    },
+    {
+      "id": "part.icon-start",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "Icon before the label in reading order (data-icon=inline-start)."
+    },
+    {
+      "id": "part.label",
+      "role": "content",
+      "cardinality": "0..1",
+      "description": "Text label."
+    },
+    {
+      "id": "part.icon-end",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "Icon after the label in reading order (data-icon=inline-end)."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.hover",
+      "kind": "interaction",
+      "description": "Pointer hover. Only the ghost and link variants style it on any element; the other variants style hover only when rendered as an anchor (deferred)."
+    },
+    {
+      "id": "state.focus-visible",
+      "kind": "interaction",
+      "description": "Keyboard focus, when the badge is rendered as a focusable element."
+    },
+    {
+      "id": "state.invalid",
+      "kind": "semantic",
+      "description": "aria-invalid=true."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.bg",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.bg-default",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 10,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "default"
+        ]
+      },
+      "token": "sg.token.component.badge.default.bg"
+    },
+    {
+      "id": "binding.bg-secondary",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 10,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "secondary"
+        ]
+      },
+      "token": "sg.token.component.badge.secondary.bg"
+    },
+    {
+      "id": "binding.bg-destructive",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 10,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "destructive"
+        ]
+      },
+      "token": "sg.token.component.badge.destructive.bg"
+    },
+    {
+      "id": "binding.bg-ghost-hover-light",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "ghost"
+            ]
+          },
+          {
+            "state": "state.hover"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.light"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.semantic.muted"
+    },
+    {
+      "id": "binding.bg-ghost-hover-dark",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "ghost"
+            ]
+          },
+          {
+            "state": "state.hover"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.semantic.alpha.muted.50"
+    },
+    {
+      "id": "binding.fg",
+      "part": "part.root",
+      "property": "foreground-color",
+      "priority": 0,
+      "keyword": "inherit"
+    },
+    {
+      "id": "binding.fg-default",
+      "part": "part.root",
+      "property": "foreground-color",
+      "priority": 10,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "default"
+        ]
+      },
+      "token": "sg.token.component.badge.default.fg"
+    },
+    {
+      "id": "binding.fg-secondary",
+      "part": "part.root",
+      "property": "foreground-color",
+      "priority": 10,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "secondary"
+        ]
+      },
+      "token": "sg.token.component.badge.secondary.fg"
+    },
+    {
+      "id": "binding.fg-destructive",
+      "part": "part.root",
+      "property": "foreground-color",
+      "priority": 10,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "destructive"
+        ]
+      },
+      "token": "sg.token.component.badge.destructive.fg"
+    },
+    {
+      "id": "binding.fg-outline",
+      "part": "part.root",
+      "property": "foreground-color",
+      "priority": 10,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "outline"
+        ]
+      },
+      "token": "sg.token.component.badge.outline.fg"
+    },
+    {
+      "id": "binding.fg-link",
+      "part": "part.root",
+      "property": "foreground-color",
+      "priority": 10,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "link"
+        ]
+      },
+      "token": "sg.token.component.badge.link.fg"
+    },
+    {
+      "id": "binding.fg-ghost-hover",
+      "part": "part.root",
+      "property": "foreground-color",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "ghost"
+            ]
+          },
+          {
+            "state": "state.hover"
+          }
+        ]
+      },
+      "token": "sg.token.semantic.muted-foreground"
+    },
+    {
+      "id": "binding.border-width",
+      "part": "part.root",
+      "property": "border-width",
+      "priority": 0,
+      "token": "sg.token.component.badge.border-width"
+    },
+    {
+      "id": "binding.border-color",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.border-outline",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 10,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "outline"
+        ]
+      },
+      "token": "sg.token.component.badge.outline.border"
+    },
+    {
+      "id": "binding.border-focus",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 50,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.semantic.ring"
+    },
+    {
+      "id": "binding.border-invalid",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 60,
+      "when": {
+        "state": "state.invalid"
+      },
+      "token": "sg.token.semantic.destructive"
+    },
+    {
+      "id": "binding.radius",
+      "part": "part.root",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.badge.radius"
+    },
+    {
+      "id": "binding.height",
+      "part": "part.root",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.component.badge.height"
+    },
+    {
+      "id": "binding.padding-start",
+      "part": "part.root",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.badge.padding-x"
+    },
+    {
+      "id": "binding.padding-start-icon",
+      "part": "part.root",
+      "property": "padding-inline-start",
+      "priority": 10,
+      "when": {
+        "part": "part.icon-start",
+        "present": true
+      },
+      "token": "sg.token.base.spacing.1-5"
+    },
+    {
+      "id": "binding.padding-end",
+      "part": "part.root",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.badge.padding-x"
+    },
+    {
+      "id": "binding.padding-end-icon",
+      "part": "part.root",
+      "property": "padding-inline-end",
+      "priority": 10,
+      "when": {
+        "part": "part.icon-end",
+        "present": true
+      },
+      "token": "sg.token.base.spacing.1-5"
+    },
+    {
+      "id": "binding.padding-block",
+      "part": "part.root",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.badge.padding-y"
+    },
+    {
+      "id": "binding.gap",
+      "part": "part.root",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.badge.gap"
+    },
+    {
+      "id": "binding.font-size",
+      "part": "part.root",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.badge.text.xs"
+    },
+    {
+      "id": "binding.line-height",
+      "part": "part.root",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.component.badge.leading.xs"
+    },
+    {
+      "id": "binding.font-weight",
+      "part": "part.root",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.component.badge.font-weight"
+    },
+    {
+      "id": "binding.link-underline-offset",
+      "part": "part.root",
+      "property": "text-underline-offset",
+      "priority": 10,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "link"
+        ]
+      },
+      "token": "sg.token.base.spacing.1"
+    },
+    {
+      "id": "binding.link-underline-hover",
+      "part": "part.root",
+      "property": "text-decoration",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "link"
+            ]
+          },
+          {
+            "state": "state.hover"
+          }
+        ]
+      },
+      "keyword": "underline"
+    },
+    {
+      "id": "binding.focus-ring-width",
+      "part": "part.root",
+      "property": "ring-width",
+      "priority": 50,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.base.ring-width.3"
+    },
+    {
+      "id": "binding.focus-ring-color",
+      "part": "part.root",
+      "property": "ring-color",
+      "priority": 50,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.semantic.alpha.ring.50"
+    },
+    {
+      "id": "binding.destructive-focus-ring-light",
+      "part": "part.root",
+      "property": "ring-color",
+      "priority": 51,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "destructive"
+            ]
+          },
+          {
+            "state": "state.focus-visible"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.light"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.semantic.alpha.destructive.20"
+    },
+    {
+      "id": "binding.destructive-focus-ring-dark",
+      "part": "part.root",
+      "property": "ring-color",
+      "priority": 51,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "destructive"
+            ]
+          },
+          {
+            "state": "state.focus-visible"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.semantic.alpha.destructive.40"
+    },
+    {
+      "id": "binding.invalid-focus-ring-light",
+      "part": "part.root",
+      "property": "ring-color",
+      "priority": 60,
+      "when": {
+        "all": [
+          {
+            "state": "state.invalid"
+          },
+          {
+            "state": "state.focus-visible"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.light"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.semantic.alpha.destructive.20"
+    },
+    {
+      "id": "binding.invalid-focus-ring-dark",
+      "part": "part.root",
+      "property": "ring-color",
+      "priority": 60,
+      "when": {
+        "all": [
+          {
+            "state": "state.invalid"
+          },
+          {
+            "state": "state.focus-visible"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.semantic.alpha.destructive.40"
+    },
+    {
+      "id": "binding.icon-start-size",
+      "part": "part.icon-start",
+      "property": "icon-size",
+      "priority": 0,
+      "when": {
+        "part": "part.icon-start",
+        "present": true
+      },
+      "token": "sg.token.component.badge.icon-size"
+    },
+    {
+      "id": "binding.icon-end-size",
+      "part": "part.icon-end",
+      "property": "icon-size",
+      "priority": 0,
+      "when": {
+        "part": "part.icon-end",
+        "present": true
+      },
+      "token": "sg.token.component.badge.icon-size"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.root",
+      "property": "background-color"
+    },
+    {
+      "part": "part.root",
+      "property": "foreground-color"
+    },
+    {
+      "part": "part.root",
+      "property": "border-color"
+    },
+    {
+      "part": "part.root",
+      "property": "border-width"
+    },
+    {
+      "part": "part.root",
+      "property": "radius"
+    },
+    {
+      "part": "part.root",
+      "property": "height"
+    },
+    {
+      "part": "part.root",
+      "property": "font-size"
+    },
+    {
+      "part": "part.root",
+      "property": "line-height"
+    },
+    {
+      "part": "part.root",
+      "property": "font-weight"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.non-interactive",
+      "requirement": "By default the badge is a non-interactive span with no role; its text is read as part of the surrounding content.",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1"
+      ],
+      "verification": "automated"
+    },
+    {
+      "id": "a11y.status-not-color-only",
+      "requirement": "Variants must not be the only way to convey status; the text conveys the meaning.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.4.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.rendered-interactive",
+      "requirement": "When rendered as a link or another interactive element, that element's role, keyboard behavior and visible focus apply.",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1",
+        "2.4.7",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.variants",
+    "example.with-icon",
+    "example.render-as-link"
+  ]
+}

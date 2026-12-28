@@ -1,0 +1,277 @@
+name: Continuous Integration
+
+on:
+  pull_request:
+    branches: [main]
+    # labeled: adding `milestone` re-runs CI at the full level.
+    types: [opened, synchronize, reopened, labeled]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# CI is the authoritative uncached verification path: Turborepo task caches and the persistent
+# technical evidence cache are bypassed in every job (ADR S5-49).
+env:
+  TURBO_FORCE: "true"
+  SHADGENTIC_NO_CACHE: "1"
+
+jobs:
+  # Change-aware verification level (tools/ci/classify.mts): docs, app or full. Fail-closed:
+  # anything not positively known to be safe is full. A push to main is main: the quick checks.
+  classify:
+    name: Verification level
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      level: ${{ steps.level.outputs.level }}
+      apps: ${{ steps.level.outputs.apps }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+      - id: level
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: node tools/ci/classify.mts "$BASE" "$HEAD"
+
+  static:
+    name: Static checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+      - uses: pnpm/action-setup@v6
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Turborepo cache boundaries
+        run: pnpm turbo:check-cache
+      - name: Lint
+        run: pnpm lint
+      - name: Type check
+        run: pnpm typecheck
+      - name: No arbitrary values
+        run: node tools/ci/arbitrary-values.mts
+      - name: Third-party inventory
+        run: node tools/ci/third-party.mts --check
+
+  tests:
+    name: Tests
+    needs: [classify]
+    if: ${{ needs.classify.outputs.level == 'app' || needs.classify.outputs.level == 'full' || needs.classify.outputs.level == 'main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+      - uses: pnpm/action-setup@v6
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      # CPU-bound real-specification suites slow each other down when all packages run at once on
+      # the runner's few cores; two at a time keeps every test well inside its timeout. The
+      # specification package's tests run in the specification-tests shards instead.
+      - name: Tests
+        env:
+          LEVEL: ${{ needs.classify.outputs.level }}
+          APPS: ${{ needs.classify.outputs.apps }}
+        run: |
+          if [ "$LEVEL" = app ]; then
+            args=""; for a in $APPS; do args="$args --filter=$a"; done
+            [ -n "$args" ] || { echo "app level without changed apps"; exit 1; }
+            pnpm test --concurrency=2 $args
+          else
+            pnpm test --concurrency=2 --filter=!@shadgentic/specification
+          fi
+      - name: Quality gate tests
+        run: node --test tools/ci/aggregate.test.mts tools/ci/shard-coverage.test.mts tools/ci/classify.test.mts tools/ci/merge.test.mts tools/ci/arbitrary-values.test.mts tools/ci/third-party.test.mts
+
+  # The specification test suite, split by Vitest's native file sharding. Each shard records its
+  # runtime test discovery and results; specification-coverage proves their union is the suite.
+  specification-tests:
+    name: Specification tests (${{ matrix.shard }}/2)
+    needs: [classify]
+    if: ${{ needs.classify.outputs.level == 'full' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        shard: [1, 2]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+      - uses: pnpm/action-setup@v6
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Runner CPUs
+        run: echo "nproc $(nproc); Node availableParallelism $(node -p 'os.availableParallelism()')"
+      - name: Specification tests
+        run: pnpm test --filter=@shadgentic/specification -- --shard=${{ matrix.shard }}/${{ strategy.job-total }} --reporter=default --reporter=json --outputFile.json=$RUNNER_TEMP/shard/report.json
+      - name: Discover specification tests
+        run: |
+          pnpm --filter @shadgentic/specification exec vitest list --no-staticParse --json=$RUNNER_TEMP/shard/discovery.json
+          echo '{ "index": ${{ matrix.shard }}, "total": ${{ strategy.job-total }} }' > $RUNNER_TEMP/shard/shard.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: specification-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/shard
+          if-no-files-found: error
+          retention-days: 1
+
+  specification-coverage:
+    name: Specification shard coverage
+    needs: [classify, specification-tests]
+    if: ${{ needs.classify.outputs.level == 'full' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: tools/ci
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: specification-shard-*
+          path: shards
+      - name: Every specification test ran exactly once and passed
+        run: node tools/ci/shard-coverage.mts 2 shards
+
+  specification:
+    name: Specification verification
+    needs: [classify]
+    if: ${{ needs.classify.outputs.level == 'full' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+      - uses: pnpm/action-setup@v6
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Generate contract types
+        run: pnpm --filter @shadgentic/contracts generate
+      - name: Validate contracts
+        run: pnpm contracts:validate
+      - name: Verify upstream lock
+        run: pnpm upstream:verify
+      - name: Verify Figma bootstrap reproducibility
+        run: pnpm tokens:bootstrap-check
+      - name: Token resolution and parity report
+        run: pnpm tokens:report
+      # Memoized report plus the full-enumeration uncached reference; fails on any difference.
+      - name: Button static code parity
+        run: pnpm button:report
+      - name: Button Figma parity
+        run: pnpm button:figma
+      - name: Button technical equivalence across report formats (6b-0)
+        run: pnpm button:technical
+      - name: Button end-to-end slice
+        run: pnpm button:slice --variant destructive --size sm --state focus --mode dark --dir rtl --icon-start
+      - name: Outstanding items tracking
+        run: pnpm tracking:check
+      - name: Component inventory
+        run: pnpm inventory:check
+
+  documentation:
+    name: Documentation, release and build
+    needs: [classify]
+    if: ${{ needs.classify.outputs.level == 'full' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+      - uses: pnpm/action-setup@v6
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Generate contract types
+        run: pnpm --filter @shadgentic/contracts generate
+      - name: Generate public documentation dataset
+        run: pnpm docs:generate
+      - name: Verify documentation dataset (audience, freshness, leak scan)
+        run: pnpm docs:check
+      # Publication is authorized (OI-004) and every upstream item is locked and reproduced (OI-054):
+      # the real specification produces a release candidate (untracked, checked below).
+      - name: Publication dry-run produces a release candidate
+        run: |
+          out=$(pnpm --silent release:dry-run --version 0.0.0-dry-run 2>&1)
+          echo "$out"
+          echo "$out" | grep -q "^OK release candidate 0.0.0-dry-run" && [ -d packages/docs/generated/release ]
+      - name: Production build
+        run: pnpm build
+      - name: Published packages work outside the workspace
+        run: node tools/ci/consumer-check.mts
+      - name: Golden regression (uncached)
+        run: pnpm golden:check
+      - name: Public build exposes no unpublished data
+        run: pnpm --filter @shadgentic/website check:public-build
+      - name: Generated artifacts are untracked
+        run: test -z "$(git ls-files packages/docs/generated packages/specification/reports packages/contracts/src/generated)"
+
+  # The static code parity's values against Chromium (apps/website/e2e, OI-014).
+  browser:
+    name: Browser checks
+    needs: [classify]
+    if: ${{ needs.classify.outputs.level == 'full' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+      - uses: pnpm/action-setup@v6
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Generate contract types
+        run: pnpm --filter @shadgentic/contracts generate
+      - name: Generate public documentation dataset
+        run: pnpm docs:generate
+      - name: Install Chromium
+        run: pnpm --filter @shadgentic/website exec playwright install --with-deps chromium
+      - name: Static code parity agrees with the browser
+        run: pnpm --filter @shadgentic/website test:browser
+
+  # The single gate for merging: succeeds only if every job mandatory at the classified level
+  # succeeded and every other job was skipped. Failed, cancelled or missing jobs, a skipped
+  # mandatory job or an unknown level fail it.
+  quality:
+    name: Quality Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: [classify, static, tests, specification-tests, specification-coverage, specification, documentation, browser]
+    if: ${{ always() }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: tools/ci
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+      - name: Every mandatory job succeeded
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+          LEVEL: ${{ needs.classify.outputs.level }}
+        run: node tools/ci/aggregate.mts --level "$LEVEL"

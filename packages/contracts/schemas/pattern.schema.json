@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shadgentic.com/schemas/contracts/0.1/pattern.schema.json",
+  "title": "Shadgentic pattern contract",
+  "description": "Platform-independent composition of components. Structure only; business logic is out of scope.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/header"
+    },
+    {
+      "description": "Pattern-owned parts require schemaVersion 0.1.1 or later.",
+      "if": {
+        "properties": {
+          "parts": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "parts"
+        ]
+      },
+      "then": {
+        "properties": {
+          "schemaVersion": {
+            "type": "string",
+            "pattern": "^0\\.1\\.([1-9]|[1-9][0-9]+)$"
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "kind": {
+      "const": "pattern"
+    },
+    "uses": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "properties": {
+          "contract": {
+            "oneOf": [
+              {
+                "$ref": "common.schema.json#/$defs/componentId"
+              },
+              {
+                "$ref": "common.schema.json#/$defs/patternId"
+              }
+            ]
+          },
+          "range": {
+            "$ref": "common.schema.json#/$defs/versionRange"
+          }
+        },
+        "required": [
+          "contract",
+          "range"
+        ],
+        "unevaluatedProperties": false
+      }
+    },
+    "regions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/localId"
+          },
+          "title": {
+            "$ref": "common.schema.json#/$defs/title"
+          },
+          "cardinality": {
+            "$ref": "common.schema.json#/$defs/cardinality"
+          },
+          "accepts": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "uniqueItems": true,
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/componentId"
+                },
+                {
+                  "$ref": "common.schema.json#/$defs/patternId"
+                }
+              ]
+            }
+          },
+          "parent": {
+            "description": "The pattern-owned part this region sits in; absent: the pattern's root.",
+            "$ref": "common.schema.json#/$defs/localId"
+          },
+          "landmark": {
+            "description": "WAI-ARIA landmark role.",
+            "enum": [
+              "banner",
+              "complementary",
+              "contentinfo",
+              "form",
+              "main",
+              "navigation",
+              "region",
+              "search"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "cardinality",
+          "accepts"
+        ],
+        "unevaluatedProperties": false
+      }
+    },
+    "parts": {
+      "description": "Elements the composition owns, with no house counterpart (ADR S6-100, D2). Styled only through tokenBindings to semantic or primitive tokens; no props or states.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/$defs/part"
+      }
+    },
+    "contexts": {
+      "type": "array",
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/configId"
+      }
+    },
+    "layouts": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/localId"
+          },
+          "region": {
+            "$ref": "common.schema.json#/$defs/localId"
+          },
+          "when": {
+            "$ref": "common.schema.json#/$defs/condition"
+          },
+          "arrangement": {
+            "enum": [
+              "stack",
+              "inline",
+              "hidden"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "region",
+          "arrangement"
+        ],
+        "unevaluatedProperties": false
+      }
+    },
+    "tokenBindings": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 500,
+      "items": {
+        "$ref": "common.schema.json#/$defs/tokenBinding"
+      }
+    },
+    "required": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 100,
+      "items": {
+        "$ref": "common.schema.json#/$defs/requiredBinding"
+      }
+    }
+  },
+  "$defs": {
+    "part": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/localId"
+        },
+        "title": {
+          "$ref": "common.schema.json#/$defs/title"
+        },
+        "role": {
+          "description": "element: a rendered element the pattern owns. content: an element holding consumer text, which the pattern styles.",
+          "enum": [
+            "element",
+            "content"
+          ]
+        },
+        "cardinality": {
+          "$ref": "common.schema.json#/$defs/cardinality"
+        },
+        "parent": {
+          "description": "The part or region this part sits in; absent: the pattern's root. A part that names itself nests to any depth (a folder in a folder).",
+          "$ref": "common.schema.json#/$defs/localId"
+        },
+        "depicts": {
+          "description": "A composed component this part is a use of, without styling of its own (File Tree's folder row: Button). Must be declared in uses; a depicting part takes no token bindings.",
+          "$ref": "common.schema.json#/$defs/componentId"
+        },
+        "overflow": {
+          "description": "Structural constraint: how the part treats content larger than itself. scroll-inline: one line that scrolls along the inline axis and never wraps.",
+          "enum": [
+            "visible",
+            "clip",
+            "scroll-inline"
+          ]
+        },
+        "ariaRole": {
+          "type": "string",
+          "pattern": "^[a-z]+$",
+          "maxLength": 40
+        },
+        "description": {
+          "$ref": "common.schema.json#/$defs/description"
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "cardinality"
+      ],
+      "unevaluatedProperties": false
+    }
+  },
+  "required": [
+    "uses",
+    "regions"
+  ],
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,456 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.native-select",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Native Select",
+  "description": "A browser-native select with the site's field styling. Canonical behavior follows the pinned shadcn/ui base-nova NativeSelect: a wrapper with a native select (appearance none) and a chevron icon, NativeSelectOption and NativeSelectOptGroup (native option and optgroup). Options and values are consumer data; the open list is the browser's own menu, drawn by the platform and not by these styles (options use the system Canvas and CanvasText colors). It is not the custom Select component.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/native-select.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "native-select",
+    "docs": "https://ui.shadcn.com/docs/components/native-select"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.size",
+      "title": "Size",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "Height and vertical padding.",
+      "values": [
+        "default",
+        "sm"
+      ],
+      "default": "default"
+    },
+    {
+      "id": "prop.disabled",
+      "title": "Disabled",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "The native disabled attribute.",
+      "default": false
+    },
+    {
+      "id": "prop.value",
+      "title": "Value",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Controlled value (native)."
+    },
+    {
+      "id": "prop.default-value",
+      "title": "Default value",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Uncontrolled value (native)."
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "NativeSelectOption and NativeSelectOptGroup elements."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.hover",
+      "kind": "interaction",
+      "description": "Pointer over the select (dark mode fill)."
+    },
+    {
+      "id": "state.focus-visible",
+      "kind": "interaction",
+      "description": "Keyboard focus on the select."
+    },
+    {
+      "id": "state.disabled",
+      "kind": "derived",
+      "description": "The native disabled attribute (:disabled); the wrapper dims.",
+      "derivedFrom": {
+        "prop": "prop.disabled",
+        "in": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "state.invalid",
+      "kind": "semantic",
+      "description": "External form state: aria-invalid=true on the select."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The wrapper: positions the icon, dims while the select is disabled."
+    },
+    {
+      "id": "part.select",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The native select element."
+    },
+    {
+      "id": "part.icon",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The chevron, positioned at the inline end (physically right)."
+    },
+    {
+      "id": "part.option",
+      "role": "content",
+      "cardinality": "0..n",
+      "description": "NativeSelectOption: a native option, rendered in the browser's menu."
+    },
+    {
+      "id": "part.optgroup",
+      "role": "content",
+      "cardinality": "0..n",
+      "description": "NativeSelectOptGroup: a native optgroup."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.opacity-disabled",
+      "part": "part.root",
+      "property": "opacity",
+      "priority": 10,
+      "when": {
+        "state": "state.disabled"
+      },
+      "token": "sg.token.base.opacity.50"
+    },
+    {
+      "id": "binding.height",
+      "part": "part.select",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.component.native-select.height"
+    },
+    {
+      "id": "binding.height-sm",
+      "part": "part.select",
+      "property": "height",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.base.spacing.7"
+    },
+    {
+      "id": "binding.radius",
+      "part": "part.select",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.native-select.radius"
+    },
+    {
+      "id": "binding.radius-sm",
+      "part": "part.select",
+      "property": "radius",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.radius.md"
+    },
+    {
+      "id": "binding.border-width",
+      "part": "part.select",
+      "property": "border-width",
+      "priority": 0,
+      "token": "sg.token.component.native-select.border-width"
+    },
+    {
+      "id": "binding.border",
+      "part": "part.select",
+      "property": "border-color",
+      "priority": 0,
+      "token": "sg.token.component.input.border"
+    },
+    {
+      "id": "binding.border-focus",
+      "part": "part.select",
+      "property": "border-color",
+      "priority": 10,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.component.input.border-focus"
+    },
+    {
+      "id": "binding.border-invalid",
+      "part": "part.select",
+      "property": "border-color",
+      "priority": 20,
+      "when": {
+        "state": "state.invalid"
+      },
+      "token": "sg.token.component.input.field-border-invalid"
+    },
+    {
+      "id": "binding.border-invalid-dark",
+      "part": "part.select",
+      "property": "border-color",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "state": "state.invalid"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.component.input.field-border-invalid"
+    },
+    {
+      "id": "binding.bg",
+      "part": "part.select",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.bg-dark",
+      "part": "part.select",
+      "property": "background-color",
+      "priority": 10,
+      "when": {
+        "context": "sg.config.axis.color-mode",
+        "in": [
+          "sg.config.color-mode.dark"
+        ]
+      },
+      "token": "sg.token.semantic.alpha.input.30"
+    },
+    {
+      "id": "binding.bg-dark-hover",
+      "part": "part.select",
+      "property": "background-color",
+      "priority": 20,
+      "when": {
+        "all": [
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          },
+          {
+            "state": "state.hover"
+          }
+        ]
+      },
+      "token": "sg.token.semantic.alpha.input.50"
+    },
+    {
+      "id": "binding.padding-start",
+      "part": "part.select",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.input.padding-x"
+    },
+    {
+      "id": "binding.padding-end",
+      "part": "part.select",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.base.spacing.8"
+    },
+    {
+      "id": "binding.padding-block",
+      "part": "part.select",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.input.padding-y"
+    },
+    {
+      "id": "binding.padding-block-sm",
+      "part": "part.select",
+      "property": "padding-block",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.base.spacing.0-5"
+    },
+    {
+      "id": "binding.font-size",
+      "part": "part.select",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.native-select.text.sm"
+    },
+    {
+      "id": "binding.focus-ring-width",
+      "part": "part.select",
+      "property": "ring-width",
+      "priority": 10,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.base.ring-width.3"
+    },
+    {
+      "id": "binding.focus-ring-color",
+      "part": "part.select",
+      "property": "ring-color",
+      "priority": 10,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.semantic.alpha.ring.50"
+    },
+    {
+      "id": "binding.invalid-ring-width",
+      "part": "part.select",
+      "property": "ring-width",
+      "priority": 20,
+      "when": {
+        "state": "state.invalid"
+      },
+      "token": "sg.token.base.ring-width.3"
+    },
+    {
+      "id": "binding.invalid-ring-color",
+      "part": "part.select",
+      "property": "ring-color",
+      "priority": 20,
+      "when": {
+        "state": "state.invalid"
+      },
+      "token": "sg.token.semantic.alpha.destructive.20"
+    },
+    {
+      "id": "binding.invalid-ring-color-dark",
+      "part": "part.select",
+      "property": "ring-color",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "state": "state.invalid"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.semantic.alpha.destructive.40"
+    },
+    {
+      "id": "binding.icon-size",
+      "part": "part.icon",
+      "property": "icon-size",
+      "priority": 0,
+      "token": "sg.token.component.select.trigger.icon-size"
+    },
+    {
+      "id": "binding.icon-fg",
+      "part": "part.icon",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.native-select.icon"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.select",
+      "property": "border-color"
+    },
+    {
+      "part": "part.select",
+      "property": "height"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.label",
+      "requirement": "The select has a label (Field or aria-label).",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.native",
+      "requirement": "Keyboard interaction, the option list and its announcement are the browser's native select behavior, which differs across platforms (runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.icon",
+      "requirement": "The chevron is decorative (aria-hidden).",
+      "source": "upstream",
+      "wcag": [
+        "1.1.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.contrast",
+      "requirement": "Options use the system Canvas and CanvasText colors so the native menu stays legible in forced colors.",
+      "source": "upstream",
+      "wcag": [
+        "1.4.3"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.groups",
+    "example.sizes",
+    "example.disabled",
+    "example.invalid"
+  ]
+}

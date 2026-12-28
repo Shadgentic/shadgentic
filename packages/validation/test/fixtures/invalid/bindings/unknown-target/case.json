@@ -1,0 +1,20 @@
+{
+  "base": "bindings",
+  "files": {
+    "binding-figma.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/components/0/properties/0/target/prop",
+          "value": "prop.missing"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-B002",
+      "SG-B010"
+    ]
+  }
+}

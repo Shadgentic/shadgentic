@@ -1,0 +1,38 @@
+{
+  "name": "@shadgentic/specification",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Canonical Shadgentic design system specification: token, component, subcomponent and pattern contracts, plus private implementation bindings.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./parity-evidence": "./src/parity-evidence.ts",
+    "./button-parity": "./src/button-parity.ts",
+    "./button-code": "./src/code/button-code.ts",
+    "./figma-button": "./src/figma-button.ts",
+    "./tailwind": "./src/code/tailwind.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "import:figma": "node scripts/import-figma.ts",
+    "report": "node scripts/report.ts",
+    "button:report": "node scripts/button-report.ts",
+    "button:figma": "node scripts/button-figma-report.ts",
+    "button:slice": "node scripts/button-slice.ts",
+    "button:technical": "node scripts/technical-record.ts --check",
+    "inventory:write": "node scripts/inventory.ts --write",
+    "inventory:check": "node scripts/inventory.ts --check"
+  },
+  "dependencies": {
+    "@shadgentic/contracts": "workspace:*",
+    "@shadgentic/tokens": "workspace:*",
+    "@shadgentic/upstream": "workspace:*",
+    "@shadgentic/validation": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "typescript": "5.9.3",
+    "vitest": "5.1.0"
+  }
+}

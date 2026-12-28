@@ -1,0 +1,580 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/token-set.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "token-set",
+  "id": "sg.tokenset.font",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Body font",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+        "license": "MIT"
+      }
+    ],
+    "notes": "Imported from the Shadgentic Figma library (bootstrap). The collection mirrors a shadcn/ui configuration option; per-token derivation is verified only where the parity report records it."
+  },
+  "tokens": [
+    {
+      "id": "sg.token.font.sans",
+      "type": "fontFamily",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.font"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.inter"
+          },
+          "value": {
+            "alias": "sg.token.base.font-family.inter"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.geist"
+          },
+          "value": {
+            "alias": "sg.token.base.font-family.geist"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.figtree"
+          },
+          "value": {
+            "alias": "sg.token.base.font-family.figtree"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.dm-sans"
+          },
+          "value": {
+            "alias": "sg.token.base.font-family.dm-sans"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.manrope"
+          },
+          "value": {
+            "alias": "sg.token.base.font-family.manrope"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.noto-sans"
+          },
+          "value": {
+            "alias": "sg.token.base.font-family.noto-sans"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.roboto"
+          },
+          "value": {
+            "alias": "sg.token.base.font-family.roboto"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.public-sans"
+          },
+          "value": {
+            "alias": "sg.token.base.font-family.public-sans"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.jetbrains-mono"
+          },
+          "value": {
+            "alias": "sg.token.base.font-family.jetbrains-mono"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.custom"
+          },
+          "value": {
+            "alias": "sg.token.base.font-family.inter"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.font.mono",
+      "type": "fontFamily",
+      "tier": "semantic",
+      "description": "The monospace family for code and inline code, with its generic fallbacks (Step 6h-3, docs/specs/typography-vocabulary.md §6). Not axed; whether it follows a font axis is left to the Typography foundation work. Has no Figma variable: Figma binds the primitive font-family/geist-mono (DSC-187).",
+      "value": {
+        "literal": {
+          "fontFamily": [
+            "Geist Mono",
+            "ui-monospace",
+            "monospace"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sg.token.font.weight.bold",
+      "type": "fontWeight",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.font"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.inter"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.bold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.geist"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.bold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.figtree"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.bold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.dm-sans"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.bold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.manrope"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.bold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.noto-sans"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.bold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.roboto"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.bold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.public-sans"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.bold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.jetbrains-mono"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.bold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.custom"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.bold"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.font.weight.extrabold",
+      "type": "fontWeight",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.font"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.inter"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.extrabold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.geist"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.extrabold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.figtree"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.extrabold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.dm-sans"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.extrabold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.manrope"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.extrabold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.noto-sans"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.extrabold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.roboto"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.extrabold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.public-sans"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.extrabold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.jetbrains-mono"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.extrabold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.custom"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.extrabold"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.font.weight.medium",
+      "type": "fontWeight",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.font"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.inter"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.medium"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.geist"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.medium"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.figtree"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.medium"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.dm-sans"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.medium"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.manrope"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.medium"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.noto-sans"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.medium"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.roboto"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.medium"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.public-sans"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.medium"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.jetbrains-mono"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.medium"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.custom"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.medium"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.font.weight.normal",
+      "type": "fontWeight",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.font"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.inter"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.normal"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.geist"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.normal"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.figtree"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.normal"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.dm-sans"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.normal"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.manrope"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.normal"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.noto-sans"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.normal"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.roboto"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.normal"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.public-sans"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.normal"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.jetbrains-mono"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.normal"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.custom"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.normal"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.font.weight.semibold",
+      "type": "fontWeight",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.font"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.inter"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.semibold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.geist"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.semibold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.figtree"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.semibold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.dm-sans"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.semibold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.manrope"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.semibold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.noto-sans"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.semibold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.roboto"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.semibold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.public-sans"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.semibold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.jetbrains-mono"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.semibold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.font": "sg.config.font.custom"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.semibold"
+          }
+        }
+      ]
+    }
+  ]
+}

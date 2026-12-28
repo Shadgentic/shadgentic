@@ -1,0 +1,277 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/token-set.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "token-set",
+  "id": "sg.tokenset.menu-accent",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Menu accent",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+        "license": "MIT"
+      }
+    ],
+    "notes": "Imported from the Shadgentic Figma library (bootstrap). The collection mirrors a shadcn/ui configuration option; per-token derivation is verified only where the parity report records it."
+  },
+  "tokens": [
+    {
+      "id": "sg.token.menu-accent.bg",
+      "type": "color",
+      "tier": "component",
+      "axes": [
+        "sg.config.axis.menu-accent"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.menu-accent": "sg.config.menu-accent.subtle"
+          },
+          "value": {
+            "alias": "sg.token.semantic.accent"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu-accent": "sg.config.menu-accent.bold"
+          },
+          "value": {
+            "alias": "sg.token.semantic.primary"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.menu-accent.fg",
+      "type": "color",
+      "tier": "component",
+      "axes": [
+        "sg.config.axis.menu-accent"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.menu-accent": "sg.config.menu-accent.subtle"
+          },
+          "value": {
+            "alias": "sg.token.semantic.accent-foreground"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu-accent": "sg.config.menu-accent.bold"
+          },
+          "value": {
+            "alias": "sg.token.semantic.primary-foreground"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.menu-accent.inverse-bg",
+      "type": "color",
+      "tier": "component",
+      "axes": [
+        "sg.config.axis.menu-accent"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.menu-accent": "sg.config.menu-accent.subtle"
+          },
+          "value": {
+            "alias": "sg.token.semantic.inverse.accent"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu-accent": "sg.config.menu-accent.bold"
+          },
+          "value": {
+            "alias": "sg.token.semantic.inverse.primary"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.menu-accent.inverse-fg",
+      "type": "color",
+      "tier": "component",
+      "axes": [
+        "sg.config.axis.menu-accent"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.menu-accent": "sg.config.menu-accent.subtle"
+          },
+          "value": {
+            "alias": "sg.token.semantic.inverse.accent-foreground"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu-accent": "sg.config.menu-accent.bold"
+          },
+          "value": {
+            "alias": "sg.token.semantic.inverse.primary-foreground"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.menu-accent.light.accent",
+      "type": "color",
+      "tier": "component",
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Added 2026-12-20: a bold menu accent makes accent primary everywhere, as shadcn's buildRegistryTheme does."
+      },
+      "axes": [
+        "sg.config.axis.menu-accent"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.menu-accent": "sg.config.menu-accent.subtle"
+          },
+          "value": {
+            "alias": "sg.token.base-color.light.accent"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu-accent": "sg.config.menu-accent.bold"
+          },
+          "value": {
+            "alias": "sg.token.theme.light.primary"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.menu-accent.dark.accent",
+      "type": "color",
+      "tier": "component",
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Added 2026-12-20: a bold menu accent makes accent primary everywhere, as shadcn's buildRegistryTheme does."
+      },
+      "axes": [
+        "sg.config.axis.menu-accent"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.menu-accent": "sg.config.menu-accent.subtle"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.accent"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu-accent": "sg.config.menu-accent.bold"
+          },
+          "value": {
+            "alias": "sg.token.theme.dark.primary"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.menu-accent.light.accent-foreground",
+      "type": "color",
+      "tier": "component",
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Added 2026-12-20: a bold menu accent makes accent primary everywhere, as shadcn's buildRegistryTheme does."
+      },
+      "axes": [
+        "sg.config.axis.menu-accent"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.menu-accent": "sg.config.menu-accent.subtle"
+          },
+          "value": {
+            "alias": "sg.token.base-color.light.accent-foreground"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu-accent": "sg.config.menu-accent.bold"
+          },
+          "value": {
+            "alias": "sg.token.theme.light.primary-foreground"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.menu-accent.dark.accent-foreground",
+      "type": "color",
+      "tier": "component",
+      "provenance": {
+        "class": "upstream-derived",
+        "sources": [
+          {
+            "project": "shadcn-ui/ui",
+            "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+            "license": "MIT"
+          }
+        ],
+        "notes": "Added 2026-12-20: a bold menu accent makes accent primary everywhere, as shadcn's buildRegistryTheme does."
+      },
+      "axes": [
+        "sg.config.axis.menu-accent"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.menu-accent": "sg.config.menu-accent.subtle"
+          },
+          "value": {
+            "alias": "sg.token.base-color.dark.accent-foreground"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu-accent": "sg.config.menu-accent.bold"
+          },
+          "value": {
+            "alias": "sg.token.theme.dark.primary-foreground"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5396 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/binding-figma.schema.json",
+  "schemaVersion": "0.1.4",
+  "kind": "binding.figma",
+  "id": "sg.binding.figma.shadgentic-library-patterns",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Shadgentic Figma library: patterns",
+  "description": "Binds the pattern contracts to the component sets that draw them in the Shadgentic Figma library. A pattern's regions are its anatomy: each is mapped to the layer that holds it. Component sets and variables are bound by sg.binding.figma.shadgentic-library.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "original",
+    "notes": "Authored from the read-only composition snapshots under evidence/figma/patterns (Step 6g-0; the Sources set bound in its follow-up, #95; the Step 6g-1 sets in #97)."
+  },
+  "visibility": "private",
+  "owner": {
+    "kind": "shadgentic",
+    "id": "sg"
+  },
+  "transformVocabulary": "0.3.0",
+  "library": {
+    "name": "Shadgentic",
+    "private": {
+      "fileKey": "7anL45Tfh1VffRP6bfYAEl"
+    }
+  },
+  "components": [
+    {
+      "use": {
+        "contract": "sg.pattern.ai.sources",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "Sources"
+      },
+      "private": {
+        "setKey": "3bca4dd2d9231fc1130898a9ec4c871d8fe84966",
+        "nodeId": "669:5630"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "region.trigger",
+          "representations": [
+            {
+              "path": [
+                "TraceCollapsible",
+                "TraceCollapsibleTrigger"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-0).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:69fbf1690c86b4acce8d1d117babc67a777bc8153b5316cf62a4c26500c61e51"
+            }
+          }
+        },
+        {
+          "part": "region.sources",
+          "representations": [
+            {
+              "path": [
+                "TraceCollapsible",
+                "TraceCollapsibleContent",
+                "inner",
+                "children",
+                "Trace"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-0). Drawn only where the set's open option is true.",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:69fbf1690c86b4acce8d1d117babc67a777bc8153b5316cf62a4c26500c61e51"
+            }
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "open",
+          "reason": "Depicts the composed TraceCollapsible (sg.component.trace, state.open) collapsed and expanded; the pattern has no state of its own.",
+          "deviation": "dev.sources-open-depiction"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.sources-open-depiction",
+          "ref": "region.sources",
+          "kind": "extension",
+          "description": "The set's open property shows the composition with its Trace collapsible collapsed (region.sources not drawn) and expanded. It depicts a state of the composed component, not a member of the pattern: Figma-only, with no canonical mapping; the pattern has no open property or state, and Trace and Collapsible keep their state ownership (DSC-182).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-08",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/95#pullrequestreview-6247488139"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.ai.chain-of-thought",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "ChainOfThought"
+      },
+      "private": {
+        "setKey": "331e870e3f83cff247dbfc92edbb68bdecccfa99",
+        "nodeId": "628:5700"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "region.trigger",
+          "representations": [
+            {
+              "path": [
+                "TraceCollapsible",
+                "TraceCollapsibleTrigger"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-1).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:fcf11e8039e7dd6938dffc2e163e0ec0f00792301055097fb8992d4dde0bc903"
+            }
+          }
+        },
+        {
+          "part": "region.steps",
+          "representations": [
+            {
+              "path": [
+                "TraceCollapsible",
+                "TraceCollapsibleContent",
+                "inner",
+                "children",
+                "Trace"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-1).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:fcf11e8039e7dd6938dffc2e163e0ec0f00792301055097fb8992d4dde0bc903"
+            }
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "status",
+          "reason": "Depicts the status of the composed TraceLines (sg.component.trace, prop.status) and the matching sample content; the pattern has no property of its own.",
+          "deviation": "dev.chainofthought-status-depiction"
+        },
+        {
+          "property": "open",
+          "reason": "Depicts the composed TraceCollapsible (sg.component.trace, state.open) collapsed and expanded; the pattern has no state of its own.",
+          "deviation": "dev.chainofthought-open-depiction"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.chainofthought-status-depiction",
+          "ref": "region.trigger",
+          "kind": "extension",
+          "description": "The ChainOfThought set's status property: Depicts the status of the composed TraceLines (sg.component.trace, prop.status) and the matching sample content; the pattern has no property of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components keep their state ownership (Step 6g-1).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-08",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/97#pullrequestreview-6249372896"
+            }
+          }
+        },
+        {
+          "id": "dev.chainofthought-open-depiction",
+          "ref": "region.steps",
+          "kind": "extension",
+          "description": "The ChainOfThought set's open property: Depicts the composed TraceCollapsible (sg.component.trace, state.open) collapsed and expanded; the pattern has no state of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components keep their state ownership (Step 6g-1).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-08",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/97#pullrequestreview-6249372896"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.ai.plan",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "Plan"
+      },
+      "private": {
+        "setKey": "e769d23902a2a6c2ef291d5f0364018c0d874f91",
+        "nodeId": "662:6750"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "region.trigger",
+          "representations": [
+            {
+              "path": [
+                "TraceCollapsible",
+                "TraceCollapsibleTrigger"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-1).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:e2a001ff804cbb4c1fe402c6d5e1f04564cc91dc1f994ab3e02babe6e7de5979"
+            }
+          }
+        },
+        {
+          "part": "region.steps",
+          "representations": [
+            {
+              "path": [
+                "TraceCollapsible",
+                "TraceCollapsibleContent",
+                "inner",
+                "children",
+                "Trace"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-1).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:e2a001ff804cbb4c1fe402c6d5e1f04564cc91dc1f994ab3e02babe6e7de5979"
+            }
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "status",
+          "reason": "Depicts the status of the composed TraceLines (sg.component.trace, prop.status) and the matching sample content; the pattern has no property of its own.",
+          "deviation": "dev.plan-status-depiction"
+        },
+        {
+          "property": "open",
+          "reason": "Depicts the composed TraceCollapsible (sg.component.trace, state.open) collapsed and expanded; the pattern has no state of its own.",
+          "deviation": "dev.plan-open-depiction"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.plan-status-depiction",
+          "ref": "region.trigger",
+          "kind": "extension",
+          "description": "The Plan set's status property: Depicts the status of the composed TraceLines (sg.component.trace, prop.status) and the matching sample content; the pattern has no property of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components keep their state ownership (Step 6g-1).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-08",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/97#pullrequestreview-6249372896"
+            }
+          }
+        },
+        {
+          "id": "dev.plan-open-depiction",
+          "ref": "region.steps",
+          "kind": "extension",
+          "description": "The Plan set's open property: Depicts the composed TraceCollapsible (sg.component.trace, state.open) collapsed and expanded; the pattern has no state of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components keep their state ownership (Step 6g-1).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-08",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/97#pullrequestreview-6249372896"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.ai.queue",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "Queue"
+      },
+      "private": {
+        "setKey": "8a9c60d66fb40093874093d115f8ed90ea0258f0",
+        "nodeId": "666:6109"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "region.sections",
+          "representations": [
+            {
+              "path": [
+                "children",
+                "Trace"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-1).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:9a05e4de6d9099cd1cad4f134ef5736cdf0bfa2b7778680411f8e54ae39852d7"
+            }
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "state",
+          "reason": "Depicts sample runs of the composition (the composed TraceLines' statuses and which content is drawn); the pattern has no property or state of its own.",
+          "deviation": "dev.queue-state-depiction"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.queue-state-depiction",
+          "ref": "region.sections",
+          "kind": "extension",
+          "description": "The Queue set's state property: Depicts sample runs of the composition (the composed TraceLines' statuses and which content is drawn); the pattern has no property or state of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components keep their state ownership (Step 6g-1).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-08",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/97#pullrequestreview-6249372896"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.ai.queue",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "QueueSection"
+      },
+      "private": {
+        "setKey": "ec9bc1ce7cfe0ae0d8753702e27bcbbf140e291e",
+        "nodeId": "666:4997"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "region.section",
+          "representations": [
+            {
+              "path": [
+                "TraceCollapsible"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-1).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:7573617e64f1ab411f8d9b7747a070a8b3e8e5414382e1e45db67b78e9d6f643"
+            }
+          }
+        },
+        {
+          "part": "region.items",
+          "representations": [
+            {
+              "path": [
+                "TraceCollapsible",
+                "TraceCollapsibleContent",
+                "inner",
+                "children",
+                "Trace"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-1).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:7573617e64f1ab411f8d9b7747a070a8b3e8e5414382e1e45db67b78e9d6f643"
+            }
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "section",
+          "reason": "Depicts the two sample sections (to do, completed), consumer content of the composition; the pattern has no property of its own.",
+          "deviation": "dev.queuesection-section-depiction"
+        },
+        {
+          "property": "open",
+          "reason": "Depicts the composed TraceCollapsible (sg.component.trace, state.open) collapsed and expanded; the pattern has no state of its own.",
+          "deviation": "dev.queuesection-open-depiction"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.queuesection-section-depiction",
+          "ref": "region.section",
+          "kind": "extension",
+          "description": "The QueueSection set's section property: Depicts the two sample sections (to do, completed), consumer content of the composition; the pattern has no property of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components keep their state ownership (Step 6g-1).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-08",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/97#pullrequestreview-6249372896"
+            }
+          }
+        },
+        {
+          "id": "dev.queuesection-open-depiction",
+          "ref": "region.items",
+          "kind": "extension",
+          "description": "The QueueSection set's open property: Depicts the composed TraceCollapsible (sg.component.trace, state.open) collapsed and expanded; the pattern has no state of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components keep their state ownership (Step 6g-1).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-08",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/97#pullrequestreview-6249372896"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.ai.reasoning",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "Reasoning"
+      },
+      "private": {
+        "setKey": "31e35b5cab3aabb954facade52b654a80484375d",
+        "nodeId": "668:5730"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "region.trigger",
+          "representations": [
+            {
+              "path": [
+                "TraceCollapsible",
+                "TraceCollapsibleTrigger"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-1).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:c30d29c2e84d3d1ff12bd3074e953e2bf226763ca565cf1a4157f5aa76601564"
+            }
+          }
+        },
+        {
+          "part": "region.content",
+          "representations": [
+            {
+              "path": [
+                "TraceCollapsible",
+                "TraceCollapsibleContent"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-1).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:c30d29c2e84d3d1ff12bd3074e953e2bf226763ca565cf1a4157f5aa76601564"
+            }
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "status",
+          "reason": "Depicts the status of the composed TraceLines (sg.component.trace, prop.status) and the matching sample content; the pattern has no property of its own.",
+          "deviation": "dev.reasoning-status-depiction"
+        },
+        {
+          "property": "open",
+          "reason": "Depicts the composed TraceCollapsible (sg.component.trace, state.open) collapsed and expanded; the pattern has no state of its own.",
+          "deviation": "dev.reasoning-open-depiction"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.reasoning-status-depiction",
+          "ref": "region.trigger",
+          "kind": "extension",
+          "description": "The Reasoning set's status property: Depicts the status of the composed TraceLines (sg.component.trace, prop.status) and the matching sample content; the pattern has no property of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components keep their state ownership (Step 6g-1).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-08",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/97#pullrequestreview-6249372896"
+            }
+          }
+        },
+        {
+          "id": "dev.reasoning-open-depiction",
+          "ref": "region.content",
+          "kind": "extension",
+          "description": "The Reasoning set's open property: Depicts the composed TraceCollapsible (sg.component.trace, state.open) collapsed and expanded; the pattern has no state of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components keep their state ownership (Step 6g-1).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-08",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/97#pullrequestreview-6249372896"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.ai.task",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "Task"
+      },
+      "private": {
+        "setKey": "89df597a5c3c8364c682a3972d93cdf4a72e2e9b",
+        "nodeId": "682:5624"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "region.trigger",
+          "representations": [
+            {
+              "path": [
+                "TraceCollapsible",
+                "TraceCollapsibleTrigger"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-1).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:ee0fdae663e52dcf93b415187a339d107a33db935e30ba83a1dcc897b60c0378"
+            }
+          }
+        },
+        {
+          "part": "region.items",
+          "representations": [
+            {
+              "path": [
+                "TraceCollapsible",
+                "TraceCollapsibleContent",
+                "inner",
+                "children",
+                "Trace"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-1).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:ee0fdae663e52dcf93b415187a339d107a33db935e30ba83a1dcc897b60c0378"
+            }
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "status",
+          "reason": "Depicts the status of the composed TraceLines (sg.component.trace, prop.status) and the matching sample content; the pattern has no property of its own.",
+          "deviation": "dev.task-status-depiction"
+        },
+        {
+          "property": "open",
+          "reason": "Depicts the composed TraceCollapsible (sg.component.trace, state.open) collapsed and expanded; the pattern has no state of its own.",
+          "deviation": "dev.task-open-depiction"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.task-status-depiction",
+          "ref": "region.trigger",
+          "kind": "extension",
+          "description": "The Task set's status property: Depicts the status of the composed TraceLines (sg.component.trace, prop.status) and the matching sample content; the pattern has no property of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components keep their state ownership (Step 6g-1).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-08",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/97#pullrequestreview-6249372896"
+            }
+          }
+        },
+        {
+          "id": "dev.task-open-depiction",
+          "ref": "region.items",
+          "kind": "extension",
+          "description": "The Task set's open property: Depicts the composed TraceCollapsible (sg.component.trace, state.open) collapsed and expanded; the pattern has no state of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components keep their state ownership (Step 6g-1).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-08",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/97#pullrequestreview-6249372896"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.ai.terminal",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "Terminal"
+      },
+      "private": {
+        "setKey": "bf6232c3e8e7699f95976b654cf83438f9fc63f7",
+        "nodeId": "684:6350"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "region.trigger",
+          "representations": [
+            {
+              "path": [
+                "TraceCollapsible",
+                "TraceCollapsibleTrigger"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-1).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:05b807690b984e7890e3f29371862257952553c4e32f519fc1600187cc262119"
+            }
+          }
+        },
+        {
+          "part": "region.output",
+          "representations": [
+            {
+              "path": [
+                "TraceCollapsible",
+                "TraceCollapsibleContent",
+                "inner",
+                "children",
+                "CodeBlock"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-1).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:05b807690b984e7890e3f29371862257952553c4e32f519fc1600187cc262119"
+            }
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "status",
+          "reason": "Depicts the status of the composed TraceLines (sg.component.trace, prop.status) and the matching sample content; the pattern has no property of its own.",
+          "deviation": "dev.terminal-status-depiction"
+        },
+        {
+          "property": "open",
+          "reason": "Depicts the composed TraceCollapsible (sg.component.trace, state.open) collapsed and expanded; the pattern has no state of its own.",
+          "deviation": "dev.terminal-open-depiction"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.terminal-status-depiction",
+          "ref": "region.trigger",
+          "kind": "extension",
+          "description": "The Terminal set's status property: Depicts the status of the composed TraceLines (sg.component.trace, prop.status) and the matching sample content; the pattern has no property of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components keep their state ownership (Step 6g-1).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-08",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/97#pullrequestreview-6249372896"
+            }
+          }
+        },
+        {
+          "id": "dev.terminal-open-depiction",
+          "ref": "region.output",
+          "kind": "extension",
+          "description": "The Terminal set's open property: Depicts the composed TraceCollapsible (sg.component.trace, state.open) collapsed and expanded; the pattern has no state of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components keep their state ownership (Step 6g-1).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-08",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/97#pullrequestreview-6249372896"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.ai.test-results",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "Test Results"
+      },
+      "private": {
+        "setKey": "072930ca7176b60cfd4a3cba35cc14da5990467c",
+        "nodeId": "686:5769"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "region.trigger",
+          "representations": [
+            {
+              "path": [
+                "TraceCollapsible",
+                "TraceCollapsibleTrigger"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-1).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:c976ac3e2598f23492faae882cb0267dbe5581bbad09658f3602babb46e6cf38"
+            }
+          }
+        },
+        {
+          "part": "region.results",
+          "representations": [
+            {
+              "path": [
+                "TraceCollapsible",
+                "TraceCollapsibleContent",
+                "inner",
+                "children",
+                "Trace"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-1).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:c976ac3e2598f23492faae882cb0267dbe5581bbad09658f3602babb46e6cf38"
+            }
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "status",
+          "reason": "Depicts the status of the composed TraceLines (sg.component.trace, prop.status) and the matching sample content; the pattern has no property of its own.",
+          "deviation": "dev.testresults-status-depiction"
+        },
+        {
+          "property": "open",
+          "reason": "Depicts the composed TraceCollapsible (sg.component.trace, state.open) collapsed and expanded; the pattern has no state of its own.",
+          "deviation": "dev.testresults-open-depiction"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.testresults-status-depiction",
+          "ref": "region.trigger",
+          "kind": "extension",
+          "description": "The Test Results set's status property: Depicts the status of the composed TraceLines (sg.component.trace, prop.status) and the matching sample content; the pattern has no property of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components keep their state ownership (Step 6g-1).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-08",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/97#pullrequestreview-6249372896"
+            }
+          }
+        },
+        {
+          "id": "dev.testresults-open-depiction",
+          "ref": "region.results",
+          "kind": "extension",
+          "description": "The Test Results set's open property: Depicts the composed TraceCollapsible (sg.component.trace, state.open) collapsed and expanded; the pattern has no state of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components keep their state ownership (Step 6g-1).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-08",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/97#pullrequestreview-6249372896"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.ai.tool",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "Tool"
+      },
+      "private": {
+        "setKey": "51b7933edea3fd6d973328daac3c83eaeadf7bb6",
+        "nodeId": "689:7115"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "region.trigger",
+          "representations": [
+            {
+              "path": [
+                "TraceCollapsible",
+                "TraceCollapsibleTrigger"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-1).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:67ebf69b49e54010e5a44f64fb85c5a6353e1f29384a6ea77698ca50064d4d53"
+            }
+          }
+        },
+        {
+          "part": "region.output",
+          "representations": [
+            {
+              "path": [
+                "TraceCollapsible",
+                "TraceCollapsibleContent",
+                "inner",
+                "children",
+                "CodeBlock"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-1).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:67ebf69b49e54010e5a44f64fb85c5a6353e1f29384a6ea77698ca50064d4d53"
+            }
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "state",
+          "reason": "Depicts sample runs of the composition (the composed TraceLines' statuses and which content is drawn); the pattern has no property or state of its own.",
+          "deviation": "dev.tool-state-depiction"
+        },
+        {
+          "property": "open",
+          "reason": "Depicts the composed TraceCollapsible (sg.component.trace, state.open) collapsed and expanded; the pattern has no state of its own.",
+          "deviation": "dev.tool-open-depiction"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.tool-state-depiction",
+          "ref": "region.trigger",
+          "kind": "extension",
+          "description": "The Tool set's state property: Depicts sample runs of the composition (the composed TraceLines' statuses and which content is drawn); the pattern has no property or state of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components keep their state ownership (Step 6g-1).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-08",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/97#pullrequestreview-6249372896"
+            }
+          }
+        },
+        {
+          "id": "dev.tool-open-depiction",
+          "ref": "region.output",
+          "kind": "extension",
+          "description": "The Tool set's open property: Depicts the composed TraceCollapsible (sg.component.trace, state.open) collapsed and expanded; the pattern has no state of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components keep their state ownership (Step 6g-1).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-08",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/97#pullrequestreview-6249372896"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.ai.subagent",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "Subagent"
+      },
+      "private": {
+        "setKey": "b7de41fbccdf7063036770fbf833b2a68a44af46",
+        "nodeId": "676:6854"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "region.trigger",
+          "representations": [
+            {
+              "path": [
+                "TraceCollapsible",
+                "TraceCollapsibleTrigger"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-1).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:0971d6b0929ba7389a7eb145961cf89e58e30a4cfba40cae49541342dbf87b86"
+            }
+          }
+        },
+        {
+          "part": "region.content",
+          "representations": [
+            {
+              "path": [
+                "TraceCollapsible",
+                "TraceCollapsibleContent"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-1).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:0971d6b0929ba7389a7eb145961cf89e58e30a4cfba40cae49541342dbf87b86"
+            }
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "status",
+          "reason": "Depicts the status of the composed TraceLines (sg.component.trace, prop.status) and the matching sample content; the pattern has no property of its own.",
+          "deviation": "dev.subagent-status-depiction"
+        },
+        {
+          "property": "open",
+          "reason": "Depicts the composed TraceCollapsible (sg.component.trace, state.open) collapsed and expanded; the pattern has no state of its own.",
+          "deviation": "dev.subagent-open-depiction"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.subagent-status-depiction",
+          "ref": "region.trigger",
+          "kind": "extension",
+          "description": "The Subagent set's status property: Depicts the status of the composed TraceLines (sg.component.trace, prop.status) and the matching sample content; the pattern has no property of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components keep their state ownership (Step 6g-1).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-08",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/97#pullrequestreview-6249372896"
+            }
+          }
+        },
+        {
+          "id": "dev.subagent-open-depiction",
+          "ref": "region.content",
+          "kind": "extension",
+          "description": "The Subagent set's open property: Depicts the composed TraceCollapsible (sg.component.trace, state.open) collapsed and expanded; the pattern has no state of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components keep their state ownership (Step 6g-1).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-08",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/97#pullrequestreview-6249372896"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.ai.message",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "MessageTurn"
+      },
+      "private": {
+        "setKey": "8d73b74b490298a1b5d406cde2d92c65c42f6ef5",
+        "nodeId": "655:505"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "region.message",
+          "representations": [
+            {
+              "path": [
+                "children",
+                "Message"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:16671893f2245f867f5ac5884623544845069b630b6ae09d18fd0ebee412c8d4"
+            }
+          }
+        },
+        {
+          "part": "region.bubble",
+          "representations": [
+            {
+              "path": [
+                "children",
+                "Message",
+                "MessageContent",
+                "children",
+                "Bubble"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:16671893f2245f867f5ac5884623544845069b630b6ae09d18fd0ebee412c8d4"
+            }
+          }
+        },
+        {
+          "part": "region.actions",
+          "representations": [
+            {
+              "path": [
+                "children",
+                "Message",
+                "MessageContent",
+                "children",
+                "MessageFooter"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:16671893f2245f867f5ac5884623544845069b630b6ae09d18fd0ebee412c8d4"
+            }
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "from",
+          "reason": "Depicts two sample turns: a user's turn (an end-aligned Message with a muted Bubble and copy and edit actions) and the assistant's reply (a start-aligned Message with its text and a Code Block, and copy, rating and retry actions). Which side a turn is on is the composed Message's own align property (sg.component.message); the pattern has no property of its own.",
+          "deviation": "dev.messageturn-from-depiction"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.messageturn-from-depiction",
+          "ref": "region.message",
+          "kind": "extension",
+          "description": "The MessageTurn set's from property: Depicts two sample turns: a user's turn (an end-aligned Message with a muted Bubble and copy and edit actions) and the assistant's reply (a start-aligned Message with its text and a Code Block, and copy, rating and retry actions). Which side a turn is on is the composed Message's own align property (sg.component.message); the pattern has no property of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components keep their state ownership (Step 6g-2).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-09",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/99#pullrequestreview-6260626963"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.ai.model-selector",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "ModelSelector"
+      },
+      "private": {
+        "setKey": "729519fe1b83b6934608c12006a4587ecb5fa1df",
+        "nodeId": "658:804"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "region.field",
+          "representations": [
+            {
+              "path": [
+                "children",
+                "InputGroup"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:9b856d6cc029b8840cf4251365a7504e1e8be8c03883591b72903a25366d1cd9"
+            }
+          }
+        },
+        {
+          "part": "region.model",
+          "representations": [
+            {
+              "path": [
+                "children",
+                "InputGroup",
+                "InputGroupAddon (block-end)",
+                "children",
+                "flex",
+                "ml-auto",
+                "DropdownMenuTrigger (model)"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:9b856d6cc029b8840cf4251365a7504e1e8be8c03883591b72903a25366d1cd9"
+            }
+          }
+        },
+        {
+          "part": "region.effort",
+          "representations": [
+            {
+              "path": [
+                "children",
+                "InputGroup",
+                "InputGroupAddon (block-end)",
+                "children",
+                "flex",
+                "ml-auto",
+                "DropdownMenuTrigger (effort)"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:9b856d6cc029b8840cf4251365a7504e1e8be8c03883591b72903a25366d1cd9"
+            }
+          }
+        },
+        {
+          "part": "region.menu",
+          "representations": [
+            {
+              "path": [
+                "menu",
+                "DropdownMenuContent (model)"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            },
+            {
+              "path": [
+                "menu",
+                "DropdownMenuContent (effort)"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:9b856d6cc029b8840cf4251365a7504e1e8be8c03883591b72903a25366d1cd9"
+            }
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "open",
+          "reason": "Depicts which composed Dropdown Menu is open (sg.component.dropdown-menu, its open state): none, the model menu or the effort menu; the pattern has no state of its own.",
+          "deviation": "dev.modelselector-open-depiction"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.modelselector-open-depiction",
+          "ref": "region.menu",
+          "kind": "extension",
+          "description": "The ModelSelector set's open property: Depicts which composed Dropdown Menu is open (sg.component.dropdown-menu, its open state): none, the model menu or the effort menu; the pattern has no state of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components keep their state ownership (Step 6g-2).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-09",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/99#pullrequestreview-6260626963"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.ai.prompt-input",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "PromptInput"
+      },
+      "private": {
+        "setKey": "63886c3cf110a694c40768554de45966c1ab7271",
+        "nodeId": "664:6754"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "region.field",
+          "representations": [
+            {
+              "path": [
+                "children",
+                "InputGroup"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:671ca243139db7733facf1a423848581f7c5124db2c51d8c037929ad1b3a8874"
+            }
+          }
+        },
+        {
+          "part": "region.attachments",
+          "representations": [
+            {
+              "path": [
+                "children",
+                "InputGroup",
+                "InputGroupAddon (block-start)"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:671ca243139db7733facf1a423848581f7c5124db2c51d8c037929ad1b3a8874"
+            }
+          }
+        },
+        {
+          "part": "region.actions",
+          "representations": [
+            {
+              "path": [
+                "children",
+                "InputGroup",
+                "InputGroupAddon (block-end)"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:671ca243139db7733facf1a423848581f7c5124db2c51d8c037929ad1b3a8874"
+            }
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "attachments",
+          "reason": "Depicts sample content: the prompt field with and without attached files, consumer content of the composition (Attachment chips in the block-start addon); the pattern has no property of its own.",
+          "deviation": "dev.promptinput-attachments-depiction"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.promptinput-attachments-depiction",
+          "ref": "region.attachments",
+          "kind": "extension",
+          "description": "The PromptInput set's attachments property: Depicts sample content: the prompt field with and without attached files, consumer content of the composition (Attachment chips in the block-start addon); the pattern has no property of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components keep their state ownership (Step 6g-2).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-09",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/99#pullrequestreview-6260626963"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.ai.chat",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "Chat"
+      },
+      "private": {
+        "setKey": "2068fcf4af63202169124ae0db1c02906dc0dad1",
+        "nodeId": "635:1353"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "region.title",
+          "representations": [
+            {
+              "path": [
+                "header",
+                "flex-col gap-1",
+                "CardTitle"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:1a0c194377ff511431314d17be81218fc0a66b329deaacbd98d44a32bd30f599"
+            }
+          }
+        },
+        {
+          "part": "region.description",
+          "representations": [
+            {
+              "path": [
+                "header",
+                "flex-col gap-1",
+                "CardDescription"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:1a0c194377ff511431314d17be81218fc0a66b329deaacbd98d44a32bd30f599"
+            }
+          }
+        },
+        {
+          "part": "region.actions",
+          "representations": [
+            {
+              "path": [
+                "header",
+                "Button (reset)"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:1a0c194377ff511431314d17be81218fc0a66b329deaacbd98d44a32bd30f599"
+            }
+          }
+        },
+        {
+          "part": "region.messages",
+          "representations": [
+            {
+              "path": [
+                "children",
+                "MessageScroller"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:1a0c194377ff511431314d17be81218fc0a66b329deaacbd98d44a32bd30f599"
+            }
+          }
+        },
+        {
+          "part": "region.empty",
+          "representations": [
+            {
+              "path": [
+                "children",
+                "Empty"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:1a0c194377ff511431314d17be81218fc0a66b329deaacbd98d44a32bd30f599"
+            }
+          }
+        },
+        {
+          "part": "region.composer",
+          "representations": [
+            {
+              "path": [
+                "footer",
+                "InputGroup"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:1a0c194377ff511431314d17be81218fc0a66b329deaacbd98d44a32bd30f599"
+            }
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "state",
+          "reason": "Depicts sample content: a conversation (a Message Scroller of turns) or an empty thread (an Empty state with a filled prompt), consumer content of the composition; the pattern has no property or state of its own.",
+          "deviation": "dev.chat-state-depiction"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.chat-state-depiction",
+          "ref": "region.messages",
+          "kind": "extension",
+          "description": "The Chat set's state property: Depicts sample content: a conversation (a Message Scroller of turns) or an empty thread (an Empty state with a filled prompt), consumer content of the composition; the pattern has no property or state of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components keep their state ownership (Step 6g-2).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-09",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/99#pullrequestreview-6260626963"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.ai.checkpoint",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "Checkpoint"
+      },
+      "private": {
+        "setKey": "e84a5afa9dc8e612a670c3b9b7091737e378a1a7",
+        "nodeId": "639:5958"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "region.marker",
+          "representations": [
+            {
+              "path": [
+                "before",
+                "line"
+              ],
+              "layerType": "FRAME",
+              "cardinality": "1"
+            },
+            {
+              "path": [
+                "after",
+                "line"
+              ],
+              "layerType": "FRAME",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3a). A frame the pattern draws with the composed component's own tokens depicts that component (S6-100).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:97603c90097fb5f19fd82a0fa6d00c1dbc0478e50bf45aec75ca0e795c616550"
+            }
+          }
+        },
+        {
+          "part": "region.label",
+          "representations": [
+            {
+              "path": [
+                "children",
+                "MarkerContent"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3a).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:97603c90097fb5f19fd82a0fa6d00c1dbc0478e50bf45aec75ca0e795c616550"
+            }
+          }
+        },
+        {
+          "part": "region.action",
+          "representations": [
+            {
+              "path": [
+                "children",
+                "Button (restore)"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3a).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:97603c90097fb5f19fd82a0fa6d00c1dbc0478e50bf45aec75ca0e795c616550"
+            }
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "Show Icon",
+          "reason": "Depicts the composed Marker's optional icon (sg.component.marker, part.icon; MarkerIcon, hidden in every variant), consumer content; the pattern has no property of its own.",
+          "deviation": "dev.checkpoint-show-icon-depiction"
+        },
+        {
+          "property": "restorable",
+          "reason": "Depicts sample content: a checkpoint that can be restored, with its Restore Button, and one that cannot; the pattern has no property of its own.",
+          "deviation": "dev.checkpoint-restorable-depiction"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.checkpoint-show-icon-depiction",
+          "ref": "region.marker",
+          "kind": "extension",
+          "description": "The Checkpoint set's Show Icon property: Depicts the composed Marker's optional icon (sg.component.marker, part.icon; MarkerIcon, hidden in every variant), consumer content; the pattern has no property of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components keep their state ownership (Step 6g-3a).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-09",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/101#pullrequestreview-6262091818"
+            }
+          }
+        },
+        {
+          "id": "dev.checkpoint-restorable-depiction",
+          "ref": "region.action",
+          "kind": "extension",
+          "description": "The Checkpoint set's restorable property: Depicts sample content: a checkpoint that can be restored, with its Restore Button, and one that cannot; the pattern has no property of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components keep their state ownership (Step 6g-3a).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-09",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/101#pullrequestreview-6262091818"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.ai.confirmation",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "Confirmation"
+      },
+      "private": {
+        "setKey": "1549c60f1f6f98eef329fcde13a92832e3571f4c",
+        "nodeId": "642:682"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "region.item",
+          "representations": [
+            {
+              "path": [],
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3a). A frame the pattern draws with the composed component's own tokens depicts that component (S6-100).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:0572297a4f0203728b75d959cb715d627aa7092a345bc2018484a642d4542a7f"
+            }
+          }
+        },
+        {
+          "part": "region.media",
+          "representations": [
+            {
+              "path": [
+                "children",
+                "ItemMedia"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3a).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:0572297a4f0203728b75d959cb715d627aa7092a345bc2018484a642d4542a7f"
+            }
+          }
+        },
+        {
+          "part": "region.content",
+          "representations": [
+            {
+              "path": [
+                "children",
+                "ItemContent"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3a).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:0572297a4f0203728b75d959cb715d627aa7092a345bc2018484a642d4542a7f"
+            }
+          }
+        },
+        {
+          "part": "region.actions",
+          "representations": [
+            {
+              "path": [
+                "children",
+                "ItemActions"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3a).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:0572297a4f0203728b75d959cb715d627aa7092a345bc2018484a642d4542a7f"
+            }
+          }
+        }
+      ],
+      "platformOnly": [],
+      "deviations": []
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.ai.context",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "Context"
+      },
+      "private": {
+        "setKey": "2e016885f124576edaff081d76dc36ed305a4425",
+        "nodeId": "644:5856"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "region.trigger",
+          "representations": [
+            {
+              "path": [
+                "trigger",
+                "HoverCardTrigger"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:0d39a9a868d73cf4346ffa6a920b0a6e4b85ed5ef6a77dd3451510197e7f14b9"
+            }
+          }
+        },
+        {
+          "part": "region.summary",
+          "representations": [
+            {
+              "path": [
+                "trigger",
+                "HoverCardTrigger",
+                "children",
+                "Button"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:0d39a9a868d73cf4346ffa6a920b0a6e4b85ed5ef6a77dd3451510197e7f14b9"
+            }
+          }
+        },
+        {
+          "part": "region.content",
+          "representations": [
+            {
+              "path": [
+                "content",
+                "HoverCardContent"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:0d39a9a868d73cf4346ffa6a920b0a6e4b85ed5ef6a77dd3451510197e7f14b9"
+            }
+          }
+        },
+        {
+          "part": "region.meter",
+          "representations": [
+            {
+              "path": [
+                "content",
+                "HoverCardContent",
+                "children",
+                "Progress"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:0d39a9a868d73cf4346ffa6a920b0a6e4b85ed5ef6a77dd3451510197e7f14b9"
+            }
+          }
+        },
+        {
+          "part": "part.usage",
+          "representations": [
+            {
+              "path": [
+                "content",
+                "HoverCardContent",
+                "children",
+                "flex-col gap-1",
+                "ContextUsage"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b). A pattern-owned part (ADR S6-101).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:0d39a9a868d73cf4346ffa6a920b0a6e4b85ed5ef6a77dd3451510197e7f14b9"
+            }
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "open",
+          "reason": "Depicts the composed Hover Card (sg.component.hover-card) closed and open; the pattern has no state of its own.",
+          "deviation": "dev.context-open-depiction"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.context-open-depiction",
+          "ref": "region.content",
+          "kind": "extension",
+          "description": "The Context set's open property: Depicts the composed Hover Card (sg.component.hover-card) closed and open; the pattern has no state of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed and depicted components keep their state ownership (Step 6g-3b).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-09",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/104#pullrequestreview-6265354021"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.ai.context",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "ContextUsage"
+      },
+      "private": {
+        "setKey": "256d9d66471a95302f829527b09ee0b5203a538d",
+        "nodeId": "644:5803"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "part.usage",
+          "representations": [
+            {
+              "path": [],
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b). A pattern-owned part (ADR S6-101).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:faf1a80c3e7d8814d19fd0b94b6b2e7db29854b6013a418912d9d3dfd6752031"
+            }
+          }
+        },
+        {
+          "part": "part.usage-label",
+          "representations": [
+            {
+              "path": [
+                "label"
+              ],
+              "layerType": "TEXT",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b). A pattern-owned part (ADR S6-101).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:faf1a80c3e7d8814d19fd0b94b6b2e7db29854b6013a418912d9d3dfd6752031"
+            }
+          }
+        },
+        {
+          "part": "part.usage-value",
+          "representations": [
+            {
+              "path": [
+                "value"
+              ],
+              "layerType": "TEXT",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b). A pattern-owned part (ADR S6-101).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:faf1a80c3e7d8814d19fd0b94b6b2e7db29854b6013a418912d9d3dfd6752031"
+            }
+          }
+        }
+      ],
+      "platformOnly": [],
+      "deviations": []
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.ai.inline-citation",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "InlineCitation"
+      },
+      "private": {
+        "setKey": "c6908794d8b3229e13385276414b7136c63da38b",
+        "nodeId": "650:753"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "region.trigger",
+          "representations": [
+            {
+              "path": [
+                "trigger",
+                "HoverCardTrigger"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:b6ff2aa0581d8129b260a05088d552c82a8d8d80b370e7c8eab84c87df63ba95"
+            }
+          }
+        },
+        {
+          "part": "region.citation",
+          "representations": [
+            {
+              "path": [
+                "trigger",
+                "HoverCardTrigger",
+                "children",
+                "Button"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:b6ff2aa0581d8129b260a05088d552c82a8d8d80b370e7c8eab84c87df63ba95"
+            }
+          }
+        },
+        {
+          "part": "region.content",
+          "representations": [
+            {
+              "path": [
+                "content",
+                "HoverCardContent"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:b6ff2aa0581d8129b260a05088d552c82a8d8d80b370e7c8eab84c87df63ba95"
+            }
+          }
+        },
+        {
+          "part": "part.source",
+          "representations": [
+            {
+              "path": [
+                "content",
+                "HoverCardContent",
+                "children",
+                "InlineCitationSource"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b). A pattern-owned part (ADR S6-101).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:b6ff2aa0581d8129b260a05088d552c82a8d8d80b370e7c8eab84c87df63ba95"
+            }
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "open",
+          "reason": "Depicts the composed Hover Card (sg.component.hover-card) closed and open; the pattern has no state of its own.",
+          "deviation": "dev.inlinecitation-open-depiction"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.inlinecitation-open-depiction",
+          "ref": "region.content",
+          "kind": "extension",
+          "description": "The InlineCitation set's open property: Depicts the composed Hover Card (sg.component.hover-card) closed and open; the pattern has no state of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed and depicted components keep their state ownership (Step 6g-3b).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-09",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/104#pullrequestreview-6265354021"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.ai.inline-citation",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "InlineCitationSource"
+      },
+      "private": {
+        "setKey": "24a6375168d8710a2d4ba0fcc53304517357d9f8",
+        "nodeId": "650:700"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "part.source",
+          "representations": [
+            {
+              "path": [],
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b). A pattern-owned part (ADR S6-101).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:2054dc87618470a8aff0f7fff073e3382772fa528c13a4dbfd0515fad57ed323"
+            }
+          }
+        },
+        {
+          "part": "part.title",
+          "representations": [
+            {
+              "path": [
+                "title"
+              ],
+              "layerType": "TEXT",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b). A pattern-owned part (ADR S6-101).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:2054dc87618470a8aff0f7fff073e3382772fa528c13a4dbfd0515fad57ed323"
+            }
+          }
+        },
+        {
+          "part": "part.description",
+          "representations": [
+            {
+              "path": [
+                "description"
+              ],
+              "layerType": "TEXT",
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b). A pattern-owned part (ADR S6-101).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:2054dc87618470a8aff0f7fff073e3382772fa528c13a4dbfd0515fad57ed323"
+            }
+          }
+        },
+        {
+          "part": "part.link",
+          "representations": [
+            {
+              "path": [
+                "link"
+              ],
+              "layerType": "TEXT",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b). A pattern-owned part (ADR S6-101).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:2054dc87618470a8aff0f7fff073e3382772fa528c13a4dbfd0515fad57ed323"
+            }
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "Show Description",
+          "reason": "Depicts sample content: a source with and without its optional description (part.description); the pattern has no property of its own.",
+          "deviation": "dev.inlinecitationsource-show-description-depiction"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.inlinecitationsource-show-description-depiction",
+          "ref": "part.description",
+          "kind": "extension",
+          "description": "The InlineCitationSource set's Show Description property: Depicts sample content: a source with and without its optional description (part.description); the pattern has no property of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed and depicted components keep their state ownership (Step 6g-3b).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-09",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/104#pullrequestreview-6265354021"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.ai.stack-trace",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "StackTrace"
+      },
+      "private": {
+        "setKey": "546e605d2a9140ce7be719907d5eea69afe95993",
+        "nodeId": "672:5386"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "region.trigger",
+          "representations": [
+            {
+              "path": [
+                "TraceCollapsible",
+                "TraceCollapsibleTrigger"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:e3f486492ac2ca0037d37e1115a13dc9cd46c2b2ef5c4bed5ef3dfc9c2b70de7"
+            }
+          }
+        },
+        {
+          "part": "region.content",
+          "representations": [
+            {
+              "path": [
+                "TraceCollapsible",
+                "TraceCollapsibleContent"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:e3f486492ac2ca0037d37e1115a13dc9cd46c2b2ef5c4bed5ef3dfc9c2b70de7"
+            }
+          }
+        },
+        {
+          "part": "region.app-frames",
+          "representations": [
+            {
+              "path": [
+                "TraceCollapsible",
+                "TraceCollapsibleContent",
+                "inner",
+                "children",
+                "Trace"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:e3f486492ac2ca0037d37e1115a13dc9cd46c2b2ef5c4bed5ef3dfc9c2b70de7"
+            }
+          }
+        },
+        {
+          "part": "region.framework",
+          "representations": [
+            {
+              "path": [
+                "TraceCollapsible",
+                "TraceCollapsibleContent",
+                "inner",
+                "children",
+                "Trace",
+                "children",
+                "TraceCollapsible"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:e3f486492ac2ca0037d37e1115a13dc9cd46c2b2ef5c4bed5ef3dfc9c2b70de7"
+            }
+          }
+        },
+        {
+          "part": "part.error",
+          "representations": [
+            {
+              "path": [
+                "TraceCollapsible",
+                "TraceCollapsibleContent",
+                "inner",
+                "children",
+                "StackTraceError"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b). A pattern-owned part (ADR S6-101).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:e3f486492ac2ca0037d37e1115a13dc9cd46c2b2ef5c4bed5ef3dfc9c2b70de7"
+            }
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "open",
+          "reason": "Depicts the composed TraceCollapsible (sg.component.trace, state.open) collapsed and expanded; the pattern has no state of its own.",
+          "deviation": "dev.stacktrace-open-depiction"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.stacktrace-open-depiction",
+          "ref": "region.content",
+          "kind": "extension",
+          "description": "The StackTrace set's open property: Depicts the composed TraceCollapsible (sg.component.trace, state.open) collapsed and expanded; the pattern has no state of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed and depicted components keep their state ownership (Step 6g-3b).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-09",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/104#pullrequestreview-6265354021"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.ai.stack-trace",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "StackTraceError"
+      },
+      "private": {
+        "setKey": "c15fd4754e078d35b15bd605cd041ffdabc06e6d",
+        "nodeId": "672:5359"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "part.error",
+          "representations": [
+            {
+              "path": [
+                "text"
+              ],
+              "layerType": "TEXT",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b). A pattern-owned part (ADR S6-101).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:93647398c544ce87960e55ace37ca335e701aadd0b123c27f639c6c6210f8f1f"
+            }
+          }
+        }
+      ],
+      "platformOnly": [],
+      "deviations": []
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.ai.stack-trace",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "StackTraceFrame"
+      },
+      "private": {
+        "setKey": "c624cd15d080b97f4891cb9058d4af1c728ff2bb",
+        "nodeId": "672:5364"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "part.frame",
+          "representations": [
+            {
+              "path": [
+                "text"
+              ],
+              "layerType": "TEXT",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b). A pattern-owned part (ADR S6-101).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:6d19cc68eb3457be9368202f67255bf79c25e0f0c0315d3adf4a6b8c4ac19e06"
+            }
+          }
+        }
+      ],
+      "platformOnly": [],
+      "deviations": []
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.ai.stack-trace",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "StackTraceFrameList"
+      },
+      "private": {
+        "setKey": "218a826533f78154cb92fd185b183a091e4168da",
+        "nodeId": "672:5385"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "part.frames",
+          "representations": [
+            {
+              "path": [],
+              "cardinality": "1"
+            },
+            {
+              "path": [
+                "children"
+              ],
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b). A pattern-owned part (ADR S6-101).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:57b34da484d0490c0e4bad1b3871bfdff633c9fa1500b237515a317a101811bc"
+            }
+          }
+        },
+        {
+          "part": "part.frame",
+          "representations": [
+            {
+              "path": [
+                "children",
+                "StackTraceFrame"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b). A pattern-owned part (ADR S6-101).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:57b34da484d0490c0e4bad1b3871bfdff633c9fa1500b237515a317a101811bc"
+            }
+          }
+        }
+      ],
+      "platformOnly": [],
+      "deviations": []
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.ai.suggestion",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "Suggestions"
+      },
+      "private": {
+        "setKey": "6cc108d4e31d9292a360fac00e9babba316ead23",
+        "nodeId": "680:5810"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "part.row",
+          "representations": [
+            {
+              "path": [],
+              "cardinality": "1"
+            },
+            {
+              "path": [
+                "children"
+              ],
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b). A pattern-owned part (ADR S6-101).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:ddf5789206843dbec35195a776835c47786b89ef3423f24f876d54679b6ef08e"
+            }
+          }
+        },
+        {
+          "part": "region.items",
+          "representations": [
+            {
+              "path": [
+                "children",
+                "Suggestion",
+                "Button"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:ddf5789206843dbec35195a776835c47786b89ef3423f24f876d54679b6ef08e"
+            }
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "overflow",
+          "reason": "Depicts sample content: a row that fits its container and one wider than it, which scrolls and fades at its end; the pattern has no property of its own.",
+          "deviation": "dev.suggestions-overflow-depiction"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.suggestions-overflow-depiction",
+          "ref": "part.row",
+          "kind": "extension",
+          "description": "The Suggestions set's overflow property: Depicts sample content: a row that fits its container and one wider than it, which scrolls and fades at its end; the pattern has no property of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed and depicted components keep their state ownership (Step 6g-3b).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-09",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/104#pullrequestreview-6265354021"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.ai.suggestion",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "Suggestion"
+      },
+      "private": {
+        "setKey": "d46a4c8015fac32e1100ad58bc213aa1bea9ba30",
+        "nodeId": "680:5619"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "region.items",
+          "representations": [
+            {
+              "path": [
+                "Button"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:b272e8b14eb613113e29afcbbb06dc52169bb810e91fb924f033f05839c7e9bd"
+            }
+          }
+        }
+      ],
+      "platformOnly": [],
+      "deviations": []
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.ai.file-tree",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "FileTree"
+      },
+      "private": {
+        "setKey": "5cfe397ce508a8d8b5f87b64107a9d2aa1901d79",
+        "nodeId": "646:581"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "part.folder",
+          "representations": [
+            {
+              "path": [
+                "children",
+                "FileTreeFolder"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b). A pattern-owned part (ADR S6-101).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:c806b62b745c0ddb99c6d2cee5a6888ddc1748777a73fa0c2f384e118b02e881"
+            }
+          }
+        }
+      ],
+      "platformOnly": [],
+      "deviations": []
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.ai.file-tree",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "FileTreeFolder"
+      },
+      "private": {
+        "setKey": "41b47241aed76b0045924a49cf16d678593e7b13",
+        "nodeId": "710:2134"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "part.folder",
+          "representations": [
+            {
+              "path": [],
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b). A pattern-owned part (ADR S6-101).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:be395ec870a8f2bd8cb812cae01de72b6f655537e8a180a5d6d5a988371c3b5b"
+            }
+          }
+        },
+        {
+          "part": "part.folder-trigger",
+          "representations": [
+            {
+              "path": [
+                "FileTreeFolderTrigger"
+              ],
+              "layerType": "FRAME",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b). A pattern-owned part (ADR S6-101).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:be395ec870a8f2bd8cb812cae01de72b6f655537e8a180a5d6d5a988371c3b5b"
+            }
+          }
+        },
+        {
+          "part": "region.files",
+          "representations": [
+            {
+              "path": [
+                "children",
+                "FileTreeFile",
+                "Button"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:be395ec870a8f2bd8cb812cae01de72b6f655537e8a180a5d6d5a988371c3b5b"
+            }
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "open",
+          "reason": "Depicts the depicted Collapsible (sg.component.collapsible) closed and open; the pattern has no state of its own.",
+          "deviation": "dev.filetreefolder-open-depiction"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.filetreefolder-open-depiction",
+          "ref": "part.folder",
+          "kind": "extension",
+          "description": "The FileTreeFolder set's open property: Depicts the depicted Collapsible (sg.component.collapsible) closed and open; the pattern has no state of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed and depicted components keep their state ownership (Step 6g-3b).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-09",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/104#pullrequestreview-6265354021"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.ai.file-tree",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "FileTreeFile"
+      },
+      "private": {
+        "setKey": "9e1917ab1190984b59881352c143b9c3d50c5b87",
+        "nodeId": "646:578"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "region.files",
+          "representations": [
+            {
+              "path": [
+                "Button"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6g-3b).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:fb735ee4325820759e64423aea4a1ede45d0ce6077e22925f46b914a8e1c1687"
+            }
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "selected",
+          "reason": "Depicts sample content: the selected file drawn with Button's hover look (sg.component.button); selection is the consumer's, and the pattern has no property or state of its own.",
+          "deviation": "dev.filetreefile-selected-depiction"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.filetreefile-selected-depiction",
+          "ref": "region.files",
+          "kind": "extension",
+          "description": "The FileTreeFile set's selected property: Depicts sample content: the selected file drawn with Button's hover look (sg.component.button); selection is the consumer's, and the pattern has no property or state of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed and depicted components keep their state ownership (Step 6g-3b).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-09",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/104#pullrequestreview-6265354021"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.date-picker",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "DatePicker"
+      },
+      "private": {
+        "setKey": "69c7058eb141cc8e83566284ab00e583276cf5ca",
+        "nodeId": "297:5991"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "region.popover",
+          "representations": [
+            {
+              "path": [
+                "Popover"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6h-1).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:36143e96292a7e918d6dda0736ba49672e15bd4361330747ee5cca909b334a57"
+            }
+          }
+        },
+        {
+          "part": "region.trigger",
+          "representations": [
+            {
+              "path": [
+                "Popover",
+                "Trigger",
+                "PopoverTrigger"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6h-1).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:36143e96292a7e918d6dda0736ba49672e15bd4361330747ee5cca909b334a57"
+            }
+          }
+        },
+        {
+          "part": "region.button",
+          "representations": [
+            {
+              "path": [
+                "Popover",
+                "Trigger",
+                "PopoverTrigger",
+                "children",
+                "Button"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            },
+            {
+              "path": [
+                "Popover",
+                "Trigger",
+                "PopoverTrigger",
+                "children",
+                "PopoverTrigger (Button)"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6h-1).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:36143e96292a7e918d6dda0736ba49672e15bd4361330747ee5cca909b334a57"
+            }
+          }
+        },
+        {
+          "part": "region.content",
+          "representations": [
+            {
+              "path": [
+                "Popover",
+                "Content",
+                "PopoverContent"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6h-1).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:36143e96292a7e918d6dda0736ba49672e15bd4361330747ee5cca909b334a57"
+            }
+          }
+        },
+        {
+          "part": "region.calendar",
+          "representations": [
+            {
+              "path": [
+                "Popover",
+                "Content",
+                "PopoverContent",
+                "children",
+                "Calendar"
+              ],
+              "layerType": "INSTANCE",
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6h-1).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:36143e96292a7e918d6dda0736ba49672e15bd4361330747ee5cca909b334a57"
+            }
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "mode",
+          "reason": "Depicts the composed Calendar's own selection mode (sg.component.calendar prop.mode: single, or range with two months), which the consumer sets on Calendar; Calendar's set has no mode property, and the pattern has no property of its own.",
+          "deviation": "dev.datepicker-mode-depiction"
+        },
+        {
+          "property": "value",
+          "reason": "Depicts consumer state: a selected date or range, formatted by the consumer in the trigger and shown by Calendar's own day modifiers (selected; range-start, range-middle, range-end), or the consumer's placeholder in the muted foreground with Calendar showing today (empty); selection is Calendar's and the value is the consumer's, so the pattern has no property or state of its own.",
+          "deviation": "dev.datepicker-value-depiction"
+        },
+        {
+          "property": "Open",
+          "reason": "Depicts the composed Popover (sg.component.popover) closed and open; opening is Popover's own prop.open, and the pattern has no property or state of its own.",
+          "deviation": "dev.datepicker-open-depiction"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.datepicker-mode-depiction",
+          "ref": "region.calendar",
+          "kind": "extension",
+          "description": "The DatePicker set's mode property: Depicts the composed Calendar's own selection mode (sg.component.calendar prop.mode: single, or range with two months), which the consumer sets on Calendar; Calendar's set has no mode property, and the pattern has no property of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components and the consumer keep their state ownership (Step 6h-1).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-09",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/107#pullrequestreview-6268186833"
+            }
+          }
+        },
+        {
+          "id": "dev.datepicker-value-depiction",
+          "ref": "region.button",
+          "kind": "extension",
+          "description": "The DatePicker set's value property: Depicts consumer state: a selected date or range, formatted by the consumer in the trigger and shown by Calendar's own day modifiers (selected; range-start, range-middle, range-end), or the consumer's placeholder in the muted foreground with Calendar showing today (empty); selection is Calendar's and the value is the consumer's, so the pattern has no property or state of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components and the consumer keep their state ownership (Step 6h-1).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-09",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/107#pullrequestreview-6268186833"
+            }
+          }
+        },
+        {
+          "id": "dev.datepicker-open-depiction",
+          "ref": "region.content",
+          "kind": "extension",
+          "description": "The DatePicker set's Open property: Depicts the composed Popover (sg.component.popover) closed and open; opening is Popover's own prop.open, and the pattern has no property or state of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components and the consumer keep their state ownership (Step 6h-1).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-09",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/107#pullrequestreview-6268186833"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.data-table",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "DataTable"
+      },
+      "private": {
+        "setKey": "7e798dce0592a04dd0d02ae367d31cba83760588",
+        "nodeId": "290:8067"
+      },
+      "properties": [],
+      "anatomy": [
+        {
+          "part": "region.search",
+          "representations": [
+            {
+              "path": [
+                "DataTableToolbar",
+                "filters",
+                "Input"
+              ],
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6h-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:2f7955553befa6a3f56ef0ade9b2ea0448cf3777e4ed998808d35685a72eef10"
+            }
+          }
+        },
+        {
+          "part": "region.actions",
+          "representations": [
+            {
+              "path": [
+                "DataTableToolbar",
+                "actions",
+                "Button"
+              ],
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6h-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:2f7955553befa6a3f56ef0ade9b2ea0448cf3777e4ed998808d35685a72eef10"
+            }
+          }
+        },
+        {
+          "part": "region.table",
+          "representations": [
+            {
+              "path": [
+                "rounded-md border",
+                "table",
+                "Table"
+              ],
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6h-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:2f7955553befa6a3f56ef0ade9b2ea0448cf3777e4ed998808d35685a72eef10"
+            }
+          }
+        },
+        {
+          "part": "region.selection",
+          "representations": [
+            {
+              "path": [
+                "rounded-md border",
+                "table",
+                "Table",
+                "TableHeader",
+                "TableRow",
+                "children",
+                "TableHead",
+                "children",
+                "Checkbox"
+              ],
+              "cardinality": "1"
+            },
+            {
+              "path": [
+                "rounded-md border",
+                "table",
+                "Table",
+                "TableBody",
+                "TableRow",
+                "children",
+                "TableCell",
+                "children",
+                "Checkbox"
+              ],
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6h-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:2f7955553befa6a3f56ef0ade9b2ea0448cf3777e4ed998808d35685a72eef10"
+            }
+          }
+        },
+        {
+          "part": "region.page-size",
+          "representations": [
+            {
+              "path": [
+                "DataTablePagination",
+                "controls",
+                "rows-per-page",
+                "SelectTrigger"
+              ],
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6h-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:2f7955553befa6a3f56ef0ade9b2ea0448cf3777e4ed998808d35685a72eef10"
+            }
+          }
+        },
+        {
+          "part": "region.page-navigation",
+          "representations": [
+            {
+              "path": [
+                "DataTablePagination",
+                "controls",
+                "nav",
+                "Button"
+              ],
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6h-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:2f7955553befa6a3f56ef0ade9b2ea0448cf3777e4ed998808d35685a72eef10"
+            }
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "Open",
+          "reason": "Depicts a composed menu or filter closed and open (Dropdown Menu's and Popover's prop.open); opening is the composed component's, and the pattern has no property or state of its own.",
+          "deviation": "dev.datatable-open-depiction"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.datatable-open-depiction",
+          "ref": "region.menu",
+          "kind": "extension",
+          "description": "The DataTable set's Open property: Depicts a composed menu or filter closed and open (Dropdown Menu's and Popover's prop.open); opening is the composed component's, and the pattern has no property or state of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components and the consumer keep their state ownership (Step 6h-2).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-09",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/108#pullrequestreview-6269092761"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.data-table",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "DataTableToolbar"
+      },
+      "private": {
+        "setKey": "60d99e27254635f5ddcceb1bb34d3aaaeb4c195a",
+        "nodeId": "289:3534"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "region.search",
+          "representations": [
+            {
+              "path": [
+                "filters",
+                "Input"
+              ],
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6h-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:d9c5e93f83c116cbc894cbb0ccce5f9caf16b8bd2dd53e68223a14ecaf173aec"
+            }
+          }
+        },
+        {
+          "part": "region.filters",
+          "representations": [
+            {
+              "path": [
+                "filters",
+                "DataTableFacetedFilter",
+                "PopoverTrigger",
+                "Button"
+              ],
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6h-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:d9c5e93f83c116cbc894cbb0ccce5f9caf16b8bd2dd53e68223a14ecaf173aec"
+            }
+          }
+        },
+        {
+          "part": "region.filter-values",
+          "representations": [
+            {
+              "path": [
+                "filters",
+                "DataTableFacetedFilter",
+                "PopoverTrigger",
+                "Button",
+                "Separator"
+              ],
+              "cardinality": "0..1"
+            },
+            {
+              "path": [
+                "filters",
+                "DataTableFacetedFilter",
+                "PopoverTrigger",
+                "Button",
+                "badges",
+                "Badge"
+              ],
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6h-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:d9c5e93f83c116cbc894cbb0ccce5f9caf16b8bd2dd53e68223a14ecaf173aec"
+            }
+          }
+        },
+        {
+          "part": "region.reset",
+          "representations": [
+            {
+              "path": [
+                "filters",
+                "Button"
+              ],
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6h-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:d9c5e93f83c116cbc894cbb0ccce5f9caf16b8bd2dd53e68223a14ecaf173aec"
+            }
+          }
+        },
+        {
+          "part": "region.actions",
+          "representations": [
+            {
+              "path": [
+                "actions",
+                "Button"
+              ],
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6h-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:d9c5e93f83c116cbc894cbb0ccce5f9caf16b8bd2dd53e68223a14ecaf173aec"
+            }
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "isFiltered",
+          "reason": "Depicts consumer state: whether the consumer's table has active column filters, shown by the Reset Button; filtering is the consumer's (TanStack Table in the consumer's code), and the pattern has no property or state of its own.",
+          "deviation": "dev.datatabletoolbar-isfiltered-depiction"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.datatabletoolbar-isfiltered-depiction",
+          "ref": "region.reset",
+          "kind": "extension",
+          "description": "The DataTableToolbar set's isFiltered property: Depicts consumer state: whether the consumer's table has active column filters, shown by the Reset Button; filtering is the consumer's (TanStack Table in the consumer's code), and the pattern has no property or state of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components and the consumer keep their state ownership (Step 6h-2).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-09",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/108#pullrequestreview-6269092761"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.data-table",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "DataTableColumnHeader"
+      },
+      "private": {
+        "setKey": "68e883e60ee9fd96ba95c09e4d91936c5cea97ca",
+        "nodeId": "288:3531"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "region.column-header",
+          "representations": [
+            {
+              "path": [
+                "DropdownMenuTrigger",
+                "Button"
+              ],
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6h-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:4fe8f164dffb53234aaaeb20877469383110d3e60b0c8f5cbbd97c6539dd667f"
+            }
+          }
+        },
+        {
+          "part": "region.menu",
+          "representations": [
+            {
+              "path": [
+                "DropdownMenuContent"
+              ],
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6h-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:4fe8f164dffb53234aaaeb20877469383110d3e60b0c8f5cbbd97c6539dd667f"
+            }
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "canSort",
+          "reason": "Depicts consumer configuration: whether the consumer's column can be sorted, shown by the sort Button and its menu; sorting is the consumer's, and the pattern has no property or state of its own.",
+          "deviation": "dev.datatablecolumnheader-cansort-depiction"
+        },
+        {
+          "property": "sort",
+          "reason": "Depicts consumer state: a column's sort direction (none, ascending, descending), shown by the sort Button's icon; sorting is the consumer's, and the pattern has no property or state of its own.",
+          "deviation": "dev.datatablecolumnheader-sort-depiction"
+        },
+        {
+          "property": "Open",
+          "reason": "Depicts a composed menu or filter closed and open (Dropdown Menu's and Popover's prop.open); opening is the composed component's, and the pattern has no property or state of its own.",
+          "deviation": "dev.datatablecolumnheader-open-depiction"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.datatablecolumnheader-cansort-depiction",
+          "ref": "region.column-header",
+          "kind": "extension",
+          "description": "The DataTableColumnHeader set's canSort property: Depicts consumer configuration: whether the consumer's column can be sorted, shown by the sort Button and its menu; sorting is the consumer's, and the pattern has no property or state of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components and the consumer keep their state ownership (Step 6h-2).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-09",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/108#pullrequestreview-6269092761"
+            }
+          }
+        },
+        {
+          "id": "dev.datatablecolumnheader-sort-depiction",
+          "ref": "region.column-header",
+          "kind": "extension",
+          "description": "The DataTableColumnHeader set's sort property: Depicts consumer state: a column's sort direction (none, ascending, descending), shown by the sort Button's icon; sorting is the consumer's, and the pattern has no property or state of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components and the consumer keep their state ownership (Step 6h-2).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-09",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/108#pullrequestreview-6269092761"
+            }
+          }
+        },
+        {
+          "id": "dev.datatablecolumnheader-open-depiction",
+          "ref": "region.menu",
+          "kind": "extension",
+          "description": "The DataTableColumnHeader set's Open property: Depicts a composed menu or filter closed and open (Dropdown Menu's and Popover's prop.open); opening is the composed component's, and the pattern has no property or state of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components and the consumer keep their state ownership (Step 6h-2).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-09",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/108#pullrequestreview-6269092761"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.data-table",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "DataTableFacetedFilter"
+      },
+      "private": {
+        "setKey": "ac75ab1b78e63dc7db8747252a561469f71ef017",
+        "nodeId": "288:4466"
+      },
+      "properties": [],
+      "anatomy": [
+        {
+          "part": "region.filters",
+          "representations": [
+            {
+              "path": [
+                "PopoverTrigger",
+                "Button"
+              ],
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6h-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:6fd712e91038911e31b3b73daa0f0da2a0ca8125817f1fce14ed3e01d721bf23"
+            }
+          }
+        },
+        {
+          "part": "region.filter-values",
+          "representations": [
+            {
+              "path": [
+                "PopoverTrigger",
+                "Button",
+                "Separator"
+              ],
+              "cardinality": "0..1"
+            },
+            {
+              "path": [
+                "PopoverTrigger",
+                "Button",
+                "badges",
+                "Badge"
+              ],
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6h-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:6fd712e91038911e31b3b73daa0f0da2a0ca8125817f1fce14ed3e01d721bf23"
+            }
+          }
+        },
+        {
+          "part": "region.filter-options",
+          "representations": [
+            {
+              "path": [
+                "PopoverContent"
+              ],
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6h-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:6fd712e91038911e31b3b73daa0f0da2a0ca8125817f1fce14ed3e01d721bf23"
+            }
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "selected",
+          "reason": "Depicts consumer state: how many filter values are selected (none, some, many), shown by Badges in the filter trigger and checked Command items; selection is the consumer's, and the pattern has no property or state of its own.",
+          "deviation": "dev.datatablefacetedfilter-selected-depiction"
+        },
+        {
+          "property": "Open",
+          "reason": "Depicts a composed menu or filter closed and open (Dropdown Menu's and Popover's prop.open); opening is the composed component's, and the pattern has no property or state of its own.",
+          "deviation": "dev.datatablefacetedfilter-open-depiction"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.datatablefacetedfilter-selected-depiction",
+          "ref": "region.filter-values",
+          "kind": "extension",
+          "description": "The DataTableFacetedFilter set's selected property: Depicts consumer state: how many filter values are selected (none, some, many), shown by Badges in the filter trigger and checked Command items; selection is the consumer's, and the pattern has no property or state of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components and the consumer keep their state ownership (Step 6h-2).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-09",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/108#pullrequestreview-6269092761"
+            }
+          }
+        },
+        {
+          "id": "dev.datatablefacetedfilter-open-depiction",
+          "ref": "region.menu",
+          "kind": "extension",
+          "description": "The DataTableFacetedFilter set's Open property: Depicts a composed menu or filter closed and open (Dropdown Menu's and Popover's prop.open); opening is the composed component's, and the pattern has no property or state of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components and the consumer keep their state ownership (Step 6h-2).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-09",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/108#pullrequestreview-6269092761"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.data-table",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "DataTableViewOptions"
+      },
+      "private": {
+        "setKey": "bd51edf70c843a665819a6275cfd0ee7010348cc",
+        "nodeId": "288:3639"
+      },
+      "properties": [],
+      "anatomy": [
+        {
+          "part": "region.actions",
+          "representations": [
+            {
+              "path": [
+                "DropdownMenuTrigger",
+                "Button"
+              ],
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6h-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:9fee484d57f2c15646e99f87caeb55b80abf6dc7461f300f25ecd085e998444a"
+            }
+          }
+        },
+        {
+          "part": "region.menu",
+          "representations": [
+            {
+              "path": [
+                "DropdownMenuContent"
+              ],
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6h-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:9fee484d57f2c15646e99f87caeb55b80abf6dc7461f300f25ecd085e998444a"
+            }
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "Open",
+          "reason": "Depicts a composed menu or filter closed and open (Dropdown Menu's and Popover's prop.open); opening is the composed component's, and the pattern has no property or state of its own.",
+          "deviation": "dev.datatableviewoptions-open-depiction"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.datatableviewoptions-open-depiction",
+          "ref": "region.menu",
+          "kind": "extension",
+          "description": "The DataTableViewOptions set's Open property: Depicts a composed menu or filter closed and open (Dropdown Menu's and Popover's prop.open); opening is the composed component's, and the pattern has no property or state of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components and the consumer keep their state ownership (Step 6h-2).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-09",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/108#pullrequestreview-6269092761"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.data-table",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "DataTableRowActions"
+      },
+      "private": {
+        "setKey": "d4c6062ab4ee3672da819c1d40d6cefe952fe3ac",
+        "nodeId": "288:3751"
+      },
+      "properties": [],
+      "anatomy": [
+        {
+          "part": "region.row-actions",
+          "representations": [
+            {
+              "path": [
+                "DropdownMenuTrigger",
+                "Button"
+              ],
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6h-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:c0b46a732962274c78a064cb66b5825e7e00440b8437fda0e46e3020a6d113eb"
+            }
+          }
+        },
+        {
+          "part": "region.menu",
+          "representations": [
+            {
+              "path": [
+                "DropdownMenuContent"
+              ],
+              "cardinality": "0..1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6h-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:c0b46a732962274c78a064cb66b5825e7e00440b8437fda0e46e3020a6d113eb"
+            }
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "Open",
+          "reason": "Depicts a composed menu or filter closed and open (Dropdown Menu's and Popover's prop.open); opening is the composed component's, and the pattern has no property or state of its own.",
+          "deviation": "dev.datatablerowactions-open-depiction"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.datatablerowactions-open-depiction",
+          "ref": "region.menu",
+          "kind": "extension",
+          "description": "The DataTableRowActions set's Open property: Depicts a composed menu or filter closed and open (Dropdown Menu's and Popover's prop.open); opening is the composed component's, and the pattern has no property or state of its own. Figma-only, with no canonical mapping; no pattern gets the property or a state, and the composed components and the consumer keep their state ownership (Step 6h-2).",
+          "status": "approved",
+          "approval": {
+            "by": "github:matmac",
+            "at": "2026-12-09",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/matmac/shadgentic/pull/108#pullrequestreview-6269092761"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "use": {
+        "contract": "sg.pattern.data-table",
+        "range": "~0.1.0"
+      },
+      "set": {
+        "name": "DataTablePagination"
+      },
+      "private": {
+        "setKey": "e34e9c45e9c8e9be83de95c749e3a820cd1cf00b",
+        "nodeId": "289:3339"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ]
+        }
+      ],
+      "anatomy": [
+        {
+          "part": "region.page-size",
+          "representations": [
+            {
+              "path": [
+                "controls",
+                "rows-per-page",
+                "SelectTrigger"
+              ],
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6h-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:851664c97440a6f067b589714fc76204f8841891381ba95cb5f39b89d5d56d71"
+            }
+          }
+        },
+        {
+          "part": "region.page-navigation",
+          "representations": [
+            {
+              "path": [
+                "controls",
+                "nav",
+                "Button"
+              ],
+              "cardinality": "1"
+            }
+          ],
+          "source": "Declared from the read-only composition snapshot (Step 6h-2).",
+          "verification": {
+            "status": "verified",
+            "evidence": {
+              "kind": "snapshot",
+              "digest": "sha256:851664c97440a6f067b589714fc76204f8841891381ba95cb5f39b89d5d56d71"
+            }
+          }
+        }
+      ],
+      "platformOnly": [],
+      "deviations": []
+    }
+  ]
+}

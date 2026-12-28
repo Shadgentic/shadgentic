@@ -1,0 +1,259 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.pagination",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Pagination",
+  "description": "Page navigation. Canonical behavior follows the pinned shadcn/ui base-nova Pagination: Pagination (a nav named pagination), PaginationContent (a list), PaginationItem, PaginationLink (the Button component, sg.component.button, rendered as an anchor: variant outline when active and ghost otherwise, size icon by default), PaginationPrevious and PaginationNext (links of size default with a chevron and a label shown from the sm breakpoint) and PaginationEllipsis. Page numbers, hrefs and which page is current are consumer data; there is no page calculation, data fetching or routing.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/pagination.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "pagination",
+    "docs": "https://ui.shadcn.com/docs/components/pagination"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.is-active",
+      "title": "Is active",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "PaginationLink: the current page (outline variant, aria-current=page).",
+      "default": false
+    },
+    {
+      "id": "prop.size",
+      "title": "Size",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "PaginationLink: the Button size.",
+      "values": [
+        "default",
+        "xs",
+        "sm",
+        "lg",
+        "icon",
+        "icon-xs",
+        "icon-sm",
+        "icon-lg"
+      ],
+      "default": "icon"
+    },
+    {
+      "id": "prop.text",
+      "title": "Text",
+      "origin": "upstream",
+      "type": "string",
+      "description": "PaginationPrevious and PaginationNext: the label (Previous, Next)."
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The content, items, links and ellipses."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.active",
+      "kind": "semantic",
+      "description": "The current page link: isActive renders aria-current=page and data-active=true."
+    },
+    {
+      "id": "state.hover",
+      "kind": "interaction",
+      "description": "Pointer over a link."
+    },
+    {
+      "id": "state.focus-visible",
+      "kind": "interaction",
+      "description": "Keyboard focus on a link."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "Pagination: a nav element (role=navigation, aria-label=pagination)."
+    },
+    {
+      "id": "part.content",
+      "role": "element",
+      "cardinality": "1",
+      "description": "PaginationContent: a list of items."
+    },
+    {
+      "id": "part.item",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "PaginationItem: one list item."
+    },
+    {
+      "id": "part.link",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "PaginationLink: the Button component rendered as an anchor; Button owns its appearance.",
+      "accepts": [
+        "sg.component.button"
+      ]
+    },
+    {
+      "id": "part.previous",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "PaginationPrevious: a link to the previous page (size default, leading chevron).",
+      "accepts": [
+        "sg.component.button"
+      ]
+    },
+    {
+      "id": "part.next",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "PaginationNext: a link to the next page (size default, trailing chevron).",
+      "accepts": [
+        "sg.component.button"
+      ]
+    },
+    {
+      "id": "part.ellipsis",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "PaginationEllipsis: omitted pages (aria-hidden, screen-reader text More pages)."
+    },
+    {
+      "id": "part.ellipsis-icon",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The ellipsis icon."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.content-gap",
+      "part": "part.content",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.pagination.gap"
+    },
+    {
+      "id": "binding.previous-padding-start",
+      "part": "part.previous",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.pagination.edge-padding"
+    },
+    {
+      "id": "binding.next-padding-end",
+      "part": "part.next",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.pagination.edge-padding"
+    },
+    {
+      "id": "binding.ellipsis-width",
+      "part": "part.ellipsis",
+      "property": "width",
+      "priority": 0,
+      "token": "sg.token.component.pagination.ellipsis-size"
+    },
+    {
+      "id": "binding.ellipsis-height",
+      "part": "part.ellipsis",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.component.pagination.ellipsis-size"
+    },
+    {
+      "id": "binding.ellipsis-icon-size",
+      "part": "part.ellipsis-icon",
+      "property": "icon-size",
+      "priority": 0,
+      "token": "sg.token.component.pagination.ellipsis-icon-size"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.content",
+      "property": "gap"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.nav",
+      "requirement": "The root is a navigation landmark named pagination.",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1",
+        "2.4.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.current",
+      "requirement": "The current page link carries aria-current=page.",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.link-role",
+      "requirement": "Links render as anchors with role=button (Button with nativeButton=false): they are announced as buttons although they navigate (DSC; assistive technology, Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.labels",
+      "requirement": "Previous and next links have aria-label (Go to previous page, Go to next page); their visible text is hidden below the sm breakpoint.",
+      "source": "upstream",
+      "wcag": [
+        "2.4.4",
+        "2.5.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.direction",
+      "requirement": "Previous and next chevrons point left and right in both directions (DSC; runtime, Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.2"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.ellipsis",
+    "example.labels",
+    "example.sizes"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "base": "component-library",
+  "files": {
+    "button.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/tokenBindings/3/when",
+          "value": {
+            "prop": "prop.variant",
+            "in": [
+              "default"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "path": "/tokenBindings/-",
+          "value": {
+            "id": "binding.bg-shadowed",
+            "part": "part.root",
+            "property": "background-color",
+            "priority": 5,
+            "when": {
+              "prop": "prop.variant",
+              "in": [
+                "default"
+              ]
+            },
+            "token": "sg.token.component.fixture-button.bg.default"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/tokenBindings/-",
+          "value": {
+            "id": "binding.never",
+            "part": "part.root",
+            "property": "opacity",
+            "priority": 20,
+            "when": {
+              "all": [
+                {
+                  "state": "state.disabled"
+                },
+                {
+                  "state": "state.hover"
+                }
+              ]
+            },
+            "token": "sg.token.component.fixture-button.opacity.full"
+          }
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-P005",
+      "SG-P008"
+    ]
+  }
+}

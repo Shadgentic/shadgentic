@@ -1,0 +1,2513 @@
+{
+ "snapshotVersion": 1,
+ "capturedAt": "2026-12-21T22:30:00.000Z",
+ "source": {
+  "tool": "figma-console-mcp",
+  "method": "Desktop Bridge plugin, read-only traversal of the Marker component set",
+  "rawCaptureSha256": "63f81d00e485fb76f1fa7a0a508df96da0ad81e32cee4f7473f2d7ef76d91256",
+  "variableSnapshot": "evidence/figma/variables.snapshot.json"
+ },
+ "completeness": {
+  "variants": 8,
+  "expected": 12,
+  "cartesian": false,
+  "unresolvedVariables": 0,
+  "missing": [
+   "separator|column|ltr",
+   "separator|column|rtl",
+   "border|column|ltr",
+   "border|column|rtl"
+  ]
+ },
+ "componentSet": {
+  "name": "Marker",
+  "description": "Inline conversation marker: status, note, bordered row, or labelled separator. layout=column mirrors className=\"flex-col\".",
+  "documentationLinks": [],
+  "defaultVariant": "variant=default, layout=row, dir=ltr",
+  "properties": {
+   "Show Icon#493:8": {
+    "type": "BOOLEAN",
+    "defaultValue": true
+   },
+   "variant": {
+    "type": "VARIANT",
+    "defaultValue": "default",
+    "variantOptions": [
+     "default",
+     "separator",
+     "border"
+    ]
+   },
+   "layout": {
+    "type": "VARIANT",
+    "defaultValue": "row",
+    "variantOptions": [
+     "row",
+     "column"
+    ]
+   },
+   "dir": {
+    "type": "VARIANT",
+    "defaultValue": "ltr",
+    "variantOptions": [
+     "ltr",
+     "rtl"
+    ]
+   }
+  },
+  "private": {
+   "nodeId": "493:1168",
+   "key": "86eb471a82d71a464363a928810be31c4b240e9f"
+  }
+ },
+ "variants": [
+  {
+   "props": {
+    "variant": "default",
+    "layout": "row",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 384,
+    "height": 20,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 8,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/2"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "MarkerIcon",
+     "type": "INSTANCE",
+     "width": 16,
+     "height": 16,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "width": [
+       "Style/marker/icon-size"
+      ],
+      "height": [
+       "Style/marker/icon-size"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Icon#493:8"
+     },
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {},
+      "main": "size=16, strokeWidth=2, color=muted-foreground",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Mode/muted-foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/muted-foreground"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "MarkerContent",
+     "type": "INSTANCE",
+     "width": 102,
+     "height": 20,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {},
+     "text": {
+      "width": 102,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Style/marker/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/marker/fg"
+       ],
+       "fontSize": [
+        "Style/marker/text/sm"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/marker/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#493:1"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "493:1096"
+   }
+  },
+  {
+   "props": {
+    "variant": "default",
+    "layout": "row",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 384,
+    "height": 20,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 8,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/2"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "MarkerContent",
+     "type": "INSTANCE",
+     "width": 124,
+     "height": 20,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {},
+     "text": {
+      "width": 124,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Style/marker/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/marker/fg"
+       ],
+       "fontSize": [
+        "Style/marker/text/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/marker/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#493:1"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Regular",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "MarkerIcon",
+     "type": "INSTANCE",
+     "width": 16,
+     "height": 16,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "width": [
+       "Style/marker/icon-size"
+      ],
+      "height": [
+       "Style/marker/icon-size"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Icon#493:8"
+     },
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {},
+      "main": "size=16, strokeWidth=2, color=muted-foreground",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Mode/muted-foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/muted-foreground"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "493:1104"
+   }
+  },
+  {
+   "props": {
+    "variant": "default",
+    "layout": "column",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 384,
+    "height": 44,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 8,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/2"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "MarkerIcon",
+     "type": "INSTANCE",
+     "width": 16,
+     "height": 16,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "width": [
+       "Style/marker/icon-size"
+      ],
+      "height": [
+       "Style/marker/icon-size"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Icon#493:8"
+     },
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {},
+      "main": "size=16, strokeWidth=2, color=muted-foreground",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Mode/muted-foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/muted-foreground"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "MarkerContent",
+     "type": "INSTANCE",
+     "width": 102,
+     "height": 20,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {},
+     "text": {
+      "width": 102,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Style/marker/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/marker/fg"
+       ],
+       "fontSize": [
+        "Style/marker/text/sm"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/marker/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#493:1"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "493:1152"
+   }
+  },
+  {
+   "props": {
+    "variant": "default",
+    "layout": "column",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 384,
+    "height": 44,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 8,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/2"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "MarkerIcon",
+     "type": "INSTANCE",
+     "width": 16,
+     "height": 16,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "width": [
+       "Style/marker/icon-size"
+      ],
+      "height": [
+       "Style/marker/icon-size"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Icon#493:8"
+     },
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {},
+      "main": "size=16, strokeWidth=2, color=muted-foreground",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Mode/muted-foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/muted-foreground"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "MarkerContent",
+     "type": "INSTANCE",
+     "width": 124,
+     "height": 20,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {},
+     "text": {
+      "width": 124,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Style/marker/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/marker/fg"
+       ],
+       "fontSize": [
+        "Style/marker/text/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/marker/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#493:1"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Regular",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "493:1160"
+   }
+  },
+  {
+   "props": {
+    "variant": "separator",
+    "layout": "row",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 384,
+    "height": 20,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 8,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/2"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "before",
+     "type": "FRAME",
+     "width": 121,
+     "height": 1,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      4,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingRight": [
+       "Primitives/spacing/1"
+      ],
+      "height": [
+       "Primitives/spacing/px"
+      ]
+     },
+     "propertyRefs": {},
+     "children": [
+      {
+       "name": "line",
+       "type": "FRAME",
+       "width": 117,
+       "height": 1,
+       "layout": "NONE",
+       "padding": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "gap": 0,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.8980392217636108,
+          0.8980392217636108,
+          0.8980392217636108,
+          1
+         ],
+         "variable": "Style/marker/line"
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "fills": [
+         "Style/marker/line"
+        ]
+       },
+       "propertyRefs": {}
+      }
+     ]
+    },
+    {
+     "name": "MarkerIcon",
+     "type": "INSTANCE",
+     "width": 16,
+     "height": 16,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "width": [
+       "Style/marker/icon-size"
+      ],
+      "height": [
+       "Style/marker/icon-size"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Icon#493:8"
+     },
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {},
+      "main": "size=16, strokeWidth=2, color=muted-foreground",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Mode/muted-foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/muted-foreground"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "MarkerContent",
+     "type": "INSTANCE",
+     "width": 102,
+     "height": 20,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {},
+     "text": {
+      "width": 102,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Style/marker/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/marker/fg"
+       ],
+       "fontSize": [
+        "Style/marker/text/sm"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/marker/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#493:1"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "after",
+     "type": "FRAME",
+     "width": 121,
+     "height": 1,
+     "layout": "HORIZONTAL",
+     "padding": [
+      4,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingLeft": [
+       "Primitives/spacing/1"
+      ],
+      "height": [
+       "Primitives/spacing/px"
+      ]
+     },
+     "propertyRefs": {},
+     "children": [
+      {
+       "name": "line",
+       "type": "FRAME",
+       "width": 117,
+       "height": 1,
+       "layout": "NONE",
+       "padding": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "gap": 0,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.8980392217636108,
+          0.8980392217636108,
+          0.8980392217636108,
+          1
+         ],
+         "variable": "Style/marker/line"
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "fills": [
+         "Style/marker/line"
+        ]
+       },
+       "propertyRefs": {}
+      }
+     ]
+    }
+   ],
+   "private": {
+    "nodeId": "493:1112"
+   }
+  },
+  {
+   "props": {
+    "variant": "separator",
+    "layout": "row",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 384,
+    "height": 20,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 8,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/2"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "after",
+     "type": "FRAME",
+     "width": 110,
+     "height": 1,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      4,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingRight": [
+       "Primitives/spacing/1"
+      ],
+      "height": [
+       "Primitives/spacing/px"
+      ]
+     },
+     "propertyRefs": {},
+     "children": [
+      {
+       "name": "line",
+       "type": "FRAME",
+       "width": 106,
+       "height": 1,
+       "layout": "NONE",
+       "padding": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "gap": 0,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.8980392217636108,
+          0.8980392217636108,
+          0.8980392217636108,
+          1
+         ],
+         "variable": "Style/marker/line"
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "fills": [
+         "Style/marker/line"
+        ]
+       },
+       "propertyRefs": {}
+      }
+     ]
+    },
+    {
+     "name": "MarkerContent",
+     "type": "INSTANCE",
+     "width": 124,
+     "height": 20,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {},
+     "text": {
+      "width": 124,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Style/marker/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/marker/fg"
+       ],
+       "fontSize": [
+        "Style/marker/text/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/marker/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#493:1"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Regular",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "MarkerIcon",
+     "type": "INSTANCE",
+     "width": 16,
+     "height": 16,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "width": [
+       "Style/marker/icon-size"
+      ],
+      "height": [
+       "Style/marker/icon-size"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Icon#493:8"
+     },
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {},
+      "main": "size=16, strokeWidth=2, color=muted-foreground",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Mode/muted-foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/muted-foreground"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "before",
+     "type": "FRAME",
+     "width": 110,
+     "height": 1,
+     "layout": "HORIZONTAL",
+     "padding": [
+      4,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingLeft": [
+       "Primitives/spacing/1"
+      ],
+      "height": [
+       "Primitives/spacing/px"
+      ]
+     },
+     "propertyRefs": {},
+     "children": [
+      {
+       "name": "line",
+       "type": "FRAME",
+       "width": 106,
+       "height": 1,
+       "layout": "NONE",
+       "padding": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "gap": 0,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.8980392217636108,
+          0.8980392217636108,
+          0.8980392217636108,
+          1
+         ],
+         "variable": "Style/marker/line"
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "fills": [
+         "Style/marker/line"
+        ]
+       },
+       "propertyRefs": {}
+      }
+     ]
+    }
+   ],
+   "private": {
+    "nodeId": "493:1124"
+   }
+  },
+  {
+   "props": {
+    "variant": "border",
+    "layout": "row",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 384,
+    "height": 29,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     8
+    ],
+    "gap": 8,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     0,
+     0,
+     1,
+     0
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/marker/line"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/2"
+     ],
+     "paddingBottom": [
+      "Primitives/spacing/2"
+     ],
+     "strokes": [
+      "Style/marker/line"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "MarkerIcon",
+     "type": "INSTANCE",
+     "width": 16,
+     "height": 16,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "width": [
+       "Style/marker/icon-size"
+      ],
+      "height": [
+       "Style/marker/icon-size"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Icon#493:8"
+     },
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {},
+      "main": "size=16, strokeWidth=2, color=muted-foreground",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Mode/muted-foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/muted-foreground"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "MarkerContent",
+     "type": "INSTANCE",
+     "width": 102,
+     "height": 20,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {},
+     "text": {
+      "width": 102,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Style/marker/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/marker/fg"
+       ],
+       "fontSize": [
+        "Style/marker/text/sm"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/marker/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#493:1"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "493:1136"
+   }
+  },
+  {
+   "props": {
+    "variant": "border",
+    "layout": "row",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 384,
+    "height": 29,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     8
+    ],
+    "gap": 8,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     0,
+     0,
+     1,
+     0
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/marker/line"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/2"
+     ],
+     "paddingBottom": [
+      "Primitives/spacing/2"
+     ],
+     "strokes": [
+      "Style/marker/line"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "MarkerContent",
+     "type": "INSTANCE",
+     "width": 124,
+     "height": 20,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {},
+     "text": {
+      "width": 124,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Style/marker/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/marker/fg"
+       ],
+       "fontSize": [
+        "Style/marker/text/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/marker/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#493:1"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Regular",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "MarkerIcon",
+     "type": "INSTANCE",
+     "width": 16,
+     "height": 16,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "width": [
+       "Style/marker/icon-size"
+      ],
+      "height": [
+       "Style/marker/icon-size"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Icon#493:8"
+     },
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {},
+      "main": "size=16, strokeWidth=2, color=muted-foreground",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Mode/muted-foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/muted-foreground"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "493:1144"
+   }
+  }
+ ]
+}

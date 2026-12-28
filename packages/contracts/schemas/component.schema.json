@@ -1,0 +1,563 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "title": "Shadgentic component contract",
+  "description": "Platform-independent component or subcomponent specification. Platform names (React exports, prop names, selectors, Figma properties) belong to bindings.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/header"
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "subcomponent"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "parent": true
+        },
+        "required": [
+          "parent"
+        ]
+      },
+      "else": {
+        "not": {
+          "properties": {
+            "parent": true
+          },
+          "required": [
+            "parent"
+          ]
+        }
+      }
+    }
+  ],
+  "properties": {
+    "kind": {
+      "enum": [
+        "component",
+        "subcomponent"
+      ]
+    },
+    "upstream": {
+      "$ref": "#/$defs/upstream"
+    },
+    "apiPolicy": {
+      "description": "The upstream API, behavior and accessibility are preserved; Shadgentic adds no props silently.",
+      "const": "preserve-upstream"
+    },
+    "parent": {
+      "$ref": "common.schema.json#/$defs/componentId"
+    },
+    "props": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/prop"
+      }
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/part"
+      }
+    },
+    "states": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/state"
+      }
+    },
+    "exclusions": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/$defs/exclusion"
+      }
+    },
+    "contexts": {
+      "type": "array",
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/configId"
+      }
+    },
+    "tokenBindings": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 2000,
+      "items": {
+        "$ref": "common.schema.json#/$defs/tokenBinding"
+      }
+    },
+    "required": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 500,
+      "items": {
+        "$ref": "common.schema.json#/$defs/requiredBinding"
+      }
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/rule"
+      }
+    },
+    "accessibility": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/accessibility"
+      }
+    },
+    "subcomponents": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/$defs/subcomponentRef"
+      }
+    },
+    "examples": {
+      "type": "array",
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/localId"
+      }
+    }
+  },
+  "required": [
+    "apiPolicy",
+    "parts"
+  ],
+  "unevaluatedProperties": false,
+  "$defs": {
+    "upstream": {
+      "description": "Provenance of the specified behavior. Not an implementation binding.",
+      "type": "object",
+      "properties": {
+        "registry": {
+          "enum": [
+            "shadcn",
+            "ai-elements"
+          ]
+        },
+        "item": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 100
+        },
+        "docs": {
+          "type": "string",
+          "pattern": "^https://",
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "registry",
+        "item"
+      ],
+      "unevaluatedProperties": false
+    },
+    "prop": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/localId"
+        },
+        "title": {
+          "$ref": "common.schema.json#/$defs/title"
+        },
+        "description": {
+          "$ref": "common.schema.json#/$defs/description"
+        },
+        "origin": {
+          "description": "upstream: part of the upstream API. extension: Shadgentic addition; requires approval.",
+          "enum": [
+            "upstream",
+            "extension"
+          ]
+        },
+        "type": {
+          "enum": [
+            "enum",
+            "boolean",
+            "number",
+            "string",
+            "content"
+          ]
+        },
+        "values": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "maxLength": 64
+          }
+        },
+        "default": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "approval": {
+          "$ref": "common.schema.json#/$defs/approval"
+        }
+      },
+      "required": [
+        "id",
+        "origin",
+        "type"
+      ],
+      "if": {
+        "properties": {
+          "type": {
+            "const": "enum"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "values": true
+        },
+        "required": [
+          "values"
+        ]
+      },
+      "else": {
+        "not": {
+          "properties": {
+            "values": true
+          },
+          "required": [
+            "values"
+          ]
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "part": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/localId"
+        },
+        "role": {
+          "description": "element: a rendered element. slot: holds another component. content: holds arbitrary content.",
+          "enum": [
+            "element",
+            "slot",
+            "content"
+          ]
+        },
+        "ariaRole": {
+          "description": "WAI-ARIA role, if the part has one.",
+          "type": "string",
+          "pattern": "^[a-z]+$",
+          "maxLength": 40
+        },
+        "cardinality": {
+          "$ref": "common.schema.json#/$defs/cardinality"
+        },
+        "accepts": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/componentId"
+          }
+        },
+        "description": {
+          "$ref": "common.schema.json#/$defs/description"
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "cardinality"
+      ],
+      "unevaluatedProperties": false
+    },
+    "state": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/localId"
+        },
+        "kind": {
+          "description": "interaction: user-driven (hover, press, focus). derived: follows from prop values. semantic: an accessibility state such as invalid or expanded.",
+          "enum": [
+            "interaction",
+            "derived",
+            "semantic"
+          ]
+        },
+        "derivedFrom": {
+          "type": "object",
+          "properties": {
+            "prop": {
+              "$ref": "common.schema.json#/$defs/localId"
+            },
+            "in": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ]
+              }
+            }
+          },
+          "required": [
+            "prop",
+            "in"
+          ],
+          "unevaluatedProperties": false
+        },
+        "description": {
+          "$ref": "common.schema.json#/$defs/description"
+        }
+      },
+      "required": [
+        "id",
+        "kind"
+      ],
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "derived"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "derivedFrom": true
+        },
+        "required": [
+          "derivedFrom"
+        ]
+      },
+      "else": {
+        "not": {
+          "properties": {
+            "derivedFrom": true
+          },
+          "required": [
+            "derivedFrom"
+          ]
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "exclusion": {
+      "description": "States that can never be active together because of declared upstream behavior. Never inferred from Figma.",
+      "type": "object",
+      "properties": {
+        "states": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/localId"
+          }
+        },
+        "evidence": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "enum": [
+                "upstream-style",
+                "upstream-behavior"
+              ]
+            },
+            "reference": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "verification": {
+              "enum": [
+                "verified",
+                "unverified"
+              ]
+            }
+          },
+          "required": [
+            "source",
+            "reference",
+            "verification"
+          ],
+          "unevaluatedProperties": false
+        }
+      },
+      "required": [
+        "states",
+        "evidence"
+      ],
+      "unevaluatedProperties": false
+    },
+    "rule": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/localId"
+        },
+        "when": {
+          "$ref": "common.schema.json#/$defs/condition"
+        },
+        "require": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "accessibleName": {
+                  "const": true
+                }
+              },
+              "required": [
+                "accessibleName"
+              ],
+              "unevaluatedProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "partPresent": {
+                  "$ref": "common.schema.json#/$defs/localId"
+                }
+              },
+              "required": [
+                "partPresent"
+              ],
+              "unevaluatedProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "partAbsent": {
+                  "$ref": "common.schema.json#/$defs/localId"
+                }
+              },
+              "required": [
+                "partAbsent"
+              ],
+              "unevaluatedProperties": false
+            }
+          ]
+        },
+        "description": {
+          "$ref": "common.schema.json#/$defs/description"
+        }
+      },
+      "required": [
+        "id",
+        "require"
+      ],
+      "unevaluatedProperties": false
+    },
+    "accessibility": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/localId"
+        },
+        "requirement": {
+          "$ref": "common.schema.json#/$defs/description"
+        },
+        "source": {
+          "enum": [
+            "upstream",
+            "shadgentic"
+          ]
+        },
+        "wcag": {
+          "type": "array",
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^\\d\\.\\d{1,2}\\.\\d{1,2}$"
+          }
+        },
+        "verification": {
+          "enum": [
+            "automated",
+            "manual",
+            "automated-and-manual"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "requirement",
+        "source",
+        "verification"
+      ],
+      "unevaluatedProperties": false
+    },
+    "subcomponentRef": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "$ref": "common.schema.json#/$defs/componentId"
+        },
+        "cardinality": {
+          "$ref": "common.schema.json#/$defs/cardinality"
+        },
+        "placement": {
+          "description": "Part of the parent that hosts the subcomponent.",
+          "$ref": "common.schema.json#/$defs/localId"
+        }
+      },
+      "required": [
+        "component",
+        "cardinality",
+        "placement"
+      ],
+      "unevaluatedProperties": false
+    }
+  }
+}

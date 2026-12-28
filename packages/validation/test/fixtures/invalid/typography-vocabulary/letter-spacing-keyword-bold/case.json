@@ -1,0 +1,113 @@
+{
+  "base": "component-library",
+  "files": {
+    "tokens.json": {
+      "patch": [
+        {
+          "op": "add",
+          "path": "/tokens/-",
+          "value": {
+            "id": "sg.token.base.font-family.fixture-sans",
+            "type": "fontFamily",
+            "tier": "primitive",
+            "value": {
+              "literal": {
+                "fontFamily": [
+                  "Fixture Sans"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "add",
+          "path": "/tokens/-",
+          "value": {
+            "id": "sg.token.font.fixture-sans",
+            "type": "fontFamily",
+            "tier": "semantic",
+            "value": {
+              "literal": {
+                "fontFamily": [
+                  "Fixture Sans",
+                  "ui-sans-serif",
+                  "sans-serif"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "add",
+          "path": "/tokens/-",
+          "value": {
+            "id": "sg.token.heading.letter-spacing.fixture-tight",
+            "type": "dimension",
+            "tier": "semantic",
+            "value": {
+              "literal": {
+                "dimension": {
+                  "value": -0.025,
+                  "unit": "em"
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "add",
+          "path": "/tokens/-",
+          "value": {
+            "id": "sg.token.base.letter-spacing.fixture-tight",
+            "type": "dimension",
+            "tier": "primitive",
+            "value": {
+              "literal": {
+                "dimension": {
+                  "value": -0.4,
+                  "unit": "px"
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "add",
+          "path": "/tokens/-",
+          "value": {
+            "id": "sg.token.component.fixture-button.font",
+            "type": "fontFamily",
+            "tier": "component",
+            "value": {
+              "literal": {
+                "fontFamily": [
+                  "Fixture Sans"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "button.json": {
+      "patch": [
+        {
+          "op": "add",
+          "path": "/tokenBindings/-",
+          "value": {
+            "id": "binding.label-letter-spacing",
+            "part": "part.label",
+            "property": "letter-spacing",
+            "priority": 0,
+            "keyword": "bold"
+          }
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-C009"
+    ]
+  }
+}

@@ -1,0 +1,385 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.sheet",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Sheet",
+  "description": "A panel that slides in from an edge of the screen. Canonical behavior follows the pinned shadcn/ui base-nova Sheet, which wraps Base UI Dialog directly (not the Dialog component): Sheet is the Root (no element), SheetContent renders a Portal, the Backdrop (SheetOverlay) and the Popup on a side (top, right, bottom or left) with an optional close button (the Button component, ghost icon-sm). SheetHeader, SheetTitle, SheetDescription and SheetFooter structure consumer content. Opening, focus management, inertness, scroll locking and dismissal are Base UI runtime.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/sheet.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "sheet",
+    "docs": "https://ui.shadcn.com/docs/components/sheet"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.open",
+      "title": "Open",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Controlled open state (Root open)."
+    },
+    {
+      "id": "prop.default-open",
+      "title": "Default open",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Initial open state when uncontrolled (Root defaultOpen).",
+      "default": false
+    },
+    {
+      "id": "prop.modal",
+      "title": "Modal",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "Whether the dialog traps focus and makes the rest of the page inert (Root modal: true, false or trap-focus).",
+      "values": [
+        "true",
+        "false",
+        "trap-focus"
+      ],
+      "default": "true"
+    },
+    {
+      "id": "prop.disable-pointer-dismissal",
+      "title": "Disable pointer dismissal",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "An outside pointer press does not close it (Root disablePointerDismissal).",
+      "default": false
+    },
+    {
+      "id": "prop.side",
+      "title": "Side",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The screen edge the panel is attached to (SheetContent side; data-side). The edges are physical: right stays right in right-to-left documents.",
+      "values": [
+        "top",
+        "right",
+        "bottom",
+        "left"
+      ],
+      "default": "right"
+    },
+    {
+      "id": "prop.show-close-button",
+      "title": "Show close button",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Render the close button in the corner (SheetContent showCloseButton).",
+      "default": true
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Consumer content and actions."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.open",
+      "kind": "semantic",
+      "description": "The popup is open (data-open); while it closes it carries data-closed until its exit transition ends, then it unmounts."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.trigger",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The trigger (a button by default); its data-popup-open follows the popup."
+    },
+    {
+      "id": "part.backdrop",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The Backdrop: a fixed full-screen overlay behind the popup. Rendered through a portal at the end of the document body: a logical child of the component, never a DOM descendant of the trigger."
+    },
+    {
+      "id": "part.popup",
+      "role": "element",
+      "cardinality": "1",
+      "description": "SheetContent's Popup (data-slot=sheet-content, data-side): the panel, full height or full width by side. Rendered through a portal at the end of the document body: a logical child of the component, never a DOM descendant of the trigger."
+    },
+    {
+      "id": "part.close",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "The corner close button: the Button component (ghost, icon-sm) rendered by Close.",
+      "accepts": [
+        "sg.component.button"
+      ]
+    },
+    {
+      "id": "part.header",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "SheetHeader: groups the title and description."
+    },
+    {
+      "id": "part.title",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "SheetTitle: names the popup (aria-labelledby)."
+    },
+    {
+      "id": "part.description",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "SheetDescription: describes the popup (aria-describedby)."
+    },
+    {
+      "id": "part.footer",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "SheetFooter: the actions. Pushed to the end of the panel."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.backdrop-bg",
+      "part": "part.backdrop",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.dialog.overlay"
+    },
+    {
+      "id": "binding.popup-bg",
+      "part": "part.popup",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.semantic.popover"
+    },
+    {
+      "id": "binding.popup-fg",
+      "part": "part.popup",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.semantic.popover-foreground"
+    },
+    {
+      "id": "binding.popup-font-size",
+      "part": "part.popup",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.sheet.text.sm"
+    },
+    {
+      "id": "binding.popup-gap",
+      "part": "part.popup",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.base.spacing.4"
+    },
+    {
+      "id": "binding.popup-border-top",
+      "part": "part.popup",
+      "property": "border-block-start-width",
+      "priority": 10,
+      "when": {
+        "prop": "prop.side",
+        "in": [
+          "bottom"
+        ]
+      },
+      "token": "sg.token.component.sheet.border-width"
+    },
+    {
+      "id": "binding.popup-border-bottom",
+      "part": "part.popup",
+      "property": "border-block-end-width",
+      "priority": 10,
+      "when": {
+        "prop": "prop.side",
+        "in": [
+          "top"
+        ]
+      },
+      "token": "sg.token.component.sheet.border-width"
+    },
+    {
+      "id": "binding.popup-border-color",
+      "part": "part.popup",
+      "property": "border-color",
+      "priority": 0,
+      "token": "sg.token.component.sheet.border"
+    },
+    {
+      "id": "binding.header-padding-start",
+      "part": "part.header",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.sheet.header-padding-start"
+    },
+    {
+      "id": "binding.header-padding-end",
+      "part": "part.header",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.sheet.header-padding-end"
+    },
+    {
+      "id": "binding.header-padding-block",
+      "part": "part.header",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.sheet.header-padding-block"
+    },
+    {
+      "id": "binding.header-gap",
+      "part": "part.header",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.sheet.header-gap"
+    },
+    {
+      "id": "binding.footer-padding-start",
+      "part": "part.footer",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.sheet.footer-padding-start"
+    },
+    {
+      "id": "binding.footer-padding-end",
+      "part": "part.footer",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.sheet.footer-padding-end"
+    },
+    {
+      "id": "binding.footer-padding-block",
+      "part": "part.footer",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.sheet.footer-padding-block"
+    },
+    {
+      "id": "binding.footer-gap",
+      "part": "part.footer",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.base.spacing.2"
+    },
+    {
+      "id": "binding.title-font-size",
+      "part": "part.title",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.sheet.text.base"
+    },
+    {
+      "id": "binding.title-font-weight",
+      "part": "part.title",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.component.sheet.title-font-weight"
+    },
+    {
+      "id": "binding.title-fg",
+      "part": "part.title",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.sheet.fg"
+    },
+    {
+      "id": "binding.description-fg",
+      "part": "part.description",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.sheet.muted-fg"
+    },
+    {
+      "id": "binding.description-font-size",
+      "part": "part.description",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.sheet.text.sm"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.popup",
+      "property": "background-color"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.dialog",
+      "requirement": "The popup is a dialog (role=dialog, aria-modal when modal) labelled by its title and described by its description (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.focus",
+      "requirement": "Opening moves focus into the popup and closing returns it to the trigger; a modal dialog traps focus, makes the rest of the page inert and locks scrolling (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.4.3",
+        "2.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.title",
+      "requirement": "Every dialog needs a title, visible or visually hidden.",
+      "source": "shadgentic",
+      "wcag": [
+        "2.4.6",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.dismiss",
+      "requirement": "Escape and, unless disablePointerDismissal is set, an outside press close the sheet (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.direction",
+      "requirement": "Sides are physical: in right-to-left documents consider attaching navigation to the reading start (left becomes the end).",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.2"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.side",
+    "example.no-close",
+    "example.form"
+  ]
+}

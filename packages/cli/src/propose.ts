@@ -1,0 +1,240 @@
+// `shadgentic propose`: proposes a design-system change from code, with a reason, to Studio. From a
+// project's components: each component is compared with the Shadgentic version it was added from; a
+// value class that replaced a component token class (h-button-height-default to h-11) becomes "the
+// Button height token follows spacing 11", so the change reaches Figma too. Anything else that changed
+// is listed as not proposable, never sent silently. Or directly: a token and its new value.
+
+import { execFile, spawnSync } from "node:child_process"
+import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { homedir, tmpdir } from "node:os"
+import { basename, dirname, join } from "node:path"
+import { CANONICAL, COLOR_MODE, connectedTokens, modelOf, MODES, proposeFromCode, readConfig, readSpecification, tokenSetsOf, type CodeChangeRequest, type Intent, type Proposal } from "@shadgentic/sync"
+import { resolveConfiguration } from "@shadgentic/tokens"
+import { classes, minus, projectOf, type AdoptData, type TokenProposal } from "./adopt.ts"
+
+export interface ComponentChanges {
+  /** Class swaps that are token changes. */
+  proposals: TokenProposal[]
+  /** Changed lines that aren't (layout, new classes, markup), by component. */
+  unmapped: { component: string; line: string }[]
+}
+
+type Resolver = ReturnType<typeof projectOf>["r"]
+
+/** Changed line pairs from Shadgentic's file to the project's: hunks of equal length paired line by line, others whole. */
+function changedLines(theirs: string, yours: string): [string, string][] {
+  const tmp = mkdtempSync(join(tmpdir(), "sg-propose-"))
+  try {
+    writeFileSync(join(tmp, "a"), theirs)
+    writeFileSync(join(tmp, "b"), yours)
+    const diff = spawnSync("git", ["diff", "--no-index", "-U0", "a", "b"], { cwd: tmp, encoding: "utf8" }).stdout
+    return diff
+      .split(/^(?=@@ )/m)
+      .slice(1)
+      .flatMap((hunk) => {
+        const lines = hunk.split("\n").slice(1)
+        const removed = lines.filter((l) => l.startsWith("-")).map((l) => l.slice(1))
+        const added = lines.filter((l) => l.startsWith("+")).map((l) => l.slice(1))
+        return removed.length === added.length ? removed.map((r, i): [string, string] => [r, added[i]!]) : [[removed.join("\n"), added.join("\n")] as [string, string]]
+      })
+  } finally {
+    rmSync(tmp, { recursive: true, force: true })
+  }
+}
+
+/** One component: its class swaps that are token changes, and what else changed. */
+export function changesOf(component: string, theirs: string, yours: string, r: Resolver): ComponentChanges {
+  const out: ComponentChanges = { proposals: [], unmapped: [] }
+  for (const [t, y] of changedLines(theirs, yours)) {
+    const removed = minus(classes(t), classes(y))
+    const added = minus(classes(y), classes(t))
+    const left: string[] = []
+    for (const a of added) {
+      const key = r.key(a)
+      const was = removed.find((x) => key && r.key(x) === key && r.token(x)?.startsWith("sg.token.component."))
+      const to = r.token(a)
+      if (!was || !to) {
+        left.push(a)
+        continue
+      }
+      removed.splice(removed.indexOf(was), 1)
+      out.proposals.push({ component, token: r.token(was)!, to, because: `${was} → ${a}`, line: y })
+    }
+    // What isn't a token class swap is listed: the classes left over, or the line itself (markup, text).
+    if (left.length || removed.length) out.unmapped.push({ component, line: `${removed.join(" ") || "(nothing)"} → ${left.join(" ") || "(removed)"}` })
+    else if (!added.length) out.unmapped.push({ component, line: y.trim().slice(0, 160) || t.trim().slice(0, 160) })
+  }
+  return out
+}
+
+/** Every component in the project that differs from the Shadgentic version it was added from. */
+export function componentChanges(project: string, data: AdoptData): ComponentChanges {
+  const p = projectOf(project, data, "propose")
+  const all: ComponentChanges = { proposals: [], unmapped: [] }
+  for (const name of p.present.filter((n) => p.catalog[n])) {
+    const theirs = p.catalog[name]!.shadgentic
+    let yours = p.toCanonical(readFileSync(join(p.dir.ui, `${name}.tsx`), "utf8"))
+    const cn = /import \{ cn \} from "[^"]+"/.exec(theirs)?.[0]
+    if (cn) yours = yours.replace(/import \{ cn \} from "[^"]+"/, cn)
+    if (yours === theirs) continue
+    const c = changesOf(name, theirs, yours, p.r)
+    all.proposals.push(...c.proposals)
+    all.unmapped.push(...c.unmapped)
+  }
+  return all
+}
+
+/** What each token follows in the project's design system: its canonical configuration, light or dark mode. */
+function followed(project: string): (token: string, dark: boolean) => string | undefined {
+  const config = readConfig(project)
+  if (!config.ok) throw new Error(`Run \`shadgentic init .\` first: ${config.error}`)
+  const spec = readSpecification(join(project, config.config.specification))
+  const model = modelOf(spec.documents)
+  type Token = { id: string; values: { select?: Record<string, string>; value: { alias?: string } }[] }
+  const tokens = new Map(tokenSetsOf(spec.documents).flatMap((f) => (JSON.parse(f.content).tokens as Token[]).map((t) => [t.id, t] as const)))
+  const selection = (dark: boolean) => {
+    const r = resolveConfiguration(model, CANONICAL, { [COLOR_MODE]: dark ? MODES.dark : MODES.light })
+    return r.ok ? r.selection : new Map<string, string>()
+  }
+  return (token, dark) => {
+    const s = selection(dark)
+    return tokens.get(token)?.values.find((v) => Object.entries(v.select ?? {}).every(([axis, value]) => s.get(axis) === value))?.value.alias
+  }
+}
+
+/** Swaps one class on a line for another, as a whole class. */
+const swapClass = (line: string, from: string, to: string) => line.replace(new RegExp(`(^|[\\s"'\`])${from.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=[\\s"'\`]|$)`), `$1${to}`)
+
+/**
+ * After an approved code proposal merges, the component still has the value class (rounded-lg) while its
+ * token (Card's radius) now follows that value: puts the token class back. A swap whose token doesn't follow
+ * the proposed value yet (still in review, or declined) is left alone and listed.
+ */
+export function restore(project: string, data: AdoptData): { restored: TokenProposal[]; waiting: TokenProposal[] } {
+  const follows = followed(project)
+  const { dir } = projectOf(project, data, "propose --restore")
+  const out = { restored: [] as TokenProposal[], waiting: [] as TokenProposal[] }
+  const changes = componentChanges(project, data).proposals
+  for (const component of new Set(changes.map((p) => p.component))) {
+    const file = join(dir.ui, `${component}.tsx`)
+    let text = readFileSync(file, "utf8")
+    const now = new Map<string, string>()
+    for (const p of changes.filter((c) => c.component === component)) {
+      const [was, cls] = p.because.split(" → ") as [string, string]
+      if (follows(p.token, was.startsWith("dark:")) !== p.to) {
+        out.waiting.push(p)
+        continue
+      }
+      const line = now.get(p.line!) ?? p.line!
+      const back = swapClass(line, cls, was)
+      text = text.replace(line, back)
+      now.set(p.line!, back)
+      out.restored.push(p)
+    }
+    writeFileSync(file, text)
+  }
+  return out
+}
+
+/**
+ * The proposal for the picked token changes, against the project's design system at its current commit.
+ * A token that varies (by style, by colour mode) changes in the project's own configuration: the canonical
+ * one, in light mode, or dark mode for a change made under a dark: variant (`dark`).
+ */
+export function proposalFor(project: string, requests: (CodeChangeRequest & { dark?: boolean })[], intent: Intent): { ok: true; proposal: Proposal } | { ok: false; errors: string[] } {
+  const config = readConfig(project)
+  if (!config.ok) return { ok: false, errors: [`Run \`shadgentic init .\` first: ${config.error}`] }
+  const spec = readSpecification(join(project, config.config.specification))
+  const git = (...a: string[]) => spawnSync("git", a, { cwd: project, encoding: "utf8" }).stdout.trim()
+  const commit = git("rev-parse", "HEAD")
+  if (!/^[0-9a-f]{40}$/.test(commit)) return { ok: false, errors: ["propose needs a git repository with at least one commit."] }
+  const model = modelOf(spec.documents)
+  const axes = new Map(tokenSetsOf(spec.documents).flatMap((f) => (JSON.parse(f.content).tokens as { id: string; axes?: string[] }[]).map((t) => [t.id, t.axes ?? []] as const)))
+  const selection = (dark: boolean) => {
+    const r = resolveConfiguration(model, CANONICAL, { [COLOR_MODE]: dark ? MODES.dark : MODES.light })
+    return r.ok ? r.selection : new Map<string, string>()
+  }
+  const resolved = requests.map(({ dark, ...q }): CodeChangeRequest => {
+    const of = axes.get(q.token) ?? []
+    if (q.select || !of.length) return q
+    const s = selection(!!dark)
+    return { ...q, select: Object.fromEntries(of.flatMap((a) => (s.get(a) ? [[a, s.get(a)!]] : []))) }
+  })
+  return proposeFromCode({ tokenSets: tokenSetsOf(spec.documents), requests: resolved, commit, author: git("config", "user.name") || "cli", connected: connectedTokens(spec.documents), intent })
+}
+
+/** Where the saved sign-in sends to: hosted Studio for hosted access (sgp_…), else Studio on this computer. */
+export const studioFor = (code: string) => process.env.SHADGENTIC_STUDIO ?? (code.startsWith("sgp_") ? "https://studio.shadgentic.com" : "http://127.0.0.1:4317")
+
+/** Sends a proposal to Studio; the address of the request, or why not. */
+export async function send(proposal: Proposal, code: string): Promise<{ ok: true; url: string } | { ok: false; reason: string }> {
+  const studio = studioFor(code)
+  let res: Response
+  try {
+    res = await fetch(`${studio}/api/proposals`, { method: "POST", headers: { authorization: `Bearer ${code}`, "content-type": "application/json" }, body: JSON.stringify(proposal) })
+  } catch {
+    return { ok: false, reason: `Can't reach Studio at ${studio}.` }
+  }
+  if (res.status === 401) {
+    const error = String(((await res.json().catch(() => ({}))) as { error?: unknown }).error ?? "")
+    return { ok: false, reason: `${/expired/.test(error) ? "Your sign-in has expired." : "Studio didn't accept your sign-in: it was stopped, or its design system was deleted."} Run \`shadgentic login\` to sign in again.` }
+  }
+  const body = (await res.json().catch(() => ({}))) as { ok?: boolean; id?: string; url?: string; errors?: string[]; error?: string }
+  if (!body.ok || !body.id) return { ok: false, reason: body.errors?.join("; ") ?? body.error ?? `Studio answered ${res.status}.` }
+  return { ok: true, url: body.url ?? `${studio}/proposals/${body.id.slice(7)}` }
+}
+
+/** The access `shadgentic login` saved, readable only by this user (SHADGENTIC_CODE overrides it). */
+const credentials = () => join(homedir(), ".shadgentic", "credentials.json")
+export function savedCode(): string | undefined {
+  if (process.env.SHADGENTIC_CODE) return process.env.SHADGENTIC_CODE
+  try {
+    return (JSON.parse(readFileSync(credentials(), "utf8")) as { code?: string }).code
+  } catch {
+    return undefined
+  }
+}
+export function saveCode(code: string) {
+  mkdirSync(dirname(credentials()), { recursive: true, mode: 0o700 })
+  writeFileSync(credentials(), `${JSON.stringify({ code }, null, 2)}\n`, { mode: 0o600 })
+  chmodSync(credentials(), 0o600)
+}
+
+/** Opens a page of the Studio being signed in to, in the default browser; the page is printed too, in case it can't. */
+function openPage(url: string, studio: string) {
+  if (new URL(url).origin !== new URL(studio).origin) return
+  const [cmd, args] = process.platform === "darwin" ? ["open", [url]] : process.platform === "win32" ? ["rundll32", ["url.dll,FileProtocolHandler", url]] : ["xdg-open", [url]]
+  execFile(cmd as string, args as string[], () => {})
+}
+
+/**
+ * `shadgentic login`: signs the CLI in through the browser, like the Figma plugin. Studio's page shows
+ * a code to compare with the one printed here; once the person allows it, the access is saved.
+ */
+export async function signIn(say: (text: string) => void): Promise<{ ok: true; studio: string } | { ok: false; reason: string }> {
+  const studio = process.env.SHADGENTIC_STUDIO ?? "https://studio.shadgentic.com"
+  const post = (path: string, body: unknown) => fetch(`${studio}${path}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+  let s: { id: string; secret: string; code: string; url: string; interval: number; expiresIn: number }
+  try {
+    const res = await post("/api/plugin/sign-in", { client: "cli", label: basename(process.cwd()) })
+    const body = (await res.json().catch(() => ({}))) as typeof s & { error?: string }
+    if (!res.ok || typeof body.url !== "string") return { ok: false, reason: body.error ?? `Studio answered ${res.status}.` }
+    s = body
+  } catch {
+    return { ok: false, reason: `Can't reach Studio at ${studio}.` }
+  }
+  say(`Allow the sign-in in your browser: ${s.url}\nAllow it only if the page shows this code: ${s.code}\n`)
+  openPage(s.url, studio)
+  const until = Date.now() + s.expiresIn * 1000
+  while (Date.now() < until) {
+    await new Promise((r) => setTimeout(r, s.interval * 1000))
+    // Studio out of reach for a moment: the next look tries again, until the sign-in expires.
+    const res = await post("/api/plugin/sign-in/poll", { id: s.id, secret: s.secret }).catch(() => undefined)
+    if (!res || res.status === 202) continue
+    const body = (await res.json().catch(() => ({}))) as { token?: unknown; error?: unknown }
+    if (!res.ok || typeof body.token !== "string") return { ok: false, reason: String(body.error ?? "The sign-in ended.") }
+    saveCode(body.token)
+    return { ok: true, studio }
+  }
+  return { ok: false, reason: "The sign-in expired." }
+}

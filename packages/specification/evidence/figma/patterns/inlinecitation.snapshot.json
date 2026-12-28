@@ -1,0 +1,360 @@
+{
+  "snapshotVersion": 1,
+  "snapshotKind": "composition",
+  "capturedAt": "2026-12-09T16:37:24Z",
+  "source": {
+    "tool": "figma-console-mcp",
+    "method": "Desktop Bridge plugin, read-only traversal of the InlineCitation component set (Step 6g-3b): visible nodes only; each instance with its main component's set and variant, its text property and, for icon instances, the swapped icon's name; for each node drawn outside an instance, and for the variant root, the variables its visible fills and strokes are bound to (paints); for each node outside a foreign instance (nodes the pattern draws, its own sets' instances and their content), the variables each field is bound to, as Collection::name (vars). Hidden layers are not drawn and are omitted.",
+    "rawCaptureSha256": "2cb5ebcf546ce411e8f57c05e98e9caba0c8ce7c4790f8dfe7f3be9427239809"
+  },
+  "completeness": {
+    "variants": 4,
+    "expected": 4,
+    "cartesian": true
+  },
+  "componentSet": {
+    "name": "InlineCitation",
+    "description": "InlineCitation: a source in the sentence that opens on hover. Slots: trigger (HoverCardTrigger with a secondary xs Button showing the hostname) and content (HoverCardContent with an InlineCitationSource).\n\nFigma limitation: a component can't sit inside a run of text, so an InlineCitation can't be placed in the middle of a paragraph the way the code renders it. Place each citation right after the sentence it supports, as its own item under that text (a vertical stack, aligned to the start of the line). For a one-off mockup you can fake the inline look with a wrapping auto layout row that holds each word as its own text layer plus the citation instance, but every word becomes a separate layer, so it is hard to edit.",
+    "defaultVariant": "open=true, dir=ltr",
+    "properties": {
+      "trigger#650:12": {
+        "type": "SLOT"
+      },
+      "content#650:17": {
+        "type": "SLOT"
+      },
+      "open": {
+        "type": "VARIANT",
+        "defaultValue": "true",
+        "variantOptions": [
+          "true",
+          "false"
+        ]
+      },
+      "dir": {
+        "type": "VARIANT",
+        "defaultValue": "ltr",
+        "variantOptions": [
+          "ltr",
+          "rtl"
+        ]
+      }
+    },
+    "private": {
+      "nodeId": "650:753",
+      "key": "c6908794d8b3229e13385276414b7136c63da38b"
+    }
+  },
+  "variants": [
+    {
+      "props": {
+        "open": "true",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "650:749"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "trigger",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "HoverCardTrigger",
+              "set": "HoverCardTrigger",
+              "children": [
+                {
+                  "name": "children",
+                  "type": "SLOT",
+                  "children": [
+                    {
+                      "name": "Button",
+                      "set": "Button",
+                      "variant": "variant=secondary, size=xs, state=enabled, dir=ltr",
+                      "text": "nextjs.org",
+                      "children": [
+                        {
+                          "name": "label",
+                          "type": "FRAME",
+                          "children": [
+                            {
+                              "name": "text",
+                              "type": "TEXT",
+                              "characters": "nextjs.org"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "content",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "HoverCardContent",
+              "set": "HoverCardContent",
+              "variant": "dir=ltr",
+              "children": [
+                {
+                  "name": "children",
+                  "type": "SLOT",
+                  "children": [
+                    {
+                      "name": "InlineCitationSource",
+                      "set": "InlineCitationSource",
+                      "variant": "dir=ltr",
+                      "text": "Linking and Navigating",
+                      "children": [
+                        {
+                          "name": "title",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "description",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "link",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "open": "false",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "650:750"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "trigger",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "HoverCardTrigger",
+              "set": "HoverCardTrigger",
+              "children": [
+                {
+                  "name": "children",
+                  "type": "SLOT",
+                  "children": [
+                    {
+                      "name": "Button",
+                      "set": "Button",
+                      "variant": "variant=secondary, size=xs, state=enabled, dir=ltr",
+                      "text": "nextjs.org",
+                      "children": [
+                        {
+                          "name": "label",
+                          "type": "FRAME",
+                          "children": [
+                            {
+                              "name": "text",
+                              "type": "TEXT",
+                              "characters": "nextjs.org"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "open": "true",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "650:751"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "trigger",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "HoverCardTrigger",
+              "set": "HoverCardTrigger",
+              "children": [
+                {
+                  "name": "children",
+                  "type": "SLOT",
+                  "children": [
+                    {
+                      "name": "Button",
+                      "set": "Button",
+                      "variant": "variant=secondary, size=xs, state=enabled, dir=rtl",
+                      "text": "nextjs.org",
+                      "children": [
+                        {
+                          "name": "label",
+                          "type": "FRAME",
+                          "children": [
+                            {
+                              "name": "text",
+                              "type": "TEXT",
+                              "characters": "nextjs.org"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "content",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "HoverCardContent",
+              "set": "HoverCardContent",
+              "variant": "dir=rtl",
+              "children": [
+                {
+                  "name": "children",
+                  "type": "SLOT",
+                  "children": [
+                    {
+                      "name": "InlineCitationSource",
+                      "set": "InlineCitationSource",
+                      "variant": "dir=rtl",
+                      "text": "الربط والتنقل",
+                      "children": [
+                        {
+                          "name": "title",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "description",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "link",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "open": "false",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "650:752"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "trigger",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "HoverCardTrigger",
+              "set": "HoverCardTrigger",
+              "children": [
+                {
+                  "name": "children",
+                  "type": "SLOT",
+                  "children": [
+                    {
+                      "name": "Button",
+                      "set": "Button",
+                      "variant": "variant=secondary, size=xs, state=enabled, dir=rtl",
+                      "text": "nextjs.org",
+                      "children": [
+                        {
+                          "name": "label",
+                          "type": "FRAME",
+                          "children": [
+                            {
+                              "name": "text",
+                              "type": "TEXT",
+                              "characters": "nextjs.org"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,674 @@
+{
+  "snapshotVersion": 1,
+  "snapshotKind": "composition",
+  "capturedAt": "2026-12-09T16:37:24Z",
+  "source": {
+    "tool": "figma-console-mcp",
+    "method": "Desktop Bridge plugin, read-only traversal of the StackTrace component set (Step 6g-3b): visible nodes only; each instance with its main component's set and variant, its text property and, for icon instances, the swapped icon's name; for each node drawn outside an instance, and for the variant root, the variables its visible fills and strokes are bound to (paints); for each node outside a foreign instance (nodes the pattern draws, its own sets' instances and their content), the variables each field is bound to, as Collection::name (vars). Hidden layers are not drawn and are omitted.",
+    "rawCaptureSha256": "2cb5ebcf546ce411e8f57c05e98e9caba0c8ce7c4790f8dfe7f3be9427239809"
+  },
+  "completeness": {
+    "variants": 4,
+    "expected": 4,
+    "cartesian": true
+  },
+  "componentSet": {
+    "name": "StackTrace",
+    "description": "Stack Trace (AI Elements) has no component of its own in code: Trace > TraceCollapsible. The trigger TraceLine has status error, a circle-x (or terminal) icon and the title \"Failed: {error}\", which truncates. TraceCollapsibleContent (flex-col gap-2) is a slot with a StackTraceError (the full error, mono, destructive) and a Trace: one file-code TraceLine link per app frame (\"name in file:line\"), then a TraceCollapsible \"N framework frames\" (layers) that opens to a StackTraceFrameList.",
+    "defaultVariant": "open=true, dir=ltr",
+    "properties": {
+      "open": {
+        "type": "VARIANT",
+        "defaultValue": "true",
+        "variantOptions": [
+          "true",
+          "false"
+        ]
+      },
+      "dir": {
+        "type": "VARIANT",
+        "defaultValue": "ltr",
+        "variantOptions": [
+          "ltr",
+          "rtl"
+        ]
+      }
+    },
+    "private": {
+      "nodeId": "672:5386",
+      "key": "546e605d2a9140ce7be719907d5eea69afe95993"
+    }
+  },
+  "variants": [
+    {
+      "props": {
+        "open": "true",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "672:5387"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=true, dir=ltr",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=true, dir=ltr",
+              "children": [
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=error, dir=ltr",
+                  "children": [
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=destructive",
+                          "icon": "circle-x"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=ltr",
+                      "text": "Failed: TypeError: Cannot read properties of undefined (reading 'total')",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "TraceCollapsibleContent",
+              "set": "TraceCollapsibleContent",
+              "children": [
+                {
+                  "name": "inner",
+                  "type": "FRAME",
+                  "paints": [
+                    "Mode::border"
+                  ],
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "StackTraceError",
+                          "set": "StackTraceError",
+                          "variant": "dir=ltr",
+                          "text": "TypeError: Cannot read properties of undefined (reading 'total')",
+                          "children": [
+                            {
+                              "name": "text",
+                              "type": "TEXT"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "Trace",
+                          "set": "Trace",
+                          "variant": "dir=ltr",
+                          "children": [
+                            {
+                              "name": "children",
+                              "type": "SLOT",
+                              "children": [
+                                {
+                                  "name": "TraceLine",
+                                  "set": "TraceLine",
+                                  "variant": "status=default, dir=ltr",
+                                  "children": [
+                                    {
+                                      "name": "TraceIcon",
+                                      "set": "TraceIcon",
+                                      "children": [
+                                        {
+                                          "name": "Icon",
+                                          "set": "Icon",
+                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                          "icon": "file-code"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "TraceTitle",
+                                      "set": "TraceTitle",
+                                      "variant": "dir=ltr",
+                                      "text": "formatInvoice in app/lib/billing.ts:42",
+                                      "children": [
+                                        {
+                                          "name": "text",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TraceLine",
+                                  "set": "TraceLine",
+                                  "variant": "status=default, dir=ltr",
+                                  "children": [
+                                    {
+                                      "name": "TraceIcon",
+                                      "set": "TraceIcon",
+                                      "children": [
+                                        {
+                                          "name": "Icon",
+                                          "set": "Icon",
+                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                          "icon": "file-code"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "TraceTitle",
+                                      "set": "TraceTitle",
+                                      "variant": "dir=ltr",
+                                      "text": "InvoiceRow in app/components/invoice-row.tsx:18",
+                                      "children": [
+                                        {
+                                          "name": "text",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TraceCollapsible",
+                                  "set": "TraceCollapsible",
+                                  "variant": "open=false, dir=ltr",
+                                  "children": [
+                                    {
+                                      "name": "TraceCollapsibleTrigger",
+                                      "set": "TraceCollapsibleTrigger",
+                                      "variant": "open=false, dir=ltr",
+                                      "children": [
+                                        {
+                                          "name": "TraceLine",
+                                          "set": "TraceLine",
+                                          "variant": "status=default, dir=ltr",
+                                          "children": [
+                                            {
+                                              "name": "TraceIcon",
+                                              "set": "TraceIcon",
+                                              "children": [
+                                                {
+                                                  "name": "Icon",
+                                                  "set": "Icon",
+                                                  "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                  "icon": "layers"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "name": "TraceTitle",
+                                              "set": "TraceTitle",
+                                              "variant": "dir=ltr",
+                                              "text": "4 framework frames",
+                                              "children": [
+                                                {
+                                                  "name": "text",
+                                                  "type": "TEXT"
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "name": "TraceIcon chevron",
+                                          "set": "TraceIcon",
+                                          "children": [
+                                            {
+                                              "name": "Icon",
+                                              "set": "Icon",
+                                              "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                              "icon": "chevron-right"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "open": "true",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "672:5389"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=true, dir=rtl",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=true, dir=rtl",
+              "children": [
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=error, dir=rtl",
+                  "children": [
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=rtl",
+                      "text": "فشل: خطأ في النوع: تعذّرت قراءة خاصية المجموع لكائن غير معرّف",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=destructive",
+                          "icon": "circle-x"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "TraceCollapsibleContent",
+              "set": "TraceCollapsibleContent",
+              "children": [
+                {
+                  "name": "inner",
+                  "type": "FRAME",
+                  "paints": [
+                    "Mode::border"
+                  ],
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "StackTraceError",
+                          "set": "StackTraceError",
+                          "variant": "dir=rtl",
+                          "text": "TypeError: Cannot read properties of undefined (reading 'total')",
+                          "children": [
+                            {
+                              "name": "text",
+                              "type": "TEXT"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "Trace",
+                          "set": "Trace",
+                          "variant": "dir=rtl",
+                          "children": [
+                            {
+                              "name": "children",
+                              "type": "SLOT",
+                              "children": [
+                                {
+                                  "name": "TraceLine",
+                                  "set": "TraceLine",
+                                  "variant": "status=default, dir=rtl",
+                                  "children": [
+                                    {
+                                      "name": "TraceTitle",
+                                      "set": "TraceTitle",
+                                      "variant": "dir=rtl",
+                                      "text": "formatInvoice in app/lib/billing.ts:42",
+                                      "children": [
+                                        {
+                                          "name": "text",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "TraceIcon",
+                                      "set": "TraceIcon",
+                                      "children": [
+                                        {
+                                          "name": "Icon",
+                                          "set": "Icon",
+                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                          "icon": "file-code"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TraceLine",
+                                  "set": "TraceLine",
+                                  "variant": "status=default, dir=rtl",
+                                  "children": [
+                                    {
+                                      "name": "TraceTitle",
+                                      "set": "TraceTitle",
+                                      "variant": "dir=rtl",
+                                      "text": "InvoiceRow in app/components/invoice-row.tsx:18",
+                                      "children": [
+                                        {
+                                          "name": "text",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "TraceIcon",
+                                      "set": "TraceIcon",
+                                      "children": [
+                                        {
+                                          "name": "Icon",
+                                          "set": "Icon",
+                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                          "icon": "file-code"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TraceCollapsible",
+                                  "set": "TraceCollapsible",
+                                  "variant": "open=false, dir=rtl",
+                                  "children": [
+                                    {
+                                      "name": "TraceCollapsibleTrigger",
+                                      "set": "TraceCollapsibleTrigger",
+                                      "variant": "open=false, dir=rtl",
+                                      "children": [
+                                        {
+                                          "name": "TraceIcon chevron",
+                                          "set": "TraceIcon",
+                                          "children": [
+                                            {
+                                              "name": "Icon",
+                                              "set": "Icon",
+                                              "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                              "icon": "chevron-right"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "name": "TraceLine",
+                                          "set": "TraceLine",
+                                          "variant": "status=default, dir=rtl",
+                                          "children": [
+                                            {
+                                              "name": "TraceTitle",
+                                              "set": "TraceTitle",
+                                              "variant": "dir=rtl",
+                                              "text": "4 إطارات من إطار العمل",
+                                              "children": [
+                                                {
+                                                  "name": "text",
+                                                  "type": "TEXT"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "name": "TraceIcon",
+                                              "set": "TraceIcon",
+                                              "children": [
+                                                {
+                                                  "name": "Icon",
+                                                  "set": "Icon",
+                                                  "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                  "icon": "layers"
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "open": "false",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "672:5391"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=false, dir=ltr",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=false, dir=ltr",
+              "children": [
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=error, dir=ltr",
+                  "children": [
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=destructive",
+                          "icon": "circle-x"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=ltr",
+                      "text": "Failed: TypeError: Cannot read properties of undefined (reading 'total')",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "open": "false",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "672:5393"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0
+      },
+      "children": [
+        {
+          "name": "TraceCollapsible",
+          "set": "TraceCollapsible",
+          "variant": "open=false, dir=rtl",
+          "children": [
+            {
+              "name": "TraceCollapsibleTrigger",
+              "set": "TraceCollapsibleTrigger",
+              "variant": "open=false, dir=rtl",
+              "children": [
+                {
+                  "name": "TraceIcon chevron",
+                  "set": "TraceIcon",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                },
+                {
+                  "name": "TraceLine",
+                  "set": "TraceLine",
+                  "variant": "status=error, dir=rtl",
+                  "children": [
+                    {
+                      "name": "TraceTitle",
+                      "set": "TraceTitle",
+                      "variant": "dir=rtl",
+                      "text": "فشل: خطأ في النوع: تعذّرت قراءة خاصية المجموع لكائن غير معرّف",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TraceIcon",
+                      "set": "TraceIcon",
+                      "children": [
+                        {
+                          "name": "Icon",
+                          "set": "Icon",
+                          "variant": "size=16, strokeWidth=2, color=destructive",
+                          "icon": "circle-x"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

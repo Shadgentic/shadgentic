@@ -1,0 +1,1233 @@
+{
+  "snapshotVersion": 1,
+  "snapshotKind": "composition",
+  "capturedAt": "2026-12-08T19:49:23Z",
+  "source": {
+    "tool": "figma-console-mcp",
+    "method": "Desktop Bridge plugin, read-only traversal of the Queue component set (Step 6g-1): visible nodes only; each instance with its main component's set and variant, its text property and, for icon instances, the swapped icon's name. Hidden layers are not drawn and are omitted.",
+    "rawCaptureSha256": "5a38346e480e69e491a4b610ba96a1a7cf66262d209f68395015fc2a1ca8b85f"
+  },
+  "completeness": {
+    "variants": 4,
+    "expected": 4,
+    "cartesian": true
+  },
+  "componentSet": {
+    "name": "Queue",
+    "description": "Queue (AI Elements) has no component of its own in code: a Trace with one TraceCollapsible per section, \"N to do\" (list-todo) and \"N completed\" (list-checks), each holding a Trace of TraceLines. The children slot holds a Trace with QueueSection instances. state working shows both sections (the in-progress todo has circle-dot); done shows only the completed section.",
+    "defaultVariant": "state=working, dir=ltr",
+    "properties": {
+      "children#666:4": {
+        "type": "SLOT"
+      },
+      "state": {
+        "type": "VARIANT",
+        "defaultValue": "working",
+        "variantOptions": [
+          "working",
+          "done"
+        ]
+      },
+      "dir": {
+        "type": "VARIANT",
+        "defaultValue": "ltr",
+        "variantOptions": [
+          "ltr",
+          "rtl"
+        ]
+      }
+    },
+    "private": {
+      "nodeId": "666:6109",
+      "key": "8a9c60d66fb40093874093d115f8ed90ea0258f0"
+    }
+  },
+  "variants": [
+    {
+      "props": {
+        "state": "working",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "666:5521"
+      },
+      "children": [
+        {
+          "name": "children",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "Trace",
+              "set": "Trace",
+              "variant": "dir=ltr",
+              "children": [
+                {
+                  "name": "children",
+                  "type": "SLOT",
+                  "children": [
+                    {
+                      "name": "QueueSection",
+                      "set": "QueueSection",
+                      "variant": "section=todo, open=true, dir=ltr",
+                      "children": [
+                        {
+                          "name": "TraceCollapsible",
+                          "set": "TraceCollapsible",
+                          "variant": "open=true, dir=ltr",
+                          "children": [
+                            {
+                              "name": "TraceCollapsibleTrigger",
+                              "set": "TraceCollapsibleTrigger",
+                              "variant": "open=true, dir=ltr",
+                              "children": [
+                                {
+                                  "name": "TraceLine",
+                                  "set": "TraceLine",
+                                  "variant": "status=default, dir=ltr",
+                                  "children": [
+                                    {
+                                      "name": "TraceIcon",
+                                      "set": "TraceIcon",
+                                      "children": [
+                                        {
+                                          "name": "Icon",
+                                          "set": "Icon",
+                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                          "icon": "list-todo"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "TraceTitle",
+                                      "set": "TraceTitle",
+                                      "variant": "dir=ltr",
+                                      "text": "2 to do",
+                                      "children": [
+                                        {
+                                          "name": "text",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TraceIcon chevron",
+                                  "set": "TraceIcon",
+                                  "children": [
+                                    {
+                                      "name": "Icon",
+                                      "set": "Icon",
+                                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                      "icon": "chevron-right"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "name": "TraceCollapsibleContent",
+                              "set": "TraceCollapsibleContent",
+                              "children": [
+                                {
+                                  "name": "inner",
+                                  "type": "FRAME",
+                                  "children": [
+                                    {
+                                      "name": "children",
+                                      "type": "SLOT",
+                                      "children": [
+                                        {
+                                          "name": "Trace",
+                                          "set": "Trace",
+                                          "variant": "dir=ltr",
+                                          "children": [
+                                            {
+                                              "name": "children",
+                                              "type": "SLOT",
+                                              "children": [
+                                                {
+                                                  "name": "TraceLine",
+                                                  "set": "TraceLine",
+                                                  "variant": "status=default, dir=ltr",
+                                                  "children": [
+                                                    {
+                                                      "name": "TraceIcon",
+                                                      "set": "TraceIcon",
+                                                      "children": [
+                                                        {
+                                                          "name": "Icon",
+                                                          "set": "Icon",
+                                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                          "icon": "circle-dot"
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "name": "TraceTitle",
+                                                      "set": "TraceTitle",
+                                                      "variant": "dir=ltr",
+                                                      "text": "Add a toggle to the settings page",
+                                                      "children": [
+                                                        {
+                                                          "name": "text",
+                                                          "type": "TEXT"
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "name": "TraceLine",
+                                                  "set": "TraceLine",
+                                                  "variant": "status=default, dir=ltr",
+                                                  "children": [
+                                                    {
+                                                      "name": "TraceIcon",
+                                                      "set": "TraceIcon",
+                                                      "children": [
+                                                        {
+                                                          "name": "Icon",
+                                                          "set": "Icon",
+                                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                          "icon": "circle"
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "name": "TraceTitle",
+                                                      "set": "TraceTitle",
+                                                      "variant": "dir=ltr",
+                                                      "text": "Check contrast on the charts",
+                                                      "children": [
+                                                        {
+                                                          "name": "text",
+                                                          "type": "TEXT"
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "QueueSection",
+                      "set": "QueueSection",
+                      "variant": "section=completed, open=true, dir=ltr",
+                      "children": [
+                        {
+                          "name": "TraceCollapsible",
+                          "set": "TraceCollapsible",
+                          "variant": "open=true, dir=ltr",
+                          "children": [
+                            {
+                              "name": "TraceCollapsibleTrigger",
+                              "set": "TraceCollapsibleTrigger",
+                              "variant": "open=true, dir=ltr",
+                              "children": [
+                                {
+                                  "name": "TraceLine",
+                                  "set": "TraceLine",
+                                  "variant": "status=default, dir=ltr",
+                                  "children": [
+                                    {
+                                      "name": "TraceIcon",
+                                      "set": "TraceIcon",
+                                      "children": [
+                                        {
+                                          "name": "Icon",
+                                          "set": "Icon",
+                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                          "icon": "list-checks"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "TraceTitle",
+                                      "set": "TraceTitle",
+                                      "variant": "dir=ltr",
+                                      "text": "2 completed",
+                                      "children": [
+                                        {
+                                          "name": "text",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TraceIcon chevron",
+                                  "set": "TraceIcon",
+                                  "children": [
+                                    {
+                                      "name": "Icon",
+                                      "set": "Icon",
+                                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                      "icon": "chevron-right"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "name": "TraceCollapsibleContent",
+                              "set": "TraceCollapsibleContent",
+                              "children": [
+                                {
+                                  "name": "inner",
+                                  "type": "FRAME",
+                                  "children": [
+                                    {
+                                      "name": "children",
+                                      "type": "SLOT",
+                                      "children": [
+                                        {
+                                          "name": "Trace",
+                                          "set": "Trace",
+                                          "variant": "dir=ltr",
+                                          "children": [
+                                            {
+                                              "name": "children",
+                                              "type": "SLOT",
+                                              "children": [
+                                                {
+                                                  "name": "TraceLine",
+                                                  "set": "TraceLine",
+                                                  "variant": "status=default, dir=ltr",
+                                                  "children": [
+                                                    {
+                                                      "name": "TraceIcon",
+                                                      "set": "TraceIcon",
+                                                      "children": [
+                                                        {
+                                                          "name": "Icon",
+                                                          "set": "Icon",
+                                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                          "icon": "circle-check"
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "name": "TraceTitle",
+                                                      "set": "TraceTitle",
+                                                      "variant": "dir=ltr",
+                                                      "text": "Add a dark variant to the theme tokens",
+                                                      "children": [
+                                                        {
+                                                          "name": "text",
+                                                          "type": "TEXT"
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "name": "TraceLine",
+                                                  "set": "TraceLine",
+                                                  "variant": "status=default, dir=ltr",
+                                                  "children": [
+                                                    {
+                                                      "name": "TraceIcon",
+                                                      "set": "TraceIcon",
+                                                      "children": [
+                                                        {
+                                                          "name": "Icon",
+                                                          "set": "Icon",
+                                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                          "icon": "circle-check"
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "name": "TraceTitle",
+                                                      "set": "TraceTitle",
+                                                      "variant": "dir=ltr",
+                                                      "text": "Read the theme from a cookie",
+                                                      "children": [
+                                                        {
+                                                          "name": "text",
+                                                          "type": "TEXT"
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "state": "working",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "666:5657"
+      },
+      "children": [
+        {
+          "name": "children",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "Trace",
+              "set": "Trace",
+              "variant": "dir=rtl",
+              "children": [
+                {
+                  "name": "children",
+                  "type": "SLOT",
+                  "children": [
+                    {
+                      "name": "QueueSection",
+                      "set": "QueueSection",
+                      "variant": "section=todo, open=true, dir=rtl",
+                      "children": [
+                        {
+                          "name": "TraceCollapsible",
+                          "set": "TraceCollapsible",
+                          "variant": "open=true, dir=rtl",
+                          "children": [
+                            {
+                              "name": "TraceCollapsibleTrigger",
+                              "set": "TraceCollapsibleTrigger",
+                              "variant": "open=true, dir=rtl",
+                              "children": [
+                                {
+                                  "name": "TraceIcon chevron",
+                                  "set": "TraceIcon",
+                                  "children": [
+                                    {
+                                      "name": "Icon",
+                                      "set": "Icon",
+                                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                      "icon": "chevron-right"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TraceLine",
+                                  "set": "TraceLine",
+                                  "variant": "status=default, dir=rtl",
+                                  "children": [
+                                    {
+                                      "name": "TraceTitle",
+                                      "set": "TraceTitle",
+                                      "variant": "dir=rtl",
+                                      "text": "2 مهام متبقية",
+                                      "children": [
+                                        {
+                                          "name": "text",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "TraceIcon",
+                                      "set": "TraceIcon",
+                                      "children": [
+                                        {
+                                          "name": "Icon",
+                                          "set": "Icon",
+                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                          "icon": "list-todo"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "name": "TraceCollapsibleContent",
+                              "set": "TraceCollapsibleContent",
+                              "children": [
+                                {
+                                  "name": "inner",
+                                  "type": "FRAME",
+                                  "children": [
+                                    {
+                                      "name": "children",
+                                      "type": "SLOT",
+                                      "children": [
+                                        {
+                                          "name": "Trace",
+                                          "set": "Trace",
+                                          "variant": "dir=rtl",
+                                          "children": [
+                                            {
+                                              "name": "children",
+                                              "type": "SLOT",
+                                              "children": [
+                                                {
+                                                  "name": "TraceLine",
+                                                  "set": "TraceLine",
+                                                  "variant": "status=default, dir=rtl",
+                                                  "children": [
+                                                    {
+                                                      "name": "TraceTitle",
+                                                      "set": "TraceTitle",
+                                                      "variant": "dir=rtl",
+                                                      "text": "إضافة مفتاح تبديل إلى صفحة الإعدادات",
+                                                      "children": [
+                                                        {
+                                                          "name": "text",
+                                                          "type": "TEXT"
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "name": "TraceIcon",
+                                                      "set": "TraceIcon",
+                                                      "children": [
+                                                        {
+                                                          "name": "Icon",
+                                                          "set": "Icon",
+                                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                          "icon": "circle-dot"
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "name": "TraceLine",
+                                                  "set": "TraceLine",
+                                                  "variant": "status=default, dir=rtl",
+                                                  "children": [
+                                                    {
+                                                      "name": "TraceTitle",
+                                                      "set": "TraceTitle",
+                                                      "variant": "dir=rtl",
+                                                      "text": "التحقق من التباين في المخططات",
+                                                      "children": [
+                                                        {
+                                                          "name": "text",
+                                                          "type": "TEXT"
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "name": "TraceIcon",
+                                                      "set": "TraceIcon",
+                                                      "children": [
+                                                        {
+                                                          "name": "Icon",
+                                                          "set": "Icon",
+                                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                          "icon": "circle"
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "QueueSection",
+                      "set": "QueueSection",
+                      "variant": "section=completed, open=true, dir=rtl",
+                      "children": [
+                        {
+                          "name": "TraceCollapsible",
+                          "set": "TraceCollapsible",
+                          "variant": "open=true, dir=rtl",
+                          "children": [
+                            {
+                              "name": "TraceCollapsibleTrigger",
+                              "set": "TraceCollapsibleTrigger",
+                              "variant": "open=true, dir=rtl",
+                              "children": [
+                                {
+                                  "name": "TraceIcon chevron",
+                                  "set": "TraceIcon",
+                                  "children": [
+                                    {
+                                      "name": "Icon",
+                                      "set": "Icon",
+                                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                      "icon": "chevron-right"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TraceLine",
+                                  "set": "TraceLine",
+                                  "variant": "status=default, dir=rtl",
+                                  "children": [
+                                    {
+                                      "name": "TraceTitle",
+                                      "set": "TraceTitle",
+                                      "variant": "dir=rtl",
+                                      "text": "2 مكتملة",
+                                      "children": [
+                                        {
+                                          "name": "text",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "TraceIcon",
+                                      "set": "TraceIcon",
+                                      "children": [
+                                        {
+                                          "name": "Icon",
+                                          "set": "Icon",
+                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                          "icon": "list-checks"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "name": "TraceCollapsibleContent",
+                              "set": "TraceCollapsibleContent",
+                              "children": [
+                                {
+                                  "name": "inner",
+                                  "type": "FRAME",
+                                  "children": [
+                                    {
+                                      "name": "children",
+                                      "type": "SLOT",
+                                      "children": [
+                                        {
+                                          "name": "Trace",
+                                          "set": "Trace",
+                                          "variant": "dir=rtl",
+                                          "children": [
+                                            {
+                                              "name": "children",
+                                              "type": "SLOT",
+                                              "children": [
+                                                {
+                                                  "name": "TraceLine",
+                                                  "set": "TraceLine",
+                                                  "variant": "status=default, dir=rtl",
+                                                  "children": [
+                                                    {
+                                                      "name": "TraceTitle",
+                                                      "set": "TraceTitle",
+                                                      "variant": "dir=rtl",
+                                                      "text": "إضافة نسخة داكنة إلى رموز السمة",
+                                                      "children": [
+                                                        {
+                                                          "name": "text",
+                                                          "type": "TEXT"
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "name": "TraceIcon",
+                                                      "set": "TraceIcon",
+                                                      "children": [
+                                                        {
+                                                          "name": "Icon",
+                                                          "set": "Icon",
+                                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                          "icon": "circle-check"
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "name": "TraceLine",
+                                                  "set": "TraceLine",
+                                                  "variant": "status=default, dir=rtl",
+                                                  "children": [
+                                                    {
+                                                      "name": "TraceTitle",
+                                                      "set": "TraceTitle",
+                                                      "variant": "dir=rtl",
+                                                      "text": "قراءة السمة من ملف تعريف الارتباط",
+                                                      "children": [
+                                                        {
+                                                          "name": "text",
+                                                          "type": "TEXT"
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "name": "TraceIcon",
+                                                      "set": "TraceIcon",
+                                                      "children": [
+                                                        {
+                                                          "name": "Icon",
+                                                          "set": "Icon",
+                                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                          "icon": "circle-check"
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "state": "done",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "666:5838"
+      },
+      "children": [
+        {
+          "name": "children",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "Trace",
+              "set": "Trace",
+              "variant": "dir=ltr",
+              "children": [
+                {
+                  "name": "children",
+                  "type": "SLOT",
+                  "children": [
+                    {
+                      "name": "QueueSection",
+                      "set": "QueueSection",
+                      "variant": "section=completed, open=true, dir=ltr",
+                      "children": [
+                        {
+                          "name": "TraceCollapsible",
+                          "set": "TraceCollapsible",
+                          "variant": "open=true, dir=ltr",
+                          "children": [
+                            {
+                              "name": "TraceCollapsibleTrigger",
+                              "set": "TraceCollapsibleTrigger",
+                              "variant": "open=true, dir=ltr",
+                              "children": [
+                                {
+                                  "name": "TraceLine",
+                                  "set": "TraceLine",
+                                  "variant": "status=default, dir=ltr",
+                                  "children": [
+                                    {
+                                      "name": "TraceIcon",
+                                      "set": "TraceIcon",
+                                      "children": [
+                                        {
+                                          "name": "Icon",
+                                          "set": "Icon",
+                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                          "icon": "list-checks"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "TraceTitle",
+                                      "set": "TraceTitle",
+                                      "variant": "dir=ltr",
+                                      "text": "4 completed",
+                                      "children": [
+                                        {
+                                          "name": "text",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TraceIcon chevron",
+                                  "set": "TraceIcon",
+                                  "children": [
+                                    {
+                                      "name": "Icon",
+                                      "set": "Icon",
+                                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                      "icon": "chevron-right"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "name": "TraceCollapsibleContent",
+                              "set": "TraceCollapsibleContent",
+                              "children": [
+                                {
+                                  "name": "inner",
+                                  "type": "FRAME",
+                                  "children": [
+                                    {
+                                      "name": "children",
+                                      "type": "SLOT",
+                                      "children": [
+                                        {
+                                          "name": "Trace",
+                                          "set": "Trace",
+                                          "variant": "dir=ltr",
+                                          "children": [
+                                            {
+                                              "name": "children",
+                                              "type": "SLOT",
+                                              "children": [
+                                                {
+                                                  "name": "TraceLine",
+                                                  "set": "TraceLine",
+                                                  "variant": "status=default, dir=ltr",
+                                                  "children": [
+                                                    {
+                                                      "name": "TraceIcon",
+                                                      "set": "TraceIcon",
+                                                      "children": [
+                                                        {
+                                                          "name": "Icon",
+                                                          "set": "Icon",
+                                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                          "icon": "circle-check"
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "name": "TraceTitle",
+                                                      "set": "TraceTitle",
+                                                      "variant": "dir=ltr",
+                                                      "text": "Add a dark variant to the theme tokens",
+                                                      "children": [
+                                                        {
+                                                          "name": "text",
+                                                          "type": "TEXT"
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "name": "TraceLine",
+                                                  "set": "TraceLine",
+                                                  "variant": "status=default, dir=ltr",
+                                                  "children": [
+                                                    {
+                                                      "name": "TraceIcon",
+                                                      "set": "TraceIcon",
+                                                      "children": [
+                                                        {
+                                                          "name": "Icon",
+                                                          "set": "Icon",
+                                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                          "icon": "circle-check"
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "name": "TraceTitle",
+                                                      "set": "TraceTitle",
+                                                      "variant": "dir=ltr",
+                                                      "text": "Read the theme from a cookie",
+                                                      "children": [
+                                                        {
+                                                          "name": "text",
+                                                          "type": "TEXT"
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "name": "TraceLine",
+                                                  "set": "TraceLine",
+                                                  "variant": "status=default, dir=ltr",
+                                                  "children": [
+                                                    {
+                                                      "name": "TraceIcon",
+                                                      "set": "TraceIcon",
+                                                      "children": [
+                                                        {
+                                                          "name": "Icon",
+                                                          "set": "Icon",
+                                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                          "icon": "circle-check"
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "name": "TraceTitle",
+                                                      "set": "TraceTitle",
+                                                      "variant": "dir=ltr",
+                                                      "text": "Add a toggle to the settings page",
+                                                      "children": [
+                                                        {
+                                                          "name": "text",
+                                                          "type": "TEXT"
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "name": "TraceLine",
+                                                  "set": "TraceLine",
+                                                  "variant": "status=default, dir=ltr",
+                                                  "children": [
+                                                    {
+                                                      "name": "TraceIcon",
+                                                      "set": "TraceIcon",
+                                                      "children": [
+                                                        {
+                                                          "name": "Icon",
+                                                          "set": "Icon",
+                                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                          "icon": "circle-check"
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "name": "TraceTitle",
+                                                      "set": "TraceTitle",
+                                                      "variant": "dir=ltr",
+                                                      "text": "Check contrast on the charts",
+                                                      "children": [
+                                                        {
+                                                          "name": "text",
+                                                          "type": "TEXT"
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "state": "done",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "666:5984"
+      },
+      "children": [
+        {
+          "name": "children",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "Trace",
+              "set": "Trace",
+              "variant": "dir=rtl",
+              "children": [
+                {
+                  "name": "children",
+                  "type": "SLOT",
+                  "children": [
+                    {
+                      "name": "QueueSection",
+                      "set": "QueueSection",
+                      "variant": "section=completed, open=true, dir=rtl",
+                      "children": [
+                        {
+                          "name": "TraceCollapsible",
+                          "set": "TraceCollapsible",
+                          "variant": "open=true, dir=rtl",
+                          "children": [
+                            {
+                              "name": "TraceCollapsibleTrigger",
+                              "set": "TraceCollapsibleTrigger",
+                              "variant": "open=true, dir=rtl",
+                              "children": [
+                                {
+                                  "name": "TraceIcon chevron",
+                                  "set": "TraceIcon",
+                                  "children": [
+                                    {
+                                      "name": "Icon",
+                                      "set": "Icon",
+                                      "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                      "icon": "chevron-right"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TraceLine",
+                                  "set": "TraceLine",
+                                  "variant": "status=default, dir=rtl",
+                                  "children": [
+                                    {
+                                      "name": "TraceTitle",
+                                      "set": "TraceTitle",
+                                      "variant": "dir=rtl",
+                                      "text": "4 مكتملة",
+                                      "children": [
+                                        {
+                                          "name": "text",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "name": "TraceIcon",
+                                      "set": "TraceIcon",
+                                      "children": [
+                                        {
+                                          "name": "Icon",
+                                          "set": "Icon",
+                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                          "icon": "list-checks"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "name": "TraceCollapsibleContent",
+                              "set": "TraceCollapsibleContent",
+                              "children": [
+                                {
+                                  "name": "inner",
+                                  "type": "FRAME",
+                                  "children": [
+                                    {
+                                      "name": "children",
+                                      "type": "SLOT",
+                                      "children": [
+                                        {
+                                          "name": "Trace",
+                                          "set": "Trace",
+                                          "variant": "dir=rtl",
+                                          "children": [
+                                            {
+                                              "name": "children",
+                                              "type": "SLOT",
+                                              "children": [
+                                                {
+                                                  "name": "TraceLine",
+                                                  "set": "TraceLine",
+                                                  "variant": "status=default, dir=rtl",
+                                                  "children": [
+                                                    {
+                                                      "name": "TraceTitle",
+                                                      "set": "TraceTitle",
+                                                      "variant": "dir=rtl",
+                                                      "text": "إضافة نسخة داكنة إلى رموز السمة",
+                                                      "children": [
+                                                        {
+                                                          "name": "text",
+                                                          "type": "TEXT"
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "name": "TraceIcon",
+                                                      "set": "TraceIcon",
+                                                      "children": [
+                                                        {
+                                                          "name": "Icon",
+                                                          "set": "Icon",
+                                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                          "icon": "circle-check"
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "name": "TraceLine",
+                                                  "set": "TraceLine",
+                                                  "variant": "status=default, dir=rtl",
+                                                  "children": [
+                                                    {
+                                                      "name": "TraceTitle",
+                                                      "set": "TraceTitle",
+                                                      "variant": "dir=rtl",
+                                                      "text": "قراءة السمة من ملف تعريف الارتباط",
+                                                      "children": [
+                                                        {
+                                                          "name": "text",
+                                                          "type": "TEXT"
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "name": "TraceIcon",
+                                                      "set": "TraceIcon",
+                                                      "children": [
+                                                        {
+                                                          "name": "Icon",
+                                                          "set": "Icon",
+                                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                          "icon": "circle-check"
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "name": "TraceLine",
+                                                  "set": "TraceLine",
+                                                  "variant": "status=default, dir=rtl",
+                                                  "children": [
+                                                    {
+                                                      "name": "TraceTitle",
+                                                      "set": "TraceTitle",
+                                                      "variant": "dir=rtl",
+                                                      "text": "إضافة مفتاح تبديل إلى صفحة الإعدادات",
+                                                      "children": [
+                                                        {
+                                                          "name": "text",
+                                                          "type": "TEXT"
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "name": "TraceIcon",
+                                                      "set": "TraceIcon",
+                                                      "children": [
+                                                        {
+                                                          "name": "Icon",
+                                                          "set": "Icon",
+                                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                          "icon": "circle-check"
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "name": "TraceLine",
+                                                  "set": "TraceLine",
+                                                  "variant": "status=default, dir=rtl",
+                                                  "children": [
+                                                    {
+                                                      "name": "TraceTitle",
+                                                      "set": "TraceTitle",
+                                                      "variant": "dir=rtl",
+                                                      "text": "التحقق من التباين في المخططات",
+                                                      "children": [
+                                                        {
+                                                          "name": "text",
+                                                          "type": "TEXT"
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "name": "TraceIcon",
+                                                      "set": "TraceIcon",
+                                                      "children": [
+                                                        {
+                                                          "name": "Icon",
+                                                          "set": "Icon",
+                                                          "variant": "size=16, strokeWidth=2, color=muted-foreground",
+                                                          "icon": "circle-check"
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

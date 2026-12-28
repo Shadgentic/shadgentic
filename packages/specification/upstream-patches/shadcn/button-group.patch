@@ -1,0 +1,29 @@
+--- a/apps/website/src/components/ui/button-group.tsx
++++ b/apps/website/src/components/ui/button-group.tsx
+@@ -1,7 +1,7 @@
+ import { mergeProps } from "@base-ui/react/merge-props"
+ import { useRender } from "@base-ui/react/use-render"
+ import { cva, type VariantProps } from "class-variance-authority"
+-import { cn } from "cn"
++import { cn } from "@/lib/cn"
+ 
+ import { Separator } from "@/components/ui/separator"
+ 
+@@ -48,7 +48,7 @@
+     props: mergeProps<"div">(
+       {
+         className: cn(
+-          "flex items-center gap-2 rounded-lg border bg-muted px-2.5 text-sm font-medium [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
++          "flex items-center gap-2 rounded-button-group-text-radius border-button-group-text-border-width border-button-group-text-border bg-button-group-text-bg px-2.5 text-button-group-text-sm leading-5 font-button-group-text-font-weight [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
+           className
+         ),
+       },
+@@ -71,7 +71,7 @@
+       data-slot="button-group-separator"
+       orientation={orientation}
+       className={cn(
+-        "relative self-stretch bg-input data-horizontal:mx-px data-horizontal:w-auto data-vertical:my-px data-vertical:h-auto",
++        "relative self-stretch bg-button-group-separator data-horizontal:mx-px data-horizontal:w-auto data-vertical:my-px data-vertical:h-auto",
+         className
+       )}
+       {...props}

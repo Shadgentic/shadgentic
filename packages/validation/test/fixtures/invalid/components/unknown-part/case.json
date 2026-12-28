@@ -1,0 +1,19 @@
+{
+  "base": "component-library",
+  "files": {
+    "button.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/tokenBindings/6/part",
+          "value": "part.missing"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-C004"
+    ]
+  }
+}

@@ -1,0 +1,961 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.select",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Select",
+  "description": "A button that opens a list of options to choose one value, or several with multiple. Canonical behavior follows the pinned shadcn/ui base-nova Select on Base UI Select: Select is the Root (no element; it renders a hidden input for forms), SelectTrigger the combobox button holding SelectValue and the chevron icon, and SelectContent renders a Portal, a Positioner and the Popup with scroll-up and scroll-down buttons around the listbox. Items, groups, labels and separators are consumer-composed with arbitrary values and content. Opening, highlighting, focus, typeahead, selection, scrolling, positioning (including aligning the selected item with the trigger) and dismissal are Base UI runtime; the evaluator only reads the declared styles. Distinct from Native Select, which styles the platform's select element.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/select.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "select",
+    "docs": "https://ui.shadcn.com/docs/components/select"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.value",
+      "title": "Value",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The selected value when controlled (Root value): any consumer-defined value, or an array of values with multiple; null when nothing is selected. Arbitrary application data."
+    },
+    {
+      "id": "prop.default-value",
+      "title": "Default value",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The initial value when uncontrolled (Root defaultValue)."
+    },
+    {
+      "id": "prop.multiple",
+      "title": "Multiple",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Allow several selected items (Root multiple); the value is an array and the listbox is aria-multiselectable.",
+      "default": false
+    },
+    {
+      "id": "prop.items",
+      "title": "Items",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Optional value-to-label data (Root items: a record or an array of value and label pairs) used to render the selected value's label in SelectValue; consumer-defined."
+    },
+    {
+      "id": "prop.placeholder",
+      "title": "Placeholder",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Content SelectValue renders while no value is selected (SelectValue placeholder); not an accessible name."
+    },
+    {
+      "id": "prop.open",
+      "title": "Open",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Controlled open state (Root open)."
+    },
+    {
+      "id": "prop.default-open",
+      "title": "Default open",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Initial open state when uncontrolled (Root defaultOpen).",
+      "default": false
+    },
+    {
+      "id": "prop.modal",
+      "title": "Modal",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "While open, page scroll is locked and outside pointer interaction is blocked (Root modal).",
+      "default": true
+    },
+    {
+      "id": "prop.disabled",
+      "title": "Disabled",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Disable the whole select: the trigger cannot open the popup (Root disabled; disabled attribute and data-disabled on the trigger).",
+      "default": false
+    },
+    {
+      "id": "prop.read-only",
+      "title": "Read only",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "The value cannot be changed (Root readOnly; data-readonly and aria-readonly).",
+      "default": false
+    },
+    {
+      "id": "prop.required",
+      "title": "Required",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "A value is required to submit the form (Root required; aria-required and the hidden input's required).",
+      "default": false
+    },
+    {
+      "id": "prop.name",
+      "title": "Name",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The form field name of the hidden input that submits the value (Root name); form association through form and the Field context."
+    },
+    {
+      "id": "prop.size",
+      "title": "Size",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The trigger size (SelectTrigger size; data-size).",
+      "values": [
+        "default",
+        "sm"
+      ],
+      "default": "default"
+    },
+    {
+      "id": "prop.side",
+      "title": "Side",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The requested side of the popup when it is not aligned with the trigger's item (Content side); Base UI resolves the actual side at runtime.",
+      "values": [
+        "top",
+        "bottom",
+        "left",
+        "right",
+        "inline-start",
+        "inline-end"
+      ],
+      "default": "bottom"
+    },
+    {
+      "id": "prop.side-offset",
+      "title": "Side offset",
+      "origin": "upstream",
+      "type": "number",
+      "description": "Distance from the trigger in px (Content sideOffset).",
+      "default": 4
+    },
+    {
+      "id": "prop.align",
+      "title": "Align",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The requested alignment along the side (Content align).",
+      "values": [
+        "start",
+        "center",
+        "end"
+      ],
+      "default": "center"
+    },
+    {
+      "id": "prop.align-offset",
+      "title": "Align offset",
+      "origin": "upstream",
+      "type": "number",
+      "description": "Offset along the alignment axis in px (Content alignOffset).",
+      "default": 0
+    },
+    {
+      "id": "prop.align-item-with-trigger",
+      "title": "Align item with trigger",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Position the popup so the selected item overlaps the trigger (Content alignItemWithTrigger; data-align-trigger). While active the popup's data-side is none; touch opening falls back to side positioning.",
+      "default": true
+    },
+    {
+      "id": "prop.item-value",
+      "title": "Item value",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Each item's consumer-defined value (SelectItem value); arbitrary application data, compared with the Root value."
+    },
+    {
+      "id": "prop.item-disabled",
+      "title": "Item disabled",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Disable one item (SelectItem disabled; data-disabled): it cannot be selected and is dimmed.",
+      "default": false
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Consumer-composed options: items with arbitrary content, groups with labels, and separators; any number of each."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.open",
+      "kind": "semantic",
+      "description": "The select is open: the trigger has aria-expanded=true and data-popup-open (and data-pressed), the icon data-popup-open, and the popup data-open; while closing the popup carries data-closed until its exit transition ends."
+    },
+    {
+      "id": "state.placeholder",
+      "kind": "semantic",
+      "description": "No value is selected (the value is null, serializes to an empty string, or is an empty array with multiple): the trigger and the value carry data-placeholder and the value shows the placeholder."
+    },
+    {
+      "id": "state.hover",
+      "kind": "interaction",
+      "description": "The trigger is hovered (dark:hover:bg-input/50)."
+    },
+    {
+      "id": "state.focus-visible",
+      "kind": "interaction",
+      "description": "The trigger has keyboard focus (focus-visible ring)."
+    },
+    {
+      "id": "state.disabled",
+      "kind": "derived",
+      "description": "The select is disabled: the trigger has the disabled attribute and data-disabled and is dimmed.",
+      "derivedFrom": {
+        "prop": "prop.disabled",
+        "in": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "state.invalid",
+      "kind": "semantic",
+      "description": "The consumer marks the select invalid (aria-invalid on the trigger)."
+    },
+    {
+      "id": "state.highlighted",
+      "kind": "interaction",
+      "description": "An item is highlighted (data-highlighted) and focused: Base UI moves focus to the highlighted item, and the styles key on :focus."
+    },
+    {
+      "id": "state.selected",
+      "kind": "semantic",
+      "description": "An item is selected (data-selected, aria-selected=true): its indicator is mounted. An item whose value is null or serializes to an empty string is selected while the placeholder shows, so the two states are not exclusive."
+    },
+    {
+      "id": "state.item-disabled",
+      "kind": "derived",
+      "description": "An item is disabled (data-disabled): it cannot be selected and is dimmed.",
+      "derivedFrom": {
+        "prop": "prop.item-disabled",
+        "in": [
+          true
+        ]
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.trigger",
+      "role": "element",
+      "cardinality": "1",
+      "description": "SelectTrigger (data-slot=select-trigger): a button with role=combobox, aria-haspopup=listbox and aria-expanded, holding the value and the icon (Base UI Select.Trigger; data-size, data-placeholder, data-popup-open, data-pressed, data-disabled, data-readonly)."
+    },
+    {
+      "id": "part.value",
+      "role": "element",
+      "cardinality": "1",
+      "description": "SelectValue (data-slot=select-value): the selected value's label, or the placeholder while nothing is selected (Base UI Select.Value, a span; data-placeholder)."
+    },
+    {
+      "id": "part.icon",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The trigger's chevron (Base UI Select.Icon rendered as the lucide ChevronDownIcon svg; data-popup-open while open)."
+    },
+    {
+      "id": "part.positioner",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The Positioner (isolate z-50): places the popup with runtime geometry (side bottom, sideOffset 4, align center, alignOffset 0; aligned with the selected item by default). Rendered through a portal at the end of the document body: a logical child of the select, never a DOM descendant of the trigger."
+    },
+    {
+      "id": "part.popup",
+      "role": "element",
+      "cardinality": "1",
+      "description": "SelectContent's Popup (data-slot=select-content, data-align-trigger): the options surface, at least the trigger's width (w-(--anchor-width), min-w-36) and at most the available height (max-h-(--available-height)), scrolling vertically. Rendered through a portal at the end of the document body: a logical child of the select, never a DOM descendant of the trigger."
+    },
+    {
+      "id": "part.list",
+      "role": "element",
+      "cardinality": "1",
+      "description": "Base UI Select.List inside the popup: the listbox (role=listbox, aria-multiselectable with multiple) holding the options; no styles of its own."
+    },
+    {
+      "id": "part.scroll-up-button",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "SelectScrollUpButton (data-slot=select-scroll-up-button): rendered by SelectContent and mounted only while the list can scroll up (Base UI Select.ScrollUpArrow; aria-hidden)."
+    },
+    {
+      "id": "part.scroll-down-button",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "SelectScrollDownButton (data-slot=select-scroll-down-button): rendered by SelectContent and mounted only while the list can scroll down (Base UI Select.ScrollDownArrow; aria-hidden)."
+    },
+    {
+      "id": "part.group",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "SelectGroup (data-slot=select-group): groups options (role=group, labelled by its label) and carries the list's padding (p-1)."
+    },
+    {
+      "id": "part.label",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "SelectLabel (data-slot=select-label): a group label (Base UI Select.GroupLabel)."
+    },
+    {
+      "id": "part.item",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "SelectItem (data-slot=select-item): an option (role=option, aria-selected; data-selected, data-highlighted, data-disabled) with consumer-defined content and value."
+    },
+    {
+      "id": "part.item-text",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The item's text (Base UI Select.ItemText, a div wrapping the item's children): the text Base UI reads for the selected value and typeahead."
+    },
+    {
+      "id": "part.item-indicator",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The selected item's check (Base UI Select.ItemIndicator rendered as a span with the lucide CheckIcon, at the item's end): mounted only while the item is selected."
+    },
+    {
+      "id": "part.separator",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "SelectSeparator (data-slot=select-separator): a 1 px rule between groups (role=separator)."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.trigger-height",
+      "part": "part.trigger",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.component.select.trigger.height-default"
+    },
+    {
+      "id": "binding.trigger-height-sm",
+      "part": "part.trigger",
+      "property": "height",
+      "priority": 10,
+      "token": "sg.token.component.select.trigger.height-sm",
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      }
+    },
+    {
+      "id": "binding.trigger-radius",
+      "part": "part.trigger",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.select.trigger.radius"
+    },
+    {
+      "id": "binding.trigger-radius-sm",
+      "part": "part.trigger",
+      "property": "radius",
+      "priority": 10,
+      "token": "sg.token.component.select.trigger.radius-sm",
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      }
+    },
+    {
+      "id": "binding.trigger-border-width",
+      "part": "part.trigger",
+      "property": "border-width",
+      "priority": 0,
+      "token": "sg.token.component.select.border-width"
+    },
+    {
+      "id": "binding.trigger-border",
+      "part": "part.trigger",
+      "property": "border-color",
+      "priority": 0,
+      "token": "sg.token.component.select.trigger.border"
+    },
+    {
+      "id": "binding.trigger-border-focus",
+      "part": "part.trigger",
+      "property": "border-color",
+      "priority": 10,
+      "token": "sg.token.component.select.trigger.border-focus",
+      "when": {
+        "state": "state.focus-visible"
+      }
+    },
+    {
+      "id": "binding.trigger-border-invalid",
+      "part": "part.trigger",
+      "property": "border-color",
+      "priority": 20,
+      "token": "sg.token.component.select.trigger.border-invalid",
+      "when": {
+        "state": "state.invalid"
+      }
+    },
+    {
+      "id": "binding.trigger-border-invalid-dark",
+      "part": "part.trigger",
+      "property": "border-color",
+      "priority": 30,
+      "token": "sg.token.component.select.trigger.border-invalid",
+      "when": {
+        "all": [
+          {
+            "state": "state.invalid"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.trigger-bg",
+      "part": "part.trigger",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.trigger-bg-dark",
+      "part": "part.trigger",
+      "property": "background-color",
+      "priority": 10,
+      "token": "sg.token.semantic.alpha.input.30",
+      "when": {
+        "context": "sg.config.axis.color-mode",
+        "in": [
+          "sg.config.color-mode.dark"
+        ]
+      }
+    },
+    {
+      "id": "binding.trigger-bg-dark-hover",
+      "part": "part.trigger",
+      "property": "background-color",
+      "priority": 20,
+      "token": "sg.token.semantic.alpha.input.50",
+      "when": {
+        "all": [
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          },
+          {
+            "state": "state.hover"
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.trigger-padding-start",
+      "part": "part.trigger",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.select.trigger.padding-l"
+    },
+    {
+      "id": "binding.trigger-padding-end",
+      "part": "part.trigger",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.select.trigger.padding-r"
+    },
+    {
+      "id": "binding.trigger-padding-block",
+      "part": "part.trigger",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.select.trigger.padding-y"
+    },
+    {
+      "id": "binding.trigger-gap",
+      "part": "part.trigger",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.select.trigger.gap"
+    },
+    {
+      "id": "binding.trigger-font-size",
+      "part": "part.trigger",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.select.text.sm"
+    },
+    {
+      "id": "binding.trigger-ring-width-focus",
+      "part": "part.trigger",
+      "property": "ring-width",
+      "priority": 10,
+      "token": "sg.token.component.select.ring-width",
+      "when": {
+        "state": "state.focus-visible"
+      }
+    },
+    {
+      "id": "binding.trigger-ring-focus",
+      "part": "part.trigger",
+      "property": "ring-color",
+      "priority": 10,
+      "token": "sg.token.component.select.ring",
+      "when": {
+        "state": "state.focus-visible"
+      }
+    },
+    {
+      "id": "binding.trigger-ring-width-invalid",
+      "part": "part.trigger",
+      "property": "ring-width",
+      "priority": 20,
+      "token": "sg.token.component.select.ring-width",
+      "when": {
+        "state": "state.invalid"
+      }
+    },
+    {
+      "id": "binding.trigger-ring-invalid",
+      "part": "part.trigger",
+      "property": "ring-color",
+      "priority": 20,
+      "token": "sg.token.component.select.ring-invalid",
+      "when": {
+        "state": "state.invalid"
+      }
+    },
+    {
+      "id": "binding.trigger-opacity-disabled",
+      "part": "part.trigger",
+      "property": "opacity",
+      "priority": 10,
+      "token": "sg.token.base.opacity.50",
+      "when": {
+        "state": "state.disabled"
+      }
+    },
+    {
+      "id": "binding.value-fg",
+      "part": "part.value",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.select.trigger.fg"
+    },
+    {
+      "id": "binding.value-fg-placeholder",
+      "part": "part.value",
+      "property": "foreground-color",
+      "priority": 10,
+      "token": "sg.token.component.select.trigger.placeholder",
+      "when": {
+        "state": "state.placeholder"
+      }
+    },
+    {
+      "id": "binding.icon-size",
+      "part": "part.icon",
+      "property": "icon-size",
+      "priority": 0,
+      "token": "sg.token.component.select.trigger.icon-size"
+    },
+    {
+      "id": "binding.icon-fg",
+      "part": "part.icon",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.select.trigger.icon"
+    },
+    {
+      "id": "binding.popup-bg",
+      "part": "part.popup",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.select.content.bg"
+    },
+    {
+      "id": "binding.popup-fg",
+      "part": "part.popup",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.select.content.fg"
+    },
+    {
+      "id": "binding.popup-radius",
+      "part": "part.popup",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.select.content.radius"
+    },
+    {
+      "id": "binding.popup-ring-width",
+      "part": "part.popup",
+      "property": "ring-width",
+      "priority": 0,
+      "token": "sg.token.component.select.border-width"
+    },
+    {
+      "id": "binding.popup-ring-color",
+      "part": "part.popup",
+      "property": "ring-color",
+      "priority": 0,
+      "token": "sg.token.menu.ring"
+    },
+    {
+      "id": "binding.scroll-up-bg",
+      "part": "part.scroll-up-button",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.select.content.bg"
+    },
+    {
+      "id": "binding.scroll-up-padding-block",
+      "part": "part.scroll-up-button",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.select.content.padding"
+    },
+    {
+      "id": "binding.scroll-down-bg",
+      "part": "part.scroll-down-button",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.select.content.bg"
+    },
+    {
+      "id": "binding.scroll-down-padding-block",
+      "part": "part.scroll-down-button",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.select.content.padding"
+    },
+    {
+      "id": "binding.group-padding-start",
+      "part": "part.group",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.select.group-padding-start"
+    },
+    {
+      "id": "binding.group-padding-end",
+      "part": "part.group",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.select.group-padding-end"
+    },
+    {
+      "id": "binding.group-padding-block",
+      "part": "part.group",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.select.group-padding-block"
+    },
+    {
+      "id": "binding.label-font-size",
+      "part": "part.label",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.base.font-size.xs"
+    },
+    {
+      "id": "binding.label-fg",
+      "part": "part.label",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.select.label.fg"
+    },
+    {
+      "id": "binding.label-padding-start",
+      "part": "part.label",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.select.item.padding-l"
+    },
+    {
+      "id": "binding.label-padding-end",
+      "part": "part.label",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.select.label-padding-end"
+    },
+    {
+      "id": "binding.label-padding-block",
+      "part": "part.label",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.select.label-padding-block"
+    },
+    {
+      "id": "binding.item-font-size",
+      "part": "part.item",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.select.text.sm"
+    },
+    {
+      "id": "binding.item-padding-start",
+      "part": "part.item",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.select.item.padding-l"
+    },
+    {
+      "id": "binding.item-padding-end",
+      "part": "part.item",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.select.item.padding-r"
+    },
+    {
+      "id": "binding.item-padding-block",
+      "part": "part.item",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.select.item.padding-y"
+    },
+    {
+      "id": "binding.item-gap",
+      "part": "part.item",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.select.item.gap"
+    },
+    {
+      "id": "binding.item-radius",
+      "part": "part.item",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.select.item.radius"
+    },
+    {
+      "id": "binding.item-bg",
+      "part": "part.item",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.item-bg-highlighted",
+      "part": "part.item",
+      "property": "background-color",
+      "priority": 10,
+      "token": "sg.token.component.select.item.bg-focus",
+      "when": {
+        "state": "state.highlighted"
+      }
+    },
+    {
+      "id": "binding.item-fg",
+      "part": "part.item",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.select.item.fg"
+    },
+    {
+      "id": "binding.item-fg-highlighted",
+      "part": "part.item",
+      "property": "foreground-color",
+      "priority": 10,
+      "token": "sg.token.component.select.item.fg-focus",
+      "when": {
+        "state": "state.highlighted"
+      }
+    },
+    {
+      "id": "binding.item-opacity-disabled",
+      "part": "part.item",
+      "property": "opacity",
+      "priority": 10,
+      "token": "sg.token.base.opacity.50",
+      "when": {
+        "state": "state.item-disabled"
+      }
+    },
+    {
+      "id": "binding.indicator-fg",
+      "part": "part.item-indicator",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.select.item.indicator"
+    },
+    {
+      "id": "binding.indicator-fg-highlighted",
+      "part": "part.item-indicator",
+      "property": "foreground-color",
+      "priority": 10,
+      "token": "sg.token.component.select.item.fg-focus",
+      "when": {
+        "state": "state.highlighted"
+      }
+    },
+    {
+      "id": "binding.separator-bg",
+      "part": "part.separator",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.select.separator"
+    },
+    {
+      "id": "binding.separator-height",
+      "part": "part.separator",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.component.select.border-width"
+    }
+  ],
+  "required": [],
+  "accessibility": [
+    {
+      "id": "a11y.roles",
+      "requirement": "The trigger is a combobox (role=combobox, aria-haspopup=listbox, aria-expanded); the options are a listbox (role=listbox, aria-multiselectable with multiple, aria-readonly when read-only) of options (role=option, aria-selected); groups are role=group labelled by their label; separators are role=separator (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.name",
+      "requirement": "Give the trigger an accessible name (a Field label, a label element or aria-label); the placeholder and the selected value are not a name.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.1",
+        "2.4.6",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.value",
+      "requirement": "The trigger shows and exposes the selected item's text (several items' texts joined with multiple), or the placeholder while nothing is selected (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.keyboard",
+      "requirement": "On the trigger, Enter, Space, ArrowDown and ArrowUp open the popup and typeahead selects a matching item without opening it; in the popup, arrow keys move the highlight, Home and End jump to the first and last item, typeahead highlights a matching item, Enter and Space select, and Escape and Tab close it (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1",
+        "2.4.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.selection",
+      "requirement": "Selecting an item sets the value and closes the popup (a single select); with multiple, selection toggles items and the popup stays open (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.disabled",
+      "requirement": "A disabled select cannot be opened or focused; a disabled item cannot be selected and is exposed with aria-disabled; the pinned Base UI passes no disabled indices to list navigation, so whether the highlight stops on disabled items is runtime (Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "4.1.2",
+        "2.1.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.focus",
+      "requirement": "Opening moves focus to the selected item (or the first) and closing returns it to the trigger; the highlighted item holds focus (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.4.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.form",
+      "requirement": "A hidden input carries the serialized value, name, required and disabled for form submission and constraint validation; inside a Base UI Field the trigger carries data-valid, data-invalid, data-touched, data-dirty, data-filled and data-focused (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "3.3.1",
+        "3.3.2",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.placeholder",
+    "example.groups",
+    "example.disabled-item",
+    "example.scrollable",
+    "example.small"
+  ],
+  "rules": [
+    {
+      "id": "rule.indicator-rendered",
+      "when": {
+        "state": "state.selected"
+      },
+      "require": {
+        "partPresent": "part.item-indicator"
+      },
+      "description": "Base UI mounts the item indicator while the item is selected."
+    },
+    {
+      "id": "rule.indicator-unmounted",
+      "when": {
+        "not": {
+          "state": "state.selected"
+        }
+      },
+      "require": {
+        "partAbsent": "part.item-indicator"
+      },
+      "description": "The indicator is unmounted otherwise (keepMounted is false)."
+    }
+  ]
+}

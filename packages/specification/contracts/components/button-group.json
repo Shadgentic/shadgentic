@@ -1,0 +1,201 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.button-group",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Button Group",
+  "description": "Groups related buttons into one joined row or column. Canonical behavior follows the pinned shadcn/ui base-nova ButtonGroup module: ButtonGroup (role=group, orientation horizontal or vertical), ButtonGroupText (muted text box) and ButtonGroupSeparator (a Separator, sg.component.separator). Items are consumer components (Button, and other data-slot components such as inputs or menus) that keep their own contracts; the group joins every data-slot child: inner corners square, adjacent borders collapse, and Button's group radius applies (in-data-[slot=button-group]). Position (first, middle, last, single) follows composition, not a prop. A group of groups is spaced instead of joined. Grouping only: it has no selection (unlike Toggle Group).",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/button-group.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "button-group",
+    "docs": "https://ui.shadcn.com/docs/components/button-group"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.orientation",
+      "title": "Orientation",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "Join axis (data-orientation).",
+      "values": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal"
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Consumer composition: buttons, text, separators and nested groups."
+    }
+  ],
+  "states": [],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "ButtonGroup: a joined row or column (role=group)."
+    },
+    {
+      "id": "part.item",
+      "role": "slot",
+      "cardinality": "1..n",
+      "description": "A data-slot child (typically a Button, sg.component.button); its corners and borders follow its position.",
+      "accepts": [
+        "sg.component.button",
+        "sg.component.input",
+        "sg.component.native-select",
+        "sg.component.button-group"
+      ]
+    },
+    {
+      "id": "part.text",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "ButtonGroupText: a muted, bordered text box."
+    },
+    {
+      "id": "part.separator",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "ButtonGroupSeparator: a Separator between items.",
+      "accepts": [
+        "sg.component.separator"
+      ]
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.text-bg",
+      "part": "part.text",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.button-group.text.bg"
+    },
+    {
+      "id": "binding.text-border",
+      "part": "part.text",
+      "property": "border-color",
+      "priority": 0,
+      "token": "sg.token.component.button-group.text.border"
+    },
+    {
+      "id": "binding.text-border-width",
+      "part": "part.text",
+      "property": "border-width",
+      "priority": 0,
+      "token": "sg.token.component.button-group.text.border-width"
+    },
+    {
+      "id": "binding.text-radius",
+      "part": "part.text",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.button-group.text.radius"
+    },
+    {
+      "id": "binding.text-padding-start",
+      "part": "part.text",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.base.spacing.2-5"
+    },
+    {
+      "id": "binding.text-padding-end",
+      "part": "part.text",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.base.spacing.2-5"
+    },
+    {
+      "id": "binding.text-gap",
+      "part": "part.text",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.base.spacing.2"
+    },
+    {
+      "id": "binding.text-font-size",
+      "part": "part.text",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.button-group.text.sm"
+    },
+    {
+      "id": "binding.text-font-weight",
+      "part": "part.text",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.component.button-group.text-font-weight"
+    },
+    {
+      "id": "binding.separator-bg",
+      "part": "part.separator",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.button-group.separator"
+    }
+  ],
+  "required": [],
+  "accessibility": [
+    {
+      "id": "a11y.group",
+      "requirement": "The group has an accessible name (aria-label) when its purpose is not clear from its items.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.order",
+      "requirement": "Focus order follows the DOM order of the items; the visual join does not change it.",
+      "source": "shadgentic",
+      "wcag": [
+        "2.4.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.not-selection",
+      "requirement": "A button group has no selection state; use Toggle Group for pressed or selected options.",
+      "source": "shadgentic",
+      "wcag": [
+        "4.1.2"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.vertical",
+    "example.with-text",
+    "example.nested"
+  ]
+}

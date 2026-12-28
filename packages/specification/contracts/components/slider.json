@@ -1,0 +1,376 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.slider",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Slider",
+  "description": "Selects one value or a range from a continuous numeric domain. Canonical behavior follows the pinned shadcn/ui base-nova Slider (Base UI Slider: root, control, track, indicator and one thumb per value, thumbAlignment edge). The value is controlled (value) or uncontrolled (defaultValue), a number or an array; upstream renders one thumb per array element and two thumbs ([min, max]) when neither is an array. Values, bounds and step are continuous consumer data, never Figma presets; the range and thumb positions are inline styles Base UI computes from the value (runtime geometry).",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/slider.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "slider",
+    "docs": "https://ui.shadcn.com/docs/components/slider"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.value",
+      "title": "Value",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Controlled value: a number or an array of numbers (one thumb each)."
+    },
+    {
+      "id": "prop.default-value",
+      "title": "Default value",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Uncontrolled initial value."
+    },
+    {
+      "id": "prop.min",
+      "title": "Min",
+      "origin": "upstream",
+      "type": "number",
+      "description": "Lower bound.",
+      "default": 0
+    },
+    {
+      "id": "prop.max",
+      "title": "Max",
+      "origin": "upstream",
+      "type": "number",
+      "description": "Upper bound.",
+      "default": 100
+    },
+    {
+      "id": "prop.step",
+      "title": "Step",
+      "origin": "upstream",
+      "type": "number",
+      "description": "Step between values.",
+      "default": 1
+    },
+    {
+      "id": "prop.orientation",
+      "title": "Orientation",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "Layout axis (data-orientation).",
+      "values": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal"
+    },
+    {
+      "id": "prop.disabled",
+      "title": "Disabled",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Disables the slider.",
+      "default": false
+    }
+  ],
+  "states": [
+    {
+      "id": "state.hover",
+      "kind": "interaction",
+      "description": "Pointer over a thumb (:hover)."
+    },
+    {
+      "id": "state.focus-visible",
+      "kind": "interaction",
+      "description": "Keyboard focus on a thumb."
+    },
+    {
+      "id": "state.active",
+      "kind": "interaction",
+      "description": "Transient pointer press on a thumb (:active); not a persistent state."
+    },
+    {
+      "id": "state.disabled",
+      "kind": "derived",
+      "description": "Disabled (Base UI data-disabled on the root, control and thumbs).",
+      "derivedFrom": {
+        "prop": "prop.disabled",
+        "in": [
+          true
+        ]
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The slider root (full width horizontally, full height vertically)."
+    },
+    {
+      "id": "part.control",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The interactive area holding the track and thumbs; dimmed while disabled."
+    },
+    {
+      "id": "part.track",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The track."
+    },
+    {
+      "id": "part.range",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The filled range (Base UI indicator), positioned by inline styles."
+    },
+    {
+      "id": "part.thumb",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "One thumb per value, positioned by inline styles; the evaluated thumb of a representative two-thumb slider."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.track-height",
+      "part": "part.track",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.component.slider.track-height",
+      "when": {
+        "prop": "prop.orientation",
+        "in": [
+          "horizontal"
+        ]
+      }
+    },
+    {
+      "id": "binding.track-width-vertical",
+      "part": "part.track",
+      "property": "width",
+      "priority": 10,
+      "when": {
+        "prop": "prop.orientation",
+        "in": [
+          "vertical"
+        ]
+      },
+      "token": "sg.token.component.slider.track-height"
+    },
+    {
+      "id": "binding.track-bg",
+      "part": "part.track",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.slider.track"
+    },
+    {
+      "id": "binding.track-radius",
+      "part": "part.track",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.slider.track-radius"
+    },
+    {
+      "id": "binding.range-bg",
+      "part": "part.range",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.slider.range"
+    },
+    {
+      "id": "binding.control-opacity",
+      "part": "part.control",
+      "property": "opacity",
+      "priority": 10,
+      "when": {
+        "state": "state.disabled"
+      },
+      "token": "sg.token.base.opacity.50"
+    },
+    {
+      "id": "binding.control-min-height-vertical",
+      "part": "part.control",
+      "property": "min-height",
+      "priority": 10,
+      "when": {
+        "prop": "prop.orientation",
+        "in": [
+          "vertical"
+        ]
+      },
+      "token": "sg.token.base.spacing.40"
+    },
+    {
+      "id": "binding.thumb-width",
+      "part": "part.thumb",
+      "property": "width",
+      "priority": 0,
+      "token": "sg.token.component.slider.thumb-width"
+    },
+    {
+      "id": "binding.thumb-height",
+      "part": "part.thumb",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.component.slider.thumb-height"
+    },
+    {
+      "id": "binding.thumb-bg",
+      "part": "part.thumb",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.slider.thumb-bg"
+    },
+    {
+      "id": "binding.thumb-border",
+      "part": "part.thumb",
+      "property": "border-color",
+      "priority": 0,
+      "token": "sg.token.component.slider.thumb-border"
+    },
+    {
+      "id": "binding.thumb-border-width",
+      "part": "part.thumb",
+      "property": "border-width",
+      "priority": 0,
+      "token": "sg.token.component.slider.thumb-border-width"
+    },
+    {
+      "id": "binding.thumb-radius",
+      "part": "part.thumb",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.slider.thumb-radius"
+    },
+    {
+      "id": "binding.thumb-ring-color",
+      "part": "part.thumb",
+      "property": "ring-color",
+      "priority": 10,
+      "token": "sg.token.semantic.alpha.ring.50",
+      "when": {
+        "any": [
+          {
+            "state": "state.hover"
+          },
+          {
+            "state": "state.focus-visible"
+          },
+          {
+            "state": "state.active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "binding.thumb-ring-width",
+      "part": "part.thumb",
+      "property": "ring-width",
+      "priority": 10,
+      "when": {
+        "any": [
+          {
+            "state": "state.hover"
+          },
+          {
+            "state": "state.focus-visible"
+          },
+          {
+            "state": "state.active"
+          }
+        ]
+      },
+      "token": "sg.token.component.slider.ring-width"
+    },
+    {
+      "id": "binding.thumb-opacity",
+      "part": "part.thumb",
+      "property": "opacity",
+      "priority": 10,
+      "when": {
+        "state": "state.disabled"
+      },
+      "token": "sg.token.base.opacity.50"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.track",
+      "property": "background-color"
+    },
+    {
+      "part": "part.thumb",
+      "property": "border-color"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.name",
+      "requirement": "The slider (or each thumb of a range) has an accessible name; Base UI renders role=slider inputs with aria-valuenow, min and max.",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.keyboard",
+      "requirement": "Arrow keys change the value by step, Page Up and Down by larger steps, Home and End to the bounds; focus is shown on the thumb. Verified at runtime (Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1",
+        "2.4.7"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.value-text",
+      "requirement": "Values whose meaning is not the number alone (currency, time) provide a value text; the value is announced on change (runtime).",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.direction",
+      "requirement": "Horizontal sliders follow the document direction; pointer and keyboard interaction in right-to-left documents are verified at runtime.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.2"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.range",
+    "example.vertical",
+    "example.disabled"
+  ]
+}

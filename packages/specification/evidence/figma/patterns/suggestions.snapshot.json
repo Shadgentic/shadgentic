@@ -1,0 +1,647 @@
+{
+  "snapshotVersion": 1,
+  "snapshotKind": "composition",
+  "capturedAt": "2026-12-09T16:37:24Z",
+  "source": {
+    "tool": "figma-console-mcp",
+    "method": "Desktop Bridge plugin, read-only traversal of the Suggestions component set (Step 6g-3b): visible nodes only; each instance with its main component's set and variant, its text property and, for icon instances, the swapped icon's name; for each node drawn outside an instance, and for the variant root, the variables its visible fills and strokes are bound to (paints); for each node outside a foreign instance (nodes the pattern draws, its own sets' instances and their content), the variables each field is bound to, as Collection::name (vars). Hidden layers are not drawn and are omitted.",
+    "rawCaptureSha256": "2cb5ebcf546ce411e8f57c05e98e9caba0c8ce7c4790f8dfe7f3be9427239809"
+  },
+  "completeness": {
+    "variants": 4,
+    "expected": 4,
+    "cartesian": true
+  },
+  "componentSet": {
+    "name": "Suggestions",
+    "description": "Suggestions: <div className=\"flex scroll-fade-x scrollbar-none gap-2 overflow-x-auto overscroll-x-contain\">, a row of Suggestion items with a slot. overflow=true shows a row wider than its container: it clips at 512 and scroll-fade-x fades the edge that has more to show (the end edge here). Items never wrap.",
+    "defaultVariant": "overflow=false, dir=ltr",
+    "properties": {
+      "children#680:4": {
+        "type": "SLOT"
+      },
+      "overflow": {
+        "type": "VARIANT",
+        "defaultValue": "false",
+        "variantOptions": [
+          "false",
+          "true"
+        ]
+      },
+      "dir": {
+        "type": "VARIANT",
+        "defaultValue": "ltr",
+        "variantOptions": [
+          "ltr",
+          "rtl"
+        ]
+      }
+    },
+    "private": {
+      "nodeId": "680:5810",
+      "key": "6cc108d4e31d9292a360fac00e9babba316ead23"
+    }
+  },
+  "variants": [
+    {
+      "props": {
+        "overflow": "false",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "680:5620"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "HORIZONTAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0
+      },
+      "children": [
+        {
+          "name": "children",
+          "type": "SLOT",
+          "vars": {
+            "itemSpacing": "Primitives::spacing/2"
+          },
+          "children": [
+            {
+              "name": "Suggestion",
+              "set": "Suggestion",
+              "variant": "dir=ltr",
+              "children": [
+                {
+                  "name": "Button",
+                  "set": "Button",
+                  "variant": "variant=outline, size=sm, state=enabled, dir=ltr",
+                  "text": "Add a dark mode toggle",
+                  "children": [
+                    {
+                      "name": "label",
+                      "type": "FRAME",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT",
+                          "characters": "Add a dark mode toggle"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Suggestion",
+              "set": "Suggestion",
+              "variant": "dir=ltr",
+              "children": [
+                {
+                  "name": "Button",
+                  "set": "Button",
+                  "variant": "variant=outline, size=sm, state=enabled, dir=ltr",
+                  "text": "Fix the failing build",
+                  "children": [
+                    {
+                      "name": "label",
+                      "type": "FRAME",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT",
+                          "characters": "Fix the failing build"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Suggestion",
+              "set": "Suggestion",
+              "variant": "dir=ltr",
+              "children": [
+                {
+                  "name": "Button",
+                  "set": "Button",
+                  "variant": "variant=outline, size=sm, state=enabled, dir=ltr",
+                  "text": "Write tests for the form",
+                  "children": [
+                    {
+                      "name": "label",
+                      "type": "FRAME",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT",
+                          "characters": "Write tests for the form"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "overflow": "false",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "680:5652"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "HORIZONTAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0
+      },
+      "children": [
+        {
+          "name": "children",
+          "type": "SLOT",
+          "vars": {
+            "itemSpacing": "Primitives::spacing/2"
+          },
+          "children": [
+            {
+              "name": "Suggestion",
+              "set": "Suggestion",
+              "variant": "dir=rtl",
+              "children": [
+                {
+                  "name": "Button",
+                  "set": "Button",
+                  "variant": "variant=outline, size=sm, state=enabled, dir=rtl",
+                  "text": "اكتب اختبارات للنموذج",
+                  "children": [
+                    {
+                      "name": "label",
+                      "type": "FRAME",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT",
+                          "characters": "اكتب اختبارات للنموذج"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Suggestion",
+              "set": "Suggestion",
+              "variant": "dir=rtl",
+              "children": [
+                {
+                  "name": "Button",
+                  "set": "Button",
+                  "variant": "variant=outline, size=sm, state=enabled, dir=rtl",
+                  "text": "أصلح البناء الفاشل",
+                  "children": [
+                    {
+                      "name": "label",
+                      "type": "FRAME",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT",
+                          "characters": "أصلح البناء الفاشل"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Suggestion",
+              "set": "Suggestion",
+              "variant": "dir=rtl",
+              "children": [
+                {
+                  "name": "Button",
+                  "set": "Button",
+                  "variant": "variant=outline, size=sm, state=enabled, dir=rtl",
+                  "text": "أضف زر الوضع الداكن",
+                  "children": [
+                    {
+                      "name": "label",
+                      "type": "FRAME",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT",
+                          "characters": "أضف زر الوضع الداكن"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "overflow": "true",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "680:5684"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "HORIZONTAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0
+      },
+      "children": [
+        {
+          "name": "children",
+          "type": "SLOT",
+          "vars": {
+            "itemSpacing": "Primitives::spacing/2"
+          },
+          "children": [
+            {
+              "name": "Suggestion",
+              "set": "Suggestion",
+              "variant": "dir=ltr",
+              "children": [
+                {
+                  "name": "Button",
+                  "set": "Button",
+                  "variant": "variant=outline, size=sm, state=enabled, dir=ltr",
+                  "text": "Add a dark mode toggle",
+                  "children": [
+                    {
+                      "name": "label",
+                      "type": "FRAME",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT",
+                          "characters": "Add a dark mode toggle"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Suggestion",
+              "set": "Suggestion",
+              "variant": "dir=ltr",
+              "children": [
+                {
+                  "name": "Button",
+                  "set": "Button",
+                  "variant": "variant=outline, size=sm, state=enabled, dir=ltr",
+                  "text": "Fix the failing build",
+                  "children": [
+                    {
+                      "name": "label",
+                      "type": "FRAME",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT",
+                          "characters": "Fix the failing build"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Suggestion",
+              "set": "Suggestion",
+              "variant": "dir=ltr",
+              "children": [
+                {
+                  "name": "Button",
+                  "set": "Button",
+                  "variant": "variant=outline, size=sm, state=enabled, dir=ltr",
+                  "text": "Write tests for the form",
+                  "children": [
+                    {
+                      "name": "label",
+                      "type": "FRAME",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT",
+                          "characters": "Write tests for the form"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Suggestion",
+              "set": "Suggestion",
+              "variant": "dir=ltr",
+              "children": [
+                {
+                  "name": "Button",
+                  "set": "Button",
+                  "variant": "variant=outline, size=sm, state=enabled, dir=ltr",
+                  "text": "Upgrade to Next.js 16",
+                  "children": [
+                    {
+                      "name": "label",
+                      "type": "FRAME",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT",
+                          "characters": "Upgrade to Next.js 16"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Suggestion",
+              "set": "Suggestion",
+              "variant": "dir=ltr",
+              "children": [
+                {
+                  "name": "Button",
+                  "set": "Button",
+                  "variant": "variant=outline, size=sm, state=enabled, dir=ltr",
+                  "text": "Add a loading state",
+                  "children": [
+                    {
+                      "name": "label",
+                      "type": "FRAME",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT",
+                          "characters": "Add a loading state"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Suggestion",
+              "set": "Suggestion",
+              "variant": "dir=ltr",
+              "children": [
+                {
+                  "name": "Button",
+                  "set": "Button",
+                  "variant": "variant=outline, size=sm, state=enabled, dir=ltr",
+                  "text": "Find unused dependencies",
+                  "children": [
+                    {
+                      "name": "label",
+                      "type": "FRAME",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT",
+                          "characters": "Find unused dependencies"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "scroll-fade",
+          "type": "RECTANGLE",
+          "paints": [
+            "unbound:GRADIENT_LINEAR"
+          ],
+          "vars": {
+            "fills": [
+              "unbound:GRADIENT_LINEAR"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "props": {
+        "overflow": "true",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "680:5747"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "HORIZONTAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0
+      },
+      "children": [
+        {
+          "name": "children",
+          "type": "SLOT",
+          "vars": {
+            "itemSpacing": "Primitives::spacing/2"
+          },
+          "children": [
+            {
+              "name": "Suggestion",
+              "set": "Suggestion",
+              "variant": "dir=rtl",
+              "children": [
+                {
+                  "name": "Button",
+                  "set": "Button",
+                  "variant": "variant=outline, size=sm, state=enabled, dir=rtl",
+                  "text": "ابحث عن الاعتماديات غير المستخدمة",
+                  "children": [
+                    {
+                      "name": "label",
+                      "type": "FRAME",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT",
+                          "characters": "ابحث عن الاعتماديات غير المستخدمة"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Suggestion",
+              "set": "Suggestion",
+              "variant": "dir=rtl",
+              "children": [
+                {
+                  "name": "Button",
+                  "set": "Button",
+                  "variant": "variant=outline, size=sm, state=enabled, dir=rtl",
+                  "text": "أضف حالة تحميل",
+                  "children": [
+                    {
+                      "name": "label",
+                      "type": "FRAME",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT",
+                          "characters": "أضف حالة تحميل"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Suggestion",
+              "set": "Suggestion",
+              "variant": "dir=rtl",
+              "children": [
+                {
+                  "name": "Button",
+                  "set": "Button",
+                  "variant": "variant=outline, size=sm, state=enabled, dir=rtl",
+                  "text": "رقِّ إلى Next.js 16",
+                  "children": [
+                    {
+                      "name": "label",
+                      "type": "FRAME",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT",
+                          "characters": "رقِّ إلى Next.js 16"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Suggestion",
+              "set": "Suggestion",
+              "variant": "dir=rtl",
+              "children": [
+                {
+                  "name": "Button",
+                  "set": "Button",
+                  "variant": "variant=outline, size=sm, state=enabled, dir=rtl",
+                  "text": "اكتب اختبارات للنموذج",
+                  "children": [
+                    {
+                      "name": "label",
+                      "type": "FRAME",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT",
+                          "characters": "اكتب اختبارات للنموذج"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Suggestion",
+              "set": "Suggestion",
+              "variant": "dir=rtl",
+              "children": [
+                {
+                  "name": "Button",
+                  "set": "Button",
+                  "variant": "variant=outline, size=sm, state=enabled, dir=rtl",
+                  "text": "أصلح البناء الفاشل",
+                  "children": [
+                    {
+                      "name": "label",
+                      "type": "FRAME",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT",
+                          "characters": "أصلح البناء الفاشل"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Suggestion",
+              "set": "Suggestion",
+              "variant": "dir=rtl",
+              "children": [
+                {
+                  "name": "Button",
+                  "set": "Button",
+                  "variant": "variant=outline, size=sm, state=enabled, dir=rtl",
+                  "text": "أضف زر الوضع الداكن",
+                  "children": [
+                    {
+                      "name": "label",
+                      "type": "FRAME",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT",
+                          "characters": "أضف زر الوضع الداكن"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "scroll-fade",
+          "type": "RECTANGLE",
+          "paints": [
+            "unbound:GRADIENT_LINEAR"
+          ],
+          "vars": {
+            "fills": [
+              "unbound:GRADIENT_LINEAR"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "snapshotVersion": 1,
+  "snapshotKind": "composition",
+  "capturedAt": "2026-12-09T20:22:47Z",
+  "source": {
+    "tool": "figma-console-mcp",
+    "method": "Desktop Bridge plugin, read-only traversal of the DataTableRowActions component set (Step 6h-2, the Step 6g-3b traversal): visible nodes only; each instance with its main component's set and variant, its text property and, for icon instances, the swapped icon's name; an instance whose main component is on an icon-infrastructure page (Icons, Lucide) is recorded with infrastructure icon-infrastructure and without its content (decision E2); for each node drawn outside an instance, and for the variant root, the variables its visible fills and strokes are bound to (paints); for each node outside a foreign instance, the variables each field is bound to, as Collection::name (vars). Hidden layers are not drawn and are omitted.",
+    "rawCaptureSha256": "ee1318c8893a77b8e0654b49eec882c7a97820fb8a01f02fb0f79e54385fc59a"
+  },
+  "completeness": {
+    "variants": 2,
+    "expected": 2,
+    "cartesian": true
+  },
+  "componentSet": {
+    "name": "DataTableRowActions",
+    "description": "Per-row actions menu for a TanStack data table (shadcn data-table-row-actions.tsx). Ghost icon button; Open shows Edit, Make a copy, Favorite, Labels submenu and Delete. Place inside the last TableCell.",
+    "defaultVariant": "Open=false",
+    "properties": {
+      "Open": {
+        "type": "VARIANT",
+        "defaultValue": "false",
+        "variantOptions": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "private": {
+      "nodeId": "288:3751",
+      "key": "d4c6062ab4ee3672da819c1d40d6cefe952fe3ac"
+    }
+  },
+  "variants": [
+    {
+      "props": {
+        "Open": "false"
+      },
+      "private": {
+        "nodeId": "288:3640"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "DropdownMenuTrigger",
+          "type": "FRAME",
+          "children": [
+            {
+              "name": "Button",
+              "set": "Button",
+              "variant": "variant=ghost, size=icon-sm, state=enabled, dir=ltr",
+              "text": "Label",
+              "children": [
+                {
+                  "name": "icon",
+                  "set": "Icon",
+                  "variant": "size=16, strokeWidth=2, color=foreground",
+                  "icon": "ellipsis"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "Open": "true"
+      },
+      "private": {
+        "nodeId": "288:3646"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "DropdownMenuTrigger",
+          "type": "FRAME",
+          "children": [
+            {
+              "name": "Button",
+              "set": "Button",
+              "variant": "variant=ghost, size=icon-sm, state=enabled, dir=ltr",
+              "text": "Label",
+              "children": [
+                {
+                  "name": "icon",
+                  "set": "Icon",
+                  "variant": "size=16, strokeWidth=2, color=foreground",
+                  "icon": "ellipsis"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "DropdownMenuContent",
+          "set": "DropdownMenuContent",
+          "children": [
+            {
+              "name": "Items",
+              "type": "SLOT",
+              "children": [
+                {
+                  "name": "DropdownMenuGroup",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "DropdownMenuItem",
+                      "set": "DropdownMenuItem",
+                      "variant": "variant=default, state=default, dir=ltr",
+                      "icon": "settings",
+                      "text": "Edit",
+                      "children": [
+                        {
+                          "name": "label",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "DropdownMenuItem",
+                      "set": "DropdownMenuItem",
+                      "variant": "variant=default, state=default, dir=ltr",
+                      "icon": "settings",
+                      "text": "Make a copy",
+                      "children": [
+                        {
+                          "name": "label",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "DropdownMenuItem",
+                      "set": "DropdownMenuItem",
+                      "variant": "variant=default, state=default, dir=ltr",
+                      "icon": "settings",
+                      "text": "Favorite",
+                      "children": [
+                        {
+                          "name": "label",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "DropdownMenuSeparator",
+                  "set": "DropdownMenuSeparator",
+                  "children": [
+                    {
+                      "name": "line",
+                      "type": "RECTANGLE",
+                      "paints": [
+                        "Style::menu/separator"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "DropdownMenuGroup",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "DropdownMenuSubTrigger",
+                      "set": "DropdownMenuSubTrigger",
+                      "variant": "state=default, dir=ltr",
+                      "icon": "settings",
+                      "text": "Labels",
+                      "children": [
+                        {
+                          "name": "label",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "chevron",
+                          "set": "chevron-right",
+                          "infrastructure": "icon-infrastructure"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "DropdownMenuSeparator",
+                  "set": "DropdownMenuSeparator",
+                  "children": [
+                    {
+                      "name": "line",
+                      "type": "RECTANGLE",
+                      "paints": [
+                        "Style::menu/separator"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "DropdownMenuGroup",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "DropdownMenuItem",
+                      "set": "DropdownMenuItem",
+                      "variant": "variant=destructive, state=default, dir=ltr",
+                      "icon": "settings",
+                      "text": "Delete",
+                      "children": [
+                        {
+                          "name": "label",
+                          "type": "TEXT"
+                        },
+                        {
+                          "name": "DropdownMenuShortcut",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

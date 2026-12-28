@@ -1,0 +1,19 @@
+{
+  "base": "bindings",
+  "files": {
+    "binding-figma.json": {
+      "patch": [
+        {
+          "op": "remove",
+          "path": "/components/0/platformOnly/0"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-B011",
+      "SG-D003"
+    ]
+  }
+}

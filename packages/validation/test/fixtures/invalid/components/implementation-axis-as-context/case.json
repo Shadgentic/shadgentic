@@ -1,0 +1,19 @@
+{
+  "base": "component-library",
+  "files": {
+    "button.json": {
+      "patch": [
+        {
+          "op": "add",
+          "path": "/contexts/-",
+          "value": "sg.config.axis.primitive"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-C012"
+    ]
+  }
+}

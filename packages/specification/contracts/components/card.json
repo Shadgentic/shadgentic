@@ -1,0 +1,564 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.card",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Card",
+  "description": "Groups related content in a contained surface: an optional leading image, a header (title, description and an optional action), content and an optional footer. Canonical behavior follows the pinned shadcn/ui base-nova Card. CardHeader, CardTitle, CardDescription, CardAction, CardContent and CardFooter are parts of this one contract; none needs independent governance. Every part is optional: the upstream API imposes no structure, and the parts are styled through the card's spacing and size wherever they are placed.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/card.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "card",
+    "docs": "https://ui.shadcn.com/docs/components/card"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.size",
+      "title": "Size",
+      "origin": "upstream",
+      "type": "enum",
+      "values": [
+        "default",
+        "sm"
+      ],
+      "default": "default",
+      "description": "Card spacing: default 16 px, sm 12 px between parts and around them; sm also reduces the title size. Exposed to parts as the --card-spacing custom property and the data-size attribute."
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The composed parts and any consumer content."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The card surface: a vertical flex container with ring, radius and the card spacing as gap and block padding. Its block padding yields to a leading image and to a footer."
+    },
+    {
+      "id": "part.image",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "An optional image as the first child: the card drops its block-start padding and rounds the image's top corners."
+    },
+    {
+      "id": "part.header",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "CardHeader: a grid holding the title, description and an optional action column."
+    },
+    {
+      "id": "part.title",
+      "role": "content",
+      "cardinality": "0..1",
+      "description": "CardTitle, placed in the header by the documented composition; its size follows the card size."
+    },
+    {
+      "id": "part.description",
+      "role": "content",
+      "cardinality": "0..1",
+      "description": "CardDescription: secondary text, placed in the header by the documented composition."
+    },
+    {
+      "id": "part.action",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "CardAction: a consumer control placed in the header's inline-end column."
+    },
+    {
+      "id": "part.content",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "CardContent: consumer content with the card's inline padding; inherits the card's text color and size."
+    },
+    {
+      "id": "part.footer",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "CardFooter: a muted band with a block-start border and the card spacing as padding; the card drops its block-end padding."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.bg",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.card.bg"
+    },
+    {
+      "id": "binding.radius",
+      "part": "part.root",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.card.radius"
+    },
+    {
+      "id": "binding.ring-width",
+      "part": "part.root",
+      "property": "ring-width",
+      "priority": 0,
+      "token": "sg.token.component.card.border-width"
+    },
+    {
+      "id": "binding.ring-color",
+      "part": "part.root",
+      "property": "ring-color",
+      "priority": 0,
+      "token": "sg.token.component.card.ring"
+    },
+    {
+      "id": "binding.gap",
+      "part": "part.root",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.card.spacing"
+    },
+    {
+      "id": "binding.gap-sm",
+      "part": "part.root",
+      "property": "gap",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.component.card.spacing-sm"
+    },
+    {
+      "id": "binding.padding-top",
+      "part": "part.root",
+      "property": "padding-block-start",
+      "priority": 0,
+      "token": "sg.token.component.card.spacing"
+    },
+    {
+      "id": "binding.padding-top-sm",
+      "part": "part.root",
+      "property": "padding-block-start",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.component.card.spacing-sm"
+    },
+    {
+      "id": "binding.padding-top-image",
+      "part": "part.root",
+      "property": "padding-block-start",
+      "priority": 20,
+      "when": {
+        "part": "part.image",
+        "present": true
+      },
+      "token": "sg.token.base.spacing.0"
+    },
+    {
+      "id": "binding.padding-bottom",
+      "part": "part.root",
+      "property": "padding-block-end",
+      "priority": 0,
+      "token": "sg.token.component.card.spacing"
+    },
+    {
+      "id": "binding.padding-bottom-sm",
+      "part": "part.root",
+      "property": "padding-block-end",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.component.card.spacing-sm"
+    },
+    {
+      "id": "binding.padding-bottom-footer",
+      "part": "part.root",
+      "property": "padding-block-end",
+      "priority": 20,
+      "when": {
+        "part": "part.footer",
+        "present": true
+      },
+      "token": "sg.token.component.card.padding-bottom-footer"
+    },
+    {
+      "id": "binding.padding-bottom-footer-sm",
+      "part": "part.root",
+      "property": "padding-block-end",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "part": "part.footer",
+            "present": true
+          },
+          {
+            "prop": "prop.size",
+            "in": [
+              "sm"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.component.card.padding-bottom-footer-sm"
+    },
+    {
+      "id": "binding.header-padding-start",
+      "part": "part.header",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.card.spacing"
+    },
+    {
+      "id": "binding.header-padding-start-sm",
+      "part": "part.header",
+      "property": "padding-inline-start",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.component.card.spacing-sm"
+    },
+    {
+      "id": "binding.header-padding-end",
+      "part": "part.header",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.card.spacing"
+    },
+    {
+      "id": "binding.header-padding-end-sm",
+      "part": "part.header",
+      "property": "padding-inline-end",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.component.card.spacing-sm"
+    },
+    {
+      "id": "binding.content-padding-start",
+      "part": "part.content",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.card.spacing"
+    },
+    {
+      "id": "binding.content-padding-start-sm",
+      "part": "part.content",
+      "property": "padding-inline-start",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.component.card.spacing-sm"
+    },
+    {
+      "id": "binding.content-padding-end",
+      "part": "part.content",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.card.spacing"
+    },
+    {
+      "id": "binding.content-padding-end-sm",
+      "part": "part.content",
+      "property": "padding-inline-end",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.component.card.spacing-sm"
+    },
+    {
+      "id": "binding.footer-padding-start",
+      "part": "part.footer",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.card.spacing"
+    },
+    {
+      "id": "binding.footer-padding-start-sm",
+      "part": "part.footer",
+      "property": "padding-inline-start",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.component.card.spacing-sm"
+    },
+    {
+      "id": "binding.footer-padding-end",
+      "part": "part.footer",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.card.spacing"
+    },
+    {
+      "id": "binding.footer-padding-end-sm",
+      "part": "part.footer",
+      "property": "padding-inline-end",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.component.card.spacing-sm"
+    },
+    {
+      "id": "binding.footer-padding-top",
+      "part": "part.footer",
+      "property": "padding-block-start",
+      "priority": 0,
+      "token": "sg.token.component.card.spacing"
+    },
+    {
+      "id": "binding.footer-padding-top-sm",
+      "part": "part.footer",
+      "property": "padding-block-start",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.component.card.spacing-sm"
+    },
+    {
+      "id": "binding.footer-padding-bottom",
+      "part": "part.footer",
+      "property": "padding-block-end",
+      "priority": 0,
+      "token": "sg.token.component.card.spacing"
+    },
+    {
+      "id": "binding.footer-padding-bottom-sm",
+      "part": "part.footer",
+      "property": "padding-block-end",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.component.card.spacing-sm"
+    },
+    {
+      "id": "binding.header-gap",
+      "part": "part.header",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.card.header-gap"
+    },
+    {
+      "id": "binding.title-fg",
+      "part": "part.title",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.card.title"
+    },
+    {
+      "id": "binding.title-font-size",
+      "part": "part.title",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.card.text.base"
+    },
+    {
+      "id": "binding.title-font-size-sm",
+      "part": "part.title",
+      "property": "font-size",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.component.card.text.sm"
+    },
+    {
+      "id": "binding.title-font-weight",
+      "part": "part.title",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.component.card.title-font-weight"
+    },
+    {
+      "id": "binding.description-fg",
+      "part": "part.description",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.card.description"
+    },
+    {
+      "id": "binding.description-font-size",
+      "part": "part.description",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.card.description-font-size"
+    },
+    {
+      "id": "binding.description-line-height",
+      "part": "part.description",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.component.card.leading.sm"
+    },
+    {
+      "id": "binding.content-fg",
+      "part": "part.content",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.card.fg"
+    },
+    {
+      "id": "binding.content-font-size",
+      "part": "part.content",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.card.content-font-size"
+    },
+    {
+      "id": "binding.content-line-height",
+      "part": "part.content",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.component.card.leading.sm"
+    },
+    {
+      "id": "binding.footer-bg",
+      "part": "part.footer",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.card.footer-bg"
+    },
+    {
+      "id": "binding.footer-border-color",
+      "part": "part.footer",
+      "property": "border-color",
+      "priority": 0,
+      "token": "sg.token.component.card.border"
+    },
+    {
+      "id": "binding.footer-border-width",
+      "part": "part.footer",
+      "property": "border-block-start-width",
+      "priority": 0,
+      "token": "sg.token.component.card.border-width"
+    },
+    {
+      "id": "binding.title-line-height",
+      "part": "part.title",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.component.card.title-line-height"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.root",
+      "property": "background-color"
+    },
+    {
+      "part": "part.root",
+      "property": "radius"
+    },
+    {
+      "part": "part.root",
+      "property": "ring-width"
+    },
+    {
+      "part": "part.root",
+      "property": "ring-color"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.structure",
+      "requirement": "Card is a generic container (div) with no role or landmark. Headings and structure come from consumer content: a title that acts as a heading needs heading semantics supplied by the consumer.",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.image",
+      "requirement": "A leading image needs a text alternative, or an empty alt when decorative.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.1.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.action",
+      "requirement": "A control in CardAction or the footer is a native or accessible control with an accessible name and keyboard operation.",
+      "source": "shadgentic",
+      "wcag": [
+        "2.1.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.with-footer",
+    "example.with-image",
+    "example.small"
+  ]
+}

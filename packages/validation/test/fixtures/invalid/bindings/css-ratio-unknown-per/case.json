@@ -1,0 +1,13 @@
+{
+  "base": "bindings",
+  "files": {
+    "binding-code.json": {
+      "patch": [
+        { "op": "replace", "path": "/transformVocabulary", "value": "0.4.0" },
+        { "op": "replace", "path": "/tokens/1/transform", "value": { "name": "css-ratio", "params": { "name": "--base-gray-100", "per": "sg.token.base.missing" } } },
+        { "op": "replace", "path": "/tokens/1/reversibility", "value": "contextual" }
+      ]
+    }
+  },
+  "expected": { "codes": ["SG-B014"] }
+}

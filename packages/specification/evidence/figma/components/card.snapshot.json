@@ -1,0 +1,5523 @@
+{
+ "snapshotVersion": 1,
+ "capturedAt": "2026-12-22T12:25:00.000Z",
+ "source": {
+  "tool": "figma-console-mcp",
+  "method": "Desktop Bridge plugin, read-only traversal of the Card component set",
+  "rawCaptureSha256": "94b962f3855a36b2d28ecfb393494d9cd78cb61080f534d951c23cd6ad923a55",
+  "variableSnapshot": "evidence/figma/variables.snapshot.json"
+ },
+ "completeness": {
+  "variants": 16,
+  "expected": 16,
+  "cartesian": true,
+  "unresolvedVariables": 0
+ },
+ "componentSet": {
+  "name": "Card",
+  "description": "Card — bg-card, ring-1 ring-foreground/10, rounded-xl, gap and py of --card-spacing (16, or 12 when size=sm). The children slot holds the parts, like children in code: CardHeader, CardContent (slot) and CardFooter (slot) by default, in any order, and you can remove any of them or add an image. image=true starts with a 16:9 media layer and drops the top padding; footer=true drops the bottom padding so CardFooter sits on the edge. ltr and rtl.",
+  "documentationLinks": [],
+  "defaultVariant": "size=default, image=false, footer=true, dir=ltr",
+  "properties": {
+   "children#708:0": {
+    "type": "SLOT",
+    "description": null,
+    "preferredValues": []
+   },
+   "size": {
+    "type": "VARIANT",
+    "defaultValue": "default",
+    "variantOptions": [
+     "default",
+     "sm"
+    ]
+   },
+   "image": {
+    "type": "VARIANT",
+    "defaultValue": "false",
+    "variantOptions": [
+     "false",
+     "true"
+    ]
+   },
+   "footer": {
+    "type": "VARIANT",
+    "defaultValue": "true",
+    "variantOptions": [
+     "true",
+     "false"
+    ]
+   },
+   "dir": {
+    "type": "VARIANT",
+    "defaultValue": "ltr",
+    "variantOptions": [
+     "ltr",
+     "rtl"
+    ]
+   }
+  },
+  "private": {
+   "nodeId": "44:14502",
+   "key": "9741e61090d7d600dcd99d91f364a181873ce601"
+  }
+ },
+ "variants": [
+  {
+   "props": {
+    "size": "default",
+    "image": "false",
+    "footer": "true",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 384,
+    "height": 179,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     16,
+     0
+    ],
+    "gap": 16,
+    "radius": [
+     14,
+     14,
+     14,
+     14
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/card/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.03921568766236305,
+       0.03921568766236305,
+       0.03921568766236305,
+       0.10000000149011612
+      ],
+      "variable": "Style/card/ring"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/1/color",
+       "spread": "Style/card/shadow/1/spread",
+       "offsetY": "Style/card/shadow/1/y",
+       "radius": "Style/card/shadow/1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/2/color",
+       "spread": "Style/card/shadow/2/spread",
+       "offsetY": "Style/card/shadow/2/y",
+       "radius": "Style/card/shadow/2/blur"
+      }
+     }
+    ],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Style/card/spacing"
+     ],
+     "paddingTop": [
+      "Style/card/spacing"
+     ],
+     "paddingBottom": [
+      "Style/card/padding-bottom-footer"
+     ],
+     "topLeftRadius": [
+      "Style/card/radius"
+     ],
+     "topRightRadius": [
+      "Style/card/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/card/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/card/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/card/border-width"
+     ],
+     "fills": [
+      "Style/card/bg"
+     ],
+     "strokes": [
+      "Style/card/ring"
+     ],
+     "effects": [
+      "Style/card/shadow/1/y",
+      "Style/card/shadow/1/blur",
+      "Style/card/shadow/1/spread",
+      "Style/card/shadow/1/color",
+      "Style/card/shadow/2/y",
+      "Style/card/shadow/2/blur",
+      "Style/card/shadow/2/spread",
+      "Style/card/shadow/2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 384,
+     "height": 163,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 16,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Style/card/spacing"
+      ]
+     },
+     "propertyRefs": {
+      "slotContentId": "children#708:0"
+     },
+     "text": {
+      "width": 352,
+      "height": 22,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/card/title"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/card/title"
+       ],
+       "fontSize": [
+        "Style/card/text/base"
+       ],
+       "fontFamily": [
+        "Heading/font/heading"
+       ],
+       "fontWeight": [
+        "Style/card/title-font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#404:0"
+      },
+      "fontSize": 16,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PERCENT",
+       "value": 137.5
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 384,
+      "height": 46,
+      "layout": "HORIZONTAL",
+      "padding": [
+       16,
+       16,
+       0,
+       0
+      ],
+      "gap": 4,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Style/card/header-gap"
+       ],
+       "paddingLeft": [
+        "Style/card/spacing"
+       ],
+       "paddingRight": [
+        "Style/card/spacing"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "size=default, dir=ltr",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.09019608050584793,
+          0.09019608050584793,
+          0.09019608050584793,
+          1
+         ],
+         "variable": "Mode/primary"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/primary"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "44:14452"
+   }
+  },
+  {
+   "props": {
+    "size": "default",
+    "image": "false",
+    "footer": "true",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 384,
+    "height": 179,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     16,
+     0
+    ],
+    "gap": 16,
+    "radius": [
+     14,
+     14,
+     14,
+     14
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/card/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.03921568766236305,
+       0.03921568766236305,
+       0.03921568766236305,
+       0.10000000149011612
+      ],
+      "variable": "Style/card/ring"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/1/color",
+       "spread": "Style/card/shadow/1/spread",
+       "offsetY": "Style/card/shadow/1/y",
+       "radius": "Style/card/shadow/1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/2/color",
+       "spread": "Style/card/shadow/2/spread",
+       "offsetY": "Style/card/shadow/2/y",
+       "radius": "Style/card/shadow/2/blur"
+      }
+     }
+    ],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Style/card/spacing"
+     ],
+     "paddingTop": [
+      "Style/card/spacing"
+     ],
+     "paddingBottom": [
+      "Style/card/padding-bottom-footer"
+     ],
+     "topLeftRadius": [
+      "Style/card/radius"
+     ],
+     "topRightRadius": [
+      "Style/card/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/card/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/card/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/card/border-width"
+     ],
+     "fills": [
+      "Style/card/bg"
+     ],
+     "strokes": [
+      "Style/card/ring"
+     ],
+     "effects": [
+      "Style/card/shadow/1/y",
+      "Style/card/shadow/1/blur",
+      "Style/card/shadow/1/spread",
+      "Style/card/shadow/1/color",
+      "Style/card/shadow/2/y",
+      "Style/card/shadow/2/blur",
+      "Style/card/shadow/2/spread",
+      "Style/card/shadow/2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 384,
+     "height": 163,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 16,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Style/card/spacing"
+      ]
+     },
+     "propertyRefs": {
+      "slotContentId": "children#708:0"
+     },
+     "text": {
+      "width": 74,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.09019608050584793,
+         0.09019608050584793,
+         0.09019608050584793,
+         1
+        ],
+        "variable": "Style/button/link/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/button/link/fg"
+       ],
+       "fontSize": [
+        "Style/button/text/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/button/leading/sm"
+       ],
+       "fontWeight": [
+        "Style/button/font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#6:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 384,
+      "height": 46,
+      "layout": "HORIZONTAL",
+      "padding": [
+       16,
+       16,
+       0,
+       0
+      ],
+      "gap": 4,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Style/card/header-gap"
+       ],
+       "paddingLeft": [
+        "Style/card/spacing"
+       ],
+       "paddingRight": [
+        "Style/card/spacing"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "size=default, dir=rtl",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.09019608050584793,
+          0.09019608050584793,
+          0.09019608050584793,
+          1
+         ],
+         "variable": "Mode/primary"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/primary"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "404:2213"
+   }
+  },
+  {
+   "props": {
+    "size": "default",
+    "image": "false",
+    "footer": "false",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 384,
+    "height": 114,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     16,
+     16
+    ],
+    "gap": 16,
+    "radius": [
+     14,
+     14,
+     14,
+     14
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/card/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.03921568766236305,
+       0.03921568766236305,
+       0.03921568766236305,
+       0.10000000149011612
+      ],
+      "variable": "Style/card/ring"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/1/color",
+       "spread": "Style/card/shadow/1/spread",
+       "offsetY": "Style/card/shadow/1/y",
+       "radius": "Style/card/shadow/1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/2/color",
+       "spread": "Style/card/shadow/2/spread",
+       "offsetY": "Style/card/shadow/2/y",
+       "radius": "Style/card/shadow/2/blur"
+      }
+     }
+    ],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Style/card/spacing"
+     ],
+     "paddingTop": [
+      "Style/card/spacing"
+     ],
+     "paddingBottom": [
+      "Style/card/spacing"
+     ],
+     "topLeftRadius": [
+      "Style/card/radius"
+     ],
+     "topRightRadius": [
+      "Style/card/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/card/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/card/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/card/border-width"
+     ],
+     "fills": [
+      "Style/card/bg"
+     ],
+     "strokes": [
+      "Style/card/ring"
+     ],
+     "effects": [
+      "Style/card/shadow/1/y",
+      "Style/card/shadow/1/blur",
+      "Style/card/shadow/1/spread",
+      "Style/card/shadow/1/color",
+      "Style/card/shadow/2/y",
+      "Style/card/shadow/2/blur",
+      "Style/card/shadow/2/spread",
+      "Style/card/shadow/2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 384,
+     "height": 82,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 16,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Style/card/spacing"
+      ]
+     },
+     "propertyRefs": {
+      "slotContentId": "children#708:0"
+     },
+     "text": {
+      "width": 352,
+      "height": 22,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/card/title"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/card/title"
+       ],
+       "fontSize": [
+        "Style/card/text/base"
+       ],
+       "fontFamily": [
+        "Heading/font/heading"
+       ],
+       "fontWeight": [
+        "Style/card/title-font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#404:0"
+      },
+      "fontSize": 16,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PERCENT",
+       "value": 137.5
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 384,
+      "height": 46,
+      "layout": "HORIZONTAL",
+      "padding": [
+       16,
+       16,
+       0,
+       0
+      ],
+      "gap": 4,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Style/card/header-gap"
+       ],
+       "paddingLeft": [
+        "Style/card/spacing"
+       ],
+       "paddingRight": [
+        "Style/card/spacing"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "size=default, dir=ltr",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.09019608050584793,
+          0.09019608050584793,
+          0.09019608050584793,
+          1
+         ],
+         "variable": "Mode/primary"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/primary"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "44:14492"
+   }
+  },
+  {
+   "props": {
+    "size": "default",
+    "image": "false",
+    "footer": "false",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 384,
+    "height": 114,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     16,
+     16
+    ],
+    "gap": 16,
+    "radius": [
+     14,
+     14,
+     14,
+     14
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/card/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.03921568766236305,
+       0.03921568766236305,
+       0.03921568766236305,
+       0.10000000149011612
+      ],
+      "variable": "Style/card/ring"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/1/color",
+       "spread": "Style/card/shadow/1/spread",
+       "offsetY": "Style/card/shadow/1/y",
+       "radius": "Style/card/shadow/1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/2/color",
+       "spread": "Style/card/shadow/2/spread",
+       "offsetY": "Style/card/shadow/2/y",
+       "radius": "Style/card/shadow/2/blur"
+      }
+     }
+    ],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Style/card/spacing"
+     ],
+     "paddingTop": [
+      "Style/card/spacing"
+     ],
+     "paddingBottom": [
+      "Style/card/spacing"
+     ],
+     "topLeftRadius": [
+      "Style/card/radius"
+     ],
+     "topRightRadius": [
+      "Style/card/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/card/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/card/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/card/border-width"
+     ],
+     "fills": [
+      "Style/card/bg"
+     ],
+     "strokes": [
+      "Style/card/ring"
+     ],
+     "effects": [
+      "Style/card/shadow/1/y",
+      "Style/card/shadow/1/blur",
+      "Style/card/shadow/1/spread",
+      "Style/card/shadow/1/color",
+      "Style/card/shadow/2/y",
+      "Style/card/shadow/2/blur",
+      "Style/card/shadow/2/spread",
+      "Style/card/shadow/2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 384,
+     "height": 82,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 16,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Style/card/spacing"
+      ]
+     },
+     "propertyRefs": {
+      "slotContentId": "children#708:0"
+     },
+     "text": {
+      "width": 74,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.09019608050584793,
+         0.09019608050584793,
+         0.09019608050584793,
+         1
+        ],
+        "variable": "Style/button/link/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/button/link/fg"
+       ],
+       "fontSize": [
+        "Style/button/text/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/button/leading/sm"
+       ],
+       "fontWeight": [
+        "Style/button/font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#6:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 384,
+      "height": 46,
+      "layout": "HORIZONTAL",
+      "padding": [
+       16,
+       16,
+       0,
+       0
+      ],
+      "gap": 4,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Style/card/header-gap"
+       ],
+       "paddingLeft": [
+        "Style/card/spacing"
+       ],
+       "paddingRight": [
+        "Style/card/spacing"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "size=default, dir=rtl",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.09019608050584793,
+          0.09019608050584793,
+          0.09019608050584793,
+          1
+         ],
+         "variable": "Mode/primary"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/primary"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "404:2224"
+   }
+  },
+  {
+   "props": {
+    "size": "default",
+    "image": "true",
+    "footer": "true",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 384,
+    "height": 395,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 16,
+    "radius": [
+     14,
+     14,
+     14,
+     14
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/card/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.03921568766236305,
+       0.03921568766236305,
+       0.03921568766236305,
+       0.10000000149011612
+      ],
+      "variable": "Style/card/ring"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/1/color",
+       "spread": "Style/card/shadow/1/spread",
+       "offsetY": "Style/card/shadow/1/y",
+       "radius": "Style/card/shadow/1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/2/color",
+       "spread": "Style/card/shadow/2/spread",
+       "offsetY": "Style/card/shadow/2/y",
+       "radius": "Style/card/shadow/2/blur"
+      }
+     }
+    ],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Style/card/spacing"
+     ],
+     "paddingBottom": [
+      "Style/card/padding-bottom-footer"
+     ],
+     "topLeftRadius": [
+      "Style/card/radius"
+     ],
+     "topRightRadius": [
+      "Style/card/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/card/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/card/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/card/border-width"
+     ],
+     "fills": [
+      "Style/card/bg"
+     ],
+     "strokes": [
+      "Style/card/ring"
+     ],
+     "effects": [
+      "Style/card/shadow/1/y",
+      "Style/card/shadow/1/blur",
+      "Style/card/shadow/1/spread",
+      "Style/card/shadow/1/color",
+      "Style/card/shadow/2/y",
+      "Style/card/shadow/2/blur",
+      "Style/card/shadow/2/spread",
+      "Style/card/shadow/2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 384,
+     "height": 395,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 16,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Style/card/spacing"
+      ]
+     },
+     "propertyRefs": {
+      "slotContentId": "children#708:0"
+     },
+     "text": {
+      "width": 352,
+      "height": 22,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/card/title"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/card/title"
+       ],
+       "fontSize": [
+        "Style/card/text/base"
+       ],
+       "fontFamily": [
+        "Heading/font/heading"
+       ],
+       "fontWeight": [
+        "Style/card/title-font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#404:0"
+      },
+      "fontSize": 16,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PERCENT",
+       "value": 137.5
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 384,
+      "height": 46,
+      "layout": "HORIZONTAL",
+      "padding": [
+       16,
+       16,
+       0,
+       0
+      ],
+      "gap": 4,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Style/card/header-gap"
+       ],
+       "paddingLeft": [
+        "Style/card/spacing"
+       ],
+       "paddingRight": [
+        "Style/card/spacing"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "size=default, dir=ltr",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.09019608050584793,
+          0.09019608050584793,
+          0.09019608050584793,
+          1
+         ],
+         "variable": "Mode/primary"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/primary"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "404:2209"
+   }
+  },
+  {
+   "props": {
+    "size": "default",
+    "image": "true",
+    "footer": "true",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 384,
+    "height": 395,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 16,
+    "radius": [
+     14,
+     14,
+     14,
+     14
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/card/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.03921568766236305,
+       0.03921568766236305,
+       0.03921568766236305,
+       0.10000000149011612
+      ],
+      "variable": "Style/card/ring"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/1/color",
+       "spread": "Style/card/shadow/1/spread",
+       "offsetY": "Style/card/shadow/1/y",
+       "radius": "Style/card/shadow/1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/2/color",
+       "spread": "Style/card/shadow/2/spread",
+       "offsetY": "Style/card/shadow/2/y",
+       "radius": "Style/card/shadow/2/blur"
+      }
+     }
+    ],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Style/card/spacing"
+     ],
+     "paddingBottom": [
+      "Style/card/padding-bottom-footer"
+     ],
+     "topLeftRadius": [
+      "Style/card/radius"
+     ],
+     "topRightRadius": [
+      "Style/card/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/card/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/card/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/card/border-width"
+     ],
+     "fills": [
+      "Style/card/bg"
+     ],
+     "strokes": [
+      "Style/card/ring"
+     ],
+     "effects": [
+      "Style/card/shadow/1/y",
+      "Style/card/shadow/1/blur",
+      "Style/card/shadow/1/spread",
+      "Style/card/shadow/1/color",
+      "Style/card/shadow/2/y",
+      "Style/card/shadow/2/blur",
+      "Style/card/shadow/2/spread",
+      "Style/card/shadow/2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 384,
+     "height": 395,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 16,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Style/card/spacing"
+      ]
+     },
+     "propertyRefs": {
+      "slotContentId": "children#708:0"
+     },
+     "text": {
+      "width": 74,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.09019608050584793,
+         0.09019608050584793,
+         0.09019608050584793,
+         1
+        ],
+        "variable": "Style/button/link/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/button/link/fg"
+       ],
+       "fontSize": [
+        "Style/button/text/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/button/leading/sm"
+       ],
+       "fontWeight": [
+        "Style/button/font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#6:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 384,
+      "height": 46,
+      "layout": "HORIZONTAL",
+      "padding": [
+       16,
+       16,
+       0,
+       0
+      ],
+      "gap": 4,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Style/card/header-gap"
+       ],
+       "paddingLeft": [
+        "Style/card/spacing"
+       ],
+       "paddingRight": [
+        "Style/card/spacing"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "size=default, dir=rtl",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.09019608050584793,
+          0.09019608050584793,
+          0.09019608050584793,
+          1
+         ],
+         "variable": "Mode/primary"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/primary"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "404:2217"
+   }
+  },
+  {
+   "props": {
+    "size": "default",
+    "image": "true",
+    "footer": "false",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 384,
+    "height": 330,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     16
+    ],
+    "gap": 16,
+    "radius": [
+     14,
+     14,
+     14,
+     14
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/card/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.03921568766236305,
+       0.03921568766236305,
+       0.03921568766236305,
+       0.10000000149011612
+      ],
+      "variable": "Style/card/ring"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/1/color",
+       "spread": "Style/card/shadow/1/spread",
+       "offsetY": "Style/card/shadow/1/y",
+       "radius": "Style/card/shadow/1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/2/color",
+       "spread": "Style/card/shadow/2/spread",
+       "offsetY": "Style/card/shadow/2/y",
+       "radius": "Style/card/shadow/2/blur"
+      }
+     }
+    ],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Style/card/spacing"
+     ],
+     "paddingBottom": [
+      "Style/card/spacing"
+     ],
+     "topLeftRadius": [
+      "Style/card/radius"
+     ],
+     "topRightRadius": [
+      "Style/card/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/card/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/card/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/card/border-width"
+     ],
+     "fills": [
+      "Style/card/bg"
+     ],
+     "strokes": [
+      "Style/card/ring"
+     ],
+     "effects": [
+      "Style/card/shadow/1/y",
+      "Style/card/shadow/1/blur",
+      "Style/card/shadow/1/spread",
+      "Style/card/shadow/1/color",
+      "Style/card/shadow/2/y",
+      "Style/card/shadow/2/blur",
+      "Style/card/shadow/2/spread",
+      "Style/card/shadow/2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 384,
+     "height": 314,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 16,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Style/card/spacing"
+      ]
+     },
+     "propertyRefs": {
+      "slotContentId": "children#708:0"
+     },
+     "text": {
+      "width": 352,
+      "height": 22,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/card/title"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/card/title"
+       ],
+       "fontSize": [
+        "Style/card/text/base"
+       ],
+       "fontFamily": [
+        "Heading/font/heading"
+       ],
+       "fontWeight": [
+        "Style/card/title-font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#404:0"
+      },
+      "fontSize": 16,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PERCENT",
+       "value": 137.5
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 384,
+      "height": 46,
+      "layout": "HORIZONTAL",
+      "padding": [
+       16,
+       16,
+       0,
+       0
+      ],
+      "gap": 4,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Style/card/header-gap"
+       ],
+       "paddingLeft": [
+        "Style/card/spacing"
+       ],
+       "paddingRight": [
+        "Style/card/spacing"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "size=default, dir=ltr",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.09019608050584793,
+          0.09019608050584793,
+          0.09019608050584793,
+          1
+         ],
+         "variable": "Mode/primary"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/primary"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "404:2221"
+   }
+  },
+  {
+   "props": {
+    "size": "default",
+    "image": "true",
+    "footer": "false",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 384,
+    "height": 330,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     16
+    ],
+    "gap": 16,
+    "radius": [
+     14,
+     14,
+     14,
+     14
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/card/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.03921568766236305,
+       0.03921568766236305,
+       0.03921568766236305,
+       0.10000000149011612
+      ],
+      "variable": "Style/card/ring"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/1/color",
+       "spread": "Style/card/shadow/1/spread",
+       "offsetY": "Style/card/shadow/1/y",
+       "radius": "Style/card/shadow/1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/2/color",
+       "spread": "Style/card/shadow/2/spread",
+       "offsetY": "Style/card/shadow/2/y",
+       "radius": "Style/card/shadow/2/blur"
+      }
+     }
+    ],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Style/card/spacing"
+     ],
+     "paddingBottom": [
+      "Style/card/spacing"
+     ],
+     "topLeftRadius": [
+      "Style/card/radius"
+     ],
+     "topRightRadius": [
+      "Style/card/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/card/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/card/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/card/border-width"
+     ],
+     "fills": [
+      "Style/card/bg"
+     ],
+     "strokes": [
+      "Style/card/ring"
+     ],
+     "effects": [
+      "Style/card/shadow/1/y",
+      "Style/card/shadow/1/blur",
+      "Style/card/shadow/1/spread",
+      "Style/card/shadow/1/color",
+      "Style/card/shadow/2/y",
+      "Style/card/shadow/2/blur",
+      "Style/card/shadow/2/spread",
+      "Style/card/shadow/2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 384,
+     "height": 314,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 16,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Style/card/spacing"
+      ]
+     },
+     "propertyRefs": {
+      "slotContentId": "children#708:0"
+     },
+     "text": {
+      "width": 74,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.09019608050584793,
+         0.09019608050584793,
+         0.09019608050584793,
+         1
+        ],
+        "variable": "Style/button/link/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/button/link/fg"
+       ],
+       "fontSize": [
+        "Style/button/text/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/button/leading/sm"
+       ],
+       "fontWeight": [
+        "Style/button/font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#6:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 384,
+      "height": 46,
+      "layout": "HORIZONTAL",
+      "padding": [
+       16,
+       16,
+       0,
+       0
+      ],
+      "gap": 4,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Style/card/header-gap"
+       ],
+       "paddingLeft": [
+        "Style/card/spacing"
+       ],
+       "paddingRight": [
+        "Style/card/spacing"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "size=default, dir=rtl",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.09019608050584793,
+          0.09019608050584793,
+          0.09019608050584793,
+          1
+         ],
+         "variable": "Mode/primary"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/primary"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "404:2227"
+   }
+  },
+  {
+   "props": {
+    "size": "sm",
+    "image": "false",
+    "footer": "true",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 384,
+    "height": 152,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     12,
+     0
+    ],
+    "gap": 12,
+    "radius": [
+     14,
+     14,
+     14,
+     14
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/card/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.03921568766236305,
+       0.03921568766236305,
+       0.03921568766236305,
+       0.10000000149011612
+      ],
+      "variable": "Style/card/ring"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/1/color",
+       "spread": "Style/card/shadow/1/spread",
+       "offsetY": "Style/card/shadow/1/y",
+       "radius": "Style/card/shadow/1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/2/color",
+       "spread": "Style/card/shadow/2/spread",
+       "offsetY": "Style/card/shadow/2/y",
+       "radius": "Style/card/shadow/2/blur"
+      }
+     }
+    ],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Style/card/spacing-sm"
+     ],
+     "paddingTop": [
+      "Style/card/spacing-sm"
+     ],
+     "paddingBottom": [
+      "Style/card/padding-bottom-footer-sm"
+     ],
+     "topLeftRadius": [
+      "Style/card/radius"
+     ],
+     "topRightRadius": [
+      "Style/card/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/card/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/card/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/card/border-width"
+     ],
+     "fills": [
+      "Style/card/bg"
+     ],
+     "strokes": [
+      "Style/card/ring"
+     ],
+     "effects": [
+      "Style/card/shadow/1/y",
+      "Style/card/shadow/1/blur",
+      "Style/card/shadow/1/spread",
+      "Style/card/shadow/1/color",
+      "Style/card/shadow/2/y",
+      "Style/card/shadow/2/blur",
+      "Style/card/shadow/2/spread",
+      "Style/card/shadow/2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 384,
+     "height": 140,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 12,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Style/card/spacing-sm"
+      ]
+     },
+     "propertyRefs": {
+      "slotContentId": "children#708:0"
+     },
+     "text": {
+      "width": 360,
+      "height": 19,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/card/title"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/card/title"
+       ],
+       "fontSize": [
+        "Style/card/text/sm"
+       ],
+       "fontFamily": [
+        "Heading/font/heading"
+       ],
+       "fontWeight": [
+        "Style/card/title-font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#404:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PERCENT",
+       "value": 137.5
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 384,
+      "height": 43,
+      "layout": "HORIZONTAL",
+      "padding": [
+       12,
+       12,
+       0,
+       0
+      ],
+      "gap": 4,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Style/card/header-gap"
+       ],
+       "paddingLeft": [
+        "Style/card/spacing-sm"
+       ],
+       "paddingRight": [
+        "Style/card/spacing-sm"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "size=sm, dir=ltr",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.09019608050584793,
+          0.09019608050584793,
+          0.09019608050584793,
+          1
+         ],
+         "variable": "Mode/primary"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/primary"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "45:14620"
+   }
+  },
+  {
+   "props": {
+    "size": "sm",
+    "image": "false",
+    "footer": "true",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 384,
+    "height": 152,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     12,
+     0
+    ],
+    "gap": 12,
+    "radius": [
+     14,
+     14,
+     14,
+     14
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/card/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.03921568766236305,
+       0.03921568766236305,
+       0.03921568766236305,
+       0.10000000149011612
+      ],
+      "variable": "Style/card/ring"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/1/color",
+       "spread": "Style/card/shadow/1/spread",
+       "offsetY": "Style/card/shadow/1/y",
+       "radius": "Style/card/shadow/1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/2/color",
+       "spread": "Style/card/shadow/2/spread",
+       "offsetY": "Style/card/shadow/2/y",
+       "radius": "Style/card/shadow/2/blur"
+      }
+     }
+    ],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Style/card/spacing-sm"
+     ],
+     "paddingTop": [
+      "Style/card/spacing-sm"
+     ],
+     "paddingBottom": [
+      "Style/card/padding-bottom-footer-sm"
+     ],
+     "topLeftRadius": [
+      "Style/card/radius"
+     ],
+     "topRightRadius": [
+      "Style/card/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/card/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/card/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/card/border-width"
+     ],
+     "fills": [
+      "Style/card/bg"
+     ],
+     "strokes": [
+      "Style/card/ring"
+     ],
+     "effects": [
+      "Style/card/shadow/1/y",
+      "Style/card/shadow/1/blur",
+      "Style/card/shadow/1/spread",
+      "Style/card/shadow/1/color",
+      "Style/card/shadow/2/y",
+      "Style/card/shadow/2/blur",
+      "Style/card/shadow/2/spread",
+      "Style/card/shadow/2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 384,
+     "height": 140,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 12,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Style/card/spacing-sm"
+      ]
+     },
+     "propertyRefs": {
+      "slotContentId": "children#708:0"
+     },
+     "text": {
+      "width": 74,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.09019608050584793,
+         0.09019608050584793,
+         0.09019608050584793,
+         1
+        ],
+        "variable": "Style/button/link/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/button/link/fg"
+       ],
+       "fontSize": [
+        "Style/button/text/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/button/leading/sm"
+       ],
+       "fontWeight": [
+        "Style/button/font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#6:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 384,
+      "height": 43,
+      "layout": "HORIZONTAL",
+      "padding": [
+       12,
+       12,
+       0,
+       0
+      ],
+      "gap": 4,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Style/card/header-gap"
+       ],
+       "paddingLeft": [
+        "Style/card/spacing-sm"
+       ],
+       "paddingRight": [
+        "Style/card/spacing-sm"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "size=sm, dir=rtl",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.09019608050584793,
+          0.09019608050584793,
+          0.09019608050584793,
+          1
+         ],
+         "variable": "Mode/primary"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/primary"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "404:2234"
+   }
+  },
+  {
+   "props": {
+    "size": "sm",
+    "image": "false",
+    "footer": "false",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 384,
+    "height": 99,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     12,
+     12
+    ],
+    "gap": 12,
+    "radius": [
+     14,
+     14,
+     14,
+     14
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/card/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.03921568766236305,
+       0.03921568766236305,
+       0.03921568766236305,
+       0.10000000149011612
+      ],
+      "variable": "Style/card/ring"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/1/color",
+       "spread": "Style/card/shadow/1/spread",
+       "offsetY": "Style/card/shadow/1/y",
+       "radius": "Style/card/shadow/1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/2/color",
+       "spread": "Style/card/shadow/2/spread",
+       "offsetY": "Style/card/shadow/2/y",
+       "radius": "Style/card/shadow/2/blur"
+      }
+     }
+    ],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Style/card/spacing-sm"
+     ],
+     "paddingTop": [
+      "Style/card/spacing-sm"
+     ],
+     "paddingBottom": [
+      "Style/card/spacing-sm"
+     ],
+     "topLeftRadius": [
+      "Style/card/radius"
+     ],
+     "topRightRadius": [
+      "Style/card/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/card/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/card/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/card/border-width"
+     ],
+     "fills": [
+      "Style/card/bg"
+     ],
+     "strokes": [
+      "Style/card/ring"
+     ],
+     "effects": [
+      "Style/card/shadow/1/y",
+      "Style/card/shadow/1/blur",
+      "Style/card/shadow/1/spread",
+      "Style/card/shadow/1/color",
+      "Style/card/shadow/2/y",
+      "Style/card/shadow/2/blur",
+      "Style/card/shadow/2/spread",
+      "Style/card/shadow/2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 384,
+     "height": 75,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 12,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Style/card/spacing-sm"
+      ]
+     },
+     "propertyRefs": {
+      "slotContentId": "children#708:0"
+     },
+     "text": {
+      "width": 360,
+      "height": 19,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/card/title"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/card/title"
+       ],
+       "fontSize": [
+        "Style/card/text/sm"
+       ],
+       "fontFamily": [
+        "Heading/font/heading"
+       ],
+       "fontWeight": [
+        "Style/card/title-font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#404:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PERCENT",
+       "value": 137.5
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 384,
+      "height": 43,
+      "layout": "HORIZONTAL",
+      "padding": [
+       12,
+       12,
+       0,
+       0
+      ],
+      "gap": 4,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Style/card/header-gap"
+       ],
+       "paddingLeft": [
+        "Style/card/spacing-sm"
+       ],
+       "paddingRight": [
+        "Style/card/spacing-sm"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "size=sm, dir=ltr",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.09019608050584793,
+          0.09019608050584793,
+          0.09019608050584793,
+          1
+         ],
+         "variable": "Mode/primary"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/primary"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "45:14638"
+   }
+  },
+  {
+   "props": {
+    "size": "sm",
+    "image": "false",
+    "footer": "false",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 384,
+    "height": 99,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     12,
+     12
+    ],
+    "gap": 12,
+    "radius": [
+     14,
+     14,
+     14,
+     14
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/card/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.03921568766236305,
+       0.03921568766236305,
+       0.03921568766236305,
+       0.10000000149011612
+      ],
+      "variable": "Style/card/ring"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/1/color",
+       "spread": "Style/card/shadow/1/spread",
+       "offsetY": "Style/card/shadow/1/y",
+       "radius": "Style/card/shadow/1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/2/color",
+       "spread": "Style/card/shadow/2/spread",
+       "offsetY": "Style/card/shadow/2/y",
+       "radius": "Style/card/shadow/2/blur"
+      }
+     }
+    ],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Style/card/spacing-sm"
+     ],
+     "paddingTop": [
+      "Style/card/spacing-sm"
+     ],
+     "paddingBottom": [
+      "Style/card/spacing-sm"
+     ],
+     "topLeftRadius": [
+      "Style/card/radius"
+     ],
+     "topRightRadius": [
+      "Style/card/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/card/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/card/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/card/border-width"
+     ],
+     "fills": [
+      "Style/card/bg"
+     ],
+     "strokes": [
+      "Style/card/ring"
+     ],
+     "effects": [
+      "Style/card/shadow/1/y",
+      "Style/card/shadow/1/blur",
+      "Style/card/shadow/1/spread",
+      "Style/card/shadow/1/color",
+      "Style/card/shadow/2/y",
+      "Style/card/shadow/2/blur",
+      "Style/card/shadow/2/spread",
+      "Style/card/shadow/2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 384,
+     "height": 75,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 12,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Style/card/spacing-sm"
+      ]
+     },
+     "propertyRefs": {
+      "slotContentId": "children#708:0"
+     },
+     "text": {
+      "width": 74,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.09019608050584793,
+         0.09019608050584793,
+         0.09019608050584793,
+         1
+        ],
+        "variable": "Style/button/link/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/button/link/fg"
+       ],
+       "fontSize": [
+        "Style/button/text/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/button/leading/sm"
+       ],
+       "fontWeight": [
+        "Style/button/font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#6:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 384,
+      "height": 43,
+      "layout": "HORIZONTAL",
+      "padding": [
+       12,
+       12,
+       0,
+       0
+      ],
+      "gap": 4,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Style/card/header-gap"
+       ],
+       "paddingLeft": [
+        "Style/card/spacing-sm"
+       ],
+       "paddingRight": [
+        "Style/card/spacing-sm"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "size=sm, dir=rtl",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.09019608050584793,
+          0.09019608050584793,
+          0.09019608050584793,
+          1
+         ],
+         "variable": "Mode/primary"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/primary"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "404:2245"
+   }
+  },
+  {
+   "props": {
+    "size": "sm",
+    "image": "true",
+    "footer": "true",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 384,
+    "height": 368,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 12,
+    "radius": [
+     14,
+     14,
+     14,
+     14
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/card/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.03921568766236305,
+       0.03921568766236305,
+       0.03921568766236305,
+       0.10000000149011612
+      ],
+      "variable": "Style/card/ring"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/1/color",
+       "spread": "Style/card/shadow/1/spread",
+       "offsetY": "Style/card/shadow/1/y",
+       "radius": "Style/card/shadow/1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/2/color",
+       "spread": "Style/card/shadow/2/spread",
+       "offsetY": "Style/card/shadow/2/y",
+       "radius": "Style/card/shadow/2/blur"
+      }
+     }
+    ],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Style/card/spacing-sm"
+     ],
+     "paddingBottom": [
+      "Style/card/padding-bottom-footer-sm"
+     ],
+     "topLeftRadius": [
+      "Style/card/radius"
+     ],
+     "topRightRadius": [
+      "Style/card/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/card/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/card/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/card/border-width"
+     ],
+     "fills": [
+      "Style/card/bg"
+     ],
+     "strokes": [
+      "Style/card/ring"
+     ],
+     "effects": [
+      "Style/card/shadow/1/y",
+      "Style/card/shadow/1/blur",
+      "Style/card/shadow/1/spread",
+      "Style/card/shadow/1/color",
+      "Style/card/shadow/2/y",
+      "Style/card/shadow/2/blur",
+      "Style/card/shadow/2/spread",
+      "Style/card/shadow/2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 384,
+     "height": 368,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 12,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Style/card/spacing-sm"
+      ]
+     },
+     "propertyRefs": {
+      "slotContentId": "children#708:0"
+     },
+     "text": {
+      "width": 360,
+      "height": 19,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/card/title"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/card/title"
+       ],
+       "fontSize": [
+        "Style/card/text/sm"
+       ],
+       "fontFamily": [
+        "Heading/font/heading"
+       ],
+       "fontWeight": [
+        "Style/card/title-font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#404:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PERCENT",
+       "value": 137.5
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 384,
+      "height": 43,
+      "layout": "HORIZONTAL",
+      "padding": [
+       12,
+       12,
+       0,
+       0
+      ],
+      "gap": 4,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Style/card/header-gap"
+       ],
+       "paddingLeft": [
+        "Style/card/spacing-sm"
+       ],
+       "paddingRight": [
+        "Style/card/spacing-sm"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "size=sm, dir=ltr",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.09019608050584793,
+          0.09019608050584793,
+          0.09019608050584793,
+          1
+         ],
+         "variable": "Mode/primary"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/primary"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "404:2230"
+   }
+  },
+  {
+   "props": {
+    "size": "sm",
+    "image": "true",
+    "footer": "true",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 384,
+    "height": 368,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 12,
+    "radius": [
+     14,
+     14,
+     14,
+     14
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/card/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.03921568766236305,
+       0.03921568766236305,
+       0.03921568766236305,
+       0.10000000149011612
+      ],
+      "variable": "Style/card/ring"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/1/color",
+       "spread": "Style/card/shadow/1/spread",
+       "offsetY": "Style/card/shadow/1/y",
+       "radius": "Style/card/shadow/1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/2/color",
+       "spread": "Style/card/shadow/2/spread",
+       "offsetY": "Style/card/shadow/2/y",
+       "radius": "Style/card/shadow/2/blur"
+      }
+     }
+    ],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Style/card/spacing-sm"
+     ],
+     "paddingBottom": [
+      "Style/card/padding-bottom-footer-sm"
+     ],
+     "topLeftRadius": [
+      "Style/card/radius"
+     ],
+     "topRightRadius": [
+      "Style/card/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/card/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/card/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/card/border-width"
+     ],
+     "fills": [
+      "Style/card/bg"
+     ],
+     "strokes": [
+      "Style/card/ring"
+     ],
+     "effects": [
+      "Style/card/shadow/1/y",
+      "Style/card/shadow/1/blur",
+      "Style/card/shadow/1/spread",
+      "Style/card/shadow/1/color",
+      "Style/card/shadow/2/y",
+      "Style/card/shadow/2/blur",
+      "Style/card/shadow/2/spread",
+      "Style/card/shadow/2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 384,
+     "height": 368,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 12,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Style/card/spacing-sm"
+      ]
+     },
+     "propertyRefs": {
+      "slotContentId": "children#708:0"
+     },
+     "text": {
+      "width": 74,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.09019608050584793,
+         0.09019608050584793,
+         0.09019608050584793,
+         1
+        ],
+        "variable": "Style/button/link/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/button/link/fg"
+       ],
+       "fontSize": [
+        "Style/button/text/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/button/leading/sm"
+       ],
+       "fontWeight": [
+        "Style/button/font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#6:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 384,
+      "height": 43,
+      "layout": "HORIZONTAL",
+      "padding": [
+       12,
+       12,
+       0,
+       0
+      ],
+      "gap": 4,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Style/card/header-gap"
+       ],
+       "paddingLeft": [
+        "Style/card/spacing-sm"
+       ],
+       "paddingRight": [
+        "Style/card/spacing-sm"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "size=sm, dir=rtl",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.09019608050584793,
+          0.09019608050584793,
+          0.09019608050584793,
+          1
+         ],
+         "variable": "Mode/primary"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/primary"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "404:2238"
+   }
+  },
+  {
+   "props": {
+    "size": "sm",
+    "image": "true",
+    "footer": "false",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 384,
+    "height": 315,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     12
+    ],
+    "gap": 12,
+    "radius": [
+     14,
+     14,
+     14,
+     14
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/card/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.03921568766236305,
+       0.03921568766236305,
+       0.03921568766236305,
+       0.10000000149011612
+      ],
+      "variable": "Style/card/ring"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/1/color",
+       "spread": "Style/card/shadow/1/spread",
+       "offsetY": "Style/card/shadow/1/y",
+       "radius": "Style/card/shadow/1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/2/color",
+       "spread": "Style/card/shadow/2/spread",
+       "offsetY": "Style/card/shadow/2/y",
+       "radius": "Style/card/shadow/2/blur"
+      }
+     }
+    ],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Style/card/spacing-sm"
+     ],
+     "paddingBottom": [
+      "Style/card/spacing-sm"
+     ],
+     "topLeftRadius": [
+      "Style/card/radius"
+     ],
+     "topRightRadius": [
+      "Style/card/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/card/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/card/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/card/border-width"
+     ],
+     "fills": [
+      "Style/card/bg"
+     ],
+     "strokes": [
+      "Style/card/ring"
+     ],
+     "effects": [
+      "Style/card/shadow/1/y",
+      "Style/card/shadow/1/blur",
+      "Style/card/shadow/1/spread",
+      "Style/card/shadow/1/color",
+      "Style/card/shadow/2/y",
+      "Style/card/shadow/2/blur",
+      "Style/card/shadow/2/spread",
+      "Style/card/shadow/2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 384,
+     "height": 303,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 12,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Style/card/spacing-sm"
+      ]
+     },
+     "propertyRefs": {
+      "slotContentId": "children#708:0"
+     },
+     "text": {
+      "width": 360,
+      "height": 19,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/card/title"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/card/title"
+       ],
+       "fontSize": [
+        "Style/card/text/sm"
+       ],
+       "fontFamily": [
+        "Heading/font/heading"
+       ],
+       "fontWeight": [
+        "Style/card/title-font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#404:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PERCENT",
+       "value": 137.5
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 384,
+      "height": 43,
+      "layout": "HORIZONTAL",
+      "padding": [
+       12,
+       12,
+       0,
+       0
+      ],
+      "gap": 4,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Style/card/header-gap"
+       ],
+       "paddingLeft": [
+        "Style/card/spacing-sm"
+       ],
+       "paddingRight": [
+        "Style/card/spacing-sm"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "size=sm, dir=ltr",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.09019608050584793,
+          0.09019608050584793,
+          0.09019608050584793,
+          1
+         ],
+         "variable": "Mode/primary"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/primary"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "404:2242"
+   }
+  },
+  {
+   "props": {
+    "size": "sm",
+    "image": "true",
+    "footer": "false",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 384,
+    "height": 315,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     12
+    ],
+    "gap": 12,
+    "radius": [
+     14,
+     14,
+     14,
+     14
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/card/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.03921568766236305,
+       0.03921568766236305,
+       0.03921568766236305,
+       0.10000000149011612
+      ],
+      "variable": "Style/card/ring"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/1/color",
+       "spread": "Style/card/shadow/1/spread",
+       "offsetY": "Style/card/shadow/1/y",
+       "radius": "Style/card/shadow/1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 0,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variables": {
+       "color": "Style/card/shadow/2/color",
+       "spread": "Style/card/shadow/2/spread",
+       "offsetY": "Style/card/shadow/2/y",
+       "radius": "Style/card/shadow/2/blur"
+      }
+     }
+    ],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Style/card/spacing-sm"
+     ],
+     "paddingBottom": [
+      "Style/card/spacing-sm"
+     ],
+     "topLeftRadius": [
+      "Style/card/radius"
+     ],
+     "topRightRadius": [
+      "Style/card/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/card/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/card/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/card/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/card/border-width"
+     ],
+     "fills": [
+      "Style/card/bg"
+     ],
+     "strokes": [
+      "Style/card/ring"
+     ],
+     "effects": [
+      "Style/card/shadow/1/y",
+      "Style/card/shadow/1/blur",
+      "Style/card/shadow/1/spread",
+      "Style/card/shadow/1/color",
+      "Style/card/shadow/2/y",
+      "Style/card/shadow/2/blur",
+      "Style/card/shadow/2/spread",
+      "Style/card/shadow/2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 384,
+     "height": 303,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 12,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Style/card/spacing-sm"
+      ]
+     },
+     "propertyRefs": {
+      "slotContentId": "children#708:0"
+     },
+     "text": {
+      "width": 74,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.09019608050584793,
+         0.09019608050584793,
+         0.09019608050584793,
+         1
+        ],
+        "variable": "Style/button/link/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/button/link/fg"
+       ],
+       "fontSize": [
+        "Style/button/text/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/button/leading/sm"
+       ],
+       "fontWeight": [
+        "Style/button/font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#6:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 384,
+      "height": 43,
+      "layout": "HORIZONTAL",
+      "padding": [
+       12,
+       12,
+       0,
+       0
+      ],
+      "gap": 4,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Style/card/header-gap"
+       ],
+       "paddingLeft": [
+        "Style/card/spacing-sm"
+       ],
+       "paddingRight": [
+        "Style/card/spacing-sm"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "size=sm, dir=rtl",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.09019608050584793,
+          0.09019608050584793,
+          0.09019608050584793,
+          1
+         ],
+         "variable": "Mode/primary"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/primary"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "404:2248"
+   }
+  }
+ ]
+}

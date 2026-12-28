@@ -1,0 +1,85 @@
+{
+  "base": "bindings",
+  "files": {
+    "button.json": {
+      "patch": [
+        {
+          "op": "add",
+          "path": "/props/-",
+          "value": {
+            "id": "prop.icon-variant",
+            "title": "Icon variant",
+            "origin": "upstream",
+            "type": "enum",
+            "values": [
+              "default",
+              "icon"
+            ],
+            "default": "default"
+          }
+        }
+      ]
+    },
+    "binding-code.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/schemaVersion",
+          "value": "0.1.3"
+        },
+        {
+          "op": "add",
+          "path": "/components/0/props/-",
+          "value": {
+            "name": "variant",
+            "export": "ButtonIcon",
+            "target": {
+              "prop": "prop.icon-variant"
+            },
+            "transform": {
+              "name": "passthrough"
+            },
+            "cardinality": "one-to-one",
+            "direction": "bidirectional",
+            "reversibility": "reversible",
+            "fidelity": "exact",
+            "verification": {
+              "status": "pending"
+            }
+          }
+        }
+      ]
+    },
+    "binding-figma.json": {
+      "patch": [
+        {
+          "op": "add",
+          "path": "/components/0/notRepresented/-",
+          "value": {
+            "ref": "prop.icon-variant",
+            "reason": "not-applicable",
+            "note": "Not drawn in this set."
+          }
+        }
+      ]
+    },
+    "binding-figma-acme.json": {
+      "patch": [
+        {
+          "op": "add",
+          "path": "/components/0/notRepresented/-",
+          "value": {
+            "ref": "prop.icon-variant",
+            "reason": "not-applicable",
+            "note": "Not drawn in this set."
+          }
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-B016"
+    ]
+  }
+}

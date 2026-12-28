@@ -1,0 +1,2237 @@
+{
+ "snapshotVersion": 1,
+ "capturedAt": "2026-12-22T12:25:00.000Z",
+ "source": {
+  "tool": "figma-console-mcp",
+  "method": "Desktop Bridge plugin, read-only traversal of the ButtonGroup component set",
+  "rawCaptureSha256": "c2ba12bc49f570c046ef4aedd9e647e39ab8bb5a2f9f21d2b19f394b4e834e41",
+  "variableSnapshot": "evidence/figma/variables.snapshot.json"
+ },
+ "completeness": {
+  "variants": 8,
+  "expected": 8,
+  "cartesian": true,
+  "unresolvedVariables": 0
+ },
+ "componentSet": {
+  "name": "ButtonGroup",
+  "description": "ButtonGroup: a slot of Buttons, ButtonGroupSeparators, ButtonGroupText, Inputs or Selects (any number). items=nested adds the gap-2 between nested ButtonGroups. orientation × dir.",
+  "documentationLinks": [],
+  "defaultVariant": "orientation=horizontal, items=default, dir=ltr",
+  "properties": {
+   "children#443:22": {
+    "type": "SLOT",
+    "description": null,
+    "preferredValues": []
+   },
+   "orientation": {
+    "type": "VARIANT",
+    "defaultValue": "horizontal",
+    "variantOptions": [
+     "horizontal",
+     "vertical"
+    ]
+   },
+   "items": {
+    "type": "VARIANT",
+    "defaultValue": "default",
+    "variantOptions": [
+     "default",
+     "nested"
+    ]
+   },
+   "dir": {
+    "type": "VARIANT",
+    "defaultValue": "ltr",
+    "variantOptions": [
+     "ltr",
+     "rtl"
+    ]
+   }
+  },
+  "private": {
+   "nodeId": "402:375",
+   "key": "ac3c72793fdb7c4eddf4863f281a214d5eb73a26"
+  }
+ },
+ "variants": [
+  {
+   "props": {
+    "orientation": "horizontal",
+    "items": "default",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 199,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {},
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 199,
+     "height": 32,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "slotContentId": "children#443:22"
+     },
+     "text": {
+      "width": 45,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/button/outline/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/button/outline/fg"
+       ],
+       "fontSize": [
+        "Style/button/text/sm"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/button/leading/sm"
+       ],
+       "fontWeight": [
+        "Style/button/font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#6:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 67,
+      "height": 32,
+      "layout": "HORIZONTAL",
+      "padding": [
+       8,
+       8,
+       0,
+       0
+      ],
+      "gap": 4,
+      "radius": [
+       8,
+       0,
+       0,
+       8
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": "Style/button/outline/bg"
+       }
+      ],
+      "strokes": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.8980392217636108,
+         0.8980392217636108,
+         0.8980392217636108,
+         1
+        ],
+        "variable": "Style/button/outline/border"
+       }
+      ],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Style/button/item-spacing/default"
+       ],
+       "paddingLeft": [
+        "Style/button/padding-x-icon/default"
+       ],
+       "paddingRight": [
+        "Style/button/padding-x-icon/default"
+       ],
+       "height": [
+        "Style/button/height/default"
+       ],
+       "topLeftRadius": [
+        "Primitives/radius/lg"
+       ],
+       "bottomLeftRadius": [
+        "Primitives/radius/lg"
+       ],
+       "strokeTopWeight": [
+        "Style/button/border-width"
+       ],
+       "strokeBottomWeight": [
+        "Style/button/border-width"
+       ],
+       "strokeLeftWeight": [
+        "Style/button/border-width"
+       ],
+       "strokeRightWeight": [
+        "Style/button/border-width"
+       ],
+       "fills": [
+        "Style/button/outline/bg"
+       ],
+       "strokes": [
+        "Style/button/outline/border"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "variant=outline, size=default, state=enabled, dir=ltr",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Mode/foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/foreground"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "443:45663"
+   }
+  },
+  {
+   "props": {
+    "orientation": "horizontal",
+    "items": "default",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 97,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {},
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 97,
+     "height": 32,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "slotContentId": "children#443:22"
+     },
+     "text": {
+      "width": 11,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/button/outline/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/button/outline/fg"
+       ],
+       "fontSize": [
+        "Style/button/text/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/button/leading/sm"
+       ],
+       "fontWeight": [
+        "Style/button/font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#6:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 32,
+      "height": 32,
+      "layout": "HORIZONTAL",
+      "padding": [
+       8,
+       8,
+       0,
+       0
+      ],
+      "gap": 4,
+      "radius": [
+       8,
+       0,
+       0,
+       8
+      ],
+      "stroke": [
+       1,
+       0,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": "Style/button/outline/bg"
+       }
+      ],
+      "strokes": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.8980392217636108,
+         0.8980392217636108,
+         0.8980392217636108,
+         1
+        ],
+        "variable": "Style/button/outline/border"
+       }
+      ],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Style/button/item-spacing/default"
+       ],
+       "paddingLeft": [
+        "Style/button/padding-x-icon/default"
+       ],
+       "paddingRight": [
+        "Style/button/padding-x-icon/default"
+       ],
+       "height": [
+        "Style/button/height/default"
+       ],
+       "topLeftRadius": [
+        "Primitives/radius/lg"
+       ],
+       "bottomLeftRadius": [
+        "Primitives/radius/lg"
+       ],
+       "strokeTopWeight": [
+        "Style/button/border-width"
+       ],
+       "strokeBottomWeight": [
+        "Style/button/border-width"
+       ],
+       "strokeLeftWeight": [
+        "Style/button/border-width"
+       ],
+       "fills": [
+        "Style/button/outline/bg"
+       ],
+       "strokes": [
+        "Style/button/outline/border"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "variant=outline, size=default, state=enabled, dir=rtl",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Mode/foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/foreground"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "443:45665"
+   }
+  },
+  {
+   "props": {
+    "orientation": "horizontal",
+    "items": "nested",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 215,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {},
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 215,
+     "height": 32,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 8,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Primitives/spacing/2"
+      ]
+     },
+     "propertyRefs": {
+      "slotContentId": "children#443:22"
+     },
+     "text": {
+      "width": 45,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/button/outline/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/button/outline/fg"
+       ],
+       "fontSize": [
+        "Style/button/text/sm"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/button/leading/sm"
+       ],
+       "fontWeight": [
+        "Style/button/font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#6:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 67,
+      "height": 32,
+      "layout": "HORIZONTAL",
+      "padding": [
+       8,
+       8,
+       0,
+       0
+      ],
+      "gap": 4,
+      "radius": [
+       8,
+       0,
+       0,
+       8
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": "Style/button/outline/bg"
+       }
+      ],
+      "strokes": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.8980392217636108,
+         0.8980392217636108,
+         0.8980392217636108,
+         1
+        ],
+        "variable": "Style/button/outline/border"
+       }
+      ],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Style/button/item-spacing/default"
+       ],
+       "paddingLeft": [
+        "Style/button/padding-x-icon/default"
+       ],
+       "paddingRight": [
+        "Style/button/padding-x-icon/default"
+       ],
+       "height": [
+        "Style/button/height/default"
+       ],
+       "topLeftRadius": [
+        "Primitives/radius/lg"
+       ],
+       "bottomLeftRadius": [
+        "Primitives/radius/lg"
+       ],
+       "strokeTopWeight": [
+        "Style/button/border-width"
+       ],
+       "strokeBottomWeight": [
+        "Style/button/border-width"
+       ],
+       "strokeLeftWeight": [
+        "Style/button/border-width"
+       ],
+       "strokeRightWeight": [
+        "Style/button/border-width"
+       ],
+       "fills": [
+        "Style/button/outline/bg"
+       ],
+       "strokes": [
+        "Style/button/outline/border"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "variant=outline, size=default, state=enabled, dir=ltr",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Mode/foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/foreground"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "443:45667"
+   }
+  },
+  {
+   "props": {
+    "orientation": "horizontal",
+    "items": "nested",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 113,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {},
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 113,
+     "height": 32,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 8,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Primitives/spacing/2"
+      ]
+     },
+     "propertyRefs": {
+      "slotContentId": "children#443:22"
+     },
+     "text": {
+      "width": 11,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/button/outline/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/button/outline/fg"
+       ],
+       "fontSize": [
+        "Style/button/text/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/button/leading/sm"
+       ],
+       "fontWeight": [
+        "Style/button/font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#6:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 32,
+      "height": 32,
+      "layout": "HORIZONTAL",
+      "padding": [
+       8,
+       8,
+       0,
+       0
+      ],
+      "gap": 4,
+      "radius": [
+       8,
+       0,
+       0,
+       8
+      ],
+      "stroke": [
+       1,
+       0,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": "Style/button/outline/bg"
+       }
+      ],
+      "strokes": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.8980392217636108,
+         0.8980392217636108,
+         0.8980392217636108,
+         1
+        ],
+        "variable": "Style/button/outline/border"
+       }
+      ],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Style/button/item-spacing/default"
+       ],
+       "paddingLeft": [
+        "Style/button/padding-x-icon/default"
+       ],
+       "paddingRight": [
+        "Style/button/padding-x-icon/default"
+       ],
+       "height": [
+        "Style/button/height/default"
+       ],
+       "topLeftRadius": [
+        "Primitives/radius/lg"
+       ],
+       "bottomLeftRadius": [
+        "Primitives/radius/lg"
+       ],
+       "strokeTopWeight": [
+        "Style/button/border-width"
+       ],
+       "strokeBottomWeight": [
+        "Style/button/border-width"
+       ],
+       "strokeLeftWeight": [
+        "Style/button/border-width"
+       ],
+       "fills": [
+        "Style/button/outline/bg"
+       ],
+       "strokes": [
+        "Style/button/outline/border"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "variant=outline, size=default, state=enabled, dir=rtl",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Mode/foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/foreground"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "443:45669"
+   }
+  },
+  {
+   "props": {
+    "orientation": "vertical",
+    "items": "default",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 67,
+    "height": 96,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {},
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 67,
+     "height": 96,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "slotContentId": "children#443:22"
+     },
+     "text": {
+      "width": 45,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/button/outline/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/button/outline/fg"
+       ],
+       "fontSize": [
+        "Style/button/text/sm"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/button/leading/sm"
+       ],
+       "fontWeight": [
+        "Style/button/font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#6:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 67,
+      "height": 32,
+      "layout": "HORIZONTAL",
+      "padding": [
+       8,
+       8,
+       0,
+       0
+      ],
+      "gap": 4,
+      "radius": [
+       8,
+       8,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": "Style/button/outline/bg"
+       }
+      ],
+      "strokes": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.8980392217636108,
+         0.8980392217636108,
+         0.8980392217636108,
+         1
+        ],
+        "variable": "Style/button/outline/border"
+       }
+      ],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Style/button/item-spacing/default"
+       ],
+       "paddingLeft": [
+        "Style/button/padding-x-icon/default"
+       ],
+       "paddingRight": [
+        "Style/button/padding-x-icon/default"
+       ],
+       "height": [
+        "Style/button/height/default"
+       ],
+       "topLeftRadius": [
+        "Primitives/radius/lg"
+       ],
+       "topRightRadius": [
+        "Primitives/radius/lg"
+       ],
+       "strokeTopWeight": [
+        "Style/button/border-width"
+       ],
+       "strokeBottomWeight": [
+        "Style/button/border-width"
+       ],
+       "strokeLeftWeight": [
+        "Style/button/border-width"
+       ],
+       "strokeRightWeight": [
+        "Style/button/border-width"
+       ],
+       "fills": [
+        "Style/button/outline/bg"
+       ],
+       "strokes": [
+        "Style/button/outline/border"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "variant=outline, size=default, state=enabled, dir=ltr",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Mode/foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/foreground"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "443:45671"
+   }
+  },
+  {
+   "props": {
+    "orientation": "vertical",
+    "items": "default",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 33,
+    "height": 96,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {},
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 33,
+     "height": 96,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "slotContentId": "children#443:22"
+     },
+     "text": {
+      "width": 11,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/button/outline/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/button/outline/fg"
+       ],
+       "fontSize": [
+        "Style/button/text/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/button/leading/sm"
+       ],
+       "fontWeight": [
+        "Style/button/font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#6:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 33,
+      "height": 32,
+      "layout": "HORIZONTAL",
+      "padding": [
+       8,
+       8,
+       0,
+       0
+      ],
+      "gap": 4,
+      "radius": [
+       8,
+       8,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": "Style/button/outline/bg"
+       }
+      ],
+      "strokes": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.8980392217636108,
+         0.8980392217636108,
+         0.8980392217636108,
+         1
+        ],
+        "variable": "Style/button/outline/border"
+       }
+      ],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Style/button/item-spacing/default"
+       ],
+       "paddingLeft": [
+        "Style/button/padding-x-icon/default"
+       ],
+       "paddingRight": [
+        "Style/button/padding-x-icon/default"
+       ],
+       "height": [
+        "Style/button/height/default"
+       ],
+       "topLeftRadius": [
+        "Primitives/radius/lg"
+       ],
+       "topRightRadius": [
+        "Primitives/radius/lg"
+       ],
+       "strokeTopWeight": [
+        "Style/button/border-width"
+       ],
+       "strokeBottomWeight": [
+        "Style/button/border-width"
+       ],
+       "strokeLeftWeight": [
+        "Style/button/border-width"
+       ],
+       "strokeRightWeight": [
+        "Style/button/border-width"
+       ],
+       "fills": [
+        "Style/button/outline/bg"
+       ],
+       "strokes": [
+        "Style/button/outline/border"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "variant=outline, size=default, state=enabled, dir=rtl",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Mode/foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/foreground"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "443:45673"
+   }
+  },
+  {
+   "props": {
+    "orientation": "vertical",
+    "items": "nested",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 67,
+    "height": 112,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {},
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 67,
+     "height": 112,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 8,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Primitives/spacing/2"
+      ]
+     },
+     "propertyRefs": {
+      "slotContentId": "children#443:22"
+     },
+     "text": {
+      "width": 45,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/button/outline/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/button/outline/fg"
+       ],
+       "fontSize": [
+        "Style/button/text/sm"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/button/leading/sm"
+       ],
+       "fontWeight": [
+        "Style/button/font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#6:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 67,
+      "height": 32,
+      "layout": "HORIZONTAL",
+      "padding": [
+       8,
+       8,
+       0,
+       0
+      ],
+      "gap": 4,
+      "radius": [
+       8,
+       8,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": "Style/button/outline/bg"
+       }
+      ],
+      "strokes": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.8980392217636108,
+         0.8980392217636108,
+         0.8980392217636108,
+         1
+        ],
+        "variable": "Style/button/outline/border"
+       }
+      ],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Style/button/item-spacing/default"
+       ],
+       "paddingLeft": [
+        "Style/button/padding-x-icon/default"
+       ],
+       "paddingRight": [
+        "Style/button/padding-x-icon/default"
+       ],
+       "height": [
+        "Style/button/height/default"
+       ],
+       "topLeftRadius": [
+        "Primitives/radius/lg"
+       ],
+       "topRightRadius": [
+        "Primitives/radius/lg"
+       ],
+       "strokeTopWeight": [
+        "Style/button/border-width"
+       ],
+       "strokeBottomWeight": [
+        "Style/button/border-width"
+       ],
+       "strokeLeftWeight": [
+        "Style/button/border-width"
+       ],
+       "strokeRightWeight": [
+        "Style/button/border-width"
+       ],
+       "fills": [
+        "Style/button/outline/bg"
+       ],
+       "strokes": [
+        "Style/button/outline/border"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "variant=outline, size=default, state=enabled, dir=ltr",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Mode/foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/foreground"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "443:45675"
+   }
+  },
+  {
+   "props": {
+    "orientation": "vertical",
+    "items": "nested",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 33,
+    "height": 112,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {},
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 33,
+     "height": 112,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 8,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Primitives/spacing/2"
+      ]
+     },
+     "propertyRefs": {
+      "slotContentId": "children#443:22"
+     },
+     "text": {
+      "width": 11,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/button/outline/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/button/outline/fg"
+       ],
+       "fontSize": [
+        "Style/button/text/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/button/leading/sm"
+       ],
+       "fontWeight": [
+        "Style/button/font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#6:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 33,
+      "height": 32,
+      "layout": "HORIZONTAL",
+      "padding": [
+       8,
+       8,
+       0,
+       0
+      ],
+      "gap": 4,
+      "radius": [
+       8,
+       8,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": "Style/button/outline/bg"
+       }
+      ],
+      "strokes": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.8980392217636108,
+         0.8980392217636108,
+         0.8980392217636108,
+         1
+        ],
+        "variable": "Style/button/outline/border"
+       }
+      ],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Style/button/item-spacing/default"
+       ],
+       "paddingLeft": [
+        "Style/button/padding-x-icon/default"
+       ],
+       "paddingRight": [
+        "Style/button/padding-x-icon/default"
+       ],
+       "height": [
+        "Style/button/height/default"
+       ],
+       "topLeftRadius": [
+        "Primitives/radius/lg"
+       ],
+       "topRightRadius": [
+        "Primitives/radius/lg"
+       ],
+       "strokeTopWeight": [
+        "Style/button/border-width"
+       ],
+       "strokeBottomWeight": [
+        "Style/button/border-width"
+       ],
+       "strokeLeftWeight": [
+        "Style/button/border-width"
+       ],
+       "strokeRightWeight": [
+        "Style/button/border-width"
+       ],
+       "fills": [
+        "Style/button/outline/bg"
+       ],
+       "strokes": [
+        "Style/button/outline/border"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "variant=outline, size=default, state=enabled, dir=rtl",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Mode/foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/foreground"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "443:45677"
+   }
+  }
+ ]
+}

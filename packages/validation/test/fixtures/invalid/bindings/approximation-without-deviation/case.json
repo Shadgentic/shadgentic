@@ -1,0 +1,19 @@
+{
+  "base": "bindings",
+  "files": {
+    "binding-figma.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/components/0/properties/0/fidelity",
+          "value": "approximation"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-D001"
+    ]
+  }
+}

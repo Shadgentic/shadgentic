@@ -1,0 +1,54 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/pattern.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "pattern",
+  "id": "sg.pattern.ai.task",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Task",
+  "description": "Shows a task an agent is working on and its steps, collapsed behind what the agent is doing. A composition of Trace (sg.component.trace), with no component of its own: a TraceCollapsible whose trigger is a TraceLine in the present tense while the task runs (a running line), the past tense when it is done, or reporting the failure (an error line), and whose content is a Trace with one TraceLine per step, each with its own status. Several tasks may share one Trace. Expansion, status presentation, keyboard behavior and accessibility are Trace's and Collapsible's, unchanged; the pattern adds no state, token or styling.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "vercel/ai-elements",
+        "revision": "ca8be600bfd01b3131f9bf6134b51602a71f4374",
+        "path": "packages/elements/src/task.tsx",
+        "license": "Apache-2.0"
+      }
+    ],
+    "notes": "Purpose and content from AI Elements' Task; structure from the Shadgentic library's Task page, a Trace composition (ADR S6-95). No AI Elements code is used."
+  },
+  "uses": [
+    {
+      "contract": "sg.component.trace",
+      "range": "~0.1.0"
+    }
+  ],
+  "regions": [
+    {
+      "id": "region.trigger",
+      "title": "Trigger",
+      "cardinality": "1",
+      "accepts": [
+        "sg.component.trace"
+      ]
+    },
+    {
+      "id": "region.items",
+      "title": "Items",
+      "cardinality": "1",
+      "accepts": [
+        "sg.component.trace"
+      ]
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [],
+  "required": []
+}

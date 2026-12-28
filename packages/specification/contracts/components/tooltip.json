@@ -1,0 +1,380 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.tooltip",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Tooltip",
+  "description": "A short label shown near an element on hover or focus. Canonical behavior follows the pinned shadcn/ui base-nova Tooltip on Base UI Tooltip: TooltipProvider groups tooltips and shares delays (delay 0 by default), Tooltip is the Root (no element), TooltipTrigger the trigger, and TooltipContent renders a Portal, a Positioner and the Popup with an Arrow. Opening, delays, dismissal, focus and positioning are Base UI runtime; the evaluator only reads the declared styles.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/tooltip.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "tooltip",
+    "docs": "https://ui.shadcn.com/docs/components/tooltip"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.delay",
+      "title": "Delay",
+      "origin": "upstream",
+      "type": "number",
+      "description": "Delay before opening, in ms (TooltipProvider delay, 0 in this component; Base UI's own trigger default is 600).",
+      "default": 0
+    },
+    {
+      "id": "prop.close-delay",
+      "title": "Close delay",
+      "origin": "upstream",
+      "type": "number",
+      "description": "Delay before closing, in ms (Provider and Trigger closeDelay).",
+      "default": 0
+    },
+    {
+      "id": "prop.timeout",
+      "title": "Timeout",
+      "origin": "upstream",
+      "type": "number",
+      "description": "Window in ms during which another tooltip in the provider opens without delay (Provider timeout)."
+    },
+    {
+      "id": "prop.open",
+      "title": "Open",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Controlled open state (Root open)."
+    },
+    {
+      "id": "prop.default-open",
+      "title": "Default open",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Initial open state when uncontrolled (Root defaultOpen).",
+      "default": false
+    },
+    {
+      "id": "prop.disabled",
+      "title": "Disabled",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "The tooltip does not open (Root disabled).",
+      "default": false
+    },
+    {
+      "id": "prop.disable-hoverable-popup",
+      "title": "Disable hoverable popup",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Close when the pointer leaves the trigger even if it moves onto the popup (Root disableHoverablePopup).",
+      "default": false
+    },
+    {
+      "id": "prop.track-cursor-axis",
+      "title": "Track cursor axis",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "Follow the pointer along an axis (Root trackCursorAxis).",
+      "values": [
+        "none",
+        "x",
+        "y",
+        "both"
+      ],
+      "default": "none"
+    },
+    {
+      "id": "prop.close-on-click",
+      "title": "Close on click",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Close when the trigger is clicked (Trigger closeOnClick).",
+      "default": true
+    },
+    {
+      "id": "prop.side",
+      "title": "Side",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "Requested side of the trigger to place the popup on (Positioner side). The resolved side can differ at runtime when collision avoidance flips it.",
+      "values": [
+        "top",
+        "bottom",
+        "left",
+        "right",
+        "inline-start",
+        "inline-end"
+      ],
+      "default": "top"
+    },
+    {
+      "id": "prop.side-offset",
+      "title": "Side offset",
+      "origin": "upstream",
+      "type": "number",
+      "description": "Distance from the trigger in px (Positioner sideOffset).",
+      "default": 4
+    },
+    {
+      "id": "prop.align",
+      "title": "Align",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "Requested alignment along the side (Positioner align).",
+      "values": [
+        "start",
+        "center",
+        "end"
+      ],
+      "default": "center"
+    },
+    {
+      "id": "prop.align-offset",
+      "title": "Align offset",
+      "origin": "upstream",
+      "type": "number",
+      "description": "Offset along the alignment axis in px (Positioner alignOffset).",
+      "default": 0
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The label (consumer content); a Kbd may follow it."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.open",
+      "kind": "semantic",
+      "description": "The popup is open (data-open); while it closes it carries data-closed until its exit animation ends, then it unmounts."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.trigger",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The trigger (TooltipTrigger, a button by default); its data-popup-open follows the popup."
+    },
+    {
+      "id": "part.positioner",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The Positioner (isolate z-50): places the popup with runtime geometry (side, align, offsets, collision avoidance). Rendered into a portal at the end of the document body: a logical child of the component, never a DOM descendant of the trigger."
+    },
+    {
+      "id": "part.popup",
+      "role": "element",
+      "cardinality": "1",
+      "description": "TooltipContent's Popup (data-slot=tooltip-content): the label surface, with data-side and data-align of the resolved placement."
+    },
+    {
+      "id": "part.arrow",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The Arrow: a rotated square at the popup edge facing the trigger, positioned by the resolved side."
+    },
+    {
+      "id": "part.kbd",
+      "role": "slot",
+      "cardinality": "0..n",
+      "description": "A keyboard shortcut in the label (the Kbd component); the popup narrows its end padding and rounds it.",
+      "accepts": [
+        "sg.component.kbd"
+      ]
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.popup-bg",
+      "part": "part.popup",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.tooltip.bg"
+    },
+    {
+      "id": "binding.popup-fg",
+      "part": "part.popup",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.tooltip.fg"
+    },
+    {
+      "id": "binding.popup-radius",
+      "part": "part.popup",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.tooltip.radius"
+    },
+    {
+      "id": "binding.popup-padding-start",
+      "part": "part.popup",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.tooltip.padding-x"
+    },
+    {
+      "id": "binding.popup-padding-end",
+      "part": "part.popup",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.tooltip.padding-x"
+    },
+    {
+      "id": "binding.popup-padding-end-kbd",
+      "part": "part.popup",
+      "property": "padding-inline-end",
+      "priority": 10,
+      "when": {
+        "part": "part.kbd",
+        "present": true
+      },
+      "token": "sg.token.base.spacing.1-5"
+    },
+    {
+      "id": "binding.popup-padding-block",
+      "part": "part.popup",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.tooltip.padding-y"
+    },
+    {
+      "id": "binding.popup-gap",
+      "part": "part.popup",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.tooltip.gap"
+    },
+    {
+      "id": "binding.popup-font-size",
+      "part": "part.popup",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.tooltip.font-size"
+    },
+    {
+      "id": "binding.popup-line-height",
+      "part": "part.popup",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.component.tooltip.line-height"
+    },
+    {
+      "id": "binding.arrow-bg",
+      "part": "part.arrow",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.tooltip.bg"
+    },
+    {
+      "id": "binding.arrow-width",
+      "part": "part.arrow",
+      "property": "width",
+      "priority": 0,
+      "token": "sg.token.component.tooltip.arrow-size"
+    },
+    {
+      "id": "binding.arrow-height",
+      "part": "part.arrow",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.component.tooltip.arrow-size"
+    },
+    {
+      "id": "binding.arrow-radius",
+      "part": "part.arrow",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.tooltip.arrow-radius"
+    },
+    {
+      "id": "binding.kbd-radius",
+      "part": "part.kbd",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.tooltip.kbd.radius"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.popup",
+      "property": "background-color"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.role",
+      "requirement": "The popup has role=tooltip and describes its trigger (aria-describedby) while open (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.focus",
+      "requirement": "The tooltip opens on keyboard focus as well as hover, and closes on Escape (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1",
+        "1.4.13"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.hoverable",
+      "requirement": "The pointer can move onto the popup without closing it unless disableHoverablePopup is set (WCAG 1.4.13 content on hover or focus; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "1.4.13"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.supplementary",
+      "requirement": "Tooltip content is supplementary: never put essential information or interactive controls in it; touch devices may not show it.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.1",
+        "2.5.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.label",
+      "requirement": "An icon-only trigger still needs an accessible name of its own; the tooltip describes, it does not label.",
+      "source": "shadgentic",
+      "wcag": [
+        "4.1.2"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.side",
+    "example.kbd",
+    "example.provider"
+  ]
+}

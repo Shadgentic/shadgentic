@@ -1,0 +1,19 @@
+{
+  "base": "bindings",
+  "files": {
+    "binding-figma.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/components/0/properties/1/cardinality",
+          "value": "one-to-one"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-B005"
+    ]
+  }
+}

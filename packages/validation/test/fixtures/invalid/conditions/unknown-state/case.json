@@ -1,0 +1,19 @@
+{
+  "base": "component-library",
+  "files": {
+    "button.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/tokenBindings/3/when/all/1/state",
+          "value": "state.pressed"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-P001"
+    ]
+  }
+}

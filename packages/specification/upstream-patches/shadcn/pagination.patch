@@ -1,0 +1,45 @@
+--- a/apps/website/src/components/ui/pagination.tsx
++++ b/apps/website/src/components/ui/pagination.tsx
+@@ -1,5 +1,5 @@
+ import * as React from "react"
+-import { cn } from "cn"
++import { cn } from "@/lib/cn"
+ 
+ import { Button } from "@/components/ui/button"
+ import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
+@@ -23,7 +23,7 @@
+   return (
+     <ul
+       data-slot="pagination-content"
+-      className={cn("flex items-center gap-0.5", className)}
++      className={cn("flex items-center gap-pagination-gap", className)}
+       {...props}
+     />
+   )
+@@ -71,7 +71,7 @@
+     <PaginationLink
+       aria-label="Go to previous page"
+       size="default"
+-      className={cn("pl-1.5!", className)}
++      className={cn("ps-pagination-edge-padding!", className)}
+       {...props}
+     >
+       <ChevronLeftIcon data-icon="inline-start" />
+@@ -89,7 +89,7 @@
+     <PaginationLink
+       aria-label="Go to next page"
+       size="default"
+-      className={cn("pr-1.5!", className)}
++      className={cn("pe-pagination-edge-padding!", className)}
+       {...props}
+     >
+       <span className="hidden sm:block">{text}</span>
+@@ -107,7 +107,7 @@
+       aria-hidden
+       data-slot="pagination-ellipsis"
+       className={cn(
+-        "flex size-8 items-center justify-center [&_svg:not([class*='size-'])]:size-4",
++        "flex w-pagination-ellipsis-size h-pagination-ellipsis-size items-center justify-center [&_svg:not([class*='size-'])]:size-pagination-ellipsis-icon-size",
+         className
+       )}
+       {...props}

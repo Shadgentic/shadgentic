@@ -1,0 +1,11 @@
+{
+  "base": "minimal",
+  "files": {
+    "tokens.json": {
+      "patch": [
+        { "op": "add", "path": "/tokens/0/license", "value": { "spdx": "MIT" } }
+      ]
+    }
+  },
+  "expected": { "codes": ["SG-L003"] }
+}

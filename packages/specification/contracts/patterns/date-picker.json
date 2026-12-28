@@ -1,0 +1,92 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/pattern.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "pattern",
+  "id": "sg.pattern.date-picker",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Date Picker",
+  "description": "Lets a person pick a date or a date range from a calendar in a popover. A composition of Popover (sg.component.popover), Button (sg.component.button) and Calendar (sg.component.calendar), with no component, styling or state of its own: the Popover's trigger is an outline Button showing the selected date or range, formatted by the consumer, or a placeholder in the muted foreground, with a chevron (single) or a calendar icon (range); the Popover's content holds a Calendar, one month for a single date and two for a range, sized to the calendar without padding. Selection mode, months, disabled dates, locale, week start and time zone are Calendar's props, set by the consumer; the selected value, its formatting and any business validation are the consumer's. Opening, focus, keyboard behavior and accessibility are Popover's, Button's and Calendar's, unchanged.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/examples/base/date-picker-demo.tsx",
+        "license": "MIT"
+      },
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/examples/base/date-picker-range.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "Structure from the Shadgentic library's Date Picker page, a composition of house components (ADR S6-95); purpose and composition match shadcn/ui's date picker docs examples at the pinned commit (apps/v4/examples/base/date-picker-demo.tsx and date-picker-range.tsx), which compose the same three components. No upstream UI file exists (DSC-002); the examples are a reference, not locked, and the website's examples format dates with the platform's Intl.DateTimeFormat instead of date-fns."
+  },
+  "uses": [
+    {
+      "contract": "sg.component.popover",
+      "range": "~0.1.0"
+    },
+    {
+      "contract": "sg.component.button",
+      "range": "~0.1.0"
+    },
+    {
+      "contract": "sg.component.calendar",
+      "range": "~0.1.0"
+    }
+  ],
+  "regions": [
+    {
+      "id": "region.popover",
+      "title": "Popover",
+      "cardinality": "1",
+      "accepts": [
+        "sg.component.popover"
+      ]
+    },
+    {
+      "id": "region.trigger",
+      "title": "Trigger",
+      "cardinality": "1",
+      "accepts": [
+        "sg.component.popover"
+      ]
+    },
+    {
+      "id": "region.button",
+      "title": "Trigger button",
+      "cardinality": "1",
+      "accepts": [
+        "sg.component.button"
+      ]
+    },
+    {
+      "id": "region.content",
+      "title": "Content",
+      "cardinality": "0..1",
+      "accepts": [
+        "sg.component.popover"
+      ]
+    },
+    {
+      "id": "region.calendar",
+      "title": "Calendar",
+      "cardinality": "0..1",
+      "accepts": [
+        "sg.component.calendar"
+      ]
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [],
+  "required": []
+}

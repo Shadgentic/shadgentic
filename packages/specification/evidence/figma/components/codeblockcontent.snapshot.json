@@ -1,0 +1,3123 @@
+{
+ "snapshotVersion": 1,
+ "capturedAt": "2026-12-21T21:07:00Z",
+ "source": {
+  "tool": "figma-console-mcp",
+  "method": "Desktop Bridge plugin, read-only traversal of the CodeBlockContent component set",
+  "rawCaptureSha256": "832d1efac4a72768ffe5d58ee0110434dbf4896fa5f5855111fe3ecbbcaa1f36",
+  "variableSnapshot": "evidence/figma/variables.snapshot.json"
+ },
+ "completeness": {
+  "variants": 8,
+  "expected": 8,
+  "cartesian": true,
+  "unresolvedVariables": 0
+ },
+ "componentSet": {
+  "name": "CodeBlockContent",
+  "description": "CodeBlockContent (data-slot=\"code-block-content\"): a ltr <pre> in Geist Mono, leading-relaxed, py-3 (pt-2 under a header; sm py-2.5 / pt-1.5). Put CodeBlockLine instances in its children slot.",
+  "documentationLinks": [],
+  "defaultVariant": "size=default, header=false, footer=false",
+  "properties": {
+   "children#612:38": {
+    "type": "SLOT",
+    "description": null,
+    "preferredValues": []
+   },
+   "size": {
+    "type": "VARIANT",
+    "defaultValue": "default",
+    "variantOptions": [
+     "default",
+     "sm"
+    ]
+   },
+   "header": {
+    "type": "VARIANT",
+    "defaultValue": "false",
+    "variantOptions": [
+     "false",
+     "true"
+    ]
+   },
+   "footer": {
+    "type": "VARIANT",
+    "defaultValue": "false",
+    "variantOptions": [
+     "false",
+     "true"
+    ]
+   }
+  },
+  "private": {
+   "nodeId": "612:325",
+   "key": "4633477e40c0b8a5fa90379dd890f92c2a9374cf"
+  }
+ },
+ "variants": [
+  {
+   "props": {
+    "size": "default",
+    "header": "false",
+    "footer": "false"
+   },
+   "root": {
+    "width": 448,
+    "height": 93,
+    "layout": "VERTICAL",
+    "padding": [
+     12,
+     12,
+     12,
+     12
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "paddingLeft": [
+      "Style/code-block/content-padding-start"
+     ],
+     "paddingTop": [
+      "Style/code-block/content-padding-top"
+     ],
+     "paddingRight": [
+      "Style/code-block/content-padding-end"
+     ],
+     "paddingBottom": [
+      "Style/code-block/content-padding-bottom"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 424,
+     "height": 69,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "slotContentId": "children#612:38"
+     },
+     "text": {
+      "width": 261,
+      "height": 23,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Mode/foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#612:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 22.75
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 424,
+      "height": 23,
+      "layout": "HORIZONTAL",
+      "padding": [
+       12,
+       12,
+       0,
+       0
+      ],
+      "gap": 12,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Primitives/spacing/3"
+       ],
+       "paddingLeft": [
+        "Style/code-block/line-padding-start"
+       ],
+       "paddingRight": [
+        "Style/code-block/line-padding-end"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "variant=default, numbered=false, size=default",
+      "vector": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "612:293"
+   }
+  },
+  {
+   "props": {
+    "size": "default",
+    "header": "false",
+    "footer": "true"
+   },
+   "root": {
+    "width": 448,
+    "height": 89,
+    "layout": "VERTICAL",
+    "padding": [
+     12,
+     12,
+     12,
+     8
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "paddingLeft": [
+      "Style/code-block/content-padding-start"
+     ],
+     "paddingTop": [
+      "Style/code-block/content-padding-top"
+     ],
+     "paddingRight": [
+      "Style/code-block/content-padding-end"
+     ],
+     "paddingBottom": [
+      "Primitives/spacing/2"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "FRAME",
+     "width": 424,
+     "height": 69,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {},
+     "text": {
+      "width": 261,
+      "height": 23,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Mode/foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#612:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 22.75
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 424,
+      "height": 23,
+      "layout": "HORIZONTAL",
+      "padding": [
+       12,
+       12,
+       0,
+       0
+      ],
+      "gap": 12,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Primitives/spacing/3"
+       ],
+       "paddingLeft": [
+        "Style/code-block/line-padding-start"
+       ],
+       "paddingRight": [
+        "Style/code-block/line-padding-end"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "variant=default, numbered=false, size=default",
+      "vector": null
+     },
+     "children": [
+      {
+       "name": "CodeBlockLine",
+       "type": "INSTANCE",
+       "width": 424,
+       "height": 23,
+       "layout": "HORIZONTAL",
+       "padding": [
+        12,
+        12,
+        0,
+        0
+       ],
+       "gap": 12,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "itemSpacing": [
+         "Primitives/spacing/3"
+        ],
+        "paddingLeft": [
+         "Style/code-block/line-padding-start"
+        ],
+        "paddingRight": [
+         "Style/code-block/line-padding-end"
+        ]
+       },
+       "propertyRefs": {},
+       "text": {
+        "width": 261,
+        "height": 23,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.03921568766236305,
+           0.03921568766236305,
+           0.03921568766236305,
+           1
+          ],
+          "variable": "Mode/foreground"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Mode/foreground"
+         ],
+         "fontSize": [
+          "Primitives/font-size/sm"
+         ],
+         "fontFamily": [
+          "Primitives/font-family/geist-mono"
+         ],
+         "fontWeight": [
+          "Font/font/weight/normal"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Text#612:0"
+        },
+        "fontSize": 14,
+        "fontName": {
+         "family": "Geist Mono",
+         "style": "Regular",
+         "variationSettings": {
+          "wght": 400
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 22.75
+        },
+        "fontWeight": 400,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      },
+      {
+       "name": "CodeBlockLine",
+       "type": "INSTANCE",
+       "width": 424,
+       "height": 23,
+       "layout": "HORIZONTAL",
+       "padding": [
+        12,
+        12,
+        0,
+        0
+       ],
+       "gap": 12,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "itemSpacing": [
+         "Primitives/spacing/3"
+        ],
+        "paddingLeft": [
+         "Style/code-block/line-padding-start"
+        ],
+        "paddingRight": [
+         "Style/code-block/line-padding-end"
+        ]
+       },
+       "propertyRefs": {},
+       "text": {
+        "width": 0,
+        "height": 23,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.03921568766236305,
+           0.03921568766236305,
+           0.03921568766236305,
+           1
+          ],
+          "variable": "Mode/foreground"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Mode/foreground"
+         ],
+         "fontSize": [
+          "Primitives/font-size/sm"
+         ],
+         "fontFamily": [
+          "Primitives/font-family/geist-mono"
+         ],
+         "fontWeight": [
+          "Font/font/weight/normal"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Text#612:0"
+        },
+        "fontSize": 14,
+        "fontName": {
+         "family": "Geist Mono",
+         "style": "Regular",
+         "variationSettings": {
+          "wght": 400
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 22.75
+        },
+        "fontWeight": 400,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      },
+      {
+       "name": "CodeBlockLine",
+       "type": "INSTANCE",
+       "width": 424,
+       "height": 23,
+       "layout": "HORIZONTAL",
+       "padding": [
+        12,
+        12,
+        0,
+        0
+       ],
+       "gap": 12,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "itemSpacing": [
+         "Primitives/spacing/3"
+        ],
+        "paddingLeft": [
+         "Style/code-block/line-padding-start"
+        ],
+        "paddingRight": [
+         "Style/code-block/line-padding-end"
+        ]
+       },
+       "propertyRefs": {},
+       "text": {
+        "width": 387,
+        "height": 23,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.03921568766236305,
+           0.03921568766236305,
+           0.03921568766236305,
+           1
+          ],
+          "variable": "Mode/foreground"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Mode/foreground"
+         ],
+         "fontSize": [
+          "Primitives/font-size/sm"
+         ],
+         "fontFamily": [
+          "Primitives/font-family/geist-mono"
+         ],
+         "fontWeight": [
+          "Font/font/weight/normal"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Text#612:0"
+        },
+        "fontSize": 14,
+        "fontName": {
+         "family": "Geist Mono",
+         "style": "Regular",
+         "variationSettings": {
+          "wght": 400
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 22.75
+        },
+        "fontWeight": 400,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      }
+     ]
+    }
+   ],
+   "private": {
+    "nodeId": "837:137075"
+   }
+  },
+  {
+   "props": {
+    "size": "default",
+    "header": "true",
+    "footer": "false"
+   },
+   "root": {
+    "width": 448,
+    "height": 89,
+    "layout": "VERTICAL",
+    "padding": [
+     12,
+     12,
+     8,
+     12
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "paddingLeft": [
+      "Style/code-block/content-padding-start"
+     ],
+     "paddingTop": [
+      "Primitives/spacing/2"
+     ],
+     "paddingRight": [
+      "Style/code-block/content-padding-end"
+     ],
+     "paddingBottom": [
+      "Style/code-block/content-padding-bottom"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 424,
+     "height": 69,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "slotContentId": "children#612:38"
+     },
+     "text": {
+      "width": 261,
+      "height": 23,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Mode/foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#612:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 22.75
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 424,
+      "height": 23,
+      "layout": "HORIZONTAL",
+      "padding": [
+       12,
+       12,
+       0,
+       0
+      ],
+      "gap": 12,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Primitives/spacing/3"
+       ],
+       "paddingLeft": [
+        "Style/code-block/line-padding-start"
+       ],
+       "paddingRight": [
+        "Style/code-block/line-padding-end"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "variant=default, numbered=false, size=default",
+      "vector": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "612:301"
+   }
+  },
+  {
+   "props": {
+    "size": "default",
+    "header": "true",
+    "footer": "true"
+   },
+   "root": {
+    "width": 448,
+    "height": 85,
+    "layout": "VERTICAL",
+    "padding": [
+     12,
+     12,
+     8,
+     8
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "paddingLeft": [
+      "Style/code-block/content-padding-start"
+     ],
+     "paddingTop": [
+      "Primitives/spacing/2"
+     ],
+     "paddingRight": [
+      "Style/code-block/content-padding-end"
+     ],
+     "paddingBottom": [
+      "Primitives/spacing/2"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "FRAME",
+     "width": 424,
+     "height": 69,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {},
+     "text": {
+      "width": 261,
+      "height": 23,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Mode/foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#612:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 22.75
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 424,
+      "height": 23,
+      "layout": "HORIZONTAL",
+      "padding": [
+       12,
+       12,
+       0,
+       0
+      ],
+      "gap": 12,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Primitives/spacing/3"
+       ],
+       "paddingLeft": [
+        "Style/code-block/line-padding-start"
+       ],
+       "paddingRight": [
+        "Style/code-block/line-padding-end"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "variant=default, numbered=false, size=default",
+      "vector": null
+     },
+     "children": [
+      {
+       "name": "CodeBlockLine",
+       "type": "INSTANCE",
+       "width": 424,
+       "height": 23,
+       "layout": "HORIZONTAL",
+       "padding": [
+        12,
+        12,
+        0,
+        0
+       ],
+       "gap": 12,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "itemSpacing": [
+         "Primitives/spacing/3"
+        ],
+        "paddingLeft": [
+         "Style/code-block/line-padding-start"
+        ],
+        "paddingRight": [
+         "Style/code-block/line-padding-end"
+        ]
+       },
+       "propertyRefs": {},
+       "text": {
+        "width": 261,
+        "height": 23,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.03921568766236305,
+           0.03921568766236305,
+           0.03921568766236305,
+           1
+          ],
+          "variable": "Mode/foreground"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Mode/foreground"
+         ],
+         "fontSize": [
+          "Primitives/font-size/sm"
+         ],
+         "fontFamily": [
+          "Primitives/font-family/geist-mono"
+         ],
+         "fontWeight": [
+          "Font/font/weight/normal"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Text#612:0"
+        },
+        "fontSize": 14,
+        "fontName": {
+         "family": "Geist Mono",
+         "style": "Regular",
+         "variationSettings": {
+          "wght": 400
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 22.75
+        },
+        "fontWeight": 400,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      },
+      {
+       "name": "CodeBlockLine",
+       "type": "INSTANCE",
+       "width": 424,
+       "height": 23,
+       "layout": "HORIZONTAL",
+       "padding": [
+        12,
+        12,
+        0,
+        0
+       ],
+       "gap": 12,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "itemSpacing": [
+         "Primitives/spacing/3"
+        ],
+        "paddingLeft": [
+         "Style/code-block/line-padding-start"
+        ],
+        "paddingRight": [
+         "Style/code-block/line-padding-end"
+        ]
+       },
+       "propertyRefs": {},
+       "text": {
+        "width": 0,
+        "height": 23,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.03921568766236305,
+           0.03921568766236305,
+           0.03921568766236305,
+           1
+          ],
+          "variable": "Mode/foreground"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Mode/foreground"
+         ],
+         "fontSize": [
+          "Primitives/font-size/sm"
+         ],
+         "fontFamily": [
+          "Primitives/font-family/geist-mono"
+         ],
+         "fontWeight": [
+          "Font/font/weight/normal"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Text#612:0"
+        },
+        "fontSize": 14,
+        "fontName": {
+         "family": "Geist Mono",
+         "style": "Regular",
+         "variationSettings": {
+          "wght": 400
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 22.75
+        },
+        "fontWeight": 400,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      },
+      {
+       "name": "CodeBlockLine",
+       "type": "INSTANCE",
+       "width": 424,
+       "height": 23,
+       "layout": "HORIZONTAL",
+       "padding": [
+        12,
+        12,
+        0,
+        0
+       ],
+       "gap": 12,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "itemSpacing": [
+         "Primitives/spacing/3"
+        ],
+        "paddingLeft": [
+         "Style/code-block/line-padding-start"
+        ],
+        "paddingRight": [
+         "Style/code-block/line-padding-end"
+        ]
+       },
+       "propertyRefs": {},
+       "text": {
+        "width": 387,
+        "height": 23,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.03921568766236305,
+           0.03921568766236305,
+           0.03921568766236305,
+           1
+          ],
+          "variable": "Mode/foreground"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Mode/foreground"
+         ],
+         "fontSize": [
+          "Primitives/font-size/sm"
+         ],
+         "fontFamily": [
+          "Primitives/font-family/geist-mono"
+         ],
+         "fontWeight": [
+          "Font/font/weight/normal"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Text#612:0"
+        },
+        "fontSize": 14,
+        "fontName": {
+         "family": "Geist Mono",
+         "style": "Regular",
+         "variationSettings": {
+          "wght": 400
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 22.75
+        },
+        "fontWeight": 400,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      }
+     ]
+    }
+   ],
+   "private": {
+    "nodeId": "837:137080"
+   }
+  },
+  {
+   "props": {
+    "size": "sm",
+    "header": "false",
+    "footer": "false"
+   },
+   "root": {
+    "width": 448,
+    "height": 80,
+    "layout": "VERTICAL",
+    "padding": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "paddingLeft": [
+      "Style/code-block/content-padding-start-sm"
+     ],
+     "paddingTop": [
+      "Style/code-block/content-padding-top-sm"
+     ],
+     "paddingRight": [
+      "Style/code-block/content-padding-end-sm"
+     ],
+     "paddingBottom": [
+      "Style/code-block/content-padding-bottom-sm"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 428,
+     "height": 60,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "slotContentId": "children#612:38"
+     },
+     "text": {
+      "width": 224,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Mode/foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#612:0"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 19.5
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 428,
+      "height": 20,
+      "layout": "HORIZONTAL",
+      "padding": [
+       10,
+       10,
+       0,
+       0
+      ],
+      "gap": 12,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Primitives/spacing/3"
+       ],
+       "paddingLeft": [
+        "Style/code-block/line-padding-start-sm"
+       ],
+       "paddingRight": [
+        "Style/code-block/line-padding-end-sm"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "variant=default, numbered=false, size=sm",
+      "vector": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "612:309"
+   }
+  },
+  {
+   "props": {
+    "size": "sm",
+    "header": "false",
+    "footer": "true"
+   },
+   "root": {
+    "width": 448,
+    "height": 80,
+    "layout": "VERTICAL",
+    "padding": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "paddingLeft": [
+      "Style/code-block/content-padding-start-sm"
+     ],
+     "paddingTop": [
+      "Style/code-block/content-padding-top-sm"
+     ],
+     "paddingRight": [
+      "Style/code-block/content-padding-end-sm"
+     ],
+     "paddingBottom": [
+      "Style/code-block/content-padding-bottom-sm"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "FRAME",
+     "width": 428,
+     "height": 60,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {},
+     "text": {
+      "width": 224,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Mode/foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#612:0"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 19.5
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 428,
+      "height": 20,
+      "layout": "HORIZONTAL",
+      "padding": [
+       10,
+       10,
+       0,
+       0
+      ],
+      "gap": 12,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Primitives/spacing/3"
+       ],
+       "paddingLeft": [
+        "Style/code-block/line-padding-start-sm"
+       ],
+       "paddingRight": [
+        "Style/code-block/line-padding-end-sm"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "variant=default, numbered=false, size=sm",
+      "vector": null
+     },
+     "children": [
+      {
+       "name": "CodeBlockLine",
+       "type": "INSTANCE",
+       "width": 428,
+       "height": 20,
+       "layout": "HORIZONTAL",
+       "padding": [
+        10,
+        10,
+        0,
+        0
+       ],
+       "gap": 12,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "itemSpacing": [
+         "Primitives/spacing/3"
+        ],
+        "paddingLeft": [
+         "Style/code-block/line-padding-start-sm"
+        ],
+        "paddingRight": [
+         "Style/code-block/line-padding-end-sm"
+        ]
+       },
+       "propertyRefs": {},
+       "text": {
+        "width": 224,
+        "height": 20,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.03921568766236305,
+           0.03921568766236305,
+           0.03921568766236305,
+           1
+          ],
+          "variable": "Mode/foreground"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Mode/foreground"
+         ],
+         "fontSize": [
+          "Primitives/font-size/xs"
+         ],
+         "fontFamily": [
+          "Primitives/font-family/geist-mono"
+         ],
+         "fontWeight": [
+          "Font/font/weight/normal"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Text#612:0"
+        },
+        "fontSize": 12,
+        "fontName": {
+         "family": "Geist Mono",
+         "style": "Regular",
+         "variationSettings": {
+          "wght": 400
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 19.5
+        },
+        "fontWeight": 400,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      },
+      {
+       "name": "CodeBlockLine",
+       "type": "INSTANCE",
+       "width": 428,
+       "height": 20,
+       "layout": "HORIZONTAL",
+       "padding": [
+        10,
+        10,
+        0,
+        0
+       ],
+       "gap": 12,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "itemSpacing": [
+         "Primitives/spacing/3"
+        ],
+        "paddingLeft": [
+         "Style/code-block/line-padding-start-sm"
+        ],
+        "paddingRight": [
+         "Style/code-block/line-padding-end-sm"
+        ]
+       },
+       "propertyRefs": {},
+       "text": {
+        "width": 0,
+        "height": 20,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.03921568766236305,
+           0.03921568766236305,
+           0.03921568766236305,
+           1
+          ],
+          "variable": "Mode/foreground"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Mode/foreground"
+         ],
+         "fontSize": [
+          "Primitives/font-size/xs"
+         ],
+         "fontFamily": [
+          "Primitives/font-family/geist-mono"
+         ],
+         "fontWeight": [
+          "Font/font/weight/normal"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Text#612:0"
+        },
+        "fontSize": 12,
+        "fontName": {
+         "family": "Geist Mono",
+         "style": "Regular",
+         "variationSettings": {
+          "wght": 400
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 19.5
+        },
+        "fontWeight": 400,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      },
+      {
+       "name": "CodeBlockLine",
+       "type": "INSTANCE",
+       "width": 428,
+       "height": 20,
+       "layout": "HORIZONTAL",
+       "padding": [
+        10,
+        10,
+        0,
+        0
+       ],
+       "gap": 12,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "itemSpacing": [
+         "Primitives/spacing/3"
+        ],
+        "paddingLeft": [
+         "Style/code-block/line-padding-start-sm"
+        ],
+        "paddingRight": [
+         "Style/code-block/line-padding-end-sm"
+        ]
+       },
+       "propertyRefs": {},
+       "text": {
+        "width": 331,
+        "height": 20,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.03921568766236305,
+           0.03921568766236305,
+           0.03921568766236305,
+           1
+          ],
+          "variable": "Mode/foreground"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Mode/foreground"
+         ],
+         "fontSize": [
+          "Primitives/font-size/xs"
+         ],
+         "fontFamily": [
+          "Primitives/font-family/geist-mono"
+         ],
+         "fontWeight": [
+          "Font/font/weight/normal"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Text#612:0"
+        },
+        "fontSize": 12,
+        "fontName": {
+         "family": "Geist Mono",
+         "style": "Regular",
+         "variationSettings": {
+          "wght": 400
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 19.5
+        },
+        "fontWeight": 400,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      }
+     ]
+    }
+   ],
+   "private": {
+    "nodeId": "837:137085"
+   }
+  },
+  {
+   "props": {
+    "size": "sm",
+    "header": "true",
+    "footer": "false"
+   },
+   "root": {
+    "width": 448,
+    "height": 76,
+    "layout": "VERTICAL",
+    "padding": [
+     10,
+     10,
+     6,
+     10
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "paddingLeft": [
+      "Style/code-block/content-padding-start-sm"
+     ],
+     "paddingTop": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingRight": [
+      "Style/code-block/content-padding-end-sm"
+     ],
+     "paddingBottom": [
+      "Style/code-block/content-padding-bottom-sm"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "SLOT",
+     "width": 428,
+     "height": 60,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "slotContentId": "children#612:38"
+     },
+     "text": {
+      "width": 224,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Mode/foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#612:0"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 19.5
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 428,
+      "height": 20,
+      "layout": "HORIZONTAL",
+      "padding": [
+       10,
+       10,
+       0,
+       0
+      ],
+      "gap": 12,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Primitives/spacing/3"
+       ],
+       "paddingLeft": [
+        "Style/code-block/line-padding-start-sm"
+       ],
+       "paddingRight": [
+        "Style/code-block/line-padding-end-sm"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "variant=default, numbered=false, size=sm",
+      "vector": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "612:317"
+   }
+  },
+  {
+   "props": {
+    "size": "sm",
+    "header": "true",
+    "footer": "true"
+   },
+   "root": {
+    "width": 448,
+    "height": 76,
+    "layout": "VERTICAL",
+    "padding": [
+     10,
+     10,
+     6,
+     10
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "paddingLeft": [
+      "Style/code-block/content-padding-start-sm"
+     ],
+     "paddingTop": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingRight": [
+      "Style/code-block/content-padding-end-sm"
+     ],
+     "paddingBottom": [
+      "Style/code-block/content-padding-bottom-sm"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "children",
+     "type": "FRAME",
+     "width": 428,
+     "height": 60,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {},
+     "text": {
+      "width": 224,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Mode/foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#612:0"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 19.5
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 428,
+      "height": 20,
+      "layout": "HORIZONTAL",
+      "padding": [
+       10,
+       10,
+       0,
+       0
+      ],
+      "gap": 12,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Primitives/spacing/3"
+       ],
+       "paddingLeft": [
+        "Style/code-block/line-padding-start-sm"
+       ],
+       "paddingRight": [
+        "Style/code-block/line-padding-end-sm"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "variant=default, numbered=false, size=sm",
+      "vector": null
+     },
+     "children": [
+      {
+       "name": "CodeBlockLine",
+       "type": "INSTANCE",
+       "width": 428,
+       "height": 20,
+       "layout": "HORIZONTAL",
+       "padding": [
+        10,
+        10,
+        0,
+        0
+       ],
+       "gap": 12,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "itemSpacing": [
+         "Primitives/spacing/3"
+        ],
+        "paddingLeft": [
+         "Style/code-block/line-padding-start-sm"
+        ],
+        "paddingRight": [
+         "Style/code-block/line-padding-end-sm"
+        ]
+       },
+       "propertyRefs": {},
+       "text": {
+        "width": 224,
+        "height": 20,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.03921568766236305,
+           0.03921568766236305,
+           0.03921568766236305,
+           1
+          ],
+          "variable": "Mode/foreground"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Mode/foreground"
+         ],
+         "fontSize": [
+          "Primitives/font-size/xs"
+         ],
+         "fontFamily": [
+          "Primitives/font-family/geist-mono"
+         ],
+         "fontWeight": [
+          "Font/font/weight/normal"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Text#612:0"
+        },
+        "fontSize": 12,
+        "fontName": {
+         "family": "Geist Mono",
+         "style": "Regular",
+         "variationSettings": {
+          "wght": 400
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 19.5
+        },
+        "fontWeight": 400,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      },
+      {
+       "name": "CodeBlockLine",
+       "type": "INSTANCE",
+       "width": 428,
+       "height": 20,
+       "layout": "HORIZONTAL",
+       "padding": [
+        10,
+        10,
+        0,
+        0
+       ],
+       "gap": 12,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "itemSpacing": [
+         "Primitives/spacing/3"
+        ],
+        "paddingLeft": [
+         "Style/code-block/line-padding-start-sm"
+        ],
+        "paddingRight": [
+         "Style/code-block/line-padding-end-sm"
+        ]
+       },
+       "propertyRefs": {},
+       "text": {
+        "width": 0,
+        "height": 20,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.03921568766236305,
+           0.03921568766236305,
+           0.03921568766236305,
+           1
+          ],
+          "variable": "Mode/foreground"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Mode/foreground"
+         ],
+         "fontSize": [
+          "Primitives/font-size/xs"
+         ],
+         "fontFamily": [
+          "Primitives/font-family/geist-mono"
+         ],
+         "fontWeight": [
+          "Font/font/weight/normal"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Text#612:0"
+        },
+        "fontSize": 12,
+        "fontName": {
+         "family": "Geist Mono",
+         "style": "Regular",
+         "variationSettings": {
+          "wght": 400
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 19.5
+        },
+        "fontWeight": 400,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      },
+      {
+       "name": "CodeBlockLine",
+       "type": "INSTANCE",
+       "width": 428,
+       "height": 20,
+       "layout": "HORIZONTAL",
+       "padding": [
+        10,
+        10,
+        0,
+        0
+       ],
+       "gap": 12,
+       "radius": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "stroke": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "itemSpacing": [
+         "Primitives/spacing/3"
+        ],
+        "paddingLeft": [
+         "Style/code-block/line-padding-start-sm"
+        ],
+        "paddingRight": [
+         "Style/code-block/line-padding-end-sm"
+        ]
+       },
+       "propertyRefs": {},
+       "text": {
+        "width": 331,
+        "height": 20,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.03921568766236305,
+           0.03921568766236305,
+           0.03921568766236305,
+           1
+          ],
+          "variable": "Mode/foreground"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Mode/foreground"
+         ],
+         "fontSize": [
+          "Primitives/font-size/xs"
+         ],
+         "fontFamily": [
+          "Primitives/font-family/geist-mono"
+         ],
+         "fontWeight": [
+          "Font/font/weight/normal"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Text#612:0"
+        },
+        "fontSize": 12,
+        "fontName": {
+         "family": "Geist Mono",
+         "style": "Regular",
+         "variationSettings": {
+          "wght": 400
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 19.5
+        },
+        "fontWeight": 400,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      }
+     ]
+    }
+   ],
+   "private": {
+    "nodeId": "837:137090"
+   }
+  }
+ ]
+}

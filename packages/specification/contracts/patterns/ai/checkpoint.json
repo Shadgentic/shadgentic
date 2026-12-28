@@ -1,0 +1,66 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/pattern.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "pattern",
+  "id": "sg.pattern.ai.checkpoint",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Checkpoint",
+  "description": "Marks a point in a conversation the agent can return to, such as before a set of changes. A composition of Marker (sg.component.marker) and Button (sg.component.button), with no component of its own: a separator Marker (variant separator, its rule on both sides) whose content names the checkpoint, and, when the conversation can be restored to that point, an outline extra-small Button that restores it. An optional Marker icon may precede the label. Restoring is the consumer's action. Layout, keyboard behavior and accessibility are Marker's and Button's, unchanged; the pattern adds no state, token or styling. The library draws the separator rule by hand with Marker's own rule token instead of a Marker instance (DSC-184).",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "vercel/ai-elements",
+        "revision": "ca8be600bfd01b3131f9bf6134b51602a71f4374",
+        "path": "packages/elements/src/checkpoint.tsx",
+        "license": "Apache-2.0"
+      }
+    ],
+    "notes": "Purpose and content from AI Elements' Checkpoint; structure from the Shadgentic library's Checkpoint page, a composition of Marker and Button (ADR S6-95). AI Elements draws a Separator after a ghost Button; the library uses Marker's separator variant. No AI Elements code is used."
+  },
+  "uses": [
+    {
+      "contract": "sg.component.marker",
+      "range": "~0.1.0"
+    },
+    {
+      "contract": "sg.component.button",
+      "range": "~0.1.0"
+    }
+  ],
+  "regions": [
+    {
+      "id": "region.marker",
+      "title": "Marker",
+      "cardinality": "1",
+      "accepts": [
+        "sg.component.marker"
+      ]
+    },
+    {
+      "id": "region.label",
+      "title": "Label",
+      "cardinality": "1",
+      "accepts": [
+        "sg.component.marker"
+      ]
+    },
+    {
+      "id": "region.action",
+      "title": "Restore",
+      "cardinality": "0..1",
+      "accepts": [
+        "sg.component.button"
+      ]
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [],
+  "required": []
+}

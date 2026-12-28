@@ -1,0 +1,447 @@
+{
+  "snapshotVersion": 1,
+  "snapshotKind": "composition",
+  "capturedAt": "2026-12-09T16:37:24Z",
+  "source": {
+    "tool": "figma-console-mcp",
+    "method": "Desktop Bridge plugin, read-only traversal of the FileTreeFolder component set (Step 6g-3b): visible nodes only; each instance with its main component's set and variant, its text property and, for icon instances, the swapped icon's name; for each node drawn outside an instance, and for the variant root, the variables its visible fills and strokes are bound to (paints); for each node outside a foreign instance (nodes the pattern draws, its own sets' instances and their content), the variables each field is bound to, as Collection::name (vars). Hidden layers are not drawn and are omitted.",
+    "rawCaptureSha256": "2cb5ebcf546ce411e8f57c05e98e9caba0c8ce7c4790f8dfe7f3be9427239809"
+  },
+  "completeness": {
+    "variants": 4,
+    "expected": 4,
+    "cartesian": true
+  },
+  "componentSet": {
+    "name": "FileTreeFolder",
+    "description": "FileTreeFolder: a folder row (chevron, folder icon, Name) and a children slot of FileTreeFile and nested FileTreeFolder, like FileTreeFolder in the AI Elements code. open shows the children.",
+    "defaultVariant": "open=true, dir=ltr",
+    "properties": {
+      "children#710:14": {
+        "type": "SLOT"
+      },
+      "Name#710:15": {
+        "type": "TEXT",
+        "defaultValue": "components"
+      },
+      "open": {
+        "type": "VARIANT",
+        "defaultValue": "true",
+        "variantOptions": [
+          "true",
+          "false"
+        ]
+      },
+      "dir": {
+        "type": "VARIANT",
+        "defaultValue": "ltr",
+        "variantOptions": [
+          "ltr",
+          "rtl"
+        ]
+      }
+    },
+    "private": {
+      "nodeId": "710:2134",
+      "key": "41b47241aed76b0045924a49cf16d678593e7b13"
+    }
+  },
+  "variants": [
+    {
+      "props": {
+        "open": "true",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "710:1917"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "FileTreeFolderTrigger",
+          "type": "FRAME",
+          "vars": {
+            "itemSpacing": "Primitives::spacing/1-5",
+            "paddingLeft": "Primitives::spacing/2-5",
+            "paddingRight": "Primitives::spacing/2-5",
+            "height": "Primitives::spacing/7",
+            "topLeftRadius": "Radius::radius/md",
+            "topRightRadius": "Radius::radius/md",
+            "bottomLeftRadius": "Radius::radius/md",
+            "bottomRightRadius": "Radius::radius/md"
+          },
+          "children": [
+            {
+              "name": "chevron",
+              "set": "Icon",
+              "variant": "size=16, strokeWidth=2, color=foreground",
+              "icon": "chevron-down"
+            },
+            {
+              "name": "folder",
+              "set": "Icon",
+              "variant": "size=16, strokeWidth=2, color=foreground",
+              "icon": "folder"
+            },
+            {
+              "name": "title",
+              "type": "TEXT",
+              "vars": {
+                "fontSize": "Primitives::font-size/sm",
+                "fontFamily": "Font::font/sans",
+                "fontWeight": "Font::font/weight/normal",
+                "fills": [
+                  "Mode::foreground"
+                ]
+              },
+              "characters": "components"
+            }
+          ]
+        },
+        {
+          "name": "children",
+          "type": "SLOT",
+          "vars": {
+            "itemSpacing": "Primitives::spacing/1",
+            "paddingLeft": "Primitives::spacing/5"
+          },
+          "children": [
+            {
+              "name": "FileTreeFile",
+              "set": "FileTreeFile",
+              "variant": "selected=false, dir=ltr",
+              "children": [
+                {
+                  "name": "Button",
+                  "set": "Button",
+                  "variant": "variant=ghost, size=sm, state=enabled, dir=ltr",
+                  "text": "button.tsx",
+                  "children": [
+                    {
+                      "name": "icon (inline-start)",
+                      "set": "Icon",
+                      "variant": "size=14, strokeWidth=2, color=foreground",
+                      "icon": "file"
+                    },
+                    {
+                      "name": "label",
+                      "type": "FRAME",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT",
+                          "characters": "button.tsx"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "FileTreeFile",
+              "set": "FileTreeFile",
+              "variant": "selected=false, dir=ltr",
+              "children": [
+                {
+                  "name": "Button",
+                  "set": "Button",
+                  "variant": "variant=ghost, size=sm, state=enabled, dir=ltr",
+                  "text": "button.tsx",
+                  "children": [
+                    {
+                      "name": "icon (inline-start)",
+                      "set": "Icon",
+                      "variant": "size=14, strokeWidth=2, color=foreground",
+                      "icon": "file"
+                    },
+                    {
+                      "name": "label",
+                      "type": "FRAME",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT",
+                          "characters": "button.tsx"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "open": "true",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "710:1929"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "FileTreeFolderTrigger",
+          "type": "FRAME",
+          "vars": {
+            "itemSpacing": "Primitives::spacing/1-5",
+            "paddingLeft": "Primitives::spacing/2-5",
+            "paddingRight": "Primitives::spacing/2-5",
+            "height": "Primitives::spacing/7",
+            "topLeftRadius": "Radius::radius/md",
+            "topRightRadius": "Radius::radius/md",
+            "bottomLeftRadius": "Radius::radius/md",
+            "bottomRightRadius": "Radius::radius/md"
+          },
+          "children": [
+            {
+              "name": "title",
+              "type": "TEXT",
+              "vars": {
+                "fontSize": "Primitives::font-size/sm",
+                "fontFamily": "Primitives::font-family/noto-sans-arabic",
+                "fontWeight": "Font::font/weight/normal",
+                "fills": [
+                  "Mode::foreground"
+                ]
+              },
+              "characters": "components"
+            },
+            {
+              "name": "folder",
+              "set": "Icon",
+              "variant": "size=16, strokeWidth=2, color=foreground",
+              "icon": "folder"
+            },
+            {
+              "name": "chevron",
+              "set": "Icon",
+              "variant": "size=16, strokeWidth=2, color=foreground",
+              "icon": "chevron-down"
+            }
+          ]
+        },
+        {
+          "name": "children",
+          "type": "SLOT",
+          "vars": {
+            "itemSpacing": "Primitives::spacing/1",
+            "paddingRight": "Primitives::spacing/5"
+          },
+          "children": [
+            {
+              "name": "FileTreeFile",
+              "set": "FileTreeFile",
+              "variant": "selected=false, dir=rtl",
+              "children": [
+                {
+                  "name": "Button",
+                  "set": "Button",
+                  "variant": "variant=ghost, size=sm, state=enabled, dir=rtl",
+                  "text": "button.tsx",
+                  "children": [
+                    {
+                      "name": "label",
+                      "type": "FRAME",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT",
+                          "characters": "button.tsx"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "icon (inline-start)",
+                      "set": "Icon",
+                      "variant": "size=14, strokeWidth=2, color=foreground",
+                      "icon": "file"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "FileTreeFile",
+              "set": "FileTreeFile",
+              "variant": "selected=false, dir=rtl",
+              "children": [
+                {
+                  "name": "Button",
+                  "set": "Button",
+                  "variant": "variant=ghost, size=sm, state=enabled, dir=rtl",
+                  "text": "button.tsx",
+                  "children": [
+                    {
+                      "name": "label",
+                      "type": "FRAME",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT",
+                          "characters": "button.tsx"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "icon (inline-start)",
+                      "set": "Icon",
+                      "variant": "size=14, strokeWidth=2, color=foreground",
+                      "icon": "file"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "open": "false",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "710:1941"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "FileTreeFolderTrigger",
+          "type": "FRAME",
+          "vars": {
+            "itemSpacing": "Primitives::spacing/1-5",
+            "paddingLeft": "Primitives::spacing/2-5",
+            "paddingRight": "Primitives::spacing/2-5",
+            "height": "Primitives::spacing/7",
+            "topLeftRadius": "Radius::radius/md",
+            "topRightRadius": "Radius::radius/md",
+            "bottomLeftRadius": "Radius::radius/md",
+            "bottomRightRadius": "Radius::radius/md"
+          },
+          "children": [
+            {
+              "name": "chevron",
+              "set": "Icon",
+              "variant": "size=16, strokeWidth=2, color=foreground",
+              "icon": "chevron-right"
+            },
+            {
+              "name": "folder",
+              "set": "Icon",
+              "variant": "size=16, strokeWidth=2, color=foreground",
+              "icon": "folder"
+            },
+            {
+              "name": "title",
+              "type": "TEXT",
+              "vars": {
+                "fontSize": "Primitives::font-size/sm",
+                "fontFamily": "Font::font/sans",
+                "fontWeight": "Font::font/weight/normal",
+                "fills": [
+                  "Mode::foreground"
+                ]
+              },
+              "characters": "components"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "open": "false",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "710:1953"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "FileTreeFolderTrigger",
+          "type": "FRAME",
+          "vars": {
+            "itemSpacing": "Primitives::spacing/1-5",
+            "paddingLeft": "Primitives::spacing/2-5",
+            "paddingRight": "Primitives::spacing/2-5",
+            "height": "Primitives::spacing/7",
+            "topLeftRadius": "Radius::radius/md",
+            "topRightRadius": "Radius::radius/md",
+            "bottomLeftRadius": "Radius::radius/md",
+            "bottomRightRadius": "Radius::radius/md"
+          },
+          "children": [
+            {
+              "name": "title",
+              "type": "TEXT",
+              "vars": {
+                "fontSize": "Primitives::font-size/sm",
+                "fontFamily": "Primitives::font-family/noto-sans-arabic",
+                "fontWeight": "Font::font/weight/normal",
+                "fills": [
+                  "Mode::foreground"
+                ]
+              },
+              "characters": "components"
+            },
+            {
+              "name": "folder",
+              "set": "Icon",
+              "variant": "size=16, strokeWidth=2, color=foreground",
+              "icon": "folder"
+            },
+            {
+              "name": "chevron",
+              "set": "Icon",
+              "variant": "size=16, strokeWidth=2, color=foreground",
+              "icon": "chevron-right"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

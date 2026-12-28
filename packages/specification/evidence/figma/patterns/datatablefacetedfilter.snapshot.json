@@ -1,0 +1,1261 @@
+{
+  "snapshotVersion": 1,
+  "snapshotKind": "composition",
+  "capturedAt": "2026-12-09T20:22:47Z",
+  "source": {
+    "tool": "figma-console-mcp",
+    "method": "Desktop Bridge plugin, read-only traversal of the DataTableFacetedFilter component set (Step 6h-2, the Step 6g-3b traversal): visible nodes only; each instance with its main component's set and variant, its text property and, for icon instances, the swapped icon's name; an instance whose main component is on an icon-infrastructure page (Icons, Lucide) is recorded with infrastructure icon-infrastructure and without its content (decision E2); for each node drawn outside an instance, and for the variant root, the variables its visible fills and strokes are bound to (paints); for each node outside a foreign instance, the variables each field is bound to, as Collection::name (vars). Hidden layers are not drawn and are omitted.",
+    "rawCaptureSha256": "ee1318c8893a77b8e0654b49eec882c7a97820fb8a01f02fb0f79e54385fc59a"
+  },
+  "completeness": {
+    "variants": 6,
+    "expected": 6,
+    "cartesian": true
+  },
+  "componentSet": {
+    "name": "DataTableFacetedFilter",
+    "description": "Multi-select column filter for a TanStack data table (shadcn data-table-faceted-filter.tsx). Dashed outline button with the column title; selected shows badges (some) or \"N selected\" (many); Open shows a Popover with a Command list of options, checkboxes, counts and Clear filters.",
+    "defaultVariant": "selected=none, Open=false",
+    "properties": {
+      "title#288:21": {
+        "type": "TEXT",
+        "defaultValue": "Status"
+      },
+      "selected": {
+        "type": "VARIANT",
+        "defaultValue": "none",
+        "variantOptions": [
+          "none",
+          "some",
+          "many"
+        ]
+      },
+      "Open": {
+        "type": "VARIANT",
+        "defaultValue": "false",
+        "variantOptions": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "private": {
+      "nodeId": "288:4466",
+      "key": "ac75ab1b78e63dc7db8747252a561469f71ef017"
+    }
+  },
+  "variants": [
+    {
+      "props": {
+        "selected": "none",
+        "Open": "false"
+      },
+      "private": {
+        "nodeId": "288:3752"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "PopoverTrigger",
+          "type": "FRAME",
+          "children": [
+            {
+              "name": "Button",
+              "type": "FRAME",
+              "paints": [
+                "Style::button/outline/bg",
+                "Style::button/outline/border"
+              ],
+              "vars": {
+                "itemSpacing": "Style::button/gap/sm",
+                "paddingLeft": "Style::button/padding-x/sm",
+                "paddingRight": "Style::button/padding-x/sm",
+                "height": "Style::button/height/sm",
+                "topLeftRadius": "Style::button/radius/sm",
+                "topRightRadius": "Style::button/radius/sm",
+                "bottomLeftRadius": "Style::button/radius/sm",
+                "bottomRightRadius": "Style::button/radius/sm",
+                "strokeTopWeight": "Style::button/border-width",
+                "strokeBottomWeight": "Style::button/border-width",
+                "strokeLeftWeight": "Style::button/border-width",
+                "strokeRightWeight": "Style::button/border-width",
+                "fills": [
+                  "Style::button/outline/bg"
+                ],
+                "strokes": [
+                  "Style::button/outline/border"
+                ]
+              },
+              "children": [
+                {
+                  "name": "icon-left",
+                  "set": "circle-plus",
+                  "infrastructure": "icon-infrastructure"
+                },
+                {
+                  "name": "label",
+                  "type": "TEXT",
+                  "vars": {
+                    "fontSize": "Style::table/font-size",
+                    "fontFamily": "Font::font/sans",
+                    "fontWeight": "Font::font/weight/medium",
+                    "fills": [
+                      "Style::button/outline/fg"
+                    ]
+                  },
+                  "characters": "Status"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "selected": "none",
+        "Open": "true"
+      },
+      "private": {
+        "nodeId": "288:3766"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "PopoverTrigger",
+          "type": "FRAME",
+          "children": [
+            {
+              "name": "Button",
+              "type": "FRAME",
+              "paints": [
+                "Style::button/outline/bg",
+                "Style::button/outline/border"
+              ],
+              "vars": {
+                "itemSpacing": "Style::button/gap/sm",
+                "paddingLeft": "Style::button/padding-x/sm",
+                "paddingRight": "Style::button/padding-x/sm",
+                "height": "Style::button/height/sm",
+                "topLeftRadius": "Style::button/radius/sm",
+                "topRightRadius": "Style::button/radius/sm",
+                "bottomLeftRadius": "Style::button/radius/sm",
+                "bottomRightRadius": "Style::button/radius/sm",
+                "strokeTopWeight": "Style::button/border-width",
+                "strokeBottomWeight": "Style::button/border-width",
+                "strokeLeftWeight": "Style::button/border-width",
+                "strokeRightWeight": "Style::button/border-width",
+                "fills": [
+                  "Style::button/outline/bg"
+                ],
+                "strokes": [
+                  "Style::button/outline/border"
+                ]
+              },
+              "children": [
+                {
+                  "name": "icon-left",
+                  "set": "circle-plus",
+                  "infrastructure": "icon-infrastructure"
+                },
+                {
+                  "name": "label",
+                  "type": "TEXT",
+                  "vars": {
+                    "fontSize": "Style::table/font-size",
+                    "fontFamily": "Font::font/sans",
+                    "fontWeight": "Font::font/weight/medium",
+                    "fills": [
+                      "Style::button/outline/fg"
+                    ]
+                  },
+                  "characters": "Status"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PopoverContent",
+          "set": "Command",
+          "children": [
+            {
+              "name": "input-wrapper",
+              "type": "FRAME",
+              "children": [
+                {
+                  "name": "CommandInput",
+                  "set": "CommandInput",
+                  "variant": "dir=ltr",
+                  "text": "Status",
+                  "children": [
+                    {
+                      "name": "search-icon",
+                      "set": "search",
+                      "infrastructure": "icon-infrastructure"
+                    },
+                    {
+                      "name": "input",
+                      "type": "TEXT"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "CommandList",
+              "type": "SLOT",
+              "children": [
+                {
+                  "name": "CommandGroup",
+                  "set": "CommandGroup",
+                  "text": "Suggestions",
+                  "children": [
+                    {
+                      "name": "Items",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "CommandItem",
+                          "set": "CommandItem",
+                          "variant": "state=default, dir=ltr",
+                          "icon": "Checked=unchecked, State=enabled",
+                          "text": "Backlog",
+                          "children": [
+                            {
+                              "name": "icon",
+                              "set": "Checkbox",
+                              "variant": "Checked=unchecked, State=enabled"
+                            },
+                            {
+                              "name": "label",
+                              "type": "TEXT"
+                            },
+                            {
+                              "name": "CommandShortcut",
+                              "type": "TEXT"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "CommandItem",
+                          "set": "CommandItem",
+                          "variant": "state=default, dir=ltr",
+                          "icon": "Checked=unchecked, State=enabled",
+                          "text": "Todo",
+                          "children": [
+                            {
+                              "name": "icon",
+                              "set": "Checkbox",
+                              "variant": "Checked=unchecked, State=enabled"
+                            },
+                            {
+                              "name": "label",
+                              "type": "TEXT"
+                            },
+                            {
+                              "name": "CommandShortcut",
+                              "type": "TEXT"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "CommandItem",
+                          "set": "CommandItem",
+                          "variant": "state=default, dir=ltr",
+                          "icon": "Checked=unchecked, State=enabled",
+                          "text": "In Progress",
+                          "children": [
+                            {
+                              "name": "icon",
+                              "set": "Checkbox",
+                              "variant": "Checked=unchecked, State=enabled"
+                            },
+                            {
+                              "name": "label",
+                              "type": "TEXT"
+                            },
+                            {
+                              "name": "CommandShortcut",
+                              "type": "TEXT"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "CommandItem",
+                          "set": "CommandItem",
+                          "variant": "state=default, dir=ltr",
+                          "icon": "Checked=unchecked, State=enabled",
+                          "text": "Done",
+                          "children": [
+                            {
+                              "name": "icon",
+                              "set": "Checkbox",
+                              "variant": "Checked=unchecked, State=enabled"
+                            },
+                            {
+                              "name": "label",
+                              "type": "TEXT"
+                            },
+                            {
+                              "name": "CommandShortcut",
+                              "type": "TEXT"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "CommandItem",
+                          "set": "CommandItem",
+                          "variant": "state=default, dir=ltr",
+                          "icon": "Checked=unchecked, State=enabled",
+                          "text": "Canceled",
+                          "children": [
+                            {
+                              "name": "icon",
+                              "set": "Checkbox",
+                              "variant": "Checked=unchecked, State=enabled"
+                            },
+                            {
+                              "name": "label",
+                              "type": "TEXT"
+                            },
+                            {
+                              "name": "CommandShortcut",
+                              "type": "TEXT"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "selected": "some",
+        "Open": "false"
+      },
+      "private": {
+        "nodeId": "288:3990"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "PopoverTrigger",
+          "type": "FRAME",
+          "children": [
+            {
+              "name": "Button",
+              "type": "FRAME",
+              "paints": [
+                "Style::button/outline/bg",
+                "Style::button/outline/border"
+              ],
+              "vars": {
+                "itemSpacing": "Style::button/gap/sm",
+                "paddingLeft": "Style::button/padding-x/sm",
+                "paddingRight": "Style::button/padding-x/sm",
+                "height": "Style::button/height/sm",
+                "topLeftRadius": "Style::button/radius/sm",
+                "topRightRadius": "Style::button/radius/sm",
+                "bottomLeftRadius": "Style::button/radius/sm",
+                "bottomRightRadius": "Style::button/radius/sm",
+                "strokeTopWeight": "Style::button/border-width",
+                "strokeBottomWeight": "Style::button/border-width",
+                "strokeLeftWeight": "Style::button/border-width",
+                "strokeRightWeight": "Style::button/border-width",
+                "fills": [
+                  "Style::button/outline/bg"
+                ],
+                "strokes": [
+                  "Style::button/outline/border"
+                ]
+              },
+              "children": [
+                {
+                  "name": "icon-left",
+                  "set": "circle-plus",
+                  "infrastructure": "icon-infrastructure"
+                },
+                {
+                  "name": "label",
+                  "type": "TEXT",
+                  "vars": {
+                    "fontSize": "Style::table/font-size",
+                    "fontFamily": "Font::font/sans",
+                    "fontWeight": "Font::font/weight/medium",
+                    "fills": [
+                      "Style::button/outline/fg"
+                    ]
+                  },
+                  "characters": "Status"
+                },
+                {
+                  "name": "Separator",
+                  "set": "Separator",
+                  "variant": "orientation=vertical, dir=ltr"
+                },
+                {
+                  "name": "badges",
+                  "type": "FRAME",
+                  "vars": {
+                    "itemSpacing": "Primitives::spacing/1"
+                  },
+                  "children": [
+                    {
+                      "name": "Badge",
+                      "set": "Badge",
+                      "variant": "variant=secondary, dir=ltr",
+                      "text": "In Progress",
+                      "children": [
+                        {
+                          "name": "label",
+                          "type": "FRAME",
+                          "children": [
+                            {
+                              "name": "text",
+                              "type": "TEXT",
+                              "characters": "In Progress"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Badge",
+                      "set": "Badge",
+                      "variant": "variant=secondary, dir=ltr",
+                      "text": "Todo",
+                      "children": [
+                        {
+                          "name": "label",
+                          "type": "FRAME",
+                          "children": [
+                            {
+                              "name": "text",
+                              "type": "TEXT",
+                              "characters": "Todo"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "selected": "some",
+        "Open": "true"
+      },
+      "private": {
+        "nodeId": "288:4020"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "PopoverTrigger",
+          "type": "FRAME",
+          "children": [
+            {
+              "name": "Button",
+              "type": "FRAME",
+              "paints": [
+                "Style::button/outline/bg",
+                "Style::button/outline/border"
+              ],
+              "vars": {
+                "itemSpacing": "Style::button/gap/sm",
+                "paddingLeft": "Style::button/padding-x/sm",
+                "paddingRight": "Style::button/padding-x/sm",
+                "height": "Style::button/height/sm",
+                "topLeftRadius": "Style::button/radius/sm",
+                "topRightRadius": "Style::button/radius/sm",
+                "bottomLeftRadius": "Style::button/radius/sm",
+                "bottomRightRadius": "Style::button/radius/sm",
+                "strokeTopWeight": "Style::button/border-width",
+                "strokeBottomWeight": "Style::button/border-width",
+                "strokeLeftWeight": "Style::button/border-width",
+                "strokeRightWeight": "Style::button/border-width",
+                "fills": [
+                  "Style::button/outline/bg"
+                ],
+                "strokes": [
+                  "Style::button/outline/border"
+                ]
+              },
+              "children": [
+                {
+                  "name": "icon-left",
+                  "set": "circle-plus",
+                  "infrastructure": "icon-infrastructure"
+                },
+                {
+                  "name": "label",
+                  "type": "TEXT",
+                  "vars": {
+                    "fontSize": "Style::table/font-size",
+                    "fontFamily": "Font::font/sans",
+                    "fontWeight": "Font::font/weight/medium",
+                    "fills": [
+                      "Style::button/outline/fg"
+                    ]
+                  },
+                  "characters": "Status"
+                },
+                {
+                  "name": "Separator",
+                  "set": "Separator",
+                  "variant": "orientation=vertical, dir=ltr"
+                },
+                {
+                  "name": "badges",
+                  "type": "FRAME",
+                  "vars": {
+                    "itemSpacing": "Primitives::spacing/1"
+                  },
+                  "children": [
+                    {
+                      "name": "Badge",
+                      "set": "Badge",
+                      "variant": "variant=secondary, dir=ltr",
+                      "text": "In Progress",
+                      "children": [
+                        {
+                          "name": "label",
+                          "type": "FRAME",
+                          "children": [
+                            {
+                              "name": "text",
+                              "type": "TEXT",
+                              "characters": "In Progress"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Badge",
+                      "set": "Badge",
+                      "variant": "variant=secondary, dir=ltr",
+                      "text": "Todo",
+                      "children": [
+                        {
+                          "name": "label",
+                          "type": "FRAME",
+                          "children": [
+                            {
+                              "name": "text",
+                              "type": "TEXT",
+                              "characters": "Todo"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PopoverContent",
+          "set": "Command",
+          "children": [
+            {
+              "name": "input-wrapper",
+              "type": "FRAME",
+              "children": [
+                {
+                  "name": "CommandInput",
+                  "set": "CommandInput",
+                  "variant": "dir=ltr",
+                  "text": "Status",
+                  "children": [
+                    {
+                      "name": "search-icon",
+                      "set": "search",
+                      "infrastructure": "icon-infrastructure"
+                    },
+                    {
+                      "name": "input",
+                      "type": "TEXT"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "CommandList",
+              "type": "SLOT",
+              "children": [
+                {
+                  "name": "CommandGroup",
+                  "set": "CommandGroup",
+                  "text": "Suggestions",
+                  "children": [
+                    {
+                      "name": "Items",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "CommandItem",
+                          "set": "CommandItem",
+                          "variant": "state=default, dir=ltr",
+                          "icon": "Checked=unchecked, State=enabled",
+                          "text": "Backlog",
+                          "children": [
+                            {
+                              "name": "icon",
+                              "set": "Checkbox",
+                              "variant": "Checked=unchecked, State=enabled"
+                            },
+                            {
+                              "name": "label",
+                              "type": "TEXT"
+                            },
+                            {
+                              "name": "CommandShortcut",
+                              "type": "TEXT"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "CommandItem",
+                          "set": "CommandItem",
+                          "variant": "state=default, dir=ltr",
+                          "icon": "Checked=checked, State=enabled",
+                          "text": "Todo",
+                          "children": [
+                            {
+                              "name": "icon",
+                              "set": "Checkbox",
+                              "variant": "Checked=checked, State=enabled",
+                              "children": [
+                                {
+                                  "name": "CheckboxIndicator",
+                                  "set": "Icon",
+                                  "variant": "size=14, strokeWidth=2, color=primary-foreground",
+                                  "icon": "check"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "label",
+                              "type": "TEXT"
+                            },
+                            {
+                              "name": "CommandShortcut",
+                              "type": "TEXT"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "CommandItem",
+                          "set": "CommandItem",
+                          "variant": "state=default, dir=ltr",
+                          "icon": "Checked=checked, State=enabled",
+                          "text": "In Progress",
+                          "children": [
+                            {
+                              "name": "icon",
+                              "set": "Checkbox",
+                              "variant": "Checked=checked, State=enabled",
+                              "children": [
+                                {
+                                  "name": "CheckboxIndicator",
+                                  "set": "Icon",
+                                  "variant": "size=14, strokeWidth=2, color=primary-foreground",
+                                  "icon": "check"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "label",
+                              "type": "TEXT"
+                            },
+                            {
+                              "name": "CommandShortcut",
+                              "type": "TEXT"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "CommandItem",
+                          "set": "CommandItem",
+                          "variant": "state=default, dir=ltr",
+                          "icon": "Checked=unchecked, State=enabled",
+                          "text": "Done",
+                          "children": [
+                            {
+                              "name": "icon",
+                              "set": "Checkbox",
+                              "variant": "Checked=unchecked, State=enabled"
+                            },
+                            {
+                              "name": "label",
+                              "type": "TEXT"
+                            },
+                            {
+                              "name": "CommandShortcut",
+                              "type": "TEXT"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "CommandItem",
+                          "set": "CommandItem",
+                          "variant": "state=default, dir=ltr",
+                          "icon": "Checked=unchecked, State=enabled",
+                          "text": "Canceled",
+                          "children": [
+                            {
+                              "name": "icon",
+                              "set": "Checkbox",
+                              "variant": "Checked=unchecked, State=enabled"
+                            },
+                            {
+                              "name": "label",
+                              "type": "TEXT"
+                            },
+                            {
+                              "name": "CommandShortcut",
+                              "type": "TEXT"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "CommandSeparator",
+                  "set": "CommandSeparator",
+                  "children": [
+                    {
+                      "name": "line",
+                      "type": "RECTANGLE",
+                      "paints": [
+                        "Style::command/separator"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "CommandGroup",
+                  "set": "CommandGroup",
+                  "text": "Suggestions",
+                  "children": [
+                    {
+                      "name": "Items",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "CommandItem",
+                          "set": "CommandItem",
+                          "variant": "state=default, dir=ltr",
+                          "icon": "circle",
+                          "text": "Clear filters",
+                          "children": [
+                            {
+                              "name": "label",
+                              "type": "TEXT"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "selected": "many",
+        "Open": "false"
+      },
+      "private": {
+        "nodeId": "288:4234"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "PopoverTrigger",
+          "type": "FRAME",
+          "children": [
+            {
+              "name": "Button",
+              "type": "FRAME",
+              "paints": [
+                "Style::button/outline/bg",
+                "Style::button/outline/border"
+              ],
+              "vars": {
+                "itemSpacing": "Style::button/gap/sm",
+                "paddingLeft": "Style::button/padding-x/sm",
+                "paddingRight": "Style::button/padding-x/sm",
+                "height": "Style::button/height/sm",
+                "topLeftRadius": "Style::button/radius/sm",
+                "topRightRadius": "Style::button/radius/sm",
+                "bottomLeftRadius": "Style::button/radius/sm",
+                "bottomRightRadius": "Style::button/radius/sm",
+                "strokeTopWeight": "Style::button/border-width",
+                "strokeBottomWeight": "Style::button/border-width",
+                "strokeLeftWeight": "Style::button/border-width",
+                "strokeRightWeight": "Style::button/border-width",
+                "fills": [
+                  "Style::button/outline/bg"
+                ],
+                "strokes": [
+                  "Style::button/outline/border"
+                ]
+              },
+              "children": [
+                {
+                  "name": "icon-left",
+                  "set": "circle-plus",
+                  "infrastructure": "icon-infrastructure"
+                },
+                {
+                  "name": "label",
+                  "type": "TEXT",
+                  "vars": {
+                    "fontSize": "Style::table/font-size",
+                    "fontFamily": "Font::font/sans",
+                    "fontWeight": "Font::font/weight/medium",
+                    "fills": [
+                      "Style::button/outline/fg"
+                    ]
+                  },
+                  "characters": "Status"
+                },
+                {
+                  "name": "Separator",
+                  "set": "Separator",
+                  "variant": "orientation=vertical, dir=ltr"
+                },
+                {
+                  "name": "badges",
+                  "type": "FRAME",
+                  "vars": {
+                    "itemSpacing": "Primitives::spacing/1"
+                  },
+                  "children": [
+                    {
+                      "name": "Badge",
+                      "set": "Badge",
+                      "variant": "variant=secondary, dir=ltr",
+                      "text": "3 selected",
+                      "children": [
+                        {
+                          "name": "label",
+                          "type": "FRAME",
+                          "children": [
+                            {
+                              "name": "text",
+                              "type": "TEXT",
+                              "characters": "3 selected"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "selected": "many",
+        "Open": "true"
+      },
+      "private": {
+        "nodeId": "288:4256"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "PopoverTrigger",
+          "type": "FRAME",
+          "children": [
+            {
+              "name": "Button",
+              "type": "FRAME",
+              "paints": [
+                "Style::button/outline/bg",
+                "Style::button/outline/border"
+              ],
+              "vars": {
+                "itemSpacing": "Style::button/gap/sm",
+                "paddingLeft": "Style::button/padding-x/sm",
+                "paddingRight": "Style::button/padding-x/sm",
+                "height": "Style::button/height/sm",
+                "topLeftRadius": "Style::button/radius/sm",
+                "topRightRadius": "Style::button/radius/sm",
+                "bottomLeftRadius": "Style::button/radius/sm",
+                "bottomRightRadius": "Style::button/radius/sm",
+                "strokeTopWeight": "Style::button/border-width",
+                "strokeBottomWeight": "Style::button/border-width",
+                "strokeLeftWeight": "Style::button/border-width",
+                "strokeRightWeight": "Style::button/border-width",
+                "fills": [
+                  "Style::button/outline/bg"
+                ],
+                "strokes": [
+                  "Style::button/outline/border"
+                ]
+              },
+              "children": [
+                {
+                  "name": "icon-left",
+                  "set": "circle-plus",
+                  "infrastructure": "icon-infrastructure"
+                },
+                {
+                  "name": "label",
+                  "type": "TEXT",
+                  "vars": {
+                    "fontSize": "Style::table/font-size",
+                    "fontFamily": "Font::font/sans",
+                    "fontWeight": "Font::font/weight/medium",
+                    "fills": [
+                      "Style::button/outline/fg"
+                    ]
+                  },
+                  "characters": "Status"
+                },
+                {
+                  "name": "Separator",
+                  "set": "Separator",
+                  "variant": "orientation=vertical, dir=ltr"
+                },
+                {
+                  "name": "badges",
+                  "type": "FRAME",
+                  "vars": {
+                    "itemSpacing": "Primitives::spacing/1"
+                  },
+                  "children": [
+                    {
+                      "name": "Badge",
+                      "set": "Badge",
+                      "variant": "variant=secondary, dir=ltr",
+                      "text": "3 selected",
+                      "children": [
+                        {
+                          "name": "label",
+                          "type": "FRAME",
+                          "children": [
+                            {
+                              "name": "text",
+                              "type": "TEXT",
+                              "characters": "3 selected"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PopoverContent",
+          "set": "Command",
+          "children": [
+            {
+              "name": "input-wrapper",
+              "type": "FRAME",
+              "children": [
+                {
+                  "name": "CommandInput",
+                  "set": "CommandInput",
+                  "variant": "dir=ltr",
+                  "text": "Status",
+                  "children": [
+                    {
+                      "name": "search-icon",
+                      "set": "search",
+                      "infrastructure": "icon-infrastructure"
+                    },
+                    {
+                      "name": "input",
+                      "type": "TEXT"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "CommandList",
+              "type": "SLOT",
+              "children": [
+                {
+                  "name": "CommandGroup",
+                  "set": "CommandGroup",
+                  "text": "Suggestions",
+                  "children": [
+                    {
+                      "name": "Items",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "CommandItem",
+                          "set": "CommandItem",
+                          "variant": "state=default, dir=ltr",
+                          "icon": "Checked=unchecked, State=enabled",
+                          "text": "Backlog",
+                          "children": [
+                            {
+                              "name": "icon",
+                              "set": "Checkbox",
+                              "variant": "Checked=unchecked, State=enabled"
+                            },
+                            {
+                              "name": "label",
+                              "type": "TEXT"
+                            },
+                            {
+                              "name": "CommandShortcut",
+                              "type": "TEXT"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "CommandItem",
+                          "set": "CommandItem",
+                          "variant": "state=default, dir=ltr",
+                          "icon": "Checked=checked, State=enabled",
+                          "text": "Todo",
+                          "children": [
+                            {
+                              "name": "icon",
+                              "set": "Checkbox",
+                              "variant": "Checked=checked, State=enabled",
+                              "children": [
+                                {
+                                  "name": "CheckboxIndicator",
+                                  "set": "Icon",
+                                  "variant": "size=14, strokeWidth=2, color=primary-foreground",
+                                  "icon": "check"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "label",
+                              "type": "TEXT"
+                            },
+                            {
+                              "name": "CommandShortcut",
+                              "type": "TEXT"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "CommandItem",
+                          "set": "CommandItem",
+                          "variant": "state=default, dir=ltr",
+                          "icon": "Checked=checked, State=enabled",
+                          "text": "In Progress",
+                          "children": [
+                            {
+                              "name": "icon",
+                              "set": "Checkbox",
+                              "variant": "Checked=checked, State=enabled",
+                              "children": [
+                                {
+                                  "name": "CheckboxIndicator",
+                                  "set": "Icon",
+                                  "variant": "size=14, strokeWidth=2, color=primary-foreground",
+                                  "icon": "check"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "label",
+                              "type": "TEXT"
+                            },
+                            {
+                              "name": "CommandShortcut",
+                              "type": "TEXT"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "CommandItem",
+                          "set": "CommandItem",
+                          "variant": "state=default, dir=ltr",
+                          "icon": "Checked=checked, State=enabled",
+                          "text": "Done",
+                          "children": [
+                            {
+                              "name": "icon",
+                              "set": "Checkbox",
+                              "variant": "Checked=checked, State=enabled",
+                              "children": [
+                                {
+                                  "name": "CheckboxIndicator",
+                                  "set": "Icon",
+                                  "variant": "size=14, strokeWidth=2, color=primary-foreground",
+                                  "icon": "check"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "label",
+                              "type": "TEXT"
+                            },
+                            {
+                              "name": "CommandShortcut",
+                              "type": "TEXT"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "CommandItem",
+                          "set": "CommandItem",
+                          "variant": "state=default, dir=ltr",
+                          "icon": "Checked=unchecked, State=enabled",
+                          "text": "Canceled",
+                          "children": [
+                            {
+                              "name": "icon",
+                              "set": "Checkbox",
+                              "variant": "Checked=unchecked, State=enabled"
+                            },
+                            {
+                              "name": "label",
+                              "type": "TEXT"
+                            },
+                            {
+                              "name": "CommandShortcut",
+                              "type": "TEXT"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "CommandSeparator",
+                  "set": "CommandSeparator",
+                  "children": [
+                    {
+                      "name": "line",
+                      "type": "RECTANGLE",
+                      "paints": [
+                        "Style::command/separator"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "CommandGroup",
+                  "set": "CommandGroup",
+                  "text": "Suggestions",
+                  "children": [
+                    {
+                      "name": "Items",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "CommandItem",
+                          "set": "CommandItem",
+                          "variant": "state=default, dir=ltr",
+                          "icon": "circle",
+                          "text": "Clear filters",
+                          "children": [
+                            {
+                              "name": "label",
+                              "type": "TEXT"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

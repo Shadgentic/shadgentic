@@ -1,0 +1,512 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.toast",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Toast",
+  "description": "A brief notification shown in a stack at the edge of the screen. Canonical behavior follows the pinned shadcn/ui base-nova Toast on Base UI 1.9.0 Toast: Toaster provides a toast manager and renders, through a portal, the viewport listing each toast the application adds (an icon for its type, its title and description, an optional action and a close button). Adding, updating and closing toasts, promises, timers, stacking, swiping and announcements are Base UI runtime and the application's; the evaluator only reads the declared styles. Distinct from Sonner (a separate implementation on the sonner library) and from Alert (inline, not transient).",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/toast.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream). The Figma Toast page represents this implementation (D14 as amended in Step 6e-7; DSC-001)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "toast",
+    "docs": "https://ui.shadcn.com/docs/components/base/toast"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.type",
+      "title": "Type",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The toast's type (the type passed to the toast manager's add, or set by promise; data-type on the toast and its parts). Base UI accepts any string; Toaster's list draws an icon for success, info, warning, error (in the destructive color) and loading (spinning). default stands for no type or any other value: no icon.",
+      "values": [
+        "default",
+        "success",
+        "info",
+        "warning",
+        "error",
+        "loading"
+      ],
+      "default": "default"
+    },
+    {
+      "id": "prop.priority",
+      "title": "Priority",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "How urgently the toast is announced (the toast's priority): low renders role=dialog in the polite region; high renders role=alertdialog, announced assertively (Base UI; runtime, Step 7).",
+      "values": [
+        "low",
+        "high"
+      ],
+      "default": "low"
+    },
+    {
+      "id": "prop.timeout",
+      "title": "Timeout",
+      "origin": "upstream",
+      "type": "number",
+      "description": "Milliseconds before a toast closes on its own (ToastProvider or Toaster timeout, or the toast's own timeout); 0 keeps it until it is closed. Timers are Base UI runtime.",
+      "default": 5000
+    },
+    {
+      "id": "prop.limit",
+      "title": "Limit",
+      "origin": "upstream",
+      "type": "number",
+      "description": "The number of toasts shown at once (ToastProvider or Toaster limit); older toasts beyond it are marked data-limited and hidden.",
+      "default": 3
+    },
+    {
+      "id": "prop.title",
+      "title": "Title",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The toast's title (consumer data passed to the manager; ToastTitle renders it, or nothing when absent)."
+    },
+    {
+      "id": "prop.description",
+      "title": "Description",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The toast's description (consumer data; ToastDescription renders it, or nothing when absent)."
+    },
+    {
+      "id": "prop.action-props",
+      "title": "Action props",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Props of the toast's action button (the toast's actionProps, such as its label and onClick); ToastAction renders only when they are given."
+    },
+    {
+      "id": "prop.toast-manager",
+      "title": "Toast manager",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The manager Toaster provides (toastManager; the module's toast by default, or one from createToastManager); add, close, update and promise are called on it by the application."
+    },
+    {
+      "id": "prop.swipe-direction",
+      "title": "Swipe direction",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The directions a toast can be swiped away in (Toast swipeDirection; Base UI's default, down and right, in Toaster's list). Gesture recognition is Base UI runtime."
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Consumer content of a composed toast, or the application Toaster wraps; any number of toasts are listed by the manager."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.expanded",
+      "kind": "semantic",
+      "description": "The stack is expanded (data-expanded on the toast and its content): the pointer is over the viewport or focus is inside it, so every toast is shown at its own height and offset (Base UI)."
+    },
+    {
+      "id": "state.behind",
+      "kind": "semantic",
+      "description": "The toast is not the frontmost one (data-behind on its content): its content is hidden while the stack is collapsed."
+    },
+    {
+      "id": "state.limited",
+      "kind": "semantic",
+      "description": "The toast exceeds the limit (data-limited): it is hidden."
+    },
+    {
+      "id": "state.focus-visible",
+      "kind": "interaction",
+      "description": "The toast has keyboard focus (:focus-visible); the viewport is reached with F6."
+    },
+    {
+      "id": "state.hover",
+      "kind": "interaction",
+      "description": "The pointer is over the close or action button (:hover)."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.viewport",
+      "role": "element",
+      "cardinality": "1",
+      "description": "ToastViewport (data-slot=toast-viewport): the fixed region (role=region, aria-live=polite, aria-label Notifications) that stacks the toasts at the bottom of the screen, full width on small screens and max-w-sm at the end from the sm breakpoint. Rendered by Toaster through ToastPortal at the end of the document body."
+    },
+    {
+      "id": "part.toast",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "Toast (data-slot=toast): one notification (Base UI Toast.Root; role=dialog, or alertdialog at high priority; data-type, data-expanded, data-limited, data-swiping, data-swipe-direction, data-starting-style and data-ending-style), stacked with runtime CSS variables (--toast-index, --toast-offset-y, --toast-height)."
+    },
+    {
+      "id": "part.content",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "ToastContent (data-slot=toast-content): the toast's row of icon, text, action and close (data-expanded while the stack is expanded, data-behind when not the frontmost toast)."
+    },
+    {
+      "id": "part.icon",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The type icon Toaster's list draws (an svg in a data-slot=toast-icon span) for success, info, warning, error and loading; none for any other type."
+    },
+    {
+      "id": "part.text",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The column holding the title and the description in Toaster's list."
+    },
+    {
+      "id": "part.title",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "ToastTitle (data-slot=toast-title): the title (an h2), rendered only when the toast has one."
+    },
+    {
+      "id": "part.description",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "ToastDescription (data-slot=toast-description): the description (a p), rendered only when the toast has one."
+    },
+    {
+      "id": "part.action",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "ToastAction (data-slot=toast-action): the action button, rendered as Button (variant outline, size sm) only when the toast has action props."
+    },
+    {
+      "id": "part.close",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "ToastClose (data-slot=toast-close, aria-label Close toast): the close button, rendered as Button (variant ghost, size icon-sm) with an X icon."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.toast-bg",
+      "part": "part.toast",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.toast.bg"
+    },
+    {
+      "id": "binding.toast-fg",
+      "part": "part.toast",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.toast.fg"
+    },
+    {
+      "id": "binding.toast-border-width",
+      "part": "part.toast",
+      "property": "border-width",
+      "priority": 0,
+      "token": "sg.token.component.toast.border-width"
+    },
+    {
+      "id": "binding.toast-border-color",
+      "part": "part.toast",
+      "property": "border-color",
+      "priority": 0,
+      "token": "sg.token.component.toast.border"
+    },
+    {
+      "id": "binding.toast-border-color-focus",
+      "part": "part.toast",
+      "property": "border-color",
+      "priority": 10,
+      "token": "sg.token.semantic.ring",
+      "when": {
+        "state": "state.focus-visible"
+      }
+    },
+    {
+      "id": "binding.toast-radius",
+      "part": "part.toast",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.toast.radius"
+    },
+    {
+      "id": "binding.toast-opacity-limited",
+      "part": "part.toast",
+      "property": "opacity",
+      "priority": 10,
+      "token": "sg.token.base.opacity.0",
+      "when": {
+        "state": "state.limited"
+      }
+    },
+    {
+      "id": "binding.toast-ring-width-focus",
+      "part": "part.toast",
+      "property": "ring-width",
+      "priority": 10,
+      "token": "sg.token.base.ring-width.3",
+      "when": {
+        "state": "state.focus-visible"
+      }
+    },
+    {
+      "id": "binding.toast-ring-color-focus",
+      "part": "part.toast",
+      "property": "ring-color",
+      "priority": 10,
+      "token": "sg.token.semantic.alpha.ring.50",
+      "when": {
+        "state": "state.focus-visible"
+      }
+    },
+    {
+      "id": "binding.content-padding-start",
+      "part": "part.content",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.toast.padding"
+    },
+    {
+      "id": "binding.content-padding-end",
+      "part": "part.content",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.toast.padding"
+    },
+    {
+      "id": "binding.content-padding-block",
+      "part": "part.content",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.toast.padding"
+    },
+    {
+      "id": "binding.content-gap",
+      "part": "part.content",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.toast.gap"
+    },
+    {
+      "id": "binding.content-opacity-behind",
+      "part": "part.content",
+      "property": "opacity",
+      "priority": 10,
+      "token": "sg.token.base.opacity.0",
+      "when": {
+        "state": "state.behind"
+      }
+    },
+    {
+      "id": "binding.content-opacity-expanded",
+      "part": "part.content",
+      "property": "opacity",
+      "priority": 20,
+      "token": "sg.token.base.opacity.100",
+      "when": {
+        "state": "state.expanded"
+      }
+    },
+    {
+      "id": "binding.text-gap",
+      "part": "part.text",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.toast.text-gap"
+    },
+    {
+      "id": "binding.icon-size",
+      "part": "part.icon",
+      "property": "icon-size",
+      "priority": 0,
+      "token": "sg.token.component.toast.icon-size"
+    },
+    {
+      "id": "binding.icon-fg",
+      "part": "part.icon",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.toast.icon"
+    },
+    {
+      "id": "binding.icon-fg-error",
+      "part": "part.icon",
+      "property": "foreground-color",
+      "priority": 10,
+      "token": "sg.token.component.toast.icon-error",
+      "when": {
+        "prop": "prop.type",
+        "in": [
+          "error"
+        ]
+      }
+    },
+    {
+      "id": "binding.title-font-size",
+      "part": "part.title",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.base.font-size.sm"
+    },
+    {
+      "id": "binding.title-font-weight",
+      "part": "part.title",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.base.font-weight.medium"
+    },
+    {
+      "id": "binding.description-font-size",
+      "part": "part.description",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.base.font-size.sm"
+    },
+    {
+      "id": "binding.description-fg",
+      "part": "part.description",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.toast.description"
+    },
+    {
+      "id": "binding.close-fg",
+      "part": "part.close",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.toast.close-fg"
+    },
+    {
+      "id": "binding.close-fg-hover",
+      "part": "part.close",
+      "property": "foreground-color",
+      "priority": 10,
+      "token": "sg.token.semantic.foreground",
+      "when": {
+        "state": "state.hover"
+      }
+    },
+    {
+      "id": "binding.close-radius",
+      "part": "part.close",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.toast.close-radius"
+    }
+  ],
+  "required": [],
+  "accessibility": [
+    {
+      "id": "a11y.live-region",
+      "requirement": "The viewport is a polite live region (role=region, aria-live=polite, aria-label Notifications); toasts added to it are announced without moving focus (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "4.1.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.priority",
+      "requirement": "Use high priority only for urgent toasts: they render role=alertdialog and are announced assertively, interrupting the user (Base UI; runtime, Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "4.1.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.timing",
+      "requirement": "Toasts that close on their own pause while the pointer is over the viewport, focus is inside it or the window is inactive; give toasts the user must act on no timeout (timeout 0) (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.2.1",
+        "2.2.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.keyboard",
+      "requirement": "F6 moves focus into the viewport; the toast, its action and its close button are reached with Tab and activated with Enter or Space; Escape closes the focused toast; focus returns to where it was when the viewport is left (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1",
+        "2.4.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.close-name",
+      "requirement": "The close button is named Close toast (aria-label); keep a name when replacing its icon.",
+      "source": "shadgentic",
+      "wcag": [
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.action",
+      "requirement": "An action must also be reachable without the toast (for example from the page it concerns), since the toast closes on its own.",
+      "source": "shadgentic",
+      "wcag": [
+        "2.2.1",
+        "3.2.4"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.focus-visible",
+      "requirement": "A focused toast shows a 3 px ring and a ring-colored border; the action and close buttons show Button's ring.",
+      "source": "upstream",
+      "wcag": [
+        "2.4.7",
+        "1.4.11"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.swipe",
+      "requirement": "Swiping a toast away has a keyboard and pointer alternative: the close button (Base UI; runtime, Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "2.5.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.motion",
+      "requirement": "The stacking, entry, exit and swipe transitions respect reduced motion (runtime, unverified, Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "2.3.3"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.types",
+    "example.action",
+    "example.persistent",
+    "example.promise"
+  ]
+}

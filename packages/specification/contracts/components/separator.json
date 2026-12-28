@@ -1,0 +1,124 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.separator",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Separator",
+  "description": "Visually or semantically separates content. Canonical behavior follows the pinned shadcn/ui base-nova Separator (Base UI primitive).",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/separator.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "separator",
+    "docs": "https://ui.shadcn.com/docs/components/separator"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.orientation",
+      "title": "Orientation",
+      "description": "Base UI renders it as aria-orientation and data-orientation.",
+      "origin": "upstream",
+      "type": "enum",
+      "values": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal"
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "ariaRole": "separator",
+      "cardinality": "1",
+      "description": "The separator line. Base UI renders a div with role separator."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.color",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.separator.color"
+    },
+    {
+      "id": "binding.thickness-horizontal",
+      "part": "part.root",
+      "property": "height",
+      "priority": 10,
+      "when": {
+        "prop": "prop.orientation",
+        "in": [
+          "horizontal"
+        ]
+      },
+      "token": "sg.token.base.border-width.1"
+    },
+    {
+      "id": "binding.thickness-vertical",
+      "part": "part.root",
+      "property": "width",
+      "priority": 10,
+      "when": {
+        "prop": "prop.orientation",
+        "in": [
+          "vertical"
+        ]
+      },
+      "token": "sg.token.base.border-width.1"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.root",
+      "property": "background-color"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.role",
+      "requirement": "The root exposes the separator role with aria-orientation matching the orientation (Base UI primitive).",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "verification": "automated"
+    },
+    {
+      "id": "a11y.decorative",
+      "requirement": "The pinned primitive always exposes the separator role and has no decorative option; a purely decorative separator is not distinguished by this component.",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.vertical"
+  ]
+}

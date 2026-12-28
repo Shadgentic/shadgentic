@@ -1,0 +1,493 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.drawer",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Drawer",
+  "description": "A panel attached to an edge of the screen that the user can swipe to dismiss or resize between snap points. Canonical behavior follows the pinned shadcn/ui base-nova Drawer on Base UI Drawer (not vaul): Drawer is the Root (no element; modal by default, swipe direction down by default, optional snap points), DrawerContent renders a Portal, the Backdrop (only when modal is true), the Viewport and the Popup with an optional swipe handle and the Content. DrawerHeader, DrawerTitle, DrawerDescription and DrawerFooter structure consumer content. Swiping, snapping, nesting, focus, inertness and dismissal are Base UI runtime; sizes and transforms come from runtime custom properties and are never computed here.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/drawer.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "drawer",
+    "docs": "https://ui.shadcn.com/docs/components/drawer"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.open",
+      "title": "Open",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Controlled open state (Root open)."
+    },
+    {
+      "id": "prop.default-open",
+      "title": "Default open",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Initial open state when uncontrolled (Root defaultOpen).",
+      "default": false
+    },
+    {
+      "id": "prop.modal",
+      "title": "Modal",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "Whether the dialog traps focus and makes the rest of the page inert (Root modal: true, false or trap-focus).",
+      "values": [
+        "true",
+        "false",
+        "trap-focus"
+      ],
+      "default": "true"
+    },
+    {
+      "id": "prop.disable-pointer-dismissal",
+      "title": "Disable pointer dismissal",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "An outside pointer press does not close it (Root disablePointerDismissal).",
+      "default": false
+    },
+    {
+      "id": "prop.swipe-direction",
+      "title": "Swipe direction",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The direction that dismisses the drawer; it also sets the edge (down: bottom, up: top, left, right) and the swipe axis (Root swipeDirection; data-swipe-direction).",
+      "values": [
+        "down",
+        "up",
+        "left",
+        "right"
+      ],
+      "default": "down"
+    },
+    {
+      "id": "prop.snap-points",
+      "title": "Snap points",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Heights or fractions the drawer snaps to (Root snapPoints, consumer data)."
+    },
+    {
+      "id": "prop.snap-point",
+      "title": "Snap point",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The controlled active snap point (Root snapPoint)."
+    },
+    {
+      "id": "prop.default-snap-point",
+      "title": "Default snap point",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The initial snap point (Root defaultSnapPoint)."
+    },
+    {
+      "id": "prop.snap-to-sequential-points",
+      "title": "Snap to sequential points",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "A swipe moves at most one snap point (Root snapToSequentialPoints).",
+      "default": false
+    },
+    {
+      "id": "prop.show-swipe-handle",
+      "title": "Show swipe handle",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Render the swipe handle bar (Drawer showSwipeHandle).",
+      "default": false
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Consumer content and actions."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.open",
+      "kind": "semantic",
+      "description": "The popup is open (data-open); while it closes it carries data-closed until its exit transition ends, then it unmounts."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.trigger",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The trigger (a button by default); its data-popup-open follows the popup."
+    },
+    {
+      "id": "part.backdrop",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "The Backdrop: a fixed full-screen overlay behind the popup. Rendered through a portal at the end of the document body: a logical child of the component, never a DOM descendant of the trigger. Rendered only when modal is true."
+    },
+    {
+      "id": "part.viewport",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The Viewport (data-slot=drawer-viewport): a fixed full-screen layer that holds the popup. Rendered through a portal at the end of the document body: a logical child of the component, never a DOM descendant of the trigger."
+    },
+    {
+      "id": "part.popup",
+      "role": "element",
+      "cardinality": "1",
+      "description": "DrawerContent's Popup (data-slot=drawer-popup, data-swipe-direction, data-swipe-axis): the panel on the swipe edge, sized and moved by runtime custom properties."
+    },
+    {
+      "id": "part.handle",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "DrawerSwipeHandle (data-slot=drawer-swipe-handle): the handle's hit area along the swipe axis."
+    },
+    {
+      "id": "part.handle-bar",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "The handle's visible bar: its ::after pseudo-element, a rounded pill along the edge."
+    },
+    {
+      "id": "part.content",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The Content (data-slot=drawer-content): the scrollable area for consumer content."
+    },
+    {
+      "id": "part.header",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "DrawerHeader: groups the title and description."
+    },
+    {
+      "id": "part.title",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "DrawerTitle: names the popup (aria-labelledby)."
+    },
+    {
+      "id": "part.description",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "DrawerDescription: describes the popup (aria-describedby)."
+    },
+    {
+      "id": "part.footer",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "DrawerFooter: the actions. Pushed to the end of the content."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.backdrop-bg",
+      "part": "part.backdrop",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.dialog.overlay"
+    },
+    {
+      "id": "binding.popup-bg",
+      "part": "part.popup",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.semantic.popover"
+    },
+    {
+      "id": "binding.popup-fg",
+      "part": "part.popup",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.semantic.popover-foreground"
+    },
+    {
+      "id": "binding.popup-font-size",
+      "part": "part.popup",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.drawer.text.sm"
+    },
+    {
+      "id": "binding.popup-border-top",
+      "part": "part.popup",
+      "property": "border-block-start-width",
+      "priority": 10,
+      "when": {
+        "prop": "prop.swipe-direction",
+        "in": [
+          "down"
+        ]
+      },
+      "token": "sg.token.component.drawer.border-width"
+    },
+    {
+      "id": "binding.popup-border-bottom",
+      "part": "part.popup",
+      "property": "border-block-end-width",
+      "priority": 10,
+      "when": {
+        "prop": "prop.swipe-direction",
+        "in": [
+          "up"
+        ]
+      },
+      "token": "sg.token.component.drawer.border-width"
+    },
+    {
+      "id": "binding.popup-border-color",
+      "part": "part.popup",
+      "property": "border-color",
+      "priority": 0,
+      "token": "sg.token.component.drawer.border"
+    },
+    {
+      "id": "binding.bar-bg",
+      "part": "part.handle-bar",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.drawer.handle"
+    },
+    {
+      "id": "binding.bar-height-y",
+      "part": "part.handle-bar",
+      "property": "height",
+      "priority": 10,
+      "when": {
+        "prop": "prop.swipe-direction",
+        "in": [
+          "down",
+          "up"
+        ]
+      },
+      "token": "sg.token.component.drawer.bar-height-y"
+    },
+    {
+      "id": "binding.bar-width-y",
+      "part": "part.handle-bar",
+      "property": "width",
+      "priority": 10,
+      "when": {
+        "prop": "prop.swipe-direction",
+        "in": [
+          "down",
+          "up"
+        ]
+      },
+      "token": "sg.token.component.drawer.bar-width-y"
+    },
+    {
+      "id": "binding.bar-height-x",
+      "part": "part.handle-bar",
+      "property": "height",
+      "priority": 10,
+      "when": {
+        "prop": "prop.swipe-direction",
+        "in": [
+          "left",
+          "right"
+        ]
+      },
+      "token": "sg.token.component.drawer.bar-height-x"
+    },
+    {
+      "id": "binding.bar-width-x",
+      "part": "part.handle-bar",
+      "property": "width",
+      "priority": 10,
+      "when": {
+        "prop": "prop.swipe-direction",
+        "in": [
+          "left",
+          "right"
+        ]
+      },
+      "token": "sg.token.component.drawer.bar-width-x"
+    },
+    {
+      "id": "binding.bar-radius",
+      "part": "part.handle-bar",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.radius.full"
+    },
+    {
+      "id": "binding.header-padding-start",
+      "part": "part.header",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.base.spacing.4"
+    },
+    {
+      "id": "binding.header-padding-end",
+      "part": "part.header",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.base.spacing.4"
+    },
+    {
+      "id": "binding.header-padding-top",
+      "part": "part.header",
+      "property": "padding-block-start",
+      "priority": 0,
+      "token": "sg.token.base.spacing.4"
+    },
+    {
+      "id": "binding.header-gap",
+      "part": "part.header",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.drawer.header-gap"
+    },
+    {
+      "id": "binding.footer-padding-start",
+      "part": "part.footer",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.base.spacing.4"
+    },
+    {
+      "id": "binding.footer-padding-end",
+      "part": "part.footer",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.base.spacing.4"
+    },
+    {
+      "id": "binding.footer-padding-bottom",
+      "part": "part.footer",
+      "property": "padding-block-end",
+      "priority": 0,
+      "token": "sg.token.base.spacing.4"
+    },
+    {
+      "id": "binding.footer-gap",
+      "part": "part.footer",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.base.spacing.2"
+    },
+    {
+      "id": "binding.title-font-size",
+      "part": "part.title",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.drawer.text.base"
+    },
+    {
+      "id": "binding.title-font-weight",
+      "part": "part.title",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.component.drawer.title-font-weight"
+    },
+    {
+      "id": "binding.title-fg",
+      "part": "part.title",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.drawer.fg"
+    },
+    {
+      "id": "binding.description-fg",
+      "part": "part.description",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.drawer.muted-fg"
+    },
+    {
+      "id": "binding.description-font-size",
+      "part": "part.description",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.drawer.text.sm"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.popup",
+      "property": "background-color"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.dialog",
+      "requirement": "The popup is a dialog labelled by its title and described by its description (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.focus",
+      "requirement": "A modal drawer traps focus, makes the page inert and locks scrolling; closing returns focus to the trigger (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.4.3",
+        "2.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.swipe",
+      "requirement": "Swiping is never the only way to close or resize: Escape, the close control and outside presses (unless disabled) also close it (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.5.1",
+        "2.1.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.motion",
+      "requirement": "The drawer animates with transforms; respect reduced motion where the consumer can (runtime, Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "2.3.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.handle",
+      "requirement": "The swipe handle is decorative (aria-hidden); provide a visible close control.",
+      "source": "upstream",
+      "wcag": [
+        "2.5.1"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.direction",
+    "example.handle",
+    "example.snap-points",
+    "example.non-modal"
+  ]
+}

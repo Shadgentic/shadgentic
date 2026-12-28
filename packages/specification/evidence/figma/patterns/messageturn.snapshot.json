@@ -1,0 +1,737 @@
+{
+  "snapshotVersion": 1,
+  "snapshotKind": "composition",
+  "capturedAt": "2026-12-08T21:24:23Z",
+  "source": {
+    "tool": "figma-console-mcp",
+    "method": "Desktop Bridge plugin, read-only traversal of the MessageTurn component set (Step 6g-2): visible nodes only; each instance with its main component's set and variant, its text property and, for icon instances, the swapped icon's name. Hidden layers are not drawn and are omitted.",
+    "rawCaptureSha256": "1d17c1a408bc4a4b6bf445029e83f653671aed2943e1fee941182e578edbfe12"
+  },
+  "completeness": {
+    "variants": 4,
+    "expected": 4,
+    "cartesian": true
+  },
+  "componentSet": {
+    "name": "MessageTurn",
+    "description": "MessageTurn (Message in the AI Elements docs): one turn. from=user is a muted Bubble on an end-aligned Message with Copy and Edit actions; from=assistant is the Markdown reply (with a CodeBlock) and Copy, Good, Bad and Retry actions. Slot children holds the base Message, whose MessageContent slot holds the parts; each action is a TooltipTrigger with a ghost icon-sm Button.",
+    "defaultVariant": "from=user, dir=ltr",
+    "properties": {
+      "children#655:0": {
+        "type": "SLOT"
+      },
+      "from": {
+        "type": "VARIANT",
+        "defaultValue": "user",
+        "variantOptions": [
+          "user",
+          "assistant"
+        ]
+      },
+      "dir": {
+        "type": "VARIANT",
+        "defaultValue": "ltr",
+        "variantOptions": [
+          "ltr",
+          "rtl"
+        ]
+      }
+    },
+    "private": {
+      "nodeId": "655:505",
+      "key": "8d73b74b490298a1b5d406cde2d92c65c42f6ef5"
+    }
+  },
+  "variants": [
+    {
+      "props": {
+        "from": "user",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "655:501"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0
+      },
+      "children": [
+        {
+          "name": "children",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "Message",
+              "set": "Message",
+              "variant": "align=end, dir=ltr",
+              "children": [
+                {
+                  "name": "MessageContent",
+                  "set": "MessageContent",
+                  "variant": "align=end, dir=ltr",
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "Bubble",
+                          "set": "Bubble",
+                          "variant": "variant=muted, align=end, dir=ltr",
+                          "text": "How do I add a settings dialog? It should open from the gear icon in the header.",
+                          "children": [
+                            {
+                              "name": "BubbleContent",
+                              "type": "FRAME",
+                              "children": [
+                                {
+                                  "name": "content",
+                                  "type": "TEXT",
+                                  "characters": "How do I add a settings dialog? It should open from the gear icon in the header."
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "name": "MessageFooter",
+                          "set": "MessageFooter",
+                          "variant": "variant=default, dir=ltr",
+                          "children": [
+                            {
+                              "name": "children",
+                              "type": "SLOT",
+                              "children": [
+                                {
+                                  "name": "TooltipTrigger (copy)",
+                                  "set": "TooltipTrigger",
+                                  "children": [
+                                    {
+                                      "name": "children",
+                                      "type": "SLOT",
+                                      "children": [
+                                        {
+                                          "name": "Button",
+                                          "set": "Button",
+                                          "variant": "variant=ghost, size=icon-sm, state=enabled, dir=ltr",
+                                          "text": "Label",
+                                          "children": [
+                                            {
+                                              "name": "icon",
+                                              "set": "Icon",
+                                              "variant": "size=16, strokeWidth=2, color=foreground",
+                                              "icon": "copy"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TooltipTrigger (pencil)",
+                                  "set": "TooltipTrigger",
+                                  "children": [
+                                    {
+                                      "name": "children",
+                                      "type": "SLOT",
+                                      "children": [
+                                        {
+                                          "name": "Button",
+                                          "set": "Button",
+                                          "variant": "variant=ghost, size=icon-sm, state=enabled, dir=ltr",
+                                          "text": "Label",
+                                          "children": [
+                                            {
+                                              "name": "icon",
+                                              "set": "Icon",
+                                              "variant": "size=16, strokeWidth=2, color=foreground",
+                                              "icon": "pencil"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "from": "assistant",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "655:502"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0
+      },
+      "children": [
+        {
+          "name": "children",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "Message",
+              "set": "Message",
+              "variant": "align=start, dir=ltr",
+              "children": [
+                {
+                  "name": "MessageContent",
+                  "set": "MessageContent",
+                  "variant": "align=start, dir=ltr",
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "Markdown",
+                          "set": "Markdown",
+                          "variant": "dir=ltr",
+                          "text": "Install Dialog, then open it from the gear button in site-header.tsx.",
+                          "children": [
+                            {
+                              "name": "text",
+                              "type": "TEXT"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "CodeBlock",
+                          "set": "CodeBlock",
+                          "variant": "variant=default, size=sm, header=false, dir=ltr",
+                          "children": [
+                            {
+                              "name": "CodeBlockContent",
+                              "set": "CodeBlockContent",
+                              "variant": "size=sm, header=false",
+                              "children": [
+                                {
+                                  "name": "children",
+                                  "type": "SLOT",
+                                  "children": [
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "npx shadcn@latest add dialog",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "name": "Markdown",
+                          "set": "Markdown",
+                          "variant": "dir=ltr",
+                          "text": "Wrap the button in a DialogTrigger and put the settings form in DialogContent. Focus moves into the dialog when it opens, and Esc closes it.",
+                          "children": [
+                            {
+                              "name": "text",
+                              "type": "TEXT"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "MessageFooter",
+                          "set": "MessageFooter",
+                          "variant": "variant=default, dir=ltr",
+                          "children": [
+                            {
+                              "name": "children",
+                              "type": "SLOT",
+                              "children": [
+                                {
+                                  "name": "TooltipTrigger (copy)",
+                                  "set": "TooltipTrigger",
+                                  "children": [
+                                    {
+                                      "name": "children",
+                                      "type": "SLOT",
+                                      "children": [
+                                        {
+                                          "name": "Button",
+                                          "set": "Button",
+                                          "variant": "variant=ghost, size=icon-sm, state=enabled, dir=ltr",
+                                          "text": "Label",
+                                          "children": [
+                                            {
+                                              "name": "icon",
+                                              "set": "Icon",
+                                              "variant": "size=16, strokeWidth=2, color=foreground",
+                                              "icon": "copy"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TooltipTrigger (thumbs-up)",
+                                  "set": "TooltipTrigger",
+                                  "children": [
+                                    {
+                                      "name": "children",
+                                      "type": "SLOT",
+                                      "children": [
+                                        {
+                                          "name": "Button",
+                                          "set": "Button",
+                                          "variant": "variant=ghost, size=icon-sm, state=enabled, dir=ltr",
+                                          "text": "Label",
+                                          "children": [
+                                            {
+                                              "name": "icon",
+                                              "set": "Icon",
+                                              "variant": "size=16, strokeWidth=2, color=foreground",
+                                              "icon": "thumbs-up"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TooltipTrigger (thumbs-down)",
+                                  "set": "TooltipTrigger",
+                                  "children": [
+                                    {
+                                      "name": "children",
+                                      "type": "SLOT",
+                                      "children": [
+                                        {
+                                          "name": "Button",
+                                          "set": "Button",
+                                          "variant": "variant=ghost, size=icon-sm, state=enabled, dir=ltr",
+                                          "text": "Label",
+                                          "children": [
+                                            {
+                                              "name": "icon",
+                                              "set": "Icon",
+                                              "variant": "size=16, strokeWidth=2, color=foreground",
+                                              "icon": "thumbs-down"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TooltipTrigger (refresh-ccw)",
+                                  "set": "TooltipTrigger",
+                                  "children": [
+                                    {
+                                      "name": "children",
+                                      "type": "SLOT",
+                                      "children": [
+                                        {
+                                          "name": "Button",
+                                          "set": "Button",
+                                          "variant": "variant=ghost, size=icon-sm, state=enabled, dir=ltr",
+                                          "text": "Label",
+                                          "children": [
+                                            {
+                                              "name": "icon",
+                                              "set": "Icon",
+                                              "variant": "size=16, strokeWidth=2, color=foreground",
+                                              "icon": "refresh-ccw"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "from": "user",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "655:503"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0
+      },
+      "children": [
+        {
+          "name": "children",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "Message",
+              "set": "Message",
+              "variant": "align=end, dir=rtl",
+              "children": [
+                {
+                  "name": "MessageContent",
+                  "set": "MessageContent",
+                  "variant": "align=end, dir=rtl",
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "Bubble",
+                          "set": "Bubble",
+                          "variant": "variant=muted, align=end, dir=rtl",
+                          "text": "كيف أضيف نافذة إعدادات؟ يجب أن تفتح من أيقونة الترس في الترويسة.",
+                          "children": [
+                            {
+                              "name": "BubbleContent",
+                              "type": "FRAME",
+                              "children": [
+                                {
+                                  "name": "content",
+                                  "type": "TEXT",
+                                  "characters": "كيف أضيف نافذة إعدادات؟ يجب أن تفتح من أيقونة الترس في الترويسة."
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "name": "MessageFooter",
+                          "set": "MessageFooter",
+                          "variant": "variant=default, dir=rtl",
+                          "children": [
+                            {
+                              "name": "children",
+                              "type": "SLOT",
+                              "children": [
+                                {
+                                  "name": "TooltipTrigger (copy)",
+                                  "set": "TooltipTrigger",
+                                  "children": [
+                                    {
+                                      "name": "children",
+                                      "type": "SLOT",
+                                      "children": [
+                                        {
+                                          "name": "Button",
+                                          "set": "Button",
+                                          "variant": "variant=ghost, size=icon-sm, state=enabled, dir=rtl",
+                                          "text": "Label",
+                                          "children": [
+                                            {
+                                              "name": "icon",
+                                              "set": "Icon",
+                                              "variant": "size=16, strokeWidth=2, color=foreground",
+                                              "icon": "copy"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TooltipTrigger (pencil)",
+                                  "set": "TooltipTrigger",
+                                  "children": [
+                                    {
+                                      "name": "children",
+                                      "type": "SLOT",
+                                      "children": [
+                                        {
+                                          "name": "Button",
+                                          "set": "Button",
+                                          "variant": "variant=ghost, size=icon-sm, state=enabled, dir=rtl",
+                                          "text": "Label",
+                                          "children": [
+                                            {
+                                              "name": "icon",
+                                              "set": "Icon",
+                                              "variant": "size=16, strokeWidth=2, color=foreground",
+                                              "icon": "pencil"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "from": "assistant",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "655:504"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0
+      },
+      "children": [
+        {
+          "name": "children",
+          "type": "SLOT",
+          "children": [
+            {
+              "name": "Message",
+              "set": "Message",
+              "variant": "align=start, dir=rtl",
+              "children": [
+                {
+                  "name": "MessageContent",
+                  "set": "MessageContent",
+                  "variant": "align=start, dir=rtl",
+                  "children": [
+                    {
+                      "name": "children",
+                      "type": "SLOT",
+                      "children": [
+                        {
+                          "name": "Markdown",
+                          "set": "Markdown",
+                          "variant": "dir=rtl",
+                          "text": "ثبّت Dialog، ثم افتحه من زر الترس في site-header.tsx.",
+                          "children": [
+                            {
+                              "name": "text",
+                              "type": "TEXT"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "CodeBlock",
+                          "set": "CodeBlock",
+                          "variant": "variant=default, size=sm, header=false, dir=ltr",
+                          "children": [
+                            {
+                              "name": "CodeBlockContent",
+                              "set": "CodeBlockContent",
+                              "variant": "size=sm, header=false",
+                              "children": [
+                                {
+                                  "name": "children",
+                                  "type": "SLOT",
+                                  "children": [
+                                    {
+                                      "name": "CodeBlockLine",
+                                      "set": "CodeBlockLine",
+                                      "variant": "variant=default, numbered=false, size=sm",
+                                      "text": "npx shadcn@latest add dialog",
+                                      "children": [
+                                        {
+                                          "name": "content",
+                                          "type": "TEXT"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "name": "Markdown",
+                          "set": "Markdown",
+                          "variant": "dir=rtl",
+                          "text": "غلّف الزر بـ DialogTrigger وضع نموذج الإعدادات في DialogContent. ينتقل التركيز إلى النافذة عند فتحها، ويغلقها Esc.",
+                          "children": [
+                            {
+                              "name": "text",
+                              "type": "TEXT"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "MessageFooter",
+                          "set": "MessageFooter",
+                          "variant": "variant=default, dir=rtl",
+                          "children": [
+                            {
+                              "name": "children",
+                              "type": "SLOT",
+                              "children": [
+                                {
+                                  "name": "TooltipTrigger (copy)",
+                                  "set": "TooltipTrigger",
+                                  "children": [
+                                    {
+                                      "name": "children",
+                                      "type": "SLOT",
+                                      "children": [
+                                        {
+                                          "name": "Button",
+                                          "set": "Button",
+                                          "variant": "variant=ghost, size=icon-sm, state=enabled, dir=rtl",
+                                          "text": "Label",
+                                          "children": [
+                                            {
+                                              "name": "icon",
+                                              "set": "Icon",
+                                              "variant": "size=16, strokeWidth=2, color=foreground",
+                                              "icon": "copy"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TooltipTrigger (thumbs-up)",
+                                  "set": "TooltipTrigger",
+                                  "children": [
+                                    {
+                                      "name": "children",
+                                      "type": "SLOT",
+                                      "children": [
+                                        {
+                                          "name": "Button",
+                                          "set": "Button",
+                                          "variant": "variant=ghost, size=icon-sm, state=enabled, dir=rtl",
+                                          "text": "Label",
+                                          "children": [
+                                            {
+                                              "name": "icon",
+                                              "set": "Icon",
+                                              "variant": "size=16, strokeWidth=2, color=foreground",
+                                              "icon": "thumbs-up"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TooltipTrigger (thumbs-down)",
+                                  "set": "TooltipTrigger",
+                                  "children": [
+                                    {
+                                      "name": "children",
+                                      "type": "SLOT",
+                                      "children": [
+                                        {
+                                          "name": "Button",
+                                          "set": "Button",
+                                          "variant": "variant=ghost, size=icon-sm, state=enabled, dir=rtl",
+                                          "text": "Label",
+                                          "children": [
+                                            {
+                                              "name": "icon",
+                                              "set": "Icon",
+                                              "variant": "size=16, strokeWidth=2, color=foreground",
+                                              "icon": "thumbs-down"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "TooltipTrigger (refresh-ccw)",
+                                  "set": "TooltipTrigger",
+                                  "children": [
+                                    {
+                                      "name": "children",
+                                      "type": "SLOT",
+                                      "children": [
+                                        {
+                                          "name": "Button",
+                                          "set": "Button",
+                                          "variant": "variant=ghost, size=icon-sm, state=enabled, dir=rtl",
+                                          "text": "Label",
+                                          "children": [
+                                            {
+                                              "name": "icon",
+                                              "set": "Icon",
+                                              "variant": "size=16, strokeWidth=2, color=foreground",
+                                              "icon": "refresh-ccw"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

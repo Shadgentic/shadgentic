@@ -1,0 +1,241 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.kbd",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Kbd",
+  "description": "Displays keyboard notation: a key or a key combination. Canonical behavior follows the pinned shadcn/ui base-nova Kbd (a native kbd element). Notation only, never an interactive control. KbdGroup (the same module) composes several keys in one inline row; it is composition, not a separate canonical component.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/kbd.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "kbd",
+    "docs": "https://ui.shadcn.com/docs/components/kbd"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The key label, optionally with an icon."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The kbd element: one key, an inline flex row with a gap between icon and label."
+    },
+    {
+      "id": "part.icon",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "An optional key icon (any svg without an explicit size class)."
+    },
+    {
+      "id": "part.label",
+      "role": "content",
+      "cardinality": "1",
+      "description": "The key label text."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction",
+    "sg.config.axis.tooltip-content"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.bg",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.kbd.bg"
+    },
+    {
+      "id": "binding.bg-tooltip",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 10,
+      "when": {
+        "context": "sg.config.axis.tooltip-content",
+        "in": [
+          "sg.config.tooltip-content.inside"
+        ]
+      },
+      "token": "sg.token.component.tooltip.kbd.bg"
+    },
+    {
+      "id": "binding.fg",
+      "part": "part.root",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.kbd.fg"
+    },
+    {
+      "id": "binding.fg-tooltip",
+      "part": "part.root",
+      "property": "foreground-color",
+      "priority": 10,
+      "when": {
+        "context": "sg.config.axis.tooltip-content",
+        "in": [
+          "sg.config.tooltip-content.inside"
+        ]
+      },
+      "token": "sg.token.component.tooltip.kbd.fg"
+    },
+    {
+      "id": "binding.height",
+      "part": "part.root",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.component.kbd.height"
+    },
+    {
+      "id": "binding.radius",
+      "part": "part.root",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.kbd.radius"
+    },
+    {
+      "id": "binding.padding-start",
+      "part": "part.root",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.kbd.pad-x"
+    },
+    {
+      "id": "binding.padding-end",
+      "part": "part.root",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.kbd.pad-x"
+    },
+    {
+      "id": "binding.gap",
+      "part": "part.root",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.base.spacing.1"
+    },
+    {
+      "id": "binding.font-size",
+      "part": "part.root",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.kbd.font-size"
+    },
+    {
+      "id": "binding.line-height",
+      "part": "part.root",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.base.line-height.xs"
+    },
+    {
+      "id": "binding.font-weight",
+      "part": "part.root",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.base.font-weight.medium"
+    },
+    {
+      "id": "binding.pointer-events",
+      "part": "part.root",
+      "property": "pointer-events",
+      "priority": 0,
+      "keyword": "none"
+    },
+    {
+      "id": "binding.icon-size",
+      "part": "part.icon",
+      "property": "icon-size",
+      "priority": 0,
+      "when": {
+        "part": "part.icon",
+        "present": true
+      },
+      "token": "sg.token.base.spacing.3"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.root",
+      "property": "background-color"
+    },
+    {
+      "part": "part.root",
+      "property": "foreground-color"
+    },
+    {
+      "part": "part.root",
+      "property": "height"
+    },
+    {
+      "part": "part.root",
+      "property": "radius"
+    },
+    {
+      "part": "part.root",
+      "property": "font-size"
+    },
+    {
+      "part": "part.root",
+      "property": "font-weight"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.notation",
+      "requirement": "Rendered as a native kbd element: keyboard input notation, read as text. It is not focusable and has no keyboard interaction of its own; pointer events are disabled.",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1"
+      ],
+      "verification": "automated"
+    },
+    {
+      "id": "a11y.combination",
+      "requirement": "A key combination is a KbdGroup: nested kbd elements, the semantics HTML defines for key combinations.",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.symbol-labels",
+      "requirement": "Symbol-only labels (for example ⌘) need a text alternative when the symbol alone does not convey the key.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.1.1"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.group",
+    "example.in-tooltip"
+  ]
+}

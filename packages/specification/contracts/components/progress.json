@@ -1,0 +1,224 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.progress",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Progress",
+  "description": "Shows the completion of a task. Canonical behavior follows the pinned shadcn/ui base-nova Progress (Base UI Progress: root, track, indicator, label and value). The value is a consumer-controlled number between min and max, or null for the indeterminate state Base UI supports (data-indeterminate; no aria-valuenow). Upstream adds no indeterminate styling: the indicator then has no width. The indicator width is an inline style Base UI derives from the value (runtime geometry).",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/progress.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "progress",
+    "docs": "https://ui.shadcn.com/docs/components/progress"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.value",
+      "title": "Value",
+      "origin": "upstream",
+      "type": "number",
+      "description": "Completion between min and max; null is indeterminate (Base UI)."
+    },
+    {
+      "id": "prop.min",
+      "title": "Min",
+      "origin": "upstream",
+      "type": "number",
+      "description": "Lower bound.",
+      "default": 0
+    },
+    {
+      "id": "prop.max",
+      "title": "Max",
+      "origin": "upstream",
+      "type": "number",
+      "description": "Upper bound.",
+      "default": 100
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "ProgressLabel and ProgressValue, rendered before the track."
+    }
+  ],
+  "states": [],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The progress root: a wrapping row with a gap; Base UI renders role=progressbar."
+    },
+    {
+      "id": "part.label",
+      "role": "content",
+      "cardinality": "0..1",
+      "description": "ProgressLabel."
+    },
+    {
+      "id": "part.value",
+      "role": "content",
+      "cardinality": "0..1",
+      "description": "ProgressValue: the formatted value."
+    },
+    {
+      "id": "part.track",
+      "role": "element",
+      "cardinality": "1",
+      "description": "ProgressTrack (rendered by Progress)."
+    },
+    {
+      "id": "part.indicator",
+      "role": "element",
+      "cardinality": "1",
+      "description": "ProgressIndicator: width from the value (inline style)."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.gap",
+      "part": "part.root",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.progress.label-gap"
+    },
+    {
+      "id": "binding.label-font-size",
+      "part": "part.label",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.progress.font-size"
+    },
+    {
+      "id": "binding.label-line-height",
+      "part": "part.label",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.component.progress.line-height"
+    },
+    {
+      "id": "binding.label-font-weight",
+      "part": "part.label",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.component.progress.label-font-weight"
+    },
+    {
+      "id": "binding.value-font-size",
+      "part": "part.value",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.progress.value-font-size"
+    },
+    {
+      "id": "binding.value-line-height",
+      "part": "part.value",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.component.progress.value-line-height"
+    },
+    {
+      "id": "binding.value-fg",
+      "part": "part.value",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.progress.value-fg"
+    },
+    {
+      "id": "binding.track-height",
+      "part": "part.track",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.component.progress.height"
+    },
+    {
+      "id": "binding.track-bg",
+      "part": "part.track",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.progress.track"
+    },
+    {
+      "id": "binding.track-radius",
+      "part": "part.track",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.progress.radius"
+    },
+    {
+      "id": "binding.indicator-bg",
+      "part": "part.indicator",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.progress.indicator"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.track",
+      "property": "background-color"
+    },
+    {
+      "part": "part.indicator",
+      "property": "background-color"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.name",
+      "requirement": "The progress bar has an accessible name (ProgressLabel or aria-label); Base UI renders role=progressbar with aria-valuenow, min and max, or no aria-valuenow while indeterminate.",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.announce",
+      "requirement": "Progress changes are not announced by the bar itself; announcing completion is the application's responsibility, verified at runtime.",
+      "source": "shadgentic",
+      "wcag": [
+        "4.1.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.motion",
+      "requirement": "The indicator's transition respects reduced-motion preferences (runtime, Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "2.3.3"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.with-label",
+    "example.indeterminate"
+  ]
+}

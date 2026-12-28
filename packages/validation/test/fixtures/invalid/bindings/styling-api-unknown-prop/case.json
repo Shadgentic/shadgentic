@@ -1,0 +1,19 @@
+{
+  "base": "bindings",
+  "files": {
+    "binding-code.json": {
+      "patch": [
+        {
+          "op": "add",
+          "path": "/components/0/exports/1/covers/-",
+          "value": "prop.tone"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-B016"
+    ]
+  }
+}

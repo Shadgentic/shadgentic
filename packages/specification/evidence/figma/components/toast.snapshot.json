@@ -1,0 +1,4253 @@
+{
+ "snapshotVersion": 1,
+ "capturedAt": "2026-12-17T15:10:00Z",
+ "source": {
+  "tool": "figma-console-mcp",
+  "method": "Desktop Bridge plugin, read-only traversal of the Toast component set",
+  "rawCaptureSha256": "86a94647b044e3f25dc231e03a07acbd6cee0df63770762bde22c151b68ec098",
+  "variableSnapshot": "evidence/figma/variables.snapshot.json"
+ },
+ "completeness": {
+  "variants": 12,
+  "expected": 12,
+  "cartesian": true,
+  "unresolvedVariables": 0
+ },
+ "componentSet": {
+  "name": "Toast",
+  "description": "Toast root (data-slot=\"toast\"): rounded-2xl, border, bg-popover, shadow-lg, max-w-sm. Holds ToastContent.",
+  "documentationLinks": [],
+  "defaultVariant": "type=default, dir=ltr",
+  "properties": {
+   "type": {
+    "type": "VARIANT",
+    "defaultValue": "default",
+    "variantOptions": [
+     "default",
+     "success",
+     "info",
+     "warning",
+     "error",
+     "loading"
+    ]
+   },
+   "dir": {
+    "type": "VARIANT",
+    "defaultValue": "ltr",
+    "variantOptions": [
+     "ltr",
+     "rtl"
+    ]
+   }
+  },
+  "private": {
+   "nodeId": "90:2833",
+   "key": "49a14eb6286558ff2186cb11ba97085d293d5816"
+  }
+ },
+ "variants": [
+  {
+   "props": {
+    "type": "default",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 384,
+    "height": 78,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     18,
+     18,
+     18,
+     18
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/toast/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/toast/border"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -3,
+      "radius": 15,
+      "offset": {
+       "x": 0,
+       "y": 10
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Primitives/shadow/lg/layer-1/color",
+       "spread": "Primitives/shadow/lg/layer-1/spread",
+       "offsetX": "Primitives/shadow/lg/layer-1/x",
+       "offsetY": "Primitives/shadow/lg/layer-1/y",
+       "radius": "Primitives/shadow/lg/layer-1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -4,
+      "radius": 6,
+      "offset": {
+       "x": 0,
+       "y": 4
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Primitives/shadow/lg/layer-2/color",
+       "spread": "Primitives/shadow/lg/layer-2/spread",
+       "offsetX": "Primitives/shadow/lg/layer-2/x",
+       "offsetY": "Primitives/shadow/lg/layer-2/y",
+       "radius": "Primitives/shadow/lg/layer-2/blur"
+      }
+     }
+    ],
+    "effectStyle": "shadow/lg",
+    "variables": {
+     "width": [
+      "Style/toast/width"
+     ],
+     "topLeftRadius": [
+      "Style/toast/radius"
+     ],
+     "topRightRadius": [
+      "Style/toast/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/toast/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/toast/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/toast/border-width"
+     ],
+     "fills": [
+      "Style/toast/bg"
+     ],
+     "strokes": [
+      "Style/toast/border"
+     ],
+     "effects": [
+      "Primitives/shadow/lg/layer-1/x",
+      "Primitives/shadow/lg/layer-1/y",
+      "Primitives/shadow/lg/layer-1/blur",
+      "Primitives/shadow/lg/layer-1/spread",
+      "Primitives/shadow/lg/layer-1/color",
+      "Primitives/shadow/lg/layer-2/x",
+      "Primitives/shadow/lg/layer-2/y",
+      "Primitives/shadow/lg/layer-2/blur",
+      "Primitives/shadow/lg/layer-2/spread",
+      "Primitives/shadow/lg/layer-2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "ToastContent",
+     "type": "INSTANCE",
+     "width": 382,
+     "height": 76,
+     "layout": "HORIZONTAL",
+     "padding": [
+      16,
+      16,
+      16,
+      16
+     ],
+     "gap": 12,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Style/toast/gap"
+      ],
+      "paddingLeft": [
+       "Style/toast/padding"
+      ],
+      "paddingTop": [
+       "Style/toast/padding"
+      ],
+      "paddingRight": [
+       "Style/toast/padding"
+      ],
+      "paddingBottom": [
+       "Style/toast/padding"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 310,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/toast/title"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/toast/title"
+       ],
+       "fontSize": [
+        "Primitives/font-size/sm"
+       ],
+       "fontFamily": [
+        "Heading/font/heading"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/sm"
+       ],
+       "fontWeight": [
+        "Heading/font/weight/heading"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#603:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Semi Bold",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 600
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 600,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 310,
+      "height": 20,
+      "layout": "HORIZONTAL",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {
+       "visible": "Show Title#603:45"
+      },
+      "main": "dir=ltr",
+      "vector": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "89:2781"
+   }
+  },
+  {
+   "props": {
+    "type": "default",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 384,
+    "height": 78,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     18,
+     18,
+     18,
+     18
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/toast/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/toast/border"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -3,
+      "radius": 15,
+      "offset": {
+       "x": 0,
+       "y": 10
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Primitives/shadow/lg/layer-1/color",
+       "spread": "Primitives/shadow/lg/layer-1/spread",
+       "offsetX": "Primitives/shadow/lg/layer-1/x",
+       "offsetY": "Primitives/shadow/lg/layer-1/y",
+       "radius": "Primitives/shadow/lg/layer-1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -4,
+      "radius": 6,
+      "offset": {
+       "x": 0,
+       "y": 4
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Primitives/shadow/lg/layer-2/color",
+       "spread": "Primitives/shadow/lg/layer-2/spread",
+       "offsetX": "Primitives/shadow/lg/layer-2/x",
+       "offsetY": "Primitives/shadow/lg/layer-2/y",
+       "radius": "Primitives/shadow/lg/layer-2/blur"
+      }
+     }
+    ],
+    "effectStyle": "shadow/lg",
+    "variables": {
+     "width": [
+      "Style/toast/width"
+     ],
+     "topLeftRadius": [
+      "Style/toast/radius"
+     ],
+     "topRightRadius": [
+      "Style/toast/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/toast/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/toast/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/toast/border-width"
+     ],
+     "fills": [
+      "Style/toast/bg"
+     ],
+     "strokes": [
+      "Style/toast/border"
+     ],
+     "effects": [
+      "Primitives/shadow/lg/layer-1/x",
+      "Primitives/shadow/lg/layer-1/y",
+      "Primitives/shadow/lg/layer-1/blur",
+      "Primitives/shadow/lg/layer-1/spread",
+      "Primitives/shadow/lg/layer-1/color",
+      "Primitives/shadow/lg/layer-2/x",
+      "Primitives/shadow/lg/layer-2/y",
+      "Primitives/shadow/lg/layer-2/blur",
+      "Primitives/shadow/lg/layer-2/spread",
+      "Primitives/shadow/lg/layer-2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "ToastContent",
+     "type": "INSTANCE",
+     "width": 382,
+     "height": 76,
+     "layout": "HORIZONTAL",
+     "padding": [
+      16,
+      16,
+      16,
+      16
+     ],
+     "gap": 12,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Style/toast/gap"
+      ],
+      "paddingLeft": [
+       "Style/toast/padding"
+      ],
+      "paddingTop": [
+       "Style/toast/padding"
+      ],
+      "paddingRight": [
+       "Style/toast/padding"
+      ],
+      "paddingBottom": [
+       "Style/toast/padding"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 27,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/button/outline/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/button/outline/fg"
+       ],
+       "fontSize": [
+        "Style/button/font-size/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#6:0"
+      },
+      "fontSize": 12.800000190734863,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 28,
+      "height": 28,
+      "layout": "HORIZONTAL",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       8,
+       8,
+       8,
+       8
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "height": [
+        "Primitives/spacing/7"
+       ],
+       "topLeftRadius": [
+        "Style/toast/close-radius"
+       ],
+       "topRightRadius": [
+        "Style/toast/close-radius"
+       ],
+       "bottomLeftRadius": [
+        "Style/toast/close-radius"
+       ],
+       "bottomRightRadius": [
+        "Style/toast/close-radius"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Close#603:32"
+      },
+      "main": "ToastClose",
+      "vector": {
+       "strokeWeight": 1.5,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Style/toast/close-fg"
+        }
+       ],
+       "variables": {
+        "strokeWeight": [
+         "Primitives/icon/border/regular"
+        ],
+        "strokes": [
+         "Style/toast/close-fg"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "603:632"
+   }
+  },
+  {
+   "props": {
+    "type": "success",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 384,
+    "height": 78,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     18,
+     18,
+     18,
+     18
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/toast/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/toast/border"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -3,
+      "radius": 15,
+      "offset": {
+       "x": 0,
+       "y": 10
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Primitives/shadow/lg/layer-1/color",
+       "spread": "Primitives/shadow/lg/layer-1/spread",
+       "offsetX": "Primitives/shadow/lg/layer-1/x",
+       "offsetY": "Primitives/shadow/lg/layer-1/y",
+       "radius": "Primitives/shadow/lg/layer-1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -4,
+      "radius": 6,
+      "offset": {
+       "x": 0,
+       "y": 4
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Primitives/shadow/lg/layer-2/color",
+       "spread": "Primitives/shadow/lg/layer-2/spread",
+       "offsetX": "Primitives/shadow/lg/layer-2/x",
+       "offsetY": "Primitives/shadow/lg/layer-2/y",
+       "radius": "Primitives/shadow/lg/layer-2/blur"
+      }
+     }
+    ],
+    "effectStyle": "shadow/lg",
+    "variables": {
+     "width": [
+      "Style/toast/width"
+     ],
+     "topLeftRadius": [
+      "Style/toast/radius"
+     ],
+     "topRightRadius": [
+      "Style/toast/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/toast/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/toast/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/toast/border-width"
+     ],
+     "fills": [
+      "Style/toast/bg"
+     ],
+     "strokes": [
+      "Style/toast/border"
+     ],
+     "effects": [
+      "Primitives/shadow/lg/layer-1/x",
+      "Primitives/shadow/lg/layer-1/y",
+      "Primitives/shadow/lg/layer-1/blur",
+      "Primitives/shadow/lg/layer-1/spread",
+      "Primitives/shadow/lg/layer-1/color",
+      "Primitives/shadow/lg/layer-2/x",
+      "Primitives/shadow/lg/layer-2/y",
+      "Primitives/shadow/lg/layer-2/blur",
+      "Primitives/shadow/lg/layer-2/spread",
+      "Primitives/shadow/lg/layer-2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "ToastContent",
+     "type": "INSTANCE",
+     "width": 382,
+     "height": 76,
+     "layout": "HORIZONTAL",
+     "padding": [
+      16,
+      16,
+      16,
+      16
+     ],
+     "gap": 12,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Style/toast/gap"
+      ],
+      "paddingLeft": [
+       "Style/toast/padding"
+      ],
+      "paddingTop": [
+       "Style/toast/padding"
+      ],
+      "paddingRight": [
+       "Style/toast/padding"
+      ],
+      "paddingBottom": [
+       "Style/toast/padding"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 282,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/toast/title"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/toast/title"
+       ],
+       "fontSize": [
+        "Primitives/font-size/sm"
+       ],
+       "fontFamily": [
+        "Heading/font/heading"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/sm"
+       ],
+       "fontWeight": [
+        "Heading/font/weight/heading"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#603:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Semi Bold",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 600
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 600,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "HORIZONTAL",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {},
+      "main": "type=success",
+      "vector": {
+       "strokeWeight": 1.5,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Style/toast/icon"
+        }
+       ],
+       "variables": {
+        "strokeWeight": [
+         "Primitives/icon/border/regular"
+        ],
+        "strokes": [
+         "Style/toast/icon"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "89:2788"
+   }
+  },
+  {
+   "props": {
+    "type": "success",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 384,
+    "height": 78,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     18,
+     18,
+     18,
+     18
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/toast/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/toast/border"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -3,
+      "radius": 15,
+      "offset": {
+       "x": 0,
+       "y": 10
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Primitives/shadow/lg/layer-1/color",
+       "spread": "Primitives/shadow/lg/layer-1/spread",
+       "offsetX": "Primitives/shadow/lg/layer-1/x",
+       "offsetY": "Primitives/shadow/lg/layer-1/y",
+       "radius": "Primitives/shadow/lg/layer-1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -4,
+      "radius": 6,
+      "offset": {
+       "x": 0,
+       "y": 4
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Primitives/shadow/lg/layer-2/color",
+       "spread": "Primitives/shadow/lg/layer-2/spread",
+       "offsetX": "Primitives/shadow/lg/layer-2/x",
+       "offsetY": "Primitives/shadow/lg/layer-2/y",
+       "radius": "Primitives/shadow/lg/layer-2/blur"
+      }
+     }
+    ],
+    "effectStyle": "shadow/lg",
+    "variables": {
+     "width": [
+      "Style/toast/width"
+     ],
+     "topLeftRadius": [
+      "Style/toast/radius"
+     ],
+     "topRightRadius": [
+      "Style/toast/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/toast/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/toast/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/toast/border-width"
+     ],
+     "fills": [
+      "Style/toast/bg"
+     ],
+     "strokes": [
+      "Style/toast/border"
+     ],
+     "effects": [
+      "Primitives/shadow/lg/layer-1/x",
+      "Primitives/shadow/lg/layer-1/y",
+      "Primitives/shadow/lg/layer-1/blur",
+      "Primitives/shadow/lg/layer-1/spread",
+      "Primitives/shadow/lg/layer-1/color",
+      "Primitives/shadow/lg/layer-2/x",
+      "Primitives/shadow/lg/layer-2/y",
+      "Primitives/shadow/lg/layer-2/blur",
+      "Primitives/shadow/lg/layer-2/spread",
+      "Primitives/shadow/lg/layer-2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "ToastContent",
+     "type": "INSTANCE",
+     "width": 382,
+     "height": 76,
+     "layout": "HORIZONTAL",
+     "padding": [
+      16,
+      16,
+      16,
+      16
+     ],
+     "gap": 12,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Style/toast/gap"
+      ],
+      "paddingLeft": [
+       "Style/toast/padding"
+      ],
+      "paddingTop": [
+       "Style/toast/padding"
+      ],
+      "paddingRight": [
+       "Style/toast/padding"
+      ],
+      "paddingBottom": [
+       "Style/toast/padding"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 27,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/button/outline/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/button/outline/fg"
+       ],
+       "fontSize": [
+        "Style/button/font-size/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#6:0"
+      },
+      "fontSize": 12.800000190734863,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 28,
+      "height": 28,
+      "layout": "HORIZONTAL",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       8,
+       8,
+       8,
+       8
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "height": [
+        "Primitives/spacing/7"
+       ],
+       "topLeftRadius": [
+        "Style/toast/close-radius"
+       ],
+       "topRightRadius": [
+        "Style/toast/close-radius"
+       ],
+       "bottomLeftRadius": [
+        "Style/toast/close-radius"
+       ],
+       "bottomRightRadius": [
+        "Style/toast/close-radius"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Close#603:32"
+      },
+      "main": "ToastClose",
+      "vector": {
+       "strokeWeight": 1.5,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Style/toast/close-fg"
+        }
+       ],
+       "variables": {
+        "strokeWeight": [
+         "Primitives/icon/border/regular"
+        ],
+        "strokes": [
+         "Style/toast/close-fg"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "603:639"
+   }
+  },
+  {
+   "props": {
+    "type": "info",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 384,
+    "height": 78,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     18,
+     18,
+     18,
+     18
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/toast/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/toast/border"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -3,
+      "radius": 15,
+      "offset": {
+       "x": 0,
+       "y": 10
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Primitives/shadow/lg/layer-1/color",
+       "spread": "Primitives/shadow/lg/layer-1/spread",
+       "offsetX": "Primitives/shadow/lg/layer-1/x",
+       "offsetY": "Primitives/shadow/lg/layer-1/y",
+       "radius": "Primitives/shadow/lg/layer-1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -4,
+      "radius": 6,
+      "offset": {
+       "x": 0,
+       "y": 4
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Primitives/shadow/lg/layer-2/color",
+       "spread": "Primitives/shadow/lg/layer-2/spread",
+       "offsetX": "Primitives/shadow/lg/layer-2/x",
+       "offsetY": "Primitives/shadow/lg/layer-2/y",
+       "radius": "Primitives/shadow/lg/layer-2/blur"
+      }
+     }
+    ],
+    "effectStyle": "shadow/lg",
+    "variables": {
+     "width": [
+      "Style/toast/width"
+     ],
+     "topLeftRadius": [
+      "Style/toast/radius"
+     ],
+     "topRightRadius": [
+      "Style/toast/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/toast/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/toast/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/toast/border-width"
+     ],
+     "fills": [
+      "Style/toast/bg"
+     ],
+     "strokes": [
+      "Style/toast/border"
+     ],
+     "effects": [
+      "Primitives/shadow/lg/layer-1/x",
+      "Primitives/shadow/lg/layer-1/y",
+      "Primitives/shadow/lg/layer-1/blur",
+      "Primitives/shadow/lg/layer-1/spread",
+      "Primitives/shadow/lg/layer-1/color",
+      "Primitives/shadow/lg/layer-2/x",
+      "Primitives/shadow/lg/layer-2/y",
+      "Primitives/shadow/lg/layer-2/blur",
+      "Primitives/shadow/lg/layer-2/spread",
+      "Primitives/shadow/lg/layer-2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "ToastContent",
+     "type": "INSTANCE",
+     "width": 382,
+     "height": 76,
+     "layout": "HORIZONTAL",
+     "padding": [
+      16,
+      16,
+      16,
+      16
+     ],
+     "gap": 12,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Style/toast/gap"
+      ],
+      "paddingLeft": [
+       "Style/toast/padding"
+      ],
+      "paddingTop": [
+       "Style/toast/padding"
+      ],
+      "paddingRight": [
+       "Style/toast/padding"
+      ],
+      "paddingBottom": [
+       "Style/toast/padding"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 282,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/toast/title"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/toast/title"
+       ],
+       "fontSize": [
+        "Primitives/font-size/sm"
+       ],
+       "fontFamily": [
+        "Heading/font/heading"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/sm"
+       ],
+       "fontWeight": [
+        "Heading/font/weight/heading"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#603:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Semi Bold",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 600
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 600,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "HORIZONTAL",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {},
+      "main": "type=info",
+      "vector": {
+       "strokeWeight": 1.5,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Style/toast/icon"
+        }
+       ],
+       "variables": {
+        "strokeWeight": [
+         "Primitives/icon/border/regular"
+        ],
+        "strokes": [
+         "Style/toast/icon"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "89:2797"
+   }
+  },
+  {
+   "props": {
+    "type": "info",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 384,
+    "height": 78,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     18,
+     18,
+     18,
+     18
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/toast/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/toast/border"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -3,
+      "radius": 15,
+      "offset": {
+       "x": 0,
+       "y": 10
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Primitives/shadow/lg/layer-1/color",
+       "spread": "Primitives/shadow/lg/layer-1/spread",
+       "offsetX": "Primitives/shadow/lg/layer-1/x",
+       "offsetY": "Primitives/shadow/lg/layer-1/y",
+       "radius": "Primitives/shadow/lg/layer-1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -4,
+      "radius": 6,
+      "offset": {
+       "x": 0,
+       "y": 4
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Primitives/shadow/lg/layer-2/color",
+       "spread": "Primitives/shadow/lg/layer-2/spread",
+       "offsetX": "Primitives/shadow/lg/layer-2/x",
+       "offsetY": "Primitives/shadow/lg/layer-2/y",
+       "radius": "Primitives/shadow/lg/layer-2/blur"
+      }
+     }
+    ],
+    "effectStyle": "shadow/lg",
+    "variables": {
+     "width": [
+      "Style/toast/width"
+     ],
+     "topLeftRadius": [
+      "Style/toast/radius"
+     ],
+     "topRightRadius": [
+      "Style/toast/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/toast/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/toast/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/toast/border-width"
+     ],
+     "fills": [
+      "Style/toast/bg"
+     ],
+     "strokes": [
+      "Style/toast/border"
+     ],
+     "effects": [
+      "Primitives/shadow/lg/layer-1/x",
+      "Primitives/shadow/lg/layer-1/y",
+      "Primitives/shadow/lg/layer-1/blur",
+      "Primitives/shadow/lg/layer-1/spread",
+      "Primitives/shadow/lg/layer-1/color",
+      "Primitives/shadow/lg/layer-2/x",
+      "Primitives/shadow/lg/layer-2/y",
+      "Primitives/shadow/lg/layer-2/blur",
+      "Primitives/shadow/lg/layer-2/spread",
+      "Primitives/shadow/lg/layer-2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "ToastContent",
+     "type": "INSTANCE",
+     "width": 382,
+     "height": 76,
+     "layout": "HORIZONTAL",
+     "padding": [
+      16,
+      16,
+      16,
+      16
+     ],
+     "gap": 12,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Style/toast/gap"
+      ],
+      "paddingLeft": [
+       "Style/toast/padding"
+      ],
+      "paddingTop": [
+       "Style/toast/padding"
+      ],
+      "paddingRight": [
+       "Style/toast/padding"
+      ],
+      "paddingBottom": [
+       "Style/toast/padding"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 27,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/button/outline/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/button/outline/fg"
+       ],
+       "fontSize": [
+        "Style/button/font-size/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#6:0"
+      },
+      "fontSize": 12.800000190734863,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 28,
+      "height": 28,
+      "layout": "HORIZONTAL",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       8,
+       8,
+       8,
+       8
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "height": [
+        "Primitives/spacing/7"
+       ],
+       "topLeftRadius": [
+        "Style/toast/close-radius"
+       ],
+       "topRightRadius": [
+        "Style/toast/close-radius"
+       ],
+       "bottomLeftRadius": [
+        "Style/toast/close-radius"
+       ],
+       "bottomRightRadius": [
+        "Style/toast/close-radius"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Close#603:32"
+      },
+      "main": "ToastClose",
+      "vector": {
+       "strokeWeight": 1.5,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Style/toast/close-fg"
+        }
+       ],
+       "variables": {
+        "strokeWeight": [
+         "Primitives/icon/border/regular"
+        ],
+        "strokes": [
+         "Style/toast/close-fg"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "603:647"
+   }
+  },
+  {
+   "props": {
+    "type": "warning",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 384,
+    "height": 78,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     18,
+     18,
+     18,
+     18
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/toast/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/toast/border"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -3,
+      "radius": 15,
+      "offset": {
+       "x": 0,
+       "y": 10
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Primitives/shadow/lg/layer-1/color",
+       "spread": "Primitives/shadow/lg/layer-1/spread",
+       "offsetX": "Primitives/shadow/lg/layer-1/x",
+       "offsetY": "Primitives/shadow/lg/layer-1/y",
+       "radius": "Primitives/shadow/lg/layer-1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -4,
+      "radius": 6,
+      "offset": {
+       "x": 0,
+       "y": 4
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Primitives/shadow/lg/layer-2/color",
+       "spread": "Primitives/shadow/lg/layer-2/spread",
+       "offsetX": "Primitives/shadow/lg/layer-2/x",
+       "offsetY": "Primitives/shadow/lg/layer-2/y",
+       "radius": "Primitives/shadow/lg/layer-2/blur"
+      }
+     }
+    ],
+    "effectStyle": "shadow/lg",
+    "variables": {
+     "width": [
+      "Style/toast/width"
+     ],
+     "topLeftRadius": [
+      "Style/toast/radius"
+     ],
+     "topRightRadius": [
+      "Style/toast/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/toast/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/toast/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/toast/border-width"
+     ],
+     "fills": [
+      "Style/toast/bg"
+     ],
+     "strokes": [
+      "Style/toast/border"
+     ],
+     "effects": [
+      "Primitives/shadow/lg/layer-1/x",
+      "Primitives/shadow/lg/layer-1/y",
+      "Primitives/shadow/lg/layer-1/blur",
+      "Primitives/shadow/lg/layer-1/spread",
+      "Primitives/shadow/lg/layer-1/color",
+      "Primitives/shadow/lg/layer-2/x",
+      "Primitives/shadow/lg/layer-2/y",
+      "Primitives/shadow/lg/layer-2/blur",
+      "Primitives/shadow/lg/layer-2/spread",
+      "Primitives/shadow/lg/layer-2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "ToastContent",
+     "type": "INSTANCE",
+     "width": 382,
+     "height": 76,
+     "layout": "HORIZONTAL",
+     "padding": [
+      16,
+      16,
+      16,
+      16
+     ],
+     "gap": 12,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Style/toast/gap"
+      ],
+      "paddingLeft": [
+       "Style/toast/padding"
+      ],
+      "paddingTop": [
+       "Style/toast/padding"
+      ],
+      "paddingRight": [
+       "Style/toast/padding"
+      ],
+      "paddingBottom": [
+       "Style/toast/padding"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 282,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/toast/title"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/toast/title"
+       ],
+       "fontSize": [
+        "Primitives/font-size/sm"
+       ],
+       "fontFamily": [
+        "Heading/font/heading"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/sm"
+       ],
+       "fontWeight": [
+        "Heading/font/weight/heading"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#603:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Semi Bold",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 600
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 600,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "HORIZONTAL",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {},
+      "main": "type=warning",
+      "vector": {
+       "strokeWeight": 1.5,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Style/toast/icon"
+        }
+       ],
+       "variables": {
+        "strokeWeight": [
+         "Primitives/icon/border/regular"
+        ],
+        "strokes": [
+         "Style/toast/icon"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "89:2806"
+   }
+  },
+  {
+   "props": {
+    "type": "warning",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 384,
+    "height": 78,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     18,
+     18,
+     18,
+     18
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/toast/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/toast/border"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -3,
+      "radius": 15,
+      "offset": {
+       "x": 0,
+       "y": 10
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Primitives/shadow/lg/layer-1/color",
+       "spread": "Primitives/shadow/lg/layer-1/spread",
+       "offsetX": "Primitives/shadow/lg/layer-1/x",
+       "offsetY": "Primitives/shadow/lg/layer-1/y",
+       "radius": "Primitives/shadow/lg/layer-1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -4,
+      "radius": 6,
+      "offset": {
+       "x": 0,
+       "y": 4
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Primitives/shadow/lg/layer-2/color",
+       "spread": "Primitives/shadow/lg/layer-2/spread",
+       "offsetX": "Primitives/shadow/lg/layer-2/x",
+       "offsetY": "Primitives/shadow/lg/layer-2/y",
+       "radius": "Primitives/shadow/lg/layer-2/blur"
+      }
+     }
+    ],
+    "effectStyle": "shadow/lg",
+    "variables": {
+     "width": [
+      "Style/toast/width"
+     ],
+     "topLeftRadius": [
+      "Style/toast/radius"
+     ],
+     "topRightRadius": [
+      "Style/toast/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/toast/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/toast/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/toast/border-width"
+     ],
+     "fills": [
+      "Style/toast/bg"
+     ],
+     "strokes": [
+      "Style/toast/border"
+     ],
+     "effects": [
+      "Primitives/shadow/lg/layer-1/x",
+      "Primitives/shadow/lg/layer-1/y",
+      "Primitives/shadow/lg/layer-1/blur",
+      "Primitives/shadow/lg/layer-1/spread",
+      "Primitives/shadow/lg/layer-1/color",
+      "Primitives/shadow/lg/layer-2/x",
+      "Primitives/shadow/lg/layer-2/y",
+      "Primitives/shadow/lg/layer-2/blur",
+      "Primitives/shadow/lg/layer-2/spread",
+      "Primitives/shadow/lg/layer-2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "ToastContent",
+     "type": "INSTANCE",
+     "width": 382,
+     "height": 76,
+     "layout": "HORIZONTAL",
+     "padding": [
+      16,
+      16,
+      16,
+      16
+     ],
+     "gap": 12,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Style/toast/gap"
+      ],
+      "paddingLeft": [
+       "Style/toast/padding"
+      ],
+      "paddingTop": [
+       "Style/toast/padding"
+      ],
+      "paddingRight": [
+       "Style/toast/padding"
+      ],
+      "paddingBottom": [
+       "Style/toast/padding"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 27,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/button/outline/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/button/outline/fg"
+       ],
+       "fontSize": [
+        "Style/button/font-size/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#6:0"
+      },
+      "fontSize": 12.800000190734863,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 28,
+      "height": 28,
+      "layout": "HORIZONTAL",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       8,
+       8,
+       8,
+       8
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "height": [
+        "Primitives/spacing/7"
+       ],
+       "topLeftRadius": [
+        "Style/toast/close-radius"
+       ],
+       "topRightRadius": [
+        "Style/toast/close-radius"
+       ],
+       "bottomLeftRadius": [
+        "Style/toast/close-radius"
+       ],
+       "bottomRightRadius": [
+        "Style/toast/close-radius"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Close#603:32"
+      },
+      "main": "ToastClose",
+      "vector": {
+       "strokeWeight": 1.5,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Style/toast/close-fg"
+        }
+       ],
+       "variables": {
+        "strokeWeight": [
+         "Primitives/icon/border/regular"
+        ],
+        "strokes": [
+         "Style/toast/close-fg"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "603:655"
+   }
+  },
+  {
+   "props": {
+    "type": "error",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 384,
+    "height": 78,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     18,
+     18,
+     18,
+     18
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/toast/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/toast/border"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -3,
+      "radius": 15,
+      "offset": {
+       "x": 0,
+       "y": 10
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Primitives/shadow/lg/layer-1/color",
+       "spread": "Primitives/shadow/lg/layer-1/spread",
+       "offsetX": "Primitives/shadow/lg/layer-1/x",
+       "offsetY": "Primitives/shadow/lg/layer-1/y",
+       "radius": "Primitives/shadow/lg/layer-1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -4,
+      "radius": 6,
+      "offset": {
+       "x": 0,
+       "y": 4
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Primitives/shadow/lg/layer-2/color",
+       "spread": "Primitives/shadow/lg/layer-2/spread",
+       "offsetX": "Primitives/shadow/lg/layer-2/x",
+       "offsetY": "Primitives/shadow/lg/layer-2/y",
+       "radius": "Primitives/shadow/lg/layer-2/blur"
+      }
+     }
+    ],
+    "effectStyle": "shadow/lg",
+    "variables": {
+     "width": [
+      "Style/toast/width"
+     ],
+     "topLeftRadius": [
+      "Style/toast/radius"
+     ],
+     "topRightRadius": [
+      "Style/toast/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/toast/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/toast/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/toast/border-width"
+     ],
+     "fills": [
+      "Style/toast/bg"
+     ],
+     "strokes": [
+      "Style/toast/border"
+     ],
+     "effects": [
+      "Primitives/shadow/lg/layer-1/x",
+      "Primitives/shadow/lg/layer-1/y",
+      "Primitives/shadow/lg/layer-1/blur",
+      "Primitives/shadow/lg/layer-1/spread",
+      "Primitives/shadow/lg/layer-1/color",
+      "Primitives/shadow/lg/layer-2/x",
+      "Primitives/shadow/lg/layer-2/y",
+      "Primitives/shadow/lg/layer-2/blur",
+      "Primitives/shadow/lg/layer-2/spread",
+      "Primitives/shadow/lg/layer-2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "ToastContent",
+     "type": "INSTANCE",
+     "width": 382,
+     "height": 76,
+     "layout": "HORIZONTAL",
+     "padding": [
+      16,
+      16,
+      16,
+      16
+     ],
+     "gap": 12,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Style/toast/gap"
+      ],
+      "paddingLeft": [
+       "Style/toast/padding"
+      ],
+      "paddingTop": [
+       "Style/toast/padding"
+      ],
+      "paddingRight": [
+       "Style/toast/padding"
+      ],
+      "paddingBottom": [
+       "Style/toast/padding"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 282,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/toast/title"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/toast/title"
+       ],
+       "fontSize": [
+        "Primitives/font-size/sm"
+       ],
+       "fontFamily": [
+        "Heading/font/heading"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/sm"
+       ],
+       "fontWeight": [
+        "Heading/font/weight/heading"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#603:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Semi Bold",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 600
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 600,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "HORIZONTAL",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {},
+      "main": "type=error",
+      "vector": {
+       "strokeWeight": 1.5,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.9058823585510254,
+          0,
+          0.04313725605607033,
+          1
+         ],
+         "variable": "Style/toast/icon-error"
+        }
+       ],
+       "variables": {
+        "strokeWeight": [
+         "Primitives/icon/border/regular"
+        ],
+        "strokes": [
+         "Style/toast/icon-error"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "89:2815"
+   }
+  },
+  {
+   "props": {
+    "type": "error",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 384,
+    "height": 78,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     18,
+     18,
+     18,
+     18
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/toast/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/toast/border"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -3,
+      "radius": 15,
+      "offset": {
+       "x": 0,
+       "y": 10
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Primitives/shadow/lg/layer-1/color",
+       "spread": "Primitives/shadow/lg/layer-1/spread",
+       "offsetX": "Primitives/shadow/lg/layer-1/x",
+       "offsetY": "Primitives/shadow/lg/layer-1/y",
+       "radius": "Primitives/shadow/lg/layer-1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -4,
+      "radius": 6,
+      "offset": {
+       "x": 0,
+       "y": 4
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Primitives/shadow/lg/layer-2/color",
+       "spread": "Primitives/shadow/lg/layer-2/spread",
+       "offsetX": "Primitives/shadow/lg/layer-2/x",
+       "offsetY": "Primitives/shadow/lg/layer-2/y",
+       "radius": "Primitives/shadow/lg/layer-2/blur"
+      }
+     }
+    ],
+    "effectStyle": "shadow/lg",
+    "variables": {
+     "width": [
+      "Style/toast/width"
+     ],
+     "topLeftRadius": [
+      "Style/toast/radius"
+     ],
+     "topRightRadius": [
+      "Style/toast/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/toast/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/toast/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/toast/border-width"
+     ],
+     "fills": [
+      "Style/toast/bg"
+     ],
+     "strokes": [
+      "Style/toast/border"
+     ],
+     "effects": [
+      "Primitives/shadow/lg/layer-1/x",
+      "Primitives/shadow/lg/layer-1/y",
+      "Primitives/shadow/lg/layer-1/blur",
+      "Primitives/shadow/lg/layer-1/spread",
+      "Primitives/shadow/lg/layer-1/color",
+      "Primitives/shadow/lg/layer-2/x",
+      "Primitives/shadow/lg/layer-2/y",
+      "Primitives/shadow/lg/layer-2/blur",
+      "Primitives/shadow/lg/layer-2/spread",
+      "Primitives/shadow/lg/layer-2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "ToastContent",
+     "type": "INSTANCE",
+     "width": 382,
+     "height": 76,
+     "layout": "HORIZONTAL",
+     "padding": [
+      16,
+      16,
+      16,
+      16
+     ],
+     "gap": 12,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Style/toast/gap"
+      ],
+      "paddingLeft": [
+       "Style/toast/padding"
+      ],
+      "paddingTop": [
+       "Style/toast/padding"
+      ],
+      "paddingRight": [
+       "Style/toast/padding"
+      ],
+      "paddingBottom": [
+       "Style/toast/padding"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 27,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/button/outline/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/button/outline/fg"
+       ],
+       "fontSize": [
+        "Style/button/font-size/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#6:0"
+      },
+      "fontSize": 12.800000190734863,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 28,
+      "height": 28,
+      "layout": "HORIZONTAL",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       8,
+       8,
+       8,
+       8
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "height": [
+        "Primitives/spacing/7"
+       ],
+       "topLeftRadius": [
+        "Style/toast/close-radius"
+       ],
+       "topRightRadius": [
+        "Style/toast/close-radius"
+       ],
+       "bottomLeftRadius": [
+        "Style/toast/close-radius"
+       ],
+       "bottomRightRadius": [
+        "Style/toast/close-radius"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Close#603:32"
+      },
+      "main": "ToastClose",
+      "vector": {
+       "strokeWeight": 1.5,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Style/toast/close-fg"
+        }
+       ],
+       "variables": {
+        "strokeWeight": [
+         "Primitives/icon/border/regular"
+        ],
+        "strokes": [
+         "Style/toast/close-fg"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "603:663"
+   }
+  },
+  {
+   "props": {
+    "type": "loading",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 384,
+    "height": 78,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     18,
+     18,
+     18,
+     18
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/toast/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/toast/border"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -3,
+      "radius": 15,
+      "offset": {
+       "x": 0,
+       "y": 10
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Primitives/shadow/lg/layer-1/color",
+       "spread": "Primitives/shadow/lg/layer-1/spread",
+       "offsetX": "Primitives/shadow/lg/layer-1/x",
+       "offsetY": "Primitives/shadow/lg/layer-1/y",
+       "radius": "Primitives/shadow/lg/layer-1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -4,
+      "radius": 6,
+      "offset": {
+       "x": 0,
+       "y": 4
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Primitives/shadow/lg/layer-2/color",
+       "spread": "Primitives/shadow/lg/layer-2/spread",
+       "offsetX": "Primitives/shadow/lg/layer-2/x",
+       "offsetY": "Primitives/shadow/lg/layer-2/y",
+       "radius": "Primitives/shadow/lg/layer-2/blur"
+      }
+     }
+    ],
+    "effectStyle": "shadow/lg",
+    "variables": {
+     "width": [
+      "Style/toast/width"
+     ],
+     "topLeftRadius": [
+      "Style/toast/radius"
+     ],
+     "topRightRadius": [
+      "Style/toast/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/toast/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/toast/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/toast/border-width"
+     ],
+     "fills": [
+      "Style/toast/bg"
+     ],
+     "strokes": [
+      "Style/toast/border"
+     ],
+     "effects": [
+      "Primitives/shadow/lg/layer-1/x",
+      "Primitives/shadow/lg/layer-1/y",
+      "Primitives/shadow/lg/layer-1/blur",
+      "Primitives/shadow/lg/layer-1/spread",
+      "Primitives/shadow/lg/layer-1/color",
+      "Primitives/shadow/lg/layer-2/x",
+      "Primitives/shadow/lg/layer-2/y",
+      "Primitives/shadow/lg/layer-2/blur",
+      "Primitives/shadow/lg/layer-2/spread",
+      "Primitives/shadow/lg/layer-2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "ToastContent",
+     "type": "INSTANCE",
+     "width": 382,
+     "height": 76,
+     "layout": "HORIZONTAL",
+     "padding": [
+      16,
+      16,
+      16,
+      16
+     ],
+     "gap": 12,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Style/toast/gap"
+      ],
+      "paddingLeft": [
+       "Style/toast/padding"
+      ],
+      "paddingTop": [
+       "Style/toast/padding"
+      ],
+      "paddingRight": [
+       "Style/toast/padding"
+      ],
+      "paddingBottom": [
+       "Style/toast/padding"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 282,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/toast/title"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/toast/title"
+       ],
+       "fontSize": [
+        "Primitives/font-size/sm"
+       ],
+       "fontFamily": [
+        "Heading/font/heading"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/sm"
+       ],
+       "fontWeight": [
+        "Heading/font/weight/heading"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#603:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Semi Bold",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 600
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 600,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "HORIZONTAL",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {},
+      "main": "type=loading",
+      "vector": {
+       "strokeWeight": 1.5,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Style/toast/icon"
+        }
+       ],
+       "variables": {
+        "strokeWeight": [
+         "Primitives/icon/border/regular"
+        ],
+        "strokes": [
+         "Style/toast/icon"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "89:2824"
+   }
+  },
+  {
+   "props": {
+    "type": "loading",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 384,
+    "height": 78,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     18,
+     18,
+     18,
+     18
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Style/toast/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/toast/border"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -3,
+      "radius": 15,
+      "offset": {
+       "x": 0,
+       "y": 10
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Primitives/shadow/lg/layer-1/color",
+       "spread": "Primitives/shadow/lg/layer-1/spread",
+       "offsetX": "Primitives/shadow/lg/layer-1/x",
+       "offsetY": "Primitives/shadow/lg/layer-1/y",
+       "radius": "Primitives/shadow/lg/layer-1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -4,
+      "radius": 6,
+      "offset": {
+       "x": 0,
+       "y": 4
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Primitives/shadow/lg/layer-2/color",
+       "spread": "Primitives/shadow/lg/layer-2/spread",
+       "offsetX": "Primitives/shadow/lg/layer-2/x",
+       "offsetY": "Primitives/shadow/lg/layer-2/y",
+       "radius": "Primitives/shadow/lg/layer-2/blur"
+      }
+     }
+    ],
+    "effectStyle": "shadow/lg",
+    "variables": {
+     "width": [
+      "Style/toast/width"
+     ],
+     "topLeftRadius": [
+      "Style/toast/radius"
+     ],
+     "topRightRadius": [
+      "Style/toast/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/toast/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/toast/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/toast/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/toast/border-width"
+     ],
+     "fills": [
+      "Style/toast/bg"
+     ],
+     "strokes": [
+      "Style/toast/border"
+     ],
+     "effects": [
+      "Primitives/shadow/lg/layer-1/x",
+      "Primitives/shadow/lg/layer-1/y",
+      "Primitives/shadow/lg/layer-1/blur",
+      "Primitives/shadow/lg/layer-1/spread",
+      "Primitives/shadow/lg/layer-1/color",
+      "Primitives/shadow/lg/layer-2/x",
+      "Primitives/shadow/lg/layer-2/y",
+      "Primitives/shadow/lg/layer-2/blur",
+      "Primitives/shadow/lg/layer-2/spread",
+      "Primitives/shadow/lg/layer-2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "ToastContent",
+     "type": "INSTANCE",
+     "width": 382,
+     "height": 76,
+     "layout": "HORIZONTAL",
+     "padding": [
+      16,
+      16,
+      16,
+      16
+     ],
+     "gap": 12,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Style/toast/gap"
+      ],
+      "paddingLeft": [
+       "Style/toast/padding"
+      ],
+      "paddingTop": [
+       "Style/toast/padding"
+      ],
+      "paddingRight": [
+       "Style/toast/padding"
+      ],
+      "paddingBottom": [
+       "Style/toast/padding"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 27,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/button/outline/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/button/outline/fg"
+       ],
+       "fontSize": [
+        "Style/button/font-size/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#6:0"
+      },
+      "fontSize": 12.800000190734863,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 28,
+      "height": 28,
+      "layout": "HORIZONTAL",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       8,
+       8,
+       8,
+       8
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "height": [
+        "Primitives/spacing/7"
+       ],
+       "topLeftRadius": [
+        "Style/toast/close-radius"
+       ],
+       "topRightRadius": [
+        "Style/toast/close-radius"
+       ],
+       "bottomLeftRadius": [
+        "Style/toast/close-radius"
+       ],
+       "bottomRightRadius": [
+        "Style/toast/close-radius"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Close#603:32"
+      },
+      "main": "ToastClose",
+      "vector": {
+       "strokeWeight": 1.5,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Style/toast/close-fg"
+        }
+       ],
+       "variables": {
+        "strokeWeight": [
+         "Primitives/icon/border/regular"
+        ],
+        "strokes": [
+         "Style/toast/close-fg"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "603:671"
+   }
+  }
+ ]
+}

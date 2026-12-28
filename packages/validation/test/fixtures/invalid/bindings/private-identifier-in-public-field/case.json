@@ -1,0 +1,19 @@
+{
+  "base": "bindings",
+  "files": {
+    "binding-figma.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/components/0/set/name",
+          "value": "12:345"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-V001"
+    ]
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.collapsible",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Collapsible",
+  "description": "An element that shows and hides its content. Canonical behavior follows the pinned shadcn/ui base-nova Collapsible on Base UI Collapsible: Collapsible (the root), CollapsibleTrigger (a native button) and CollapsibleContent (the panel). The module adds no styling: the trigger's and the panel's appearance is the consumer's composition. The panel is unmounted while closed unless keepMounted (then hidden) or hiddenUntilFound (hidden until found by find in page).",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/collapsible.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "collapsible",
+    "docs": "https://ui.shadcn.com/docs/components/collapsible"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.open",
+      "title": "Open",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Controlled disclosure state (Collapsible open)."
+    },
+    {
+      "id": "prop.default-open",
+      "title": "Default open",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Uncontrolled initial state (defaultOpen).",
+      "default": false
+    },
+    {
+      "id": "prop.disabled",
+      "title": "Disabled",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Disables the trigger (Collapsible disabled).",
+      "default": false
+    },
+    {
+      "id": "prop.keep-mounted",
+      "title": "Keep mounted",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "CollapsibleContent: keep the panel in the DOM while closed (hidden).",
+      "default": false
+    },
+    {
+      "id": "prop.hidden-until-found",
+      "title": "Hidden until found",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "CollapsibleContent: keep the closed panel findable by find in page (hidden=until-found).",
+      "default": false
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The trigger, the content and their consumer content."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.open",
+      "kind": "semantic",
+      "description": "The disclosure is open: aria-expanded=true on the trigger, data-open on the root and the panel, data-panel-open on the trigger."
+    },
+    {
+      "id": "state.disabled",
+      "kind": "derived",
+      "description": "The trigger is disabled (data-disabled; Base UI 1.9.0 renders the native disabled attribute).",
+      "derivedFrom": {
+        "prop": "prop.disabled",
+        "in": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "state.focus-visible",
+      "kind": "interaction",
+      "description": "Keyboard focus on the trigger."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The root: owns the open state."
+    },
+    {
+      "id": "part.trigger",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The trigger: a native button that toggles the panel and references it (aria-controls) while it is mounted.",
+      "ariaRole": "button"
+    },
+    {
+      "id": "part.content",
+      "role": "content",
+      "cardinality": "0..1",
+      "description": "The panel: mounted while open, or hidden while closed with keepMounted or hiddenUntilFound."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [],
+  "required": [],
+  "accessibility": [
+    {
+      "id": "a11y.trigger",
+      "requirement": "The trigger is a button with aria-expanded and, while the panel is mounted, aria-controls (Base UI).",
+      "source": "upstream",
+      "wcag": [
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.keyboard",
+      "requirement": "Enter and Space toggle the panel; focus stays on the trigger (runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.disabled",
+      "requirement": "A disabled trigger is not operable. Base UI 1.9.0 renders the native disabled attribute (not focusable); 1.6.0, which upstream declares, kept it focusable (DSC-006, OI-011; runtime, Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "2.1.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.label",
+      "requirement": "The trigger has an accessible name that describes the content it reveals.",
+      "source": "shadgentic",
+      "wcag": [
+        "2.4.6",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.controlled",
+    "example.disabled",
+    "example.keep-mounted"
+  ]
+}

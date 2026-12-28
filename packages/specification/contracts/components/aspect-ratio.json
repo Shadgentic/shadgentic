@@ -1,0 +1,76 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.aspect-ratio",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Aspect Ratio",
+  "description": "Displays content within a desired ratio. Canonical behavior follows the pinned shadcn/ui base-nova AspectRatio: a relatively positioned container whose CSS aspect-ratio is the ratio prop, passed as the --ratio custom property. The ratio is continuous and consumer-controlled; the Figma ratio presets are samples of it, not its domain. Computed dimensions, sizing against the container and responsive behavior are runtime layout.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/aspect-ratio.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "aspect-ratio",
+    "docs": "https://ui.shadcn.com/docs/components/aspect-ratio"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.ratio",
+      "title": "Ratio",
+      "origin": "upstream",
+      "type": "number",
+      "description": "Width divided by height (for example 16 / 9). Required; no default. Any positive finite number: CSS ignores a zero, negative or non-finite aspect-ratio, which then falls back to auto. Not restricted to the Figma presets."
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The content sized to the ratio (typically an image); its fit, radius and fill are the consumer's."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The container: position relative, aspect-ratio from the ratio prop."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode"
+  ],
+  "tokenBindings": [],
+  "required": [],
+  "accessibility": [
+    {
+      "id": "a11y.content",
+      "requirement": "The container has no semantics; its content carries them (an image needs a text alternative, or an empty alt when decorative).",
+      "source": "shadgentic",
+      "wcag": [
+        "1.1.1"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.square",
+    "example.portrait"
+  ]
+}

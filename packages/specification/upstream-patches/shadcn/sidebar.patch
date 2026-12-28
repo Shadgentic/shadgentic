@@ -1,0 +1,249 @@
+--- a/apps/website/src/components/ui/sidebar.tsx
++++ b/apps/website/src/components/ui/sidebar.tsx
+@@ -4,7 +4,7 @@
+ import { mergeProps } from "@base-ui/react/merge-props"
+ import { useRender } from "@base-ui/react/use-render"
+ import { cva, type VariantProps } from "class-variance-authority"
+-import { cn } from "cn"
++import { cn } from "@/lib/cn"
+ 
+ import { useIsMobile } from "@/hooks/use-mobile"
+ import { Button } from "@/components/ui/button"
+@@ -27,9 +27,9 @@
+ 
+ const SIDEBAR_COOKIE_NAME = "sidebar_state"
+ const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
+-const SIDEBAR_WIDTH = "16rem"
++const SIDEBAR_WIDTH = "var(--component-sidebar-width)"
+ const SIDEBAR_WIDTH_MOBILE = "18rem"
+-const SIDEBAR_WIDTH_ICON = "3rem"
++const SIDEBAR_WIDTH_ICON = "var(--component-sidebar-width-icon)"
+ const SIDEBAR_KEYBOARD_SHORTCUT = "b"
+ 
+ type SidebarContextProps = {
+@@ -138,7 +138,7 @@
+           } as React.CSSProperties
+         }
+         className={cn(
+-          "group/sidebar-wrapper flex min-h-svh w-full has-data-[variant=inset]:bg-sidebar",
++          "group/sidebar-wrapper flex min-h-svh w-full has-data-[variant=inset]:bg-sidebar-bg",
+           className
+         )}
+         {...props}
+@@ -169,7 +169,7 @@
+       <div
+         data-slot="sidebar"
+         className={cn(
+-          "flex h-full w-(--sidebar-width) flex-col bg-sidebar text-sidebar-foreground",
++          "flex h-full w-(--sidebar-width) flex-col bg-sidebar-bg text-sidebar-fg",
+           className
+         )}
+         {...props}
+@@ -187,7 +187,7 @@
+           data-sidebar="sidebar"
+           data-slot="sidebar"
+           data-mobile="true"
+-          className="w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
++          className="w-(--sidebar-width) bg-sidebar p-0 text-sidebar-fg [&>button]:hidden"
+           style={
+             {
+               "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
+@@ -207,7 +207,7 @@
+ 
+   return (
+     <div
+-      className="group peer hidden text-sidebar-foreground md:block"
++      className="group peer hidden text-sidebar-fg md:block"
+       data-state={state}
+       data-collapsible={state === "collapsed" ? collapsible : ""}
+       data-variant={variant}
+@@ -242,7 +242,7 @@
+         <div
+           data-sidebar="sidebar"
+           data-slot="sidebar-inner"
+-          className="flex size-full flex-col bg-sidebar group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:shadow-sm group-data-[variant=floating]:ring-1 group-data-[variant=floating]:ring-sidebar-border"
++          className="flex size-full flex-col bg-sidebar-bg group-data-[variant=floating]:rounded-sidebar-inner-radius-floating group-data-[variant=floating]:shadow-sm group-data-[variant=floating]:ring-sidebar-border-width group-data-[variant=floating]:ring-component-sidebar-border"
+         >
+           {children}
+         </div>
+@@ -292,7 +292,7 @@
+         "absolute inset-y-0 z-20 hidden w-4 transition-all ease-linear group-data-[side=left]:-right-4 group-data-[side=right]:left-0 after:absolute after:inset-y-0 after:start-1/2 after:w-[2px] hover:after:bg-sidebar-border sm:flex ltr:-translate-x-1/2 rtl:-translate-x-1/2",
+         "in-data-[side=left]:cursor-w-resize in-data-[side=right]:cursor-e-resize",
+         "[[data-side=left][data-state=collapsed]_&]:cursor-e-resize [[data-side=right][data-state=collapsed]_&]:cursor-w-resize",
+-        "group-data-[collapsible=offcanvas]:translate-x-0 group-data-[collapsible=offcanvas]:after:left-full hover:group-data-[collapsible=offcanvas]:bg-sidebar",
++        "group-data-[collapsible=offcanvas]:translate-x-0 group-data-[collapsible=offcanvas]:after:left-full hover:group-data-[collapsible=offcanvas]:bg-sidebar-bg",
+         "[[data-side=left][data-collapsible=offcanvas]_&]:-right-2",
+         "[[data-side=right][data-collapsible=offcanvas]_&]:-left-2",
+         className
+@@ -307,7 +307,7 @@
+     <main
+       data-slot="sidebar-inset"
+       className={cn(
+-        "relative flex w-full flex-1 flex-col bg-background md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2",
++        "relative flex w-full flex-1 flex-col bg-background md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-sidebar-inset-radius md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2",
+         className
+       )}
+       {...props}
+@@ -323,7 +323,7 @@
+     <Input
+       data-slot="sidebar-input"
+       data-sidebar="input"
+-      className={cn("h-8 w-full bg-background shadow-none", className)}
++      className={cn("h-8 w-full bg-sidebar-input-bg shadow-none dark:bg-sidebar-input-bg", className)}
+       {...props}
+     />
+   )
+@@ -334,7 +334,7 @@
+     <div
+       data-slot="sidebar-header"
+       data-sidebar="header"
+-      className={cn("flex flex-col gap-2 p-2", className)}
++      className={cn("flex flex-col gap-sidebar-gap ps-sidebar-header-padding-start pe-sidebar-header-padding-end py-sidebar-header-padding-block", className)}
+       {...props}
+     />
+   )
+@@ -345,7 +345,7 @@
+     <div
+       data-slot="sidebar-footer"
+       data-sidebar="footer"
+-      className={cn("flex flex-col gap-2 p-2", className)}
++      className={cn("flex flex-col gap-sidebar-gap ps-sidebar-footer-padding-start pe-sidebar-footer-padding-end py-sidebar-footer-padding-block", className)}
+       {...props}
+     />
+   )
+@@ -359,7 +359,7 @@
+     <Separator
+       data-slot="sidebar-separator"
+       data-sidebar="separator"
+-      className={cn("mx-2 w-auto bg-sidebar-border", className)}
++      className={cn("mx-2 w-auto bg-component-sidebar-border", className)}
+       {...props}
+     />
+   )
+@@ -371,7 +371,7 @@
+       data-slot="sidebar-content"
+       data-sidebar="content"
+       className={cn(
+-        "no-scrollbar flex min-h-0 flex-1 flex-col gap-0 overflow-auto group-data-[collapsible=icon]:overflow-hidden",
++        "no-scrollbar flex min-h-0 flex-1 flex-col gap-sidebar-content-gap overflow-auto group-data-[collapsible=icon]:overflow-hidden",
+         className
+       )}
+       {...props}
+@@ -384,7 +384,7 @@
+     <div
+       data-slot="sidebar-group"
+       data-sidebar="group"
+-      className={cn("relative flex w-full min-w-0 flex-col p-2", className)}
++      className={cn("relative flex w-full min-w-0 flex-col ps-sidebar-group-padding-start pe-sidebar-group-padding-end py-sidebar-padding", className)}
+       {...props}
+     />
+   )
+@@ -400,7 +400,7 @@
+     props: mergeProps<"div">(
+       {
+         className: cn(
+-          "flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium text-sidebar-foreground/70 ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
++          "flex h-sidebar-label-height shrink-0 items-center rounded-sidebar-radius ps-sidebar-group-label-padding-start pe-sidebar-group-label-padding-end text-sidebar-font-size-xs leading-4 font-sidebar-group-label-font-weight text-sidebar-label-fg ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
+           className
+         ),
+       },
+@@ -424,7 +424,7 @@
+     props: mergeProps<"button">(
+       {
+         className: cn(
+-          "absolute top-3.5 right-3 flex aspect-square w-5 items-center justify-center rounded-md p-0 text-sidebar-foreground ring-sidebar-ring outline-hidden transition-transform group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
++          "absolute top-3.5 right-3 flex aspect-square w-sidebar-action-size items-center justify-center rounded-sidebar-radius p-0 text-sidebar-fg ring-sidebar-ring outline-hidden transition-transform group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 hover:bg-sidebar-accent-bg hover:text-sidebar-accent-fg focus-visible:ring-2 md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
+           className
+         ),
+       },
+@@ -446,7 +446,7 @@
+     <div
+       data-slot="sidebar-group-content"
+       data-sidebar="group-content"
+-      className={cn("w-full text-sm", className)}
++      className={cn("w-full text-sidebar-font-size leading-5", className)}
+       {...props}
+     />
+   )
+@@ -457,7 +457,7 @@
+     <ul
+       data-slot="sidebar-menu"
+       data-sidebar="menu"
+-      className={cn("flex w-full min-w-0 flex-col gap-0", className)}
++      className={cn("flex w-full min-w-0 flex-col gap-sidebar-menu-gap", className)}
+       {...props}
+     />
+   )
+@@ -475,18 +475,18 @@
+ }
+ 
+ const sidebarMenuButtonVariants = cva(
+-  "peer/menu-button group/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate",
++  "peer/menu-button group/menu-button flex w-full items-center gap-sidebar-gap overflow-hidden rounded-sidebar-menu-button-radius py-sidebar-item-padding ps-sidebar-menu-button-padding-start pe-sidebar-menu-button-padding-end text-left text-sidebar-font-size leading-5 text-sidebar-fg ring-component-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-sidebar-item-padding! hover:bg-sidebar-accent-bg hover:text-sidebar-accent-fg focus-visible:ring-sidebar-menu-button-ring-width-focus active:bg-sidebar-accent-bg active:text-sidebar-accent-fg disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:hover:bg-sidebar-accent-bg data-open:hover:text-sidebar-accent-fg data-active:bg-sidebar-accent-bg data-active:font-medium data-active:text-sidebar-accent-fg [&_svg]:size-sidebar-icon-size [&_svg]:shrink-0 [&>span:last-child]:truncate",
+   {
+     variants: {
+       variant: {
+-        default: "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
++        default: "hover:bg-sidebar-accent-bg hover:text-sidebar-accent-fg",
+         outline:
+-          "bg-background shadow-[0_0_0_1px_var(--sidebar-border)] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground hover:shadow-[0_0_0_1px_var(--sidebar-accent)]",
++          "bg-sidebar-outline-bg shadow-[0_0_0_1px_var(--sidebar-border)] hover:bg-sidebar-accent-bg hover:text-sidebar-accent-fg hover:shadow-[0_0_0_1px_var(--sidebar-accent)]",
+       },
+       size: {
+-        default: "h-8 text-sm",
+-        sm: "h-7 text-xs",
+-        lg: "h-12 text-sm group-data-[collapsible=icon]:p-0!",
++        default: "h-sidebar-height-default text-sidebar-font-size leading-5",
++        sm: "h-sidebar-height-sm text-sidebar-font-size-xs leading-4",
++        lg: "h-sidebar-height-lg text-sidebar-font-size leading-5 group-data-[collapsible=icon]:p-0!",
+       },
+     },
+     defaultVariants: {
+@@ -564,9 +564,9 @@
+     props: mergeProps<"button">(
+       {
+         className: cn(
+-          "absolute top-1.5 right-1 flex aspect-square w-5 items-center justify-center rounded-md p-0 text-sidebar-foreground ring-sidebar-ring outline-hidden transition-transform group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 after:absolute after:-inset-2 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
++          "absolute top-1.5 right-1 flex aspect-square w-sidebar-action-size items-center justify-center rounded-sidebar-menu-action-radius p-0 text-sidebar-fg ring-sidebar-ring outline-hidden transition-transform group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-fg peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 after:absolute after:-inset-2 hover:bg-sidebar-accent-bg hover:text-sidebar-accent-fg focus-visible:ring-2 md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
+           showOnHover &&
+-            "group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 peer-data-active/menu-button:text-sidebar-accent-foreground aria-expanded:opacity-100 md:opacity-0",
++            "group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 peer-data-active/menu-button:text-sidebar-accent-fg aria-expanded:opacity-100 md:opacity-0",
+           className
+         ),
+       },
+@@ -589,7 +589,7 @@
+       data-slot="sidebar-menu-badge"
+       data-sidebar="menu-badge"
+       className={cn(
+-        "pointer-events-none absolute right-1 flex h-5 min-w-5 items-center justify-center rounded-md px-1 text-xs font-medium text-sidebar-foreground tabular-nums select-none group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 peer-data-active/menu-button:text-sidebar-accent-foreground",
++        "pointer-events-none absolute right-1 flex h-sidebar-badge-height min-w-5 items-center justify-center rounded-sidebar-badge-radius px-1 text-sidebar-font-size-xs leading-4 font-medium text-sidebar-fg tabular-nums select-none group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-fg peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 peer-data-active/menu-button:text-sidebar-accent-fg",
+         className
+       )}
+       {...props}
+@@ -613,7 +613,7 @@
+     <div
+       data-slot="sidebar-menu-skeleton"
+       data-sidebar="menu-skeleton"
+-      className={cn("flex h-8 items-center gap-2 rounded-md px-2", className)}
++      className={cn("flex h-sidebar-menu-skeleton-height items-center gap-sidebar-gap rounded-sidebar-radius px-2", className)}
+       {...props}
+     >
+       {showIcon && (
+@@ -641,7 +641,7 @@
+       data-slot="sidebar-menu-sub"
+       data-sidebar="menu-sub"
+       className={cn(
+-        "mx-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-l border-sidebar-border px-2.5 py-0.5 group-data-[collapsible=icon]:hidden",
++        "mx-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-l border-component-sidebar-border px-2.5 py-0.5 group-data-[collapsible=icon]:hidden",
+         className
+       )}
+       {...props}
+@@ -679,7 +679,7 @@
+     props: mergeProps<"a">(
+       {
+         className: cn(
+-          "flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-md px-2 text-sidebar-foreground ring-sidebar-ring outline-hidden group-data-[collapsible=icon]:hidden hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[size=md]:text-sm data-[size=sm]:text-xs data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sidebar-accent-foreground",
++          "flex h-sidebar-menu-sub-button-height min-w-0 -translate-x-px items-center gap-sidebar-gap overflow-hidden rounded-sidebar-radius ps-sidebar-menu-sub-button-padding-start pe-sidebar-menu-sub-button-padding-end text-sidebar-fg ring-sidebar-ring outline-hidden group-data-[collapsible=icon]:hidden hover:bg-sidebar-accent-bg hover:text-sidebar-accent-fg focus-visible:ring-2 active:bg-sidebar-accent-bg active:text-sidebar-accent-fg disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[size=md]:text-sidebar-font-size data-[size=md]:leading-5 data-[size=sm]:text-sidebar-font-size-xs data-[size=sm]:leading-4 data-active:bg-sidebar-accent-bg data-active:text-sidebar-accent-fg [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sidebar-accent-foreground",
+           className
+         ),
+       },

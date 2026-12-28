@@ -1,0 +1,45 @@
+--- a/apps/website/src/components/ui/message.tsx
++++ b/apps/website/src/components/ui/message.tsx
+@@ -1,5 +1,5 @@
+ import * as React from "react"
+-import { cn } from "cn"
++import { cn } from "@/lib/cn"
+ 
+ function MessageGroup({ className, ...props }: React.ComponentProps<"div">) {
+   return (
+@@ -21,7 +21,7 @@
+       data-slot="message"
+       data-align={align}
+       className={cn(
+-        "group/message relative flex w-full min-w-0 gap-2 text-sm data-[align=end]:flex-row-reverse",
++        "group/message relative flex w-full min-w-0 gap-message-root-gap text-message-root-font-size leading-message-root-line-height data-[align=end]:flex-row-reverse",
+         className
+       )}
+       {...props}
+@@ -47,7 +47,7 @@
+     <div
+       data-slot="message-content"
+       className={cn(
+-        "flex w-full min-w-0 flex-col gap-2.5 wrap-break-word group-data-[align=end]/message:*:data-slot:self-end",
++        "flex w-full min-w-0 flex-col gap-message-content-gap wrap-break-word group-data-[align=end]/message:*:data-slot:self-end",
+         className
+       )}
+       {...props}
+@@ -60,7 +60,7 @@
+     <div
+       data-slot="message-header"
+       className={cn(
+-        "flex max-w-full min-w-0 items-center px-3 text-xs font-medium text-muted-foreground group-has-data-[variant=ghost]/message:px-0",
++        "flex max-w-full min-w-0 items-center ps-message-header-padding-start pe-message-header-padding-end text-message-text-xs leading-message-leading-xs font-medium text-message-header-fg group-has-data-[variant=ghost]/message:px-0",
+         className
+       )}
+       {...props}
+@@ -73,7 +73,7 @@
+     <div
+       data-slot="message-footer"
+       className={cn(
+-        "flex max-w-full min-w-0 items-center px-3 text-xs font-medium text-muted-foreground group-has-data-[variant=ghost]/message:px-0 group-data-[align=end]/message:justify-end",
++        "flex max-w-full min-w-0 items-center ps-message-footer-padding-start pe-message-footer-padding-end text-message-text-xs leading-message-leading-xs font-medium text-message-footer-fg group-has-data-[variant=ghost]/message:px-0 group-data-[align=end]/message:justify-end",
+         className
+       )}
+       {...props}

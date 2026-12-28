@@ -1,0 +1,22 @@
+{
+  "base": "bindings",
+  "files": {
+    "binding-figma.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/variables/0/verification/evidence",
+          "value": {
+            "kind": "pull-request-review",
+            "url": "https://github.com/example/fixture/pull/1"
+          }
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-S001"
+    ]
+  }
+}

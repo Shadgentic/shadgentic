@@ -1,0 +1,471 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.checkbox",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Checkbox",
+  "description": "A control that toggles between checked and unchecked, with an indeterminate (mixed) state. Canonical behavior follows the pinned shadcn/ui base-nova Checkbox (Base UI Checkbox root, a span with role=checkbox, and its indicator). Checked is controlled (checked) or uncontrolled (defaultChecked); indeterminate is controlled only and takes precedence: Base UI then sets neither data-checked nor data-unchecked and aria-checked is mixed. The indicator is rendered by the primitive only while checked or indeterminate.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/checkbox.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "checkbox",
+    "docs": "https://ui.shadcn.com/docs/components/checkbox"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.checked",
+      "title": "Checked",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Controlled checked state."
+    },
+    {
+      "id": "prop.default-checked",
+      "title": "Default checked",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Uncontrolled initial checked state.",
+      "default": false
+    },
+    {
+      "id": "prop.indeterminate",
+      "title": "Indeterminate",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Mixed state; takes precedence over checked.",
+      "default": false
+    },
+    {
+      "id": "prop.disabled",
+      "title": "Disabled",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Disables the control.",
+      "default": false
+    }
+  ],
+  "states": [
+    {
+      "id": "state.checked",
+      "kind": "semantic",
+      "description": "Checked, controlled or uncontrolled (Base UI data-checked, aria-checked=true; unchecked carries data-unchecked)."
+    },
+    {
+      "id": "state.indeterminate",
+      "kind": "derived",
+      "description": "Mixed (data-indeterminate, aria-checked=mixed); data-checked and data-unchecked are absent.",
+      "derivedFrom": {
+        "prop": "prop.indeterminate",
+        "in": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "state.focus-visible",
+      "kind": "interaction",
+      "description": "Keyboard focus (:focus-visible)."
+    },
+    {
+      "id": "state.disabled",
+      "kind": "derived",
+      "description": "Disabled (Base UI data-disabled; the root is a span, never :disabled).",
+      "derivedFrom": {
+        "prop": "prop.disabled",
+        "in": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "state.invalid",
+      "kind": "semantic",
+      "description": "External form state: aria-invalid is set by the consumer or a form library (or Base UI Field)."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The checkbox box (a span with role=checkbox) with an enlarged hit area (::after)."
+    },
+    {
+      "id": "part.indicator",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "The indicator with its check icon, rendered while checked or indeterminate."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.bg",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.bg-dark",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 10,
+      "when": {
+        "context": "sg.config.axis.color-mode",
+        "in": [
+          "sg.config.color-mode.dark"
+        ]
+      },
+      "token": "sg.token.semantic.alpha.input.30"
+    },
+    {
+      "id": "binding.bg-checked",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 20,
+      "when": {
+        "all": [
+          {
+            "state": "state.checked"
+          },
+          {
+            "not": {
+              "state": "state.indeterminate"
+            }
+          }
+        ]
+      },
+      "token": "sg.token.component.checkbox.bg-checked"
+    },
+    {
+      "id": "binding.border-color",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 0,
+      "token": "sg.token.component.checkbox.border"
+    },
+    {
+      "id": "binding.border-checked",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 10,
+      "when": {
+        "all": [
+          {
+            "state": "state.checked"
+          },
+          {
+            "not": {
+              "state": "state.indeterminate"
+            }
+          }
+        ]
+      },
+      "token": "sg.token.component.checkbox.border-checked"
+    },
+    {
+      "id": "binding.border-focus",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 20,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.semantic.ring"
+    },
+    {
+      "id": "binding.border-invalid",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 30,
+      "when": {
+        "state": "state.invalid"
+      },
+      "token": "sg.token.semantic.destructive"
+    },
+    {
+      "id": "binding.border-invalid-dark",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 50,
+      "when": {
+        "all": [
+          {
+            "state": "state.invalid"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.semantic.alpha.destructive.50"
+    },
+    {
+      "id": "binding.border-invalid-checked",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 40,
+      "when": {
+        "all": [
+          {
+            "state": "state.invalid"
+          },
+          {
+            "all": [
+              {
+                "state": "state.checked"
+              },
+              {
+                "not": {
+                  "state": "state.indeterminate"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.component.checkbox.border-checked"
+    },
+    {
+      "id": "binding.border-width",
+      "part": "part.root",
+      "property": "border-width",
+      "priority": 0,
+      "token": "sg.token.component.checkbox.border-width"
+    },
+    {
+      "id": "binding.focus-ring-width",
+      "part": "part.root",
+      "property": "ring-width",
+      "priority": 10,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.component.checkbox.focus-ring-width"
+    },
+    {
+      "id": "binding.focus-ring-color",
+      "part": "part.root",
+      "property": "ring-color",
+      "priority": 10,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.semantic.alpha.ring.50"
+    },
+    {
+      "id": "binding.invalid-ring-width",
+      "part": "part.root",
+      "property": "ring-width",
+      "priority": 20,
+      "when": {
+        "state": "state.invalid"
+      },
+      "token": "sg.token.component.checkbox.invalid-ring-width"
+    },
+    {
+      "id": "binding.invalid-ring-color",
+      "part": "part.root",
+      "property": "ring-color",
+      "priority": 20,
+      "when": {
+        "state": "state.invalid"
+      },
+      "token": "sg.token.semantic.alpha.destructive.20"
+    },
+    {
+      "id": "binding.invalid-ring-color-dark",
+      "part": "part.root",
+      "property": "ring-color",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "state": "state.invalid"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.semantic.alpha.destructive.40"
+    },
+    {
+      "id": "binding.disabled-opacity",
+      "part": "part.root",
+      "property": "opacity",
+      "priority": 10,
+      "when": {
+        "state": "state.disabled"
+      },
+      "token": "sg.token.base.opacity.50"
+    },
+    {
+      "id": "binding.radius",
+      "part": "part.root",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.checkbox.box-radius"
+    },
+    {
+      "id": "binding.width",
+      "part": "part.root",
+      "property": "width",
+      "priority": 0,
+      "token": "sg.token.component.checkbox.size"
+    },
+    {
+      "id": "binding.height",
+      "part": "part.root",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.component.checkbox.size"
+    },
+    {
+      "id": "binding.indicator-fg",
+      "part": "part.indicator",
+      "property": "foreground-color",
+      "priority": 10,
+      "when": {
+        "all": [
+          {
+            "state": "state.checked"
+          },
+          {
+            "not": {
+              "state": "state.indeterminate"
+            }
+          }
+        ]
+      },
+      "token": "sg.token.component.checkbox.icon"
+    },
+    {
+      "id": "binding.indicator-icon-size",
+      "part": "part.indicator",
+      "property": "icon-size",
+      "priority": 0,
+      "token": "sg.token.base.spacing.3-5"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.root",
+      "property": "border-width"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.name",
+      "requirement": "Every checkbox has an accessible name, normally a visible associated label; the primitive exposes role and checked state, verified at runtime (Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1",
+        "2.5.3",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.keyboard",
+      "requirement": "Space toggles the checkbox; focus is shown with the focus-visible ring.",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1",
+        "2.4.7"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.form",
+      "requirement": "Form integration (name, value, required, the hidden native input) and its validation are Base UI behavior, verified at runtime (Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "3.3.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.invalid",
+      "requirement": "An invalid state is described by an error message; color is not the only signal.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.4.1",
+        "3.3.1"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.indeterminate",
+    "example.disabled",
+    "example.invalid"
+  ],
+  "rules": [
+    {
+      "id": "rule.indicator-rendered",
+      "when": {
+        "any": [
+          {
+            "state": "state.checked"
+          },
+          {
+            "state": "state.indeterminate"
+          }
+        ]
+      },
+      "require": {
+        "partPresent": "part.indicator"
+      },
+      "description": "Base UI renders the indicator while checked or indeterminate."
+    },
+    {
+      "id": "rule.indicator-unmounted",
+      "when": {
+        "not": {
+          "any": [
+            {
+              "state": "state.checked"
+            },
+            {
+              "state": "state.indeterminate"
+            }
+          ]
+        }
+      },
+      "require": {
+        "partAbsent": "part.indicator"
+      },
+      "description": "The indicator is unmounted otherwise (keepMounted is false)."
+    }
+  ]
+}

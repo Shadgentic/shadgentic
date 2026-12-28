@@ -1,0 +1,143 @@
+{
+  "base": "component-library",
+  "files": {
+    "button.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/tokenBindings",
+          "value": [
+            {
+              "id": "binding.bg-default",
+              "part": "part.root",
+              "property": "background-color",
+              "priority": 0,
+              "when": {
+                "prop": "prop.variant",
+                "in": [
+                  "default"
+                ]
+              },
+              "token": "sg.token.component.fixture-button.bg.default"
+            },
+            {
+              "id": "binding.bg-outline",
+              "part": "part.root",
+              "property": "background-color",
+              "priority": 0,
+              "when": {
+                "prop": "prop.variant",
+                "in": [
+                  "outline"
+                ]
+              },
+              "token": "sg.token.component.fixture-button.bg.outline"
+            },
+            {
+              "id": "binding.bg-default-hover",
+              "part": "part.root",
+              "property": "background-color",
+              "priority": 10,
+              "when": {
+                "all": [
+                  {
+                    "prop": "prop.variant",
+                    "in": [
+                      "default"
+                    ]
+                  },
+                  {
+                    "state": "state.hover"
+                  }
+                ]
+              },
+              "token": "sg.token.component.fixture-button.bg.default-hover"
+            },
+            {
+              "id": "binding.height-default",
+              "part": "part.root",
+              "property": "height",
+              "priority": 0,
+              "when": {
+                "prop": "prop.size",
+                "in": [
+                  "default"
+                ]
+              },
+              "token": "sg.token.component.fixture-button.height.default"
+            },
+            {
+              "id": "binding.height-icon",
+              "part": "part.root",
+              "property": "height",
+              "priority": 0,
+              "when": {
+                "prop": "prop.size",
+                "in": [
+                  "icon"
+                ]
+              },
+              "token": "sg.token.component.fixture-button.height.icon"
+            },
+            {
+              "id": "binding.radius",
+              "part": "part.root",
+              "property": "radius",
+              "priority": 0,
+              "token": "sg.token.component.fixture-button.radius"
+            },
+            {
+              "id": "binding.opacity",
+              "part": "part.root",
+              "property": "opacity",
+              "priority": 0,
+              "token": "sg.token.component.fixture-button.opacity.full"
+            },
+            {
+              "id": "binding.opacity-disabled",
+              "part": "part.root",
+              "property": "opacity",
+              "priority": 10,
+              "when": {
+                "state": "state.disabled"
+              },
+              "token": "sg.token.component.fixture-button.opacity.disabled"
+            },
+            {
+              "id": "binding.decoration",
+              "part": "part.label",
+              "property": "text-decoration",
+              "priority": 0,
+              "keyword": "none"
+            },
+            {
+              "id": "binding.decoration-link-hover",
+              "part": "part.label",
+              "property": "text-decoration",
+              "priority": 10,
+              "when": {
+                "all": [
+                  {
+                    "prop": "prop.variant",
+                    "in": [
+                      "link"
+                    ]
+                  },
+                  {
+                    "state": "state.hover"
+                  }
+                ]
+              },
+              "keyword": "underline"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-P006"
+    ]
+  }
+}

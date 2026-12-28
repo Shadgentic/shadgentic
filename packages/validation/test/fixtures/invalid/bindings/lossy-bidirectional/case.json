@@ -1,0 +1,55 @@
+{
+  "base": "bindings",
+  "files": {
+    "binding-figma.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/components/0/properties/0/figma/options",
+          "value": [
+            "default",
+            "link"
+          ]
+        },
+        {
+          "op": "replace",
+          "path": "/components/0/properties/0/cardinality",
+          "value": "many-to-one"
+        },
+        {
+          "op": "replace",
+          "path": "/components/0/properties/0/reversibility",
+          "value": "lossy"
+        },
+        {
+          "op": "replace",
+          "path": "/components/0/properties/0/values",
+          "value": [
+            {
+              "canonical": [
+                "default",
+                "outline"
+              ],
+              "platform": [
+                "default"
+              ]
+            },
+            {
+              "canonical": [
+                "link"
+              ],
+              "platform": [
+                "link"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-B007"
+    ]
+  }
+}

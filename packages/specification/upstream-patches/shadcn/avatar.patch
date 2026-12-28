@@ -1,0 +1,47 @@
+--- a/apps/website/src/components/ui/avatar.tsx
++++ b/apps/website/src/components/ui/avatar.tsx
+@@ -2,7 +2,7 @@
+ 
+ import * as React from "react"
+ import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar"
+-import { cn } from "cn"
++import { cn } from "@/lib/cn"
+ 
+ function Avatar({
+   className,
+@@ -16,7 +16,7 @@
+       data-slot="avatar"
+       data-size={size}
+       className={cn(
+-        "group/avatar relative flex size-8 shrink-0 rounded-full select-none after:absolute after:inset-0 after:rounded-full after:border after:border-border after:mix-blend-darken data-[size=lg]:size-10 data-[size=sm]:size-6 dark:after:mix-blend-lighten",
++        "group/avatar relative flex w-avatar-size-default h-avatar-size-default shrink-0 rounded-avatar-radius select-none after:absolute after:inset-0 after:rounded-avatar-radius after:border-avatar-border-width after:border-border after:mix-blend-darken data-[size=lg]:w-avatar-size-lg data-[size=lg]:h-avatar-size-lg data-[size=sm]:w-avatar-size-sm data-[size=sm]:h-avatar-size-sm dark:after:mix-blend-lighten",
+         className
+       )}
+       {...props}
+@@ -29,7 +29,7 @@
+     <AvatarPrimitive.Image
+       data-slot="avatar-image"
+       className={cn(
+-        "aspect-square size-full rounded-full object-cover",
++        "aspect-square size-full rounded-avatar-radius object-cover",
+         className
+       )}
+       {...props}
+@@ -45,7 +45,7 @@
+     <AvatarPrimitive.Fallback
+       data-slot="avatar-fallback"
+       className={cn(
+-        "flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-foreground group-data-[size=sm]/avatar:text-xs",
++        "flex size-full items-center justify-center rounded-avatar-radius bg-avatar-fallback-bg text-avatar-text-sm leading-avatar-leading-sm text-avatar-fallback-fg group-data-[size=sm]/avatar:text-xs group-data-[size=sm]/avatar:leading-4",
+         className
+       )}
+       {...props}
+@@ -58,7 +58,7 @@
+     <span
+       data-slot="avatar-badge"
+       className={cn(
+-        "absolute right-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground bg-blend-color ring-2 ring-background select-none",
++        "absolute right-0 bottom-0 z-10 inline-flex items-center justify-center rounded-avatar-radius bg-avatar-badge-bg text-primary-foreground bg-blend-color ring-avatar-ring-width ring-avatar-badge-ring select-none",
+         "group-data-[size=sm]/avatar:size-2 group-data-[size=sm]/avatar:[&>svg]:hidden",
+         "group-data-[size=default]/avatar:size-2.5 group-data-[size=default]/avatar:[&>svg]:size-2",
+         "group-data-[size=lg]/avatar:size-3 group-data-[size=lg]/avatar:[&>svg]:size-2",

@@ -1,0 +1,483 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.input-otp",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Input OTP",
+  "description": "A one-time code entry. Canonical behavior follows the pinned shadcn/ui base-nova InputOTP on the input-otp package (1.4.2): InputOTP renders one real, transparent native input (data-slot=input-otp) over a container in which the consumer composes InputOTPGroup, InputOTPSlot (one per index) and InputOTPSeparator. The input owns the value, focus, keyboard, selection, paste and autofill; slots are visual representations read from the input's context (character, active, fake caret) and own no input properties. Length, allowed characters and value are consumer data: maxLength sets how many characters the input accepts, pattern which characters, value or defaultValue the content. Other input-otp props (onChange, onComplete, inputMode, textAlign, pushPasswordManagerStrategy, pasteTransformer, autoComplete) pass through to the package.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/input-otp.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "input-otp",
+    "docs": "https://ui.shadcn.com/docs/components/input-otp"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.max-length",
+      "title": "Maximum length",
+      "origin": "upstream",
+      "type": "number",
+      "description": "Characters the input accepts (maxLength, required by input-otp); the consumer renders one slot per index. Not constrained to the Figma presets."
+    },
+    {
+      "id": "prop.value",
+      "title": "Value",
+      "origin": "upstream",
+      "type": "string",
+      "description": "Controlled value (input-otp value)."
+    },
+    {
+      "id": "prop.default-value",
+      "title": "Default value",
+      "origin": "upstream",
+      "type": "string",
+      "description": "Uncontrolled initial value (defaultValue)."
+    },
+    {
+      "id": "prop.pattern",
+      "title": "Pattern",
+      "origin": "upstream",
+      "type": "string",
+      "description": "Allowed characters: a regular expression source tested against the whole value (REGEXP_ONLY_DIGITS and similar exports of input-otp, or the consumer's own)."
+    },
+    {
+      "id": "prop.disabled",
+      "title": "Disabled",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "The native disabled attribute of the input; the container dims.",
+      "default": false
+    },
+    {
+      "id": "prop.index",
+      "title": "Index",
+      "origin": "upstream",
+      "type": "number",
+      "description": "InputOTPSlot: the character position the slot shows (0-based)."
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "InputOTPGroup, InputOTPSlot and InputOTPSeparator elements."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.active",
+      "kind": "interaction",
+      "description": "A slot inside the input's selection while the input is focused (data-active=true from input-otp): the caret position, or every slot of a selected range."
+    },
+    {
+      "id": "state.invalid",
+      "kind": "semantic",
+      "description": "External form state: aria-invalid=true on the slots (the consumer marks each slot); a group with an invalid slot shows the invalid ring."
+    },
+    {
+      "id": "state.disabled",
+      "kind": "derived",
+      "description": "The input is disabled (:disabled); the container dims through :has().",
+      "derivedFrom": {
+        "prop": "prop.disabled",
+        "in": [
+          true
+        ]
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The container (data-input-otp-container): lays out groups and separators, dims while the input is disabled."
+    },
+    {
+      "id": "part.input",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The native input (data-slot=input-otp): transparent, absolutely positioned over the container; it holds the value and receives focus, typing, deletion, paste and one-time-code autofill."
+    },
+    {
+      "id": "part.group",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "InputOTPGroup: a row of joined slots with the invalid ring."
+    },
+    {
+      "id": "part.slot",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "InputOTPSlot: the visual cell of one index. Its corners and inline borders follow its position in its group (first, middle, last, single)."
+    },
+    {
+      "id": "part.char",
+      "role": "content",
+      "cardinality": "0..1",
+      "description": "The slot's character (value[index]); absent while the slot is empty."
+    },
+    {
+      "id": "part.caret",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "The fake caret: rendered only while the slot is active and empty."
+    },
+    {
+      "id": "part.separator",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "InputOTPSeparator: a role=separator element with a minus icon."
+    },
+    {
+      "id": "part.separator-icon",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The separator's icon (MinusIcon)."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.opacity-disabled",
+      "part": "part.root",
+      "property": "opacity",
+      "priority": 10,
+      "when": {
+        "state": "state.disabled"
+      },
+      "token": "sg.token.base.opacity.50"
+    },
+    {
+      "id": "binding.gap",
+      "part": "part.root",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.otp.gap"
+    },
+    {
+      "id": "binding.group-radius",
+      "part": "part.group",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.input-otp.group-radius"
+    },
+    {
+      "id": "binding.group-invalid-ring-width",
+      "part": "part.group",
+      "property": "ring-width",
+      "priority": 20,
+      "when": {
+        "state": "state.invalid"
+      },
+      "token": "sg.token.component.input-otp.group-invalid-ring-width"
+    },
+    {
+      "id": "binding.group-invalid-ring-color",
+      "part": "part.group",
+      "property": "ring-color",
+      "priority": 20,
+      "when": {
+        "state": "state.invalid"
+      },
+      "token": "sg.token.semantic.alpha.destructive.20"
+    },
+    {
+      "id": "binding.group-invalid-ring-color-dark",
+      "part": "part.group",
+      "property": "ring-color",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "state": "state.invalid"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.semantic.alpha.destructive.40"
+    },
+    {
+      "id": "binding.slot-height",
+      "part": "part.slot",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.component.otp.size"
+    },
+    {
+      "id": "binding.slot-width",
+      "part": "part.slot",
+      "property": "width",
+      "priority": 0,
+      "token": "sg.token.component.otp.size"
+    },
+    {
+      "id": "binding.slot-border-width",
+      "part": "part.slot",
+      "property": "border-block-start-width",
+      "priority": 0,
+      "token": "sg.token.component.otp.border-width"
+    },
+    {
+      "id": "binding.slot-border",
+      "part": "part.slot",
+      "property": "border-color",
+      "priority": 0,
+      "token": "sg.token.component.input.border"
+    },
+    {
+      "id": "binding.slot-border-active",
+      "part": "part.slot",
+      "property": "border-color",
+      "priority": 10,
+      "when": {
+        "state": "state.active"
+      },
+      "token": "sg.token.component.input.border-focus"
+    },
+    {
+      "id": "binding.slot-border-invalid",
+      "part": "part.slot",
+      "property": "border-color",
+      "priority": 20,
+      "when": {
+        "state": "state.invalid"
+      },
+      "token": "sg.token.component.input.border-invalid"
+    },
+    {
+      "id": "binding.slot-bg",
+      "part": "part.slot",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.slot-bg-dark",
+      "part": "part.slot",
+      "property": "background-color",
+      "priority": 10,
+      "when": {
+        "context": "sg.config.axis.color-mode",
+        "in": [
+          "sg.config.color-mode.dark"
+        ]
+      },
+      "token": "sg.token.semantic.alpha.input.30"
+    },
+    {
+      "id": "binding.slot-font-size",
+      "part": "part.slot",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.otp.text.sm"
+    },
+    {
+      "id": "binding.slot-active-ring-width",
+      "part": "part.slot",
+      "property": "ring-width",
+      "priority": 10,
+      "when": {
+        "state": "state.active"
+      },
+      "token": "sg.token.component.input-otp.slot-active-ring-width"
+    },
+    {
+      "id": "binding.slot-active-ring-color",
+      "part": "part.slot",
+      "property": "ring-color",
+      "priority": 10,
+      "when": {
+        "state": "state.active"
+      },
+      "token": "sg.token.semantic.alpha.ring.50"
+    },
+    {
+      "id": "binding.slot-active-invalid-ring-color",
+      "part": "part.slot",
+      "property": "ring-color",
+      "priority": 20,
+      "when": {
+        "all": [
+          {
+            "state": "state.active"
+          },
+          {
+            "state": "state.invalid"
+          }
+        ]
+      },
+      "token": "sg.token.semantic.alpha.destructive.20"
+    },
+    {
+      "id": "binding.slot-active-invalid-ring-color-dark",
+      "part": "part.slot",
+      "property": "ring-color",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "state": "state.active"
+          },
+          {
+            "state": "state.invalid"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.semantic.alpha.destructive.40"
+    },
+    {
+      "id": "binding.caret-width",
+      "part": "part.caret",
+      "property": "width",
+      "priority": 0,
+      "token": "sg.token.base.spacing.px"
+    },
+    {
+      "id": "binding.caret-height",
+      "part": "part.caret",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.base.spacing.4"
+    },
+    {
+      "id": "binding.caret-bg",
+      "part": "part.caret",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.semantic.foreground"
+    },
+    {
+      "id": "binding.caret-animation",
+      "part": "part.caret",
+      "property": "animation-name",
+      "priority": 0,
+      "keyword": "caret-blink"
+    },
+    {
+      "id": "binding.separator-icon-size",
+      "part": "part.separator-icon",
+      "property": "icon-size",
+      "priority": 0,
+      "token": "sg.token.component.input-otp.separator-icon-size"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.slot",
+      "property": "border-color"
+    },
+    {
+      "part": "part.slot",
+      "property": "height"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.label",
+      "requirement": "The input has an accessible name (a Field label with htmlFor matching its id, or aria-label); slots are visual and are not labelled.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.single-input",
+      "requirement": "Assistive technology reads one text input holding the whole value; slots, the fake caret and separators are presentation and must not take focus.",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.keyboard",
+      "requirement": "Typing, deletion, arrow keys and selection are the native input's behavior as input-otp manages it (runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.autofill",
+      "requirement": "autocomplete=one-time-code (input-otp default) lets the platform offer a received code; paste is accepted when it matches the pattern (runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "1.3.5"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.input-mode",
+      "requirement": "inputMode=numeric is the input-otp default; non-numeric patterns need a matching inputMode.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.5"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.invalid",
+      "requirement": "An invalid code is announced through aria-invalid and an error message associated with the input (FieldError), not only by the slot border.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.4.1",
+        "3.3.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.reduced-motion",
+      "requirement": "The fake caret blinks (animate-caret-blink); the pinned implementation has no reduced-motion rule (runtime, Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "2.3.3"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.pattern",
+    "example.four-digits",
+    "example.separators",
+    "example.disabled",
+    "example.invalid",
+    "example.controlled"
+  ]
+}

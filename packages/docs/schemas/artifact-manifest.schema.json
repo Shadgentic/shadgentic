@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shadgentic.com/schemas/docs/1/artifact-manifest.schema.json",
+  "title": "Shadgentic artifact manifest",
+  "description": "Digest manifest of a machine-readable artifact tree (artifacts/v<artifactFormat>/). Artifact format, schema versions, contract versions and release versions are distinct; release is null until distribution assigns one.",
+  "type": "object",
+  "properties": {
+    "artifactFormat": {
+      "const": "1"
+    },
+    "audience": {
+      "enum": [
+        "public",
+        "internal"
+      ]
+    },
+    "generator": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "versions": {
+      "type": "object",
+      "properties": {
+        "artifactFormat": {
+          "const": "1"
+        },
+        "mappingIndex": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "transformVocabulary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "release": {
+          "type": "null",
+          "description": "No release version: artifacts are not distributed by this generator."
+        }
+      },
+      "required": [
+        "artifactFormat",
+        "mappingIndex",
+        "transformVocabulary",
+        "release"
+      ],
+      "additionalProperties": false
+    },
+    "notices": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/artifact"
+      }
+    }
+  },
+  "required": [
+    "artifactFormat",
+    "audience",
+    "generator",
+    "versions",
+    "notices",
+    "artifacts"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^artifacts/v1/(contracts|bindings|mapping-indexes)/[a-z0-9.:-]+(/[a-z0-9.-]+)?\\.json$"
+        },
+        "role": {
+          "enum": [
+            "contract",
+            "binding",
+            "mapping-index"
+          ]
+        },
+        "sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string",
+          "description": "Contract or binding version (or the mapping index format version); never a release version."
+        },
+        "status": {
+          "type": "string"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "uri": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "uri",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        "contentDigest": {
+          "$ref": "#/$defs/digest"
+        },
+        "licenses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "provenance": {},
+        "dependsOn": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "path",
+        "role",
+        "sha256",
+        "bytes",
+        "id",
+        "kind",
+        "version",
+        "contentDigest",
+        "licenses",
+        "dependsOn"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

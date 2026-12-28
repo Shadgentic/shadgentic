@@ -1,0 +1,47 @@
+{
+  "name": "@shadgentic/validation",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Structural and semantic validation for Shadgentic contracts. Pure functions reusable by the website, Studio, CLI, Figma plugin and agents.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "bin": {
+    "sg-validate": "./src/cli/validate.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "validate": "node src/cli/validate.ts",
+    "fixtures:manifest": "node test/support/update-manifest.ts",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@shadgentic/contracts": "workspace:*",
+    "@shadgentic/tokens": "workspace:*",
+    "ajv": "8.20.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "typescript": "5.9.3",
+    "vitest": "5.1.0"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "bin": {
+      "sg-validate": "./dist/cli/validate.js"
+    }
+  }
+}

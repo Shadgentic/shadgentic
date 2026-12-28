@@ -1,0 +1,27 @@
+{
+  "name": "@shadgentic/upstream",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Upstream verification tooling: lock validation, local hash checks and component API extraction. Development tooling only; never shipped to clients.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "verify": "node scripts/verify.ts",
+    "api": "node scripts/api.ts",
+    "registry:evidence": "node scripts/registry-evidence.ts"
+  },
+  "dependencies": {
+    "@shadgentic/contracts": "workspace:*",
+    "ajv": "8.20.0",
+    "typescript": "5.9.3"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "vitest": "5.1.0"
+  }
+}

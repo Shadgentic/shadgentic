@@ -1,0 +1,413 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.avatar",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Avatar",
+  "description": "Represents a person or entity with an image, a fallback (typically initials) and an optional status badge. Canonical behavior follows the pinned shadcn/ui base-nova Avatar (Base UI Avatar root, image and fallback). AvatarImage, AvatarFallback and AvatarBadge are parts of this contract. AvatarGroup and AvatarGroupCount compose several avatars; they are composition within this contract, not separate canonical components. Which of image and fallback is shown is decided at runtime by the image loading status; the contract describes the static styling of each part, not loading, failure or transitions.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/avatar.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "avatar",
+    "docs": "https://ui.shadcn.com/docs/components/avatar"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.size",
+      "title": "Size",
+      "origin": "upstream",
+      "type": "enum",
+      "values": [
+        "default",
+        "sm",
+        "lg"
+      ],
+      "default": "default",
+      "description": "Avatar diameter: default 32 px, sm 24 px, lg 40 px. Exposed to parts as the data-size attribute (fallback text and badge size follow it)."
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "AvatarImage, AvatarFallback and an optional AvatarBadge."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The circular avatar, with an inner border drawn by an overlay above its content."
+    },
+    {
+      "id": "part.image",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "AvatarImage: the image, covering the avatar. Rendered only once the image has loaded (runtime)."
+    },
+    {
+      "id": "part.fallback",
+      "role": "content",
+      "cardinality": "0..1",
+      "description": "AvatarFallback: shown while the image is not loaded or when it fails (runtime); typically initials."
+    },
+    {
+      "id": "part.badge",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "AvatarBadge: a status indicator at the inline-end bottom corner, sized by the avatar size."
+    },
+    {
+      "id": "part.badge-icon",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "An icon in the badge (a direct svg child); hidden in the sm size."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.width",
+      "part": "part.root",
+      "property": "width",
+      "priority": 0,
+      "token": "sg.token.component.avatar.size-default"
+    },
+    {
+      "id": "binding.width-sm",
+      "part": "part.root",
+      "property": "width",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.component.avatar.size-sm"
+    },
+    {
+      "id": "binding.width-lg",
+      "part": "part.root",
+      "property": "width",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "lg"
+        ]
+      },
+      "token": "sg.token.component.avatar.size-lg"
+    },
+    {
+      "id": "binding.height",
+      "part": "part.root",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.component.avatar.size-default"
+    },
+    {
+      "id": "binding.height-sm",
+      "part": "part.root",
+      "property": "height",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.component.avatar.size-sm"
+    },
+    {
+      "id": "binding.height-lg",
+      "part": "part.root",
+      "property": "height",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "lg"
+        ]
+      },
+      "token": "sg.token.component.avatar.size-lg"
+    },
+    {
+      "id": "binding.radius",
+      "part": "part.root",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.avatar.radius"
+    },
+    {
+      "id": "binding.border-width",
+      "part": "part.root",
+      "property": "border-width",
+      "priority": 0,
+      "token": "sg.token.component.avatar.border-width"
+    },
+    {
+      "id": "binding.border-color",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 0,
+      "token": "sg.token.semantic.border"
+    },
+    {
+      "id": "binding.image-radius",
+      "part": "part.image",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.avatar.radius"
+    },
+    {
+      "id": "binding.fallback-bg",
+      "part": "part.fallback",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.avatar.fallback-bg"
+    },
+    {
+      "id": "binding.fallback-fg",
+      "part": "part.fallback",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.avatar.fallback-fg"
+    },
+    {
+      "id": "binding.fallback-radius",
+      "part": "part.fallback",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.avatar.radius"
+    },
+    {
+      "id": "binding.fallback-font-size",
+      "part": "part.fallback",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.avatar.text.sm"
+    },
+    {
+      "id": "binding.fallback-font-size-sm",
+      "part": "part.fallback",
+      "property": "font-size",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.base.font-size.xs"
+    },
+    {
+      "id": "binding.fallback-line-height",
+      "part": "part.fallback",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.component.avatar.leading.sm"
+    },
+    {
+      "id": "binding.fallback-line-height-sm",
+      "part": "part.fallback",
+      "property": "line-height",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.base.line-height.xs"
+    },
+    {
+      "id": "binding.badge-width",
+      "part": "part.badge",
+      "property": "width",
+      "priority": 0,
+      "token": "sg.token.base.spacing.2-5"
+    },
+    {
+      "id": "binding.badge-width-sm",
+      "part": "part.badge",
+      "property": "width",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.base.spacing.2"
+    },
+    {
+      "id": "binding.badge-width-lg",
+      "part": "part.badge",
+      "property": "width",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "lg"
+        ]
+      },
+      "token": "sg.token.base.spacing.3"
+    },
+    {
+      "id": "binding.badge-height",
+      "part": "part.badge",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.base.spacing.2-5"
+    },
+    {
+      "id": "binding.badge-height-sm",
+      "part": "part.badge",
+      "property": "height",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.base.spacing.2"
+    },
+    {
+      "id": "binding.badge-height-lg",
+      "part": "part.badge",
+      "property": "height",
+      "priority": 10,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "lg"
+        ]
+      },
+      "token": "sg.token.base.spacing.3"
+    },
+    {
+      "id": "binding.badge-bg",
+      "part": "part.badge",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.avatar.badge-bg"
+    },
+    {
+      "id": "binding.badge-radius",
+      "part": "part.badge",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.avatar.radius"
+    },
+    {
+      "id": "binding.badge-ring-width",
+      "part": "part.badge",
+      "property": "ring-width",
+      "priority": 0,
+      "token": "sg.token.component.avatar.ring-width"
+    },
+    {
+      "id": "binding.badge-ring-color",
+      "part": "part.badge",
+      "property": "ring-color",
+      "priority": 0,
+      "token": "sg.token.component.avatar.badge-ring"
+    },
+    {
+      "id": "binding.badge-icon-size",
+      "part": "part.badge-icon",
+      "property": "icon-size",
+      "priority": 0,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "default",
+          "lg"
+        ]
+      },
+      "token": "sg.token.base.spacing.2"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.root",
+      "property": "width"
+    },
+    {
+      "part": "part.root",
+      "property": "height"
+    },
+    {
+      "part": "part.root",
+      "property": "radius"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.image-name",
+      "requirement": "An informative avatar image has a text alternative (alt) naming the person or entity; a decorative avatar next to a visible name uses an empty alt.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.1.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.fallback",
+      "requirement": "Fallback initials are text; when the avatar is decorative, the fallback should not repeat a visible name to assistive technology.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.1.1",
+        "1.3.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.badge",
+      "requirement": "A status badge conveys status by color and position only; the status needs a text alternative elsewhere.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.4.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.loading",
+      "requirement": "Image loading, failure and the fallback transition are runtime behavior of the Base UI primitive and are verified at runtime (Step 7), not inferred from static styles.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.1.1"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.fallback",
+    "example.badge",
+    "example.group"
+  ]
+}

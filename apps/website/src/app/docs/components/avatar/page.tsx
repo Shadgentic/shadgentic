@@ -1,0 +1,10 @@
+// The avatar documentation route (OI-006): a static route whose client bundle holds only this
+// component's preview adapter and example demos.
+
+import { componentRoute } from "@/components/docs/component-route"
+import { demos } from "@/examples/avatar/demos"
+import { avatarPreview } from "@/previews/avatar"
+
+const route = componentRoute("avatar", avatarPreview, demos)
+export const generateMetadata = route.generateMetadata
+export default route.Page

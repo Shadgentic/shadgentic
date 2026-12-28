@@ -1,0 +1,507 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/token-set.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "token-set",
+  "id": "sg.tokenset.menu",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Menu surface",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+        "license": "MIT"
+      }
+    ],
+    "notes": "Imported from the Shadgentic Figma library (bootstrap). The collection mirrors a shadcn/ui configuration option; per-token derivation is verified only where the parity report records it."
+  },
+  "tokens": [
+    {
+      "id": "sg.token.menu.bg",
+      "type": "color",
+      "tier": "component",
+      "axes": [
+        "sg.config.axis.menu"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.default"
+          },
+          "value": {
+            "alias": "sg.token.semantic.popover"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.inverted"
+          },
+          "value": {
+            "alias": "sg.token.semantic.inverse.popover"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.default-translucent"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.popover.70"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.inverted-translucent"
+          },
+          "value": {
+            "alias": "sg.token.semantic.inverse.alpha.popover.70"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.menu.blur",
+      "type": "dimension",
+      "tier": "component",
+      "axes": [
+        "sg.config.axis.menu"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.default"
+          },
+          "value": {
+            "literal": {
+              "dimension": {
+                "value": 0,
+                "unit": "px"
+              }
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.inverted"
+          },
+          "value": {
+            "literal": {
+              "dimension": {
+                "value": 0,
+                "unit": "px"
+              }
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.default-translucent"
+          },
+          "value": {
+            "literal": {
+              "dimension": {
+                "value": 40,
+                "unit": "px"
+              }
+            }
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.inverted-translucent"
+          },
+          "value": {
+            "literal": {
+              "dimension": {
+                "value": 40,
+                "unit": "px"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.menu.destructive",
+      "type": "color",
+      "tier": "component",
+      "axes": [
+        "sg.config.axis.menu"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.default"
+          },
+          "value": {
+            "alias": "sg.token.semantic.destructive"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.inverted"
+          },
+          "value": {
+            "alias": "sg.token.semantic.inverse.destructive"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.default-translucent"
+          },
+          "value": {
+            "alias": "sg.token.semantic.accent-foreground"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.inverted-translucent"
+          },
+          "value": {
+            "alias": "sg.token.semantic.inverse.accent-foreground"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.menu.destructive-bg-focus",
+      "type": "color",
+      "tier": "component",
+      "axes": [
+        "sg.config.axis.menu"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.default"
+          },
+          "value": {
+            "alias": "sg.token.semantic.component.menu.item-bg-destructive-focus"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.inverted"
+          },
+          "value": {
+            "alias": "sg.token.semantic.inverse.component.menu.item-bg-destructive-focus"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.default-translucent"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.foreground.10"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.inverted-translucent"
+          },
+          "value": {
+            "alias": "sg.token.semantic.inverse.alpha.foreground.10"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.menu.fg",
+      "type": "color",
+      "tier": "component",
+      "axes": [
+        "sg.config.axis.menu"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.default"
+          },
+          "value": {
+            "alias": "sg.token.semantic.popover-foreground"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.inverted"
+          },
+          "value": {
+            "alias": "sg.token.semantic.inverse.popover-foreground"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.default-translucent"
+          },
+          "value": {
+            "alias": "sg.token.semantic.popover-foreground"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.inverted-translucent"
+          },
+          "value": {
+            "alias": "sg.token.semantic.inverse.popover-foreground"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.menu.item-bg-focus",
+      "type": "color",
+      "tier": "component",
+      "axes": [
+        "sg.config.axis.menu"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.default"
+          },
+          "value": {
+            "alias": "sg.token.menu-accent.bg"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.inverted"
+          },
+          "value": {
+            "alias": "sg.token.menu-accent.inverse-bg"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.default-translucent"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.foreground.10"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.inverted-translucent"
+          },
+          "value": {
+            "alias": "sg.token.semantic.inverse.alpha.foreground.10"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.menu.item-fg-focus",
+      "type": "color",
+      "tier": "component",
+      "axes": [
+        "sg.config.axis.menu"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.default"
+          },
+          "value": {
+            "alias": "sg.token.menu-accent.fg"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.inverted"
+          },
+          "value": {
+            "alias": "sg.token.menu-accent.inverse-fg"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.default-translucent"
+          },
+          "value": {
+            "alias": "sg.token.semantic.accent-foreground"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.inverted-translucent"
+          },
+          "value": {
+            "alias": "sg.token.semantic.inverse.accent-foreground"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.menu.muted-fg",
+      "type": "color",
+      "tier": "component",
+      "axes": [
+        "sg.config.axis.menu"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.default"
+          },
+          "value": {
+            "alias": "sg.token.semantic.muted-foreground"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.inverted"
+          },
+          "value": {
+            "alias": "sg.token.semantic.inverse.muted-foreground"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.default-translucent"
+          },
+          "value": {
+            "alias": "sg.token.semantic.muted-foreground"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.inverted-translucent"
+          },
+          "value": {
+            "alias": "sg.token.semantic.inverse.muted-foreground"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.menu.ring",
+      "type": "color",
+      "tier": "component",
+      "axes": [
+        "sg.config.axis.menu"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.default"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.foreground.10"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.inverted"
+          },
+          "value": {
+            "alias": "sg.token.semantic.inverse.alpha.foreground.10"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.default-translucent"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.foreground.10"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.inverted-translucent"
+          },
+          "value": {
+            "alias": "sg.token.semantic.inverse.alpha.foreground.10"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.menu.separator",
+      "type": "color",
+      "tier": "component",
+      "axes": [
+        "sg.config.axis.menu"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.default"
+          },
+          "value": {
+            "alias": "sg.token.semantic.border"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.inverted"
+          },
+          "value": {
+            "alias": "sg.token.semantic.inverse.border"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.default-translucent"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.foreground.5"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.inverted-translucent"
+          },
+          "value": {
+            "alias": "sg.token.semantic.inverse.alpha.foreground.5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.menu.separator-subtle",
+      "type": "color",
+      "tier": "component",
+      "axes": [
+        "sg.config.axis.menu"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.default"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.border.50"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.inverted"
+          },
+          "value": {
+            "alias": "sg.token.semantic.inverse.alpha.border.50"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.default-translucent"
+          },
+          "value": {
+            "alias": "sg.token.semantic.alpha.foreground.5"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.menu": "sg.config.menu.inverted-translucent"
+          },
+          "value": {
+            "alias": "sg.token.semantic.inverse.alpha.foreground.5"
+          }
+        }
+      ]
+    }
+  ]
+}

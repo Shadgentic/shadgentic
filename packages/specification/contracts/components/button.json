@@ -1,0 +1,1919 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.button",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Button",
+  "description": "Triggers an action. Canonical behavior follows the pinned shadcn/ui base-nova Button (Base UI primitive).",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/button.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "button",
+    "docs": "https://ui.shadcn.com/docs/components/button"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.variant",
+      "title": "Variant",
+      "origin": "upstream",
+      "type": "enum",
+      "values": [
+        "default",
+        "outline",
+        "secondary",
+        "ghost",
+        "destructive",
+        "link"
+      ],
+      "default": "default"
+    },
+    {
+      "id": "prop.size",
+      "title": "Size",
+      "origin": "upstream",
+      "type": "enum",
+      "values": [
+        "default",
+        "xs",
+        "sm",
+        "lg",
+        "icon",
+        "icon-xs",
+        "icon-sm",
+        "icon-lg"
+      ],
+      "default": "default"
+    },
+    {
+      "id": "prop.disabled",
+      "title": "Disabled",
+      "origin": "upstream",
+      "type": "boolean",
+      "default": false,
+      "description": "Disables the button: activation is prevented and it is presented as unavailable."
+    },
+    {
+      "id": "prop.focusable-when-disabled",
+      "title": "Focusable when disabled",
+      "origin": "upstream",
+      "type": "boolean",
+      "default": false,
+      "description": "Behavior: a disabled button stays in the focus order and is announced as disabled, while activation stays prevented."
+    },
+    {
+      "id": "prop.children",
+      "title": "Content",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Label content; may include icons in the inline-start and inline-end slots."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "ariaRole": "button",
+      "cardinality": "1",
+      "description": "The button. A native button by default; another element keeps the button role and keyboard activation."
+    },
+    {
+      "id": "part.icon-start",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "Icon before the label in reading order (data-icon=inline-start)."
+    },
+    {
+      "id": "part.label",
+      "role": "content",
+      "cardinality": "0..1",
+      "description": "Text label."
+    },
+    {
+      "id": "part.icon-end",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "Icon after the label in reading order (data-icon=inline-end)."
+    },
+    {
+      "id": "part.icon",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "The icon content of icon-only sizes (icon, icon-xs, icon-sm, icon-lg)."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.hover",
+      "kind": "interaction"
+    },
+    {
+      "id": "state.focus-visible",
+      "kind": "interaction"
+    },
+    {
+      "id": "state.pressed",
+      "kind": "interaction",
+      "description": "Being activated by pointer or keyboard."
+    },
+    {
+      "id": "state.disabled",
+      "kind": "derived",
+      "derivedFrom": {
+        "prop": "prop.disabled",
+        "in": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "state.invalid",
+      "kind": "semantic",
+      "description": "aria-invalid is set."
+    },
+    {
+      "id": "state.expanded",
+      "kind": "semantic",
+      "description": "The popup this button controls is open (aria-expanded)."
+    },
+    {
+      "id": "state.popup-trigger",
+      "kind": "semantic",
+      "description": "The button opens a popup (aria-haspopup); the pressed offset is not applied."
+    }
+  ],
+  "exclusions": [
+    {
+      "states": [
+        "state.disabled",
+        "state.hover"
+      ],
+      "evidence": {
+        "source": "upstream-style",
+        "reference": "button.tsx at 055aa6b: disabled:pointer-events-none",
+        "verification": "verified"
+      }
+    },
+    {
+      "states": [
+        "state.disabled",
+        "state.pressed"
+      ],
+      "evidence": {
+        "source": "upstream-behavior",
+        "reference": "pointer-events none and Base UI activation prevention; keyboard :active on a focusable disabled button not verified",
+        "verification": "unverified"
+      }
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction",
+    "sg.config.axis.button-group"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.radius",
+      "part": "part.root",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.button.radius"
+    },
+    {
+      "id": "binding.border-width",
+      "part": "part.root",
+      "property": "border-width",
+      "priority": 0,
+      "token": "sg.token.component.button.border-width"
+    },
+    {
+      "id": "binding.border-color",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.font-size",
+      "part": "part.root",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.button.text.sm"
+    },
+    {
+      "id": "binding.line-height",
+      "part": "part.root",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.component.button.leading.sm"
+    },
+    {
+      "id": "binding.font-weight",
+      "part": "part.root",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.component.button.font-weight"
+    },
+    {
+      "id": "binding.icon-start-size",
+      "part": "part.icon-start",
+      "property": "icon-size",
+      "priority": 0,
+      "when": {
+        "part": "part.icon-start",
+        "present": true
+      },
+      "token": "sg.token.component.button.icon-size.default"
+    },
+    {
+      "id": "binding.icon-end-size",
+      "part": "part.icon-end",
+      "property": "icon-size",
+      "priority": 0,
+      "when": {
+        "part": "part.icon-end",
+        "present": true
+      },
+      "token": "sg.token.component.button.icon-size.default"
+    },
+    {
+      "id": "binding.default-bg",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 10,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "default"
+        ]
+      },
+      "token": "sg.token.component.button.default.bg"
+    },
+    {
+      "id": "binding.default-fg",
+      "part": "part.root",
+      "property": "foreground-color",
+      "priority": 10,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "default"
+        ]
+      },
+      "token": "sg.token.component.button.default.fg"
+    },
+    {
+      "id": "binding.outline-bg",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 10,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "outline"
+        ]
+      },
+      "token": "sg.token.component.button.outline.bg"
+    },
+    {
+      "id": "binding.outline-fg",
+      "part": "part.root",
+      "property": "foreground-color",
+      "priority": 10,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "outline"
+        ]
+      },
+      "keyword": "inherit"
+    },
+    {
+      "id": "binding.outline-border",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 10,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "outline"
+        ]
+      },
+      "token": "sg.token.component.button.outline.border"
+    },
+    {
+      "id": "binding.outline-bg-dark",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 11,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "outline"
+            ]
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.component.button.outline.bg"
+    },
+    {
+      "id": "binding.secondary-bg",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 10,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "secondary"
+        ]
+      },
+      "token": "sg.token.component.button.secondary.bg"
+    },
+    {
+      "id": "binding.secondary-fg",
+      "part": "part.root",
+      "property": "foreground-color",
+      "priority": 10,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "secondary"
+        ]
+      },
+      "token": "sg.token.component.button.secondary.fg"
+    },
+    {
+      "id": "binding.ghost-bg",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 10,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "ghost"
+        ]
+      },
+      "token": "sg.token.component.button.ghost.bg"
+    },
+    {
+      "id": "binding.ghost-fg",
+      "part": "part.root",
+      "property": "foreground-color",
+      "priority": 10,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "ghost"
+        ]
+      },
+      "keyword": "inherit"
+    },
+    {
+      "id": "binding.destructive-bg",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 10,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "destructive"
+        ]
+      },
+      "token": "sg.token.component.button.destructive.bg"
+    },
+    {
+      "id": "binding.destructive-fg",
+      "part": "part.root",
+      "property": "foreground-color",
+      "priority": 10,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "destructive"
+        ]
+      },
+      "token": "sg.token.component.button.destructive.fg"
+    },
+    {
+      "id": "binding.link-bg",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 10,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "link"
+        ]
+      },
+      "token": "sg.token.component.button.link.bg"
+    },
+    {
+      "id": "binding.link-fg",
+      "part": "part.root",
+      "property": "foreground-color",
+      "priority": 10,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "link"
+        ]
+      },
+      "token": "sg.token.component.button.link.fg"
+    },
+    {
+      "id": "binding.link-underline-offset",
+      "part": "part.root",
+      "property": "text-underline-offset",
+      "priority": 10,
+      "when": {
+        "prop": "prop.variant",
+        "in": [
+          "link"
+        ]
+      },
+      "token": "sg.token.base.spacing.1"
+    },
+    {
+      "id": "binding.height-default",
+      "part": "part.root",
+      "property": "height",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "default"
+        ]
+      },
+      "token": "sg.token.component.button.height.default"
+    },
+    {
+      "id": "binding.height-xs",
+      "part": "part.root",
+      "property": "height",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "xs"
+        ]
+      },
+      "token": "sg.token.component.button.height.xs"
+    },
+    {
+      "id": "binding.height-sm",
+      "part": "part.root",
+      "property": "height",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.component.button.height.sm"
+    },
+    {
+      "id": "binding.height-lg",
+      "part": "part.root",
+      "property": "height",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "lg"
+        ]
+      },
+      "token": "sg.token.component.button.height.lg"
+    },
+    {
+      "id": "binding.height-icon",
+      "part": "part.root",
+      "property": "height",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "icon"
+        ]
+      },
+      "token": "sg.token.component.button.height.default"
+    },
+    {
+      "id": "binding.width-icon",
+      "part": "part.root",
+      "property": "width",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "icon"
+        ]
+      },
+      "token": "sg.token.component.button.height.default"
+    },
+    {
+      "id": "binding.height-icon-xs",
+      "part": "part.root",
+      "property": "height",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "icon-xs"
+        ]
+      },
+      "token": "sg.token.component.button.height.xs"
+    },
+    {
+      "id": "binding.width-icon-xs",
+      "part": "part.root",
+      "property": "width",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "icon-xs"
+        ]
+      },
+      "token": "sg.token.component.button.height.xs"
+    },
+    {
+      "id": "binding.height-icon-sm",
+      "part": "part.root",
+      "property": "height",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "icon-sm"
+        ]
+      },
+      "token": "sg.token.component.button.height.sm"
+    },
+    {
+      "id": "binding.width-icon-sm",
+      "part": "part.root",
+      "property": "width",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "icon-sm"
+        ]
+      },
+      "token": "sg.token.component.button.height.sm"
+    },
+    {
+      "id": "binding.height-icon-lg",
+      "part": "part.root",
+      "property": "height",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "icon-lg"
+        ]
+      },
+      "token": "sg.token.component.button.height.lg"
+    },
+    {
+      "id": "binding.width-icon-lg",
+      "part": "part.root",
+      "property": "width",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "icon-lg"
+        ]
+      },
+      "token": "sg.token.component.button.height.lg"
+    },
+    {
+      "id": "binding.padding-start-default",
+      "part": "part.root",
+      "property": "padding-inline-start",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "default"
+        ]
+      },
+      "token": "sg.token.component.button.padding-x.default"
+    },
+    {
+      "id": "binding.padding-end-default",
+      "part": "part.root",
+      "property": "padding-inline-end",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "default"
+        ]
+      },
+      "token": "sg.token.component.button.padding-x.default"
+    },
+    {
+      "id": "binding.padding-start-icon-default",
+      "part": "part.root",
+      "property": "padding-inline-start",
+      "priority": 21,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.size",
+            "in": [
+              "default"
+            ]
+          },
+          {
+            "part": "part.icon-start",
+            "present": true
+          }
+        ]
+      },
+      "token": "sg.token.component.button.padding-x-icon.default"
+    },
+    {
+      "id": "binding.padding-end-icon-default",
+      "part": "part.root",
+      "property": "padding-inline-end",
+      "priority": 21,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.size",
+            "in": [
+              "default"
+            ]
+          },
+          {
+            "part": "part.icon-end",
+            "present": true
+          }
+        ]
+      },
+      "token": "sg.token.component.button.padding-x-icon.default"
+    },
+    {
+      "id": "binding.gap-default",
+      "part": "part.root",
+      "property": "gap",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "default"
+        ]
+      },
+      "token": "sg.token.component.button.gap.default"
+    },
+    {
+      "id": "binding.padding-start-xs",
+      "part": "part.root",
+      "property": "padding-inline-start",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "xs"
+        ]
+      },
+      "token": "sg.token.component.button.padding-x.xs"
+    },
+    {
+      "id": "binding.padding-end-xs",
+      "part": "part.root",
+      "property": "padding-inline-end",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "xs"
+        ]
+      },
+      "token": "sg.token.component.button.padding-x.xs"
+    },
+    {
+      "id": "binding.padding-start-icon-xs",
+      "part": "part.root",
+      "property": "padding-inline-start",
+      "priority": 21,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.size",
+            "in": [
+              "xs"
+            ]
+          },
+          {
+            "part": "part.icon-start",
+            "present": true
+          }
+        ]
+      },
+      "token": "sg.token.component.button.padding-x-icon.xs"
+    },
+    {
+      "id": "binding.padding-end-icon-xs",
+      "part": "part.root",
+      "property": "padding-inline-end",
+      "priority": 21,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.size",
+            "in": [
+              "xs"
+            ]
+          },
+          {
+            "part": "part.icon-end",
+            "present": true
+          }
+        ]
+      },
+      "token": "sg.token.component.button.padding-x-icon.xs"
+    },
+    {
+      "id": "binding.gap-xs",
+      "part": "part.root",
+      "property": "gap",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "xs"
+        ]
+      },
+      "token": "sg.token.component.button.gap.xs"
+    },
+    {
+      "id": "binding.padding-start-sm",
+      "part": "part.root",
+      "property": "padding-inline-start",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.component.button.padding-x.sm"
+    },
+    {
+      "id": "binding.padding-end-sm",
+      "part": "part.root",
+      "property": "padding-inline-end",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.component.button.padding-x.sm"
+    },
+    {
+      "id": "binding.padding-start-icon-sm",
+      "part": "part.root",
+      "property": "padding-inline-start",
+      "priority": 21,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.size",
+            "in": [
+              "sm"
+            ]
+          },
+          {
+            "part": "part.icon-start",
+            "present": true
+          }
+        ]
+      },
+      "token": "sg.token.component.button.padding-x-icon.sm"
+    },
+    {
+      "id": "binding.padding-end-icon-sm",
+      "part": "part.root",
+      "property": "padding-inline-end",
+      "priority": 21,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.size",
+            "in": [
+              "sm"
+            ]
+          },
+          {
+            "part": "part.icon-end",
+            "present": true
+          }
+        ]
+      },
+      "token": "sg.token.component.button.padding-x-icon.sm"
+    },
+    {
+      "id": "binding.gap-sm",
+      "part": "part.root",
+      "property": "gap",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.component.button.gap.sm"
+    },
+    {
+      "id": "binding.padding-start-lg",
+      "part": "part.root",
+      "property": "padding-inline-start",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "lg"
+        ]
+      },
+      "token": "sg.token.component.button.padding-x.lg"
+    },
+    {
+      "id": "binding.padding-end-lg",
+      "part": "part.root",
+      "property": "padding-inline-end",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "lg"
+        ]
+      },
+      "token": "sg.token.component.button.padding-x.lg"
+    },
+    {
+      "id": "binding.padding-start-icon-lg",
+      "part": "part.root",
+      "property": "padding-inline-start",
+      "priority": 21,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.size",
+            "in": [
+              "lg"
+            ]
+          },
+          {
+            "part": "part.icon-start",
+            "present": true
+          }
+        ]
+      },
+      "token": "sg.token.component.button.padding-x-icon.lg"
+    },
+    {
+      "id": "binding.padding-end-icon-lg",
+      "part": "part.root",
+      "property": "padding-inline-end",
+      "priority": 21,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.size",
+            "in": [
+              "lg"
+            ]
+          },
+          {
+            "part": "part.icon-end",
+            "present": true
+          }
+        ]
+      },
+      "token": "sg.token.component.button.padding-x-icon.lg"
+    },
+    {
+      "id": "binding.gap-lg",
+      "part": "part.root",
+      "property": "gap",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "lg"
+        ]
+      },
+      "token": "sg.token.component.button.gap.default"
+    },
+    {
+      "id": "binding.radius-xs",
+      "part": "part.root",
+      "property": "radius",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "xs",
+          "icon-xs"
+        ]
+      },
+      "token": "sg.token.component.button.radius.xs"
+    },
+    {
+      "id": "binding.radius-sm",
+      "part": "part.root",
+      "property": "radius",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm",
+          "icon-sm"
+        ]
+      },
+      "token": "sg.token.component.button.radius.sm"
+    },
+    {
+      "id": "binding.font-size-xs",
+      "part": "part.root",
+      "property": "font-size",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "xs"
+        ]
+      },
+      "token": "sg.token.component.button.text.xs"
+    },
+    {
+      "id": "binding.font-size-sm",
+      "part": "part.root",
+      "property": "font-size",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "token": "sg.token.component.button.font-size.sm"
+    },
+    {
+      "id": "binding.line-height-xs",
+      "part": "part.root",
+      "property": "line-height",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "xs"
+        ]
+      },
+      "token": "sg.token.component.button.leading.xs"
+    },
+    {
+      "id": "binding.line-height-sm",
+      "part": "part.root",
+      "property": "line-height",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "sm"
+        ]
+      },
+      "keyword": "inherit"
+    },
+    {
+      "id": "binding.icon-start-size-xs",
+      "part": "part.icon-start",
+      "property": "icon-size",
+      "priority": 20,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.size",
+            "in": [
+              "xs",
+              "icon-xs"
+            ]
+          },
+          {
+            "part": "part.icon-start",
+            "present": true
+          }
+        ]
+      },
+      "token": "sg.token.component.button.icon-size.xs"
+    },
+    {
+      "id": "binding.icon-start-size-sm",
+      "part": "part.icon-start",
+      "property": "icon-size",
+      "priority": 20,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.size",
+            "in": [
+              "sm"
+            ]
+          },
+          {
+            "part": "part.icon-start",
+            "present": true
+          }
+        ]
+      },
+      "token": "sg.token.component.button.icon-size.sm"
+    },
+    {
+      "id": "binding.icon-end-size-xs",
+      "part": "part.icon-end",
+      "property": "icon-size",
+      "priority": 20,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.size",
+            "in": [
+              "xs",
+              "icon-xs"
+            ]
+          },
+          {
+            "part": "part.icon-end",
+            "present": true
+          }
+        ]
+      },
+      "token": "sg.token.component.button.icon-size.xs"
+    },
+    {
+      "id": "binding.icon-end-size-sm",
+      "part": "part.icon-end",
+      "property": "icon-size",
+      "priority": 20,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.size",
+            "in": [
+              "sm"
+            ]
+          },
+          {
+            "part": "part.icon-end",
+            "present": true
+          }
+        ]
+      },
+      "token": "sg.token.component.button.icon-size.sm"
+    },
+    {
+      "id": "binding.default-bg-hover",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "default"
+            ]
+          },
+          {
+            "state": "state.hover"
+          }
+        ]
+      },
+      "token": "sg.token.component.button.default.bg-hover"
+    },
+    {
+      "id": "binding.outline-bg-hover",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "outline"
+            ]
+          },
+          {
+            "state": "state.hover"
+          }
+        ]
+      },
+      "token": "sg.token.component.button.outline.bg-hover"
+    },
+    {
+      "id": "binding.outline-bg-hover-dark",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 41,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "outline"
+            ]
+          },
+          {
+            "state": "state.hover"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.component.button.outline.bg-hover"
+    },
+    {
+      "id": "binding.outline-fg-hover",
+      "part": "part.root",
+      "property": "foreground-color",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "outline"
+            ]
+          },
+          {
+            "state": "state.hover"
+          }
+        ]
+      },
+      "token": "sg.token.component.button.outline.fg-hover"
+    },
+    {
+      "id": "binding.secondary-bg-hover",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "secondary"
+            ]
+          },
+          {
+            "state": "state.hover"
+          }
+        ]
+      },
+      "token": "sg.token.component.button.secondary.bg-hover"
+    },
+    {
+      "id": "binding.ghost-bg-hover",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "ghost"
+            ]
+          },
+          {
+            "state": "state.hover"
+          }
+        ]
+      },
+      "token": "sg.token.component.button.ghost.bg-hover"
+    },
+    {
+      "id": "binding.ghost-bg-hover-dark",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 41,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "ghost"
+            ]
+          },
+          {
+            "state": "state.hover"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.component.button.ghost.bg-hover"
+    },
+    {
+      "id": "binding.ghost-fg-hover",
+      "part": "part.root",
+      "property": "foreground-color",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "ghost"
+            ]
+          },
+          {
+            "state": "state.hover"
+          }
+        ]
+      },
+      "token": "sg.token.component.button.ghost.fg-hover"
+    },
+    {
+      "id": "binding.destructive-bg-hover",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "destructive"
+            ]
+          },
+          {
+            "state": "state.hover"
+          }
+        ]
+      },
+      "token": "sg.token.component.button.destructive.bg-hover"
+    },
+    {
+      "id": "binding.link-underline-hover",
+      "part": "part.root",
+      "property": "text-decoration",
+      "priority": 30,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "link"
+            ]
+          },
+          {
+            "state": "state.hover"
+          }
+        ]
+      },
+      "keyword": "underline"
+    },
+    {
+      "id": "binding.outline-bg-expanded",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 40,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "outline"
+            ]
+          },
+          {
+            "state": "state.expanded"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.light"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.semantic.muted"
+    },
+    {
+      "id": "binding.outline-fg-expanded",
+      "part": "part.root",
+      "property": "foreground-color",
+      "priority": 40,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "outline"
+            ]
+          },
+          {
+            "state": "state.expanded"
+          }
+        ]
+      },
+      "token": "sg.token.semantic.foreground"
+    },
+    {
+      "id": "binding.secondary-bg-expanded",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 40,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "secondary"
+            ]
+          },
+          {
+            "state": "state.expanded"
+          }
+        ]
+      },
+      "token": "sg.token.component.button.secondary.bg"
+    },
+    {
+      "id": "binding.secondary-fg-expanded",
+      "part": "part.root",
+      "property": "foreground-color",
+      "priority": 40,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "secondary"
+            ]
+          },
+          {
+            "state": "state.expanded"
+          }
+        ]
+      },
+      "token": "sg.token.component.button.secondary.fg"
+    },
+    {
+      "id": "binding.ghost-bg-expanded",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 40,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "ghost"
+            ]
+          },
+          {
+            "state": "state.expanded"
+          }
+        ]
+      },
+      "token": "sg.token.semantic.muted"
+    },
+    {
+      "id": "binding.ghost-fg-expanded",
+      "part": "part.root",
+      "property": "foreground-color",
+      "priority": 40,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "ghost"
+            ]
+          },
+          {
+            "state": "state.expanded"
+          }
+        ]
+      },
+      "token": "sg.token.semantic.foreground"
+    },
+    {
+      "id": "binding.focus-border",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 50,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.component.button.focus.border"
+    },
+    {
+      "id": "binding.focus-ring-width",
+      "part": "part.root",
+      "property": "ring-width",
+      "priority": 50,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.component.button.ring-width"
+    },
+    {
+      "id": "binding.focus-ring-color",
+      "part": "part.root",
+      "property": "ring-color",
+      "priority": 50,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.component.button.focus.ring"
+    },
+    {
+      "id": "binding.destructive-focus-border",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 51,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "destructive"
+            ]
+          },
+          {
+            "state": "state.focus-visible"
+          }
+        ]
+      },
+      "token": "sg.token.component.button.destructive.focus-border"
+    },
+    {
+      "id": "binding.destructive-focus-ring",
+      "part": "part.root",
+      "property": "ring-color",
+      "priority": 51,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "destructive"
+            ]
+          },
+          {
+            "state": "state.focus-visible"
+          }
+        ]
+      },
+      "token": "sg.token.component.button.destructive.focus-ring"
+    },
+    {
+      "id": "binding.outline-border-dark",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 55,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.variant",
+            "in": [
+              "outline"
+            ]
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.component.button.outline.border"
+    },
+    {
+      "id": "binding.invalid-border",
+      "part": "part.root",
+      "property": "border-color",
+      "priority": 60,
+      "when": {
+        "state": "state.invalid"
+      },
+      "token": "sg.token.component.button.invalid.border"
+    },
+    {
+      "id": "binding.invalid-ring-width",
+      "part": "part.root",
+      "property": "ring-width",
+      "priority": 60,
+      "when": {
+        "state": "state.invalid"
+      },
+      "token": "sg.token.component.button.ring-width"
+    },
+    {
+      "id": "binding.invalid-ring-color-light",
+      "part": "part.root",
+      "property": "ring-color",
+      "priority": 61,
+      "when": {
+        "all": [
+          {
+            "state": "state.invalid"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.light"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.semantic.alpha.destructive.20"
+    },
+    {
+      "id": "binding.invalid-ring-color-dark",
+      "part": "part.root",
+      "property": "ring-color",
+      "priority": 61,
+      "when": {
+        "all": [
+          {
+            "state": "state.invalid"
+          },
+          {
+            "context": "sg.config.axis.color-mode",
+            "in": [
+              "sg.config.color-mode.dark"
+            ]
+          }
+        ]
+      },
+      "token": "sg.token.semantic.alpha.destructive.40"
+    },
+    {
+      "id": "binding.disabled-opacity",
+      "part": "part.root",
+      "property": "opacity",
+      "priority": 70,
+      "when": {
+        "state": "state.disabled"
+      },
+      "token": "sg.token.base.opacity.50"
+    },
+    {
+      "id": "binding.disabled-pointer-events",
+      "part": "part.root",
+      "property": "pointer-events",
+      "priority": 70,
+      "when": {
+        "state": "state.disabled"
+      },
+      "keyword": "none"
+    },
+    {
+      "id": "binding.pressed-offset",
+      "part": "part.root",
+      "property": "translate-y",
+      "priority": 80,
+      "when": {
+        "all": [
+          {
+            "state": "state.pressed"
+          },
+          {
+            "not": {
+              "state": "state.popup-trigger"
+            }
+          }
+        ]
+      },
+      "token": "sg.token.base.spacing.px"
+    },
+    {
+      "id": "binding.icon-size",
+      "part": "part.icon",
+      "property": "icon-size",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "icon",
+          "icon-sm",
+          "icon-lg"
+        ]
+      },
+      "token": "sg.token.component.button.icon-size.default"
+    },
+    {
+      "id": "binding.icon-size-xs",
+      "part": "part.icon",
+      "property": "icon-size",
+      "priority": 20,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "icon-xs"
+        ]
+      },
+      "token": "sg.token.component.button.icon-size.xs"
+    },
+    {
+      "id": "binding.icon-size-lg",
+      "part": "part.icon",
+      "property": "icon-size",
+      "priority": 30,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "icon-lg"
+        ]
+      },
+      "token": "sg.token.component.button.icon-size.lg"
+    },
+    {
+      "id": "binding.icon-start-size-lg",
+      "part": "part.icon-start",
+      "property": "icon-size",
+      "priority": 20,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.size",
+            "in": [
+              "lg",
+              "icon-lg"
+            ]
+          },
+          {
+            "part": "part.icon-start",
+            "present": true
+          }
+        ]
+      },
+      "token": "sg.token.component.button.icon-size.lg"
+    },
+    {
+      "id": "binding.icon-end-size-lg",
+      "part": "part.icon-end",
+      "property": "icon-size",
+      "priority": 20,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.size",
+            "in": [
+              "lg",
+              "icon-lg"
+            ]
+          },
+          {
+            "part": "part.icon-end",
+            "present": true
+          }
+        ]
+      },
+      "token": "sg.token.component.button.icon-size.lg"
+    },
+    {
+      "id": "binding.icon-size-icon-sm",
+      "part": "part.icon",
+      "property": "icon-size",
+      "priority": 30,
+      "when": {
+        "prop": "prop.size",
+        "in": [
+          "icon-sm"
+        ]
+      },
+      "token": "sg.token.component.button.icon-size.icon-sm"
+    },
+    {
+      "id": "binding.icon-start-size-icon-sm",
+      "part": "part.icon-start",
+      "property": "icon-size",
+      "priority": 20,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.size",
+            "in": [
+              "icon-sm"
+            ]
+          },
+          {
+            "part": "part.icon-start",
+            "present": true
+          }
+        ]
+      },
+      "token": "sg.token.component.button.icon-size.icon-sm"
+    },
+    {
+      "id": "binding.icon-end-size-icon-sm",
+      "part": "part.icon-end",
+      "property": "icon-size",
+      "priority": 20,
+      "when": {
+        "all": [
+          {
+            "prop": "prop.size",
+            "in": [
+              "icon-sm"
+            ]
+          },
+          {
+            "part": "part.icon-end",
+            "present": true
+          }
+        ]
+      },
+      "token": "sg.token.component.button.icon-size.icon-sm"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.root",
+      "property": "background-color"
+    },
+    {
+      "part": "part.root",
+      "property": "foreground-color"
+    },
+    {
+      "part": "part.root",
+      "property": "border-color"
+    },
+    {
+      "part": "part.root",
+      "property": "border-width"
+    },
+    {
+      "part": "part.root",
+      "property": "radius"
+    },
+    {
+      "part": "part.root",
+      "property": "height"
+    },
+    {
+      "part": "part.root",
+      "property": "font-size"
+    },
+    {
+      "part": "part.root",
+      "property": "line-height"
+    },
+    {
+      "part": "part.root",
+      "property": "font-weight"
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule.accessible-name",
+      "require": {
+        "accessibleName": true
+      },
+      "description": "Every button has an accessible name. The mechanism is not prescribed: visible content, visually hidden text, aria-label or aria-labelledby."
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.role",
+      "requirement": "The root exposes the button role: a native button by default; when rendered as another element (Base UI render with nativeButton false) the primitive provides the role and keyboard activation.",
+      "source": "upstream",
+      "wcag": [
+        "4.1.2"
+      ],
+      "verification": "automated-and-manual"
+    },
+    {
+      "id": "a11y.accessible-name",
+      "requirement": "Every button has an accessible name; icon-only sizes have no visible text, so the name comes from another mechanism.",
+      "source": "shadgentic",
+      "wcag": [
+        "4.1.2",
+        "2.5.3"
+      ],
+      "verification": "automated-and-manual"
+    },
+    {
+      "id": "a11y.keyboard",
+      "requirement": "Enter and Space activate the button.",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1"
+      ],
+      "verification": "automated"
+    },
+    {
+      "id": "a11y.focus-visible",
+      "requirement": "Keyboard focus is visibly indicated (focus ring and border).",
+      "source": "upstream",
+      "wcag": [
+        "2.4.7"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.disabled-semantics",
+      "requirement": "Disabled: exposed as disabled; activation is prevented; by default removed from the focus order (native disabled).",
+      "source": "upstream",
+      "wcag": [
+        "4.1.2"
+      ],
+      "verification": "automated-and-manual"
+    },
+    {
+      "id": "a11y.disabled-focusable",
+      "requirement": "With focusable-when-disabled: exposed as disabled (aria-disabled), stays focusable, activation is prevented by the primitive.",
+      "source": "upstream",
+      "wcag": [
+        "4.1.2",
+        "2.1.1"
+      ],
+      "verification": "automated-and-manual"
+    },
+    {
+      "id": "a11y.states",
+      "requirement": "Invalid and expanded are exposed with aria-invalid and aria-expanded; their visual treatment does not rely on color alone to convey information.",
+      "source": "shadgentic",
+      "wcag": [
+        "4.1.2",
+        "1.4.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.target-size",
+      "requirement": "Targets are at least 24 by 24 CSS pixels unless a WCAG 2.5.8 exception applies (spacing, equivalent, inline, user agent control, essential). Static token values do not establish conformance.",
+      "source": "shadgentic",
+      "wcag": [
+        "2.5.8"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.contrast",
+      "requirement": "Label text and non-text indicators meet contrast requirements, measured on rendered output.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.4.3",
+        "1.4.11"
+      ],
+      "verification": "automated-and-manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.variants",
+    "example.sizes",
+    "example.with-icon",
+    "example.icon-only",
+    "example.render-as-link"
+  ]
+}

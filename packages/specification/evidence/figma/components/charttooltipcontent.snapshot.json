@@ -1,0 +1,2834 @@
+{
+ "snapshotVersion": 1,
+ "capturedAt": "2026-12-17T15:10:00Z",
+ "source": {
+  "tool": "figma-console-mcp",
+  "method": "Desktop Bridge plugin, read-only traversal of the ChartTooltipContent component set",
+  "rawCaptureSha256": "c4a44361482f20bce51453cdd5ce95ea71428218385ffe83ece00e4b981c2cd5",
+  "variableSnapshot": "evidence/figma/variables.snapshot.json"
+ },
+ "completeness": {
+  "variants": 6,
+  "expected": 6,
+  "cartesian": true,
+  "unresolvedVariables": 0
+ },
+ "componentSet": {
+  "name": "ChartTooltipContent",
+  "description": "ChartTooltipContent — shadcn chart.tsx. indicator = dot | line | dashed. Show Label / Show Indicator mirror the hideLabel / hideIndicator props (inverted so true = visible). Use inside ChartTooltip. Slot \"items\": ChartTooltipItems.",
+  "documentationLinks": [],
+  "defaultVariant": "indicator=dot, dir=ltr",
+  "properties": {
+   "Show Label#301:14": {
+    "type": "BOOLEAN",
+    "defaultValue": true
+   },
+   "items#703:27": {
+    "type": "SLOT",
+    "description": null,
+    "preferredValues": []
+   },
+   "indicator": {
+    "type": "VARIANT",
+    "defaultValue": "dot",
+    "variantOptions": [
+     "dot",
+     "line",
+     "dashed"
+    ]
+   },
+   "dir": {
+    "type": "VARIANT",
+    "defaultValue": "ltr",
+    "variantOptions": [
+     "ltr",
+     "rtl"
+    ]
+   }
+  },
+  "private": {
+   "nodeId": "301:309",
+   "key": "556e67dbf6c39cc4754deb6ba3f7f51bf8ea2c72"
+  }
+ },
+ "variants": [
+  {
+   "props": {
+    "indicator": "dot",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 160,
+    "height": 74,
+    "layout": "VERTICAL",
+    "padding": [
+     10,
+     10,
+     6,
+     6
+    ],
+    "gap": 6,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Mode/background"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       0.5
+      ],
+      "variable": "Mode/alpha/border/50"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -5,
+      "radius": 25,
+      "offset": {
+       "x": 0,
+       "y": 20
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Style/chart/tooltip/shadow/1/color",
+       "spread": "Style/chart/tooltip/shadow/1/spread",
+       "offsetY": "Style/chart/tooltip/shadow/1/y",
+       "radius": "Style/chart/tooltip/shadow/1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -6,
+      "radius": 10,
+      "offset": {
+       "x": 0,
+       "y": 8
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Style/chart/tooltip/shadow/2/color",
+       "spread": "Style/chart/tooltip/shadow/2/spread",
+       "offsetY": "Style/chart/tooltip/shadow/2/y",
+       "radius": "Style/chart/tooltip/shadow/2/blur"
+      }
+     }
+    ],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingLeft": [
+      "Primitives/spacing/2-5"
+     ],
+     "paddingTop": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingRight": [
+      "Primitives/spacing/2-5"
+     ],
+     "paddingBottom": [
+      "Primitives/spacing/1-5"
+     ],
+     "topLeftRadius": [
+      "Style/chart/tooltip-radius"
+     ],
+     "topRightRadius": [
+      "Style/chart/tooltip-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/chart/tooltip-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/chart/tooltip-radius"
+     ],
+     "strokeTopWeight": [
+      "Style/chart/tooltip-border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/chart/tooltip-border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/chart/tooltip-border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/chart/tooltip-border-width"
+     ],
+     "fills": [
+      "Mode/background"
+     ],
+     "strokes": [
+      "Mode/alpha/border/50"
+     ],
+     "effects": [
+      "Style/chart/tooltip/shadow/1/y",
+      "Style/chart/tooltip/shadow/1/blur",
+      "Style/chart/tooltip/shadow/1/spread",
+      "Style/chart/tooltip/shadow/1/color",
+      "Style/chart/tooltip/shadow/2/y",
+      "Style/chart/tooltip/shadow/2/blur",
+      "Style/chart/tooltip/shadow/2/spread",
+      "Style/chart/tooltip/shadow/2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "label",
+     "type": "TEXT",
+     "width": 47,
+     "height": 16,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/chart/tooltip-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/chart/tooltip-fg"
+      ],
+      "fontSize": [
+       "Primitives/font-size/xs"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Primitives/line-height/xs"
+      ],
+      "fontWeight": [
+       "Font/font/weight/medium"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Label#301:14"
+     },
+     "text": {
+      "width": 47,
+      "height": 16,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/chart/tooltip-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/chart/tooltip-fg"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/xs"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Label#301:14"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 16
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "items",
+     "type": "SLOT",
+     "width": 138,
+     "height": 38,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 6,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Primitives/spacing/1-5"
+      ]
+     },
+     "propertyRefs": {
+      "slotContentId": "items#703:27"
+     },
+     "text": {
+      "width": 91,
+      "height": 16,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Style/chart/label-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/chart/label-fg"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/xs"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Name#703:0"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 16
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 138,
+      "height": 16,
+      "layout": "HORIZONTAL",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 8,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Primitives/spacing/2"
+       ],
+       "height": [
+        "Primitives/spacing/4"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "indicator=dot, dir=ltr",
+      "vector": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "301:243"
+   }
+  },
+  {
+   "props": {
+    "indicator": "dot",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 160,
+    "height": 74,
+    "layout": "VERTICAL",
+    "padding": [
+     10,
+     10,
+     6,
+     6
+    ],
+    "gap": 6,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Mode/background"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       0.5
+      ],
+      "variable": "Mode/alpha/border/50"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -5,
+      "radius": 25,
+      "offset": {
+       "x": 0,
+       "y": 20
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Style/chart/tooltip/shadow/1/color",
+       "spread": "Style/chart/tooltip/shadow/1/spread",
+       "offsetY": "Style/chart/tooltip/shadow/1/y",
+       "radius": "Style/chart/tooltip/shadow/1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -6,
+      "radius": 10,
+      "offset": {
+       "x": 0,
+       "y": 8
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Style/chart/tooltip/shadow/2/color",
+       "spread": "Style/chart/tooltip/shadow/2/spread",
+       "offsetY": "Style/chart/tooltip/shadow/2/y",
+       "radius": "Style/chart/tooltip/shadow/2/blur"
+      }
+     }
+    ],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingLeft": [
+      "Primitives/spacing/2-5"
+     ],
+     "paddingTop": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingRight": [
+      "Primitives/spacing/2-5"
+     ],
+     "paddingBottom": [
+      "Primitives/spacing/1-5"
+     ],
+     "topLeftRadius": [
+      "Style/chart/tooltip-radius"
+     ],
+     "topRightRadius": [
+      "Style/chart/tooltip-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/chart/tooltip-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/chart/tooltip-radius"
+     ],
+     "strokeTopWeight": [
+      "Style/chart/tooltip-border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/chart/tooltip-border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/chart/tooltip-border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/chart/tooltip-border-width"
+     ],
+     "fills": [
+      "Mode/background"
+     ],
+     "strokes": [
+      "Mode/alpha/border/50"
+     ],
+     "effects": [
+      "Style/chart/tooltip/shadow/1/y",
+      "Style/chart/tooltip/shadow/1/blur",
+      "Style/chart/tooltip/shadow/1/spread",
+      "Style/chart/tooltip/shadow/1/color",
+      "Style/chart/tooltip/shadow/2/y",
+      "Style/chart/tooltip/shadow/2/blur",
+      "Style/chart/tooltip/shadow/2/spread",
+      "Style/chart/tooltip/shadow/2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "label",
+     "type": "TEXT",
+     "width": 21,
+     "height": 16,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/chart/tooltip-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/chart/tooltip-fg"
+      ],
+      "fontSize": [
+       "Primitives/font-size/xs"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/noto-sans-arabic"
+      ],
+      "lineHeight": [
+       "Primitives/line-height/xs"
+      ],
+      "fontWeight": [
+       "Font/font/weight/medium"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Label#301:14"
+     },
+     "text": {
+      "width": 21,
+      "height": 16,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/chart/tooltip-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/chart/tooltip-fg"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/xs"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Label#301:14"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 16
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "items",
+     "type": "SLOT",
+     "width": 138,
+     "height": 38,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 6,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Primitives/spacing/1-5"
+      ]
+     },
+     "propertyRefs": {
+      "slotContentId": "items#703:27"
+     },
+     "text": {
+      "width": 21,
+      "height": 16,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/chart/value-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/chart/value-fg"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/xs"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Value#703:7"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 16
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 138,
+      "height": 16,
+      "layout": "HORIZONTAL",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 8,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Primitives/spacing/2"
+       ],
+       "height": [
+        "Primitives/spacing/4"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "indicator=dot, dir=rtl",
+      "vector": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "301:254"
+   }
+  },
+  {
+   "props": {
+    "indicator": "line",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 160,
+    "height": 74,
+    "layout": "VERTICAL",
+    "padding": [
+     10,
+     10,
+     6,
+     6
+    ],
+    "gap": 6,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Mode/background"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       0.5
+      ],
+      "variable": "Mode/alpha/border/50"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -5,
+      "radius": 25,
+      "offset": {
+       "x": 0,
+       "y": 20
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Style/chart/tooltip/shadow/1/color",
+       "spread": "Style/chart/tooltip/shadow/1/spread",
+       "offsetY": "Style/chart/tooltip/shadow/1/y",
+       "radius": "Style/chart/tooltip/shadow/1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -6,
+      "radius": 10,
+      "offset": {
+       "x": 0,
+       "y": 8
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Style/chart/tooltip/shadow/2/color",
+       "spread": "Style/chart/tooltip/shadow/2/spread",
+       "offsetY": "Style/chart/tooltip/shadow/2/y",
+       "radius": "Style/chart/tooltip/shadow/2/blur"
+      }
+     }
+    ],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingLeft": [
+      "Primitives/spacing/2-5"
+     ],
+     "paddingTop": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingRight": [
+      "Primitives/spacing/2-5"
+     ],
+     "paddingBottom": [
+      "Primitives/spacing/1-5"
+     ],
+     "topLeftRadius": [
+      "Style/chart/tooltip-radius"
+     ],
+     "topRightRadius": [
+      "Style/chart/tooltip-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/chart/tooltip-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/chart/tooltip-radius"
+     ],
+     "strokeTopWeight": [
+      "Style/chart/tooltip-border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/chart/tooltip-border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/chart/tooltip-border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/chart/tooltip-border-width"
+     ],
+     "fills": [
+      "Mode/background"
+     ],
+     "strokes": [
+      "Mode/alpha/border/50"
+     ],
+     "effects": [
+      "Style/chart/tooltip/shadow/1/y",
+      "Style/chart/tooltip/shadow/1/blur",
+      "Style/chart/tooltip/shadow/1/spread",
+      "Style/chart/tooltip/shadow/1/color",
+      "Style/chart/tooltip/shadow/2/y",
+      "Style/chart/tooltip/shadow/2/blur",
+      "Style/chart/tooltip/shadow/2/spread",
+      "Style/chart/tooltip/shadow/2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "label",
+     "type": "TEXT",
+     "width": 47,
+     "height": 16,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/chart/tooltip-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/chart/tooltip-fg"
+      ],
+      "fontSize": [
+       "Primitives/font-size/xs"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Primitives/line-height/xs"
+      ],
+      "fontWeight": [
+       "Font/font/weight/medium"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Label#301:14"
+     },
+     "text": {
+      "width": 47,
+      "height": 16,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/chart/tooltip-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/chart/tooltip-fg"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/xs"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Label#301:14"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 16
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "items",
+     "type": "SLOT",
+     "width": 138,
+     "height": 38,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 6,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Primitives/spacing/1-5"
+      ]
+     },
+     "propertyRefs": {
+      "slotContentId": "items#703:27"
+     },
+     "text": {
+      "width": 97,
+      "height": 16,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Style/chart/label-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/chart/label-fg"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/xs"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Name#703:0"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 16
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 138,
+      "height": 16,
+      "layout": "HORIZONTAL",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 8,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Primitives/spacing/2"
+       ],
+       "height": [
+        "Primitives/spacing/4"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "indicator=line, dir=ltr",
+      "vector": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "301:265"
+   }
+  },
+  {
+   "props": {
+    "indicator": "line",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 160,
+    "height": 74,
+    "layout": "VERTICAL",
+    "padding": [
+     10,
+     10,
+     6,
+     6
+    ],
+    "gap": 6,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Mode/background"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       0.5
+      ],
+      "variable": "Mode/alpha/border/50"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -5,
+      "radius": 25,
+      "offset": {
+       "x": 0,
+       "y": 20
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Style/chart/tooltip/shadow/1/color",
+       "spread": "Style/chart/tooltip/shadow/1/spread",
+       "offsetY": "Style/chart/tooltip/shadow/1/y",
+       "radius": "Style/chart/tooltip/shadow/1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -6,
+      "radius": 10,
+      "offset": {
+       "x": 0,
+       "y": 8
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Style/chart/tooltip/shadow/2/color",
+       "spread": "Style/chart/tooltip/shadow/2/spread",
+       "offsetY": "Style/chart/tooltip/shadow/2/y",
+       "radius": "Style/chart/tooltip/shadow/2/blur"
+      }
+     }
+    ],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingLeft": [
+      "Primitives/spacing/2-5"
+     ],
+     "paddingTop": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingRight": [
+      "Primitives/spacing/2-5"
+     ],
+     "paddingBottom": [
+      "Primitives/spacing/1-5"
+     ],
+     "topLeftRadius": [
+      "Style/chart/tooltip-radius"
+     ],
+     "topRightRadius": [
+      "Style/chart/tooltip-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/chart/tooltip-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/chart/tooltip-radius"
+     ],
+     "strokeTopWeight": [
+      "Style/chart/tooltip-border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/chart/tooltip-border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/chart/tooltip-border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/chart/tooltip-border-width"
+     ],
+     "fills": [
+      "Mode/background"
+     ],
+     "strokes": [
+      "Mode/alpha/border/50"
+     ],
+     "effects": [
+      "Style/chart/tooltip/shadow/1/y",
+      "Style/chart/tooltip/shadow/1/blur",
+      "Style/chart/tooltip/shadow/1/spread",
+      "Style/chart/tooltip/shadow/1/color",
+      "Style/chart/tooltip/shadow/2/y",
+      "Style/chart/tooltip/shadow/2/blur",
+      "Style/chart/tooltip/shadow/2/spread",
+      "Style/chart/tooltip/shadow/2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "label",
+     "type": "TEXT",
+     "width": 21,
+     "height": 16,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/chart/tooltip-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/chart/tooltip-fg"
+      ],
+      "fontSize": [
+       "Primitives/font-size/xs"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/noto-sans-arabic"
+      ],
+      "lineHeight": [
+       "Primitives/line-height/xs"
+      ],
+      "fontWeight": [
+       "Font/font/weight/medium"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Label#301:14"
+     },
+     "text": {
+      "width": 21,
+      "height": 16,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/chart/tooltip-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/chart/tooltip-fg"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/xs"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Label#301:14"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 16
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "items",
+     "type": "SLOT",
+     "width": 138,
+     "height": 38,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 6,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Primitives/spacing/1-5"
+      ]
+     },
+     "propertyRefs": {
+      "slotContentId": "items#703:27"
+     },
+     "text": {
+      "width": 21,
+      "height": 16,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/chart/value-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/chart/value-fg"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/xs"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Value#703:7"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 16
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 138,
+      "height": 16,
+      "layout": "HORIZONTAL",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 8,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Primitives/spacing/2"
+       ],
+       "height": [
+        "Primitives/spacing/4"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "indicator=line, dir=rtl",
+      "vector": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "301:276"
+   }
+  },
+  {
+   "props": {
+    "indicator": "dashed",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 160,
+    "height": 74,
+    "layout": "VERTICAL",
+    "padding": [
+     10,
+     10,
+     6,
+     6
+    ],
+    "gap": 6,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Mode/background"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       0.5
+      ],
+      "variable": "Mode/alpha/border/50"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -5,
+      "radius": 25,
+      "offset": {
+       "x": 0,
+       "y": 20
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Style/chart/tooltip/shadow/1/color",
+       "spread": "Style/chart/tooltip/shadow/1/spread",
+       "offsetY": "Style/chart/tooltip/shadow/1/y",
+       "radius": "Style/chart/tooltip/shadow/1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -6,
+      "radius": 10,
+      "offset": {
+       "x": 0,
+       "y": 8
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Style/chart/tooltip/shadow/2/color",
+       "spread": "Style/chart/tooltip/shadow/2/spread",
+       "offsetY": "Style/chart/tooltip/shadow/2/y",
+       "radius": "Style/chart/tooltip/shadow/2/blur"
+      }
+     }
+    ],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingLeft": [
+      "Primitives/spacing/2-5"
+     ],
+     "paddingTop": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingRight": [
+      "Primitives/spacing/2-5"
+     ],
+     "paddingBottom": [
+      "Primitives/spacing/1-5"
+     ],
+     "topLeftRadius": [
+      "Style/chart/tooltip-radius"
+     ],
+     "topRightRadius": [
+      "Style/chart/tooltip-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/chart/tooltip-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/chart/tooltip-radius"
+     ],
+     "strokeTopWeight": [
+      "Style/chart/tooltip-border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/chart/tooltip-border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/chart/tooltip-border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/chart/tooltip-border-width"
+     ],
+     "fills": [
+      "Mode/background"
+     ],
+     "strokes": [
+      "Mode/alpha/border/50"
+     ],
+     "effects": [
+      "Style/chart/tooltip/shadow/1/y",
+      "Style/chart/tooltip/shadow/1/blur",
+      "Style/chart/tooltip/shadow/1/spread",
+      "Style/chart/tooltip/shadow/1/color",
+      "Style/chart/tooltip/shadow/2/y",
+      "Style/chart/tooltip/shadow/2/blur",
+      "Style/chart/tooltip/shadow/2/spread",
+      "Style/chart/tooltip/shadow/2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "label",
+     "type": "TEXT",
+     "width": 47,
+     "height": 16,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/chart/tooltip-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/chart/tooltip-fg"
+      ],
+      "fontSize": [
+       "Primitives/font-size/xs"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Primitives/line-height/xs"
+      ],
+      "fontWeight": [
+       "Font/font/weight/medium"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Label#301:14"
+     },
+     "text": {
+      "width": 47,
+      "height": 16,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/chart/tooltip-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/chart/tooltip-fg"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/xs"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Label#301:14"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 16
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "items",
+     "type": "SLOT",
+     "width": 138,
+     "height": 38,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 6,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Primitives/spacing/1-5"
+      ]
+     },
+     "propertyRefs": {
+      "slotContentId": "items#703:27"
+     },
+     "text": {
+      "width": 99,
+      "height": 16,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Style/chart/label-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/chart/label-fg"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/xs"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Name#703:0"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 16
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 138,
+      "height": 16,
+      "layout": "HORIZONTAL",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 8,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Primitives/spacing/2"
+       ],
+       "height": [
+        "Primitives/spacing/4"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "indicator=dashed, dir=ltr",
+      "vector": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "301:287"
+   }
+  },
+  {
+   "props": {
+    "indicator": "dashed",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 160,
+    "height": 74,
+    "layout": "VERTICAL",
+    "padding": [
+     10,
+     10,
+     6,
+     6
+    ],
+    "gap": 6,
+    "radius": [
+     10,
+     10,
+     10,
+     10
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "variable": "Mode/background"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       0.5
+      ],
+      "variable": "Mode/alpha/border/50"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -5,
+      "radius": 25,
+      "offset": {
+       "x": 0,
+       "y": 20
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Style/chart/tooltip/shadow/1/color",
+       "spread": "Style/chart/tooltip/shadow/1/spread",
+       "offsetY": "Style/chart/tooltip/shadow/1/y",
+       "radius": "Style/chart/tooltip/shadow/1/blur"
+      }
+     },
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": -6,
+      "radius": 10,
+      "offset": {
+       "x": 0,
+       "y": 8
+      },
+      "color": [
+       0,
+       0,
+       0,
+       0.10000000149011612
+      ],
+      "variables": {
+       "color": "Style/chart/tooltip/shadow/2/color",
+       "spread": "Style/chart/tooltip/shadow/2/spread",
+       "offsetY": "Style/chart/tooltip/shadow/2/y",
+       "radius": "Style/chart/tooltip/shadow/2/blur"
+      }
+     }
+    ],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingLeft": [
+      "Primitives/spacing/2-5"
+     ],
+     "paddingTop": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingRight": [
+      "Primitives/spacing/2-5"
+     ],
+     "paddingBottom": [
+      "Primitives/spacing/1-5"
+     ],
+     "topLeftRadius": [
+      "Style/chart/tooltip-radius"
+     ],
+     "topRightRadius": [
+      "Style/chart/tooltip-radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/chart/tooltip-radius"
+     ],
+     "bottomRightRadius": [
+      "Style/chart/tooltip-radius"
+     ],
+     "strokeTopWeight": [
+      "Style/chart/tooltip-border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/chart/tooltip-border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/chart/tooltip-border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/chart/tooltip-border-width"
+     ],
+     "fills": [
+      "Mode/background"
+     ],
+     "strokes": [
+      "Mode/alpha/border/50"
+     ],
+     "effects": [
+      "Style/chart/tooltip/shadow/1/y",
+      "Style/chart/tooltip/shadow/1/blur",
+      "Style/chart/tooltip/shadow/1/spread",
+      "Style/chart/tooltip/shadow/1/color",
+      "Style/chart/tooltip/shadow/2/y",
+      "Style/chart/tooltip/shadow/2/blur",
+      "Style/chart/tooltip/shadow/2/spread",
+      "Style/chart/tooltip/shadow/2/color"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "label",
+     "type": "TEXT",
+     "width": 21,
+     "height": 16,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/chart/tooltip-fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/chart/tooltip-fg"
+      ],
+      "fontSize": [
+       "Primitives/font-size/xs"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/noto-sans-arabic"
+      ],
+      "lineHeight": [
+       "Primitives/line-height/xs"
+      ],
+      "fontWeight": [
+       "Font/font/weight/medium"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Label#301:14"
+     },
+     "text": {
+      "width": 21,
+      "height": 16,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/chart/tooltip-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/chart/tooltip-fg"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/xs"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Label#301:14"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 16
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "items",
+     "type": "SLOT",
+     "width": 138,
+     "height": 38,
+     "layout": "VERTICAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 6,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Primitives/spacing/1-5"
+      ]
+     },
+     "propertyRefs": {
+      "slotContentId": "items#703:27"
+     },
+     "text": {
+      "width": 21,
+      "height": 16,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/chart/value-fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/chart/value-fg"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/xs"
+       ],
+       "fontWeight": [
+        "Font/font/weight/medium"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Value#703:7"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 16
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 138,
+      "height": 16,
+      "layout": "HORIZONTAL",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 8,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Primitives/spacing/2"
+       ],
+       "height": [
+        "Primitives/spacing/4"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "indicator=dashed, dir=rtl",
+      "vector": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "301:298"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1396 @@
+{
+  "snapshotVersion": 1,
+  "snapshotKind": "composition",
+  "capturedAt": "2026-12-09T20:22:47Z",
+  "source": {
+    "tool": "figma-console-mcp",
+    "method": "Desktop Bridge plugin, read-only traversal of the DataTableColumnHeader component set (Step 6h-2, the Step 6g-3b traversal): visible nodes only; each instance with its main component's set and variant, its text property and, for icon instances, the swapped icon's name; an instance whose main component is on an icon-infrastructure page (Icons, Lucide) is recorded with infrastructure icon-infrastructure and without its content (decision E2); for each node drawn outside an instance, and for the variant root, the variables its visible fills and strokes are bound to (paints); for each node outside a foreign instance, the variables each field is bound to, as Collection::name (vars). Hidden layers are not drawn and are omitted.",
+    "rawCaptureSha256": "ee1318c8893a77b8e0654b49eec882c7a97820fb8a01f02fb0f79e54385fc59a"
+  },
+  "completeness": {
+    "variants": 14,
+    "expected": 24,
+    "cartesian": false,
+    "excluded": {
+      "rule": "canSort=false only with sort=none and Open=false: sorting and the sort menu need a sortable column (decision N, Step 6h-2)",
+      "combinations": [
+        {
+          "canSort": "false",
+          "sort": "none",
+          "Open": "true",
+          "dir": "ltr"
+        },
+        {
+          "canSort": "false",
+          "sort": "none",
+          "Open": "true",
+          "dir": "rtl"
+        },
+        {
+          "canSort": "false",
+          "sort": "asc",
+          "Open": "false",
+          "dir": "ltr"
+        },
+        {
+          "canSort": "false",
+          "sort": "asc",
+          "Open": "false",
+          "dir": "rtl"
+        },
+        {
+          "canSort": "false",
+          "sort": "asc",
+          "Open": "true",
+          "dir": "ltr"
+        },
+        {
+          "canSort": "false",
+          "sort": "asc",
+          "Open": "true",
+          "dir": "rtl"
+        },
+        {
+          "canSort": "false",
+          "sort": "desc",
+          "Open": "false",
+          "dir": "ltr"
+        },
+        {
+          "canSort": "false",
+          "sort": "desc",
+          "Open": "false",
+          "dir": "rtl"
+        },
+        {
+          "canSort": "false",
+          "sort": "desc",
+          "Open": "true",
+          "dir": "ltr"
+        },
+        {
+          "canSort": "false",
+          "sort": "desc",
+          "Open": "true",
+          "dir": "rtl"
+        }
+      ]
+    }
+  },
+  "componentSet": {
+    "name": "DataTableColumnHeader",
+    "description": "Sortable, hideable column header for a TanStack data table (shadcn data-table-column-header.tsx). Props: title (on the nested Button when sortable), canSort, sort none|asc|desc, Open shows the Asc / Desc / Hide menu, dir. Place inside TableHead.",
+    "defaultVariant": "canSort=false, sort=none, Open=false, dir=ltr",
+    "properties": {
+      "title#288:2": {
+        "type": "TEXT",
+        "defaultValue": "Title"
+      },
+      "canSort": {
+        "type": "VARIANT",
+        "defaultValue": "false",
+        "variantOptions": [
+          "false",
+          "true"
+        ]
+      },
+      "sort": {
+        "type": "VARIANT",
+        "defaultValue": "none",
+        "variantOptions": [
+          "none",
+          "asc",
+          "desc"
+        ]
+      },
+      "Open": {
+        "type": "VARIANT",
+        "defaultValue": "false",
+        "variantOptions": [
+          "false",
+          "true"
+        ]
+      },
+      "dir": {
+        "type": "VARIANT",
+        "defaultValue": "ltr",
+        "variantOptions": [
+          "ltr",
+          "rtl"
+        ]
+      }
+    },
+    "private": {
+      "nodeId": "288:3531",
+      "key": "68e883e60ee9fd96ba95c09e4d91936c5cea97ca"
+    }
+  },
+  "variants": [
+    {
+      "props": {
+        "canSort": "false",
+        "sort": "none",
+        "Open": "false",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "288:2873"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "title",
+          "type": "TEXT",
+          "vars": {
+            "fontSize": "Style::table/font-size",
+            "fontFamily": "Font::font/sans",
+            "fontWeight": "Font::font/weight/medium",
+            "fills": [
+              "Style::table/head-fg"
+            ]
+          },
+          "characters": "Title"
+        }
+      ]
+    },
+    {
+      "props": {
+        "canSort": "true",
+        "sort": "none",
+        "Open": "false",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "288:2875"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "DropdownMenuTrigger",
+          "type": "FRAME",
+          "children": [
+            {
+              "name": "Button",
+              "set": "Button",
+              "variant": "variant=ghost, size=sm, state=enabled, dir=ltr",
+              "text": "Title",
+              "children": [
+                {
+                  "name": "label",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "text",
+                      "type": "TEXT",
+                      "characters": "Title"
+                    }
+                  ]
+                },
+                {
+                  "name": "icon-right",
+                  "set": "Icon",
+                  "variant": "size=14, strokeWidth=2, color=foreground",
+                  "icon": "chevrons-up-down"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "canSort": "true",
+        "sort": "none",
+        "Open": "true",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "288:2884"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "DropdownMenuTrigger",
+          "type": "FRAME",
+          "children": [
+            {
+              "name": "Button",
+              "set": "Button",
+              "variant": "variant=ghost, size=sm, state=enabled, dir=ltr",
+              "text": "Title",
+              "children": [
+                {
+                  "name": "label",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "text",
+                      "type": "TEXT",
+                      "characters": "Title"
+                    }
+                  ]
+                },
+                {
+                  "name": "icon-right",
+                  "set": "Icon",
+                  "variant": "size=14, strokeWidth=2, color=foreground",
+                  "icon": "chevrons-up-down"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "DropdownMenuContent",
+          "set": "DropdownMenuContent",
+          "children": [
+            {
+              "name": "Items",
+              "type": "SLOT",
+              "children": [
+                {
+                  "name": "DropdownMenuGroup",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "DropdownMenuItem",
+                      "set": "DropdownMenuItem",
+                      "variant": "variant=default, state=default, dir=ltr",
+                      "icon": "arrow-up",
+                      "text": "Asc",
+                      "children": [
+                        {
+                          "name": "icon",
+                          "set": "arrow-up",
+                          "infrastructure": "icon-infrastructure"
+                        },
+                        {
+                          "name": "label",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "DropdownMenuItem",
+                      "set": "DropdownMenuItem",
+                      "variant": "variant=default, state=default, dir=ltr",
+                      "icon": "arrow-down",
+                      "text": "Desc",
+                      "children": [
+                        {
+                          "name": "icon",
+                          "set": "arrow-down",
+                          "infrastructure": "icon-infrastructure"
+                        },
+                        {
+                          "name": "label",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "DropdownMenuSeparator",
+                  "set": "DropdownMenuSeparator",
+                  "children": [
+                    {
+                      "name": "line",
+                      "type": "RECTANGLE",
+                      "paints": [
+                        "Style::menu/separator"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "DropdownMenuGroup",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "DropdownMenuItem",
+                      "set": "DropdownMenuItem",
+                      "variant": "variant=default, state=default, dir=ltr",
+                      "icon": "eye-off",
+                      "text": "Hide",
+                      "children": [
+                        {
+                          "name": "icon",
+                          "set": "eye-off",
+                          "infrastructure": "icon-infrastructure"
+                        },
+                        {
+                          "name": "label",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "canSort": "true",
+        "sort": "asc",
+        "Open": "false",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "288:3013"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "DropdownMenuTrigger",
+          "type": "FRAME",
+          "children": [
+            {
+              "name": "Button",
+              "set": "Button",
+              "variant": "variant=ghost, size=sm, state=enabled, dir=ltr",
+              "text": "Title",
+              "children": [
+                {
+                  "name": "label",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "text",
+                      "type": "TEXT",
+                      "characters": "Title"
+                    }
+                  ]
+                },
+                {
+                  "name": "icon-right",
+                  "set": "Icon",
+                  "variant": "size=14, strokeWidth=2, color=foreground",
+                  "icon": "arrow-up"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "canSort": "true",
+        "sort": "asc",
+        "Open": "true",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "288:3022"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "DropdownMenuTrigger",
+          "type": "FRAME",
+          "children": [
+            {
+              "name": "Button",
+              "set": "Button",
+              "variant": "variant=ghost, size=sm, state=enabled, dir=ltr",
+              "text": "Title",
+              "children": [
+                {
+                  "name": "label",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "text",
+                      "type": "TEXT",
+                      "characters": "Title"
+                    }
+                  ]
+                },
+                {
+                  "name": "icon-right",
+                  "set": "Icon",
+                  "variant": "size=14, strokeWidth=2, color=foreground",
+                  "icon": "arrow-up"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "DropdownMenuContent",
+          "set": "DropdownMenuContent",
+          "children": [
+            {
+              "name": "Items",
+              "type": "SLOT",
+              "children": [
+                {
+                  "name": "DropdownMenuGroup",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "DropdownMenuItem",
+                      "set": "DropdownMenuItem",
+                      "variant": "variant=default, state=default, dir=ltr",
+                      "icon": "arrow-up",
+                      "text": "Asc",
+                      "children": [
+                        {
+                          "name": "icon",
+                          "set": "arrow-up",
+                          "infrastructure": "icon-infrastructure"
+                        },
+                        {
+                          "name": "label",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "DropdownMenuItem",
+                      "set": "DropdownMenuItem",
+                      "variant": "variant=default, state=default, dir=ltr",
+                      "icon": "arrow-down",
+                      "text": "Desc",
+                      "children": [
+                        {
+                          "name": "icon",
+                          "set": "arrow-down",
+                          "infrastructure": "icon-infrastructure"
+                        },
+                        {
+                          "name": "label",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "DropdownMenuSeparator",
+                  "set": "DropdownMenuSeparator",
+                  "children": [
+                    {
+                      "name": "line",
+                      "type": "RECTANGLE",
+                      "paints": [
+                        "Style::menu/separator"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "DropdownMenuGroup",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "DropdownMenuItem",
+                      "set": "DropdownMenuItem",
+                      "variant": "variant=default, state=default, dir=ltr",
+                      "icon": "eye-off",
+                      "text": "Hide",
+                      "children": [
+                        {
+                          "name": "icon",
+                          "set": "eye-off",
+                          "infrastructure": "icon-infrastructure"
+                        },
+                        {
+                          "name": "label",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "canSort": "true",
+        "sort": "desc",
+        "Open": "false",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "288:3115"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "DropdownMenuTrigger",
+          "type": "FRAME",
+          "children": [
+            {
+              "name": "Button",
+              "set": "Button",
+              "variant": "variant=ghost, size=sm, state=enabled, dir=ltr",
+              "text": "Title",
+              "children": [
+                {
+                  "name": "label",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "text",
+                      "type": "TEXT",
+                      "characters": "Title"
+                    }
+                  ]
+                },
+                {
+                  "name": "icon-right",
+                  "set": "Icon",
+                  "variant": "size=14, strokeWidth=2, color=foreground",
+                  "icon": "arrow-down"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "canSort": "true",
+        "sort": "desc",
+        "Open": "true",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "288:3124"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "DropdownMenuTrigger",
+          "type": "FRAME",
+          "children": [
+            {
+              "name": "Button",
+              "set": "Button",
+              "variant": "variant=ghost, size=sm, state=enabled, dir=ltr",
+              "text": "Title",
+              "children": [
+                {
+                  "name": "label",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "text",
+                      "type": "TEXT",
+                      "characters": "Title"
+                    }
+                  ]
+                },
+                {
+                  "name": "icon-right",
+                  "set": "Icon",
+                  "variant": "size=14, strokeWidth=2, color=foreground",
+                  "icon": "arrow-down"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "DropdownMenuContent",
+          "set": "DropdownMenuContent",
+          "children": [
+            {
+              "name": "Items",
+              "type": "SLOT",
+              "children": [
+                {
+                  "name": "DropdownMenuGroup",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "DropdownMenuItem",
+                      "set": "DropdownMenuItem",
+                      "variant": "variant=default, state=default, dir=ltr",
+                      "icon": "arrow-up",
+                      "text": "Asc",
+                      "children": [
+                        {
+                          "name": "icon",
+                          "set": "arrow-up",
+                          "infrastructure": "icon-infrastructure"
+                        },
+                        {
+                          "name": "label",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "DropdownMenuItem",
+                      "set": "DropdownMenuItem",
+                      "variant": "variant=default, state=default, dir=ltr",
+                      "icon": "arrow-down",
+                      "text": "Desc",
+                      "children": [
+                        {
+                          "name": "icon",
+                          "set": "arrow-down",
+                          "infrastructure": "icon-infrastructure"
+                        },
+                        {
+                          "name": "label",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "DropdownMenuSeparator",
+                  "set": "DropdownMenuSeparator",
+                  "children": [
+                    {
+                      "name": "line",
+                      "type": "RECTANGLE",
+                      "paints": [
+                        "Style::menu/separator"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "DropdownMenuGroup",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "DropdownMenuItem",
+                      "set": "DropdownMenuItem",
+                      "variant": "variant=default, state=default, dir=ltr",
+                      "icon": "eye-off",
+                      "text": "Hide",
+                      "children": [
+                        {
+                          "name": "icon",
+                          "set": "eye-off",
+                          "infrastructure": "icon-infrastructure"
+                        },
+                        {
+                          "name": "label",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "canSort": "false",
+        "sort": "none",
+        "Open": "false",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "288:3217"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "title",
+          "type": "TEXT",
+          "vars": {
+            "fontSize": "Style::table/font-size",
+            "fontFamily": "Font::font/sans",
+            "fontWeight": "Font::font/weight/medium",
+            "fills": [
+              "Style::table/head-fg"
+            ]
+          },
+          "characters": "Title"
+        }
+      ]
+    },
+    {
+      "props": {
+        "canSort": "true",
+        "sort": "none",
+        "Open": "false",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "288:3222"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "DropdownMenuTrigger",
+          "type": "FRAME",
+          "children": [
+            {
+              "name": "Button",
+              "set": "Button",
+              "variant": "variant=ghost, size=sm, state=enabled, dir=ltr",
+              "text": "Title",
+              "children": [
+                {
+                  "name": "label",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "text",
+                      "type": "TEXT",
+                      "characters": "Title"
+                    }
+                  ]
+                },
+                {
+                  "name": "icon-right",
+                  "set": "Icon",
+                  "variant": "size=14, strokeWidth=2, color=foreground",
+                  "icon": "chevrons-up-down"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "canSort": "true",
+        "sort": "none",
+        "Open": "true",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "288:3231"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "DropdownMenuTrigger",
+          "type": "FRAME",
+          "children": [
+            {
+              "name": "Button",
+              "set": "Button",
+              "variant": "variant=ghost, size=sm, state=enabled, dir=ltr",
+              "text": "Title",
+              "children": [
+                {
+                  "name": "label",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "text",
+                      "type": "TEXT",
+                      "characters": "Title"
+                    }
+                  ]
+                },
+                {
+                  "name": "icon-right",
+                  "set": "Icon",
+                  "variant": "size=14, strokeWidth=2, color=foreground",
+                  "icon": "chevrons-up-down"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "DropdownMenuContent",
+          "set": "DropdownMenuContent",
+          "children": [
+            {
+              "name": "Items",
+              "type": "SLOT",
+              "children": [
+                {
+                  "name": "DropdownMenuGroup",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "DropdownMenuItem",
+                      "set": "DropdownMenuItem",
+                      "variant": "variant=default, state=default, dir=ltr",
+                      "icon": "arrow-up",
+                      "text": "Asc",
+                      "children": [
+                        {
+                          "name": "icon",
+                          "set": "arrow-up",
+                          "infrastructure": "icon-infrastructure"
+                        },
+                        {
+                          "name": "label",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "DropdownMenuItem",
+                      "set": "DropdownMenuItem",
+                      "variant": "variant=default, state=default, dir=ltr",
+                      "icon": "arrow-down",
+                      "text": "Desc",
+                      "children": [
+                        {
+                          "name": "icon",
+                          "set": "arrow-down",
+                          "infrastructure": "icon-infrastructure"
+                        },
+                        {
+                          "name": "label",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "DropdownMenuSeparator",
+                  "set": "DropdownMenuSeparator",
+                  "children": [
+                    {
+                      "name": "line",
+                      "type": "RECTANGLE",
+                      "paints": [
+                        "Style::menu/separator"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "DropdownMenuGroup",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "DropdownMenuItem",
+                      "set": "DropdownMenuItem",
+                      "variant": "variant=default, state=default, dir=ltr",
+                      "icon": "eye-off",
+                      "text": "Hide",
+                      "children": [
+                        {
+                          "name": "icon",
+                          "set": "eye-off",
+                          "infrastructure": "icon-infrastructure"
+                        },
+                        {
+                          "name": "label",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "canSort": "true",
+        "sort": "asc",
+        "Open": "false",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "288:3324"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "DropdownMenuTrigger",
+          "type": "FRAME",
+          "children": [
+            {
+              "name": "Button",
+              "set": "Button",
+              "variant": "variant=ghost, size=sm, state=enabled, dir=ltr",
+              "text": "Title",
+              "children": [
+                {
+                  "name": "label",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "text",
+                      "type": "TEXT",
+                      "characters": "Title"
+                    }
+                  ]
+                },
+                {
+                  "name": "icon-right",
+                  "set": "Icon",
+                  "variant": "size=14, strokeWidth=2, color=foreground",
+                  "icon": "arrow-up"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "canSort": "true",
+        "sort": "asc",
+        "Open": "true",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "288:3333"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "DropdownMenuTrigger",
+          "type": "FRAME",
+          "children": [
+            {
+              "name": "Button",
+              "set": "Button",
+              "variant": "variant=ghost, size=sm, state=enabled, dir=ltr",
+              "text": "Title",
+              "children": [
+                {
+                  "name": "label",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "text",
+                      "type": "TEXT",
+                      "characters": "Title"
+                    }
+                  ]
+                },
+                {
+                  "name": "icon-right",
+                  "set": "Icon",
+                  "variant": "size=14, strokeWidth=2, color=foreground",
+                  "icon": "arrow-up"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "DropdownMenuContent",
+          "set": "DropdownMenuContent",
+          "children": [
+            {
+              "name": "Items",
+              "type": "SLOT",
+              "children": [
+                {
+                  "name": "DropdownMenuGroup",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "DropdownMenuItem",
+                      "set": "DropdownMenuItem",
+                      "variant": "variant=default, state=default, dir=ltr",
+                      "icon": "arrow-up",
+                      "text": "Asc",
+                      "children": [
+                        {
+                          "name": "icon",
+                          "set": "arrow-up",
+                          "infrastructure": "icon-infrastructure"
+                        },
+                        {
+                          "name": "label",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "DropdownMenuItem",
+                      "set": "DropdownMenuItem",
+                      "variant": "variant=default, state=default, dir=ltr",
+                      "icon": "arrow-down",
+                      "text": "Desc",
+                      "children": [
+                        {
+                          "name": "icon",
+                          "set": "arrow-down",
+                          "infrastructure": "icon-infrastructure"
+                        },
+                        {
+                          "name": "label",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "DropdownMenuSeparator",
+                  "set": "DropdownMenuSeparator",
+                  "children": [
+                    {
+                      "name": "line",
+                      "type": "RECTANGLE",
+                      "paints": [
+                        "Style::menu/separator"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "DropdownMenuGroup",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "DropdownMenuItem",
+                      "set": "DropdownMenuItem",
+                      "variant": "variant=default, state=default, dir=ltr",
+                      "icon": "eye-off",
+                      "text": "Hide",
+                      "children": [
+                        {
+                          "name": "icon",
+                          "set": "eye-off",
+                          "infrastructure": "icon-infrastructure"
+                        },
+                        {
+                          "name": "label",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "canSort": "true",
+        "sort": "desc",
+        "Open": "false",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "288:3426"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "DropdownMenuTrigger",
+          "type": "FRAME",
+          "children": [
+            {
+              "name": "Button",
+              "set": "Button",
+              "variant": "variant=ghost, size=sm, state=enabled, dir=ltr",
+              "text": "Title",
+              "children": [
+                {
+                  "name": "label",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "text",
+                      "type": "TEXT",
+                      "characters": "Title"
+                    }
+                  ]
+                },
+                {
+                  "name": "icon-right",
+                  "set": "Icon",
+                  "variant": "size=14, strokeWidth=2, color=foreground",
+                  "icon": "arrow-down"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "canSort": "true",
+        "sort": "desc",
+        "Open": "true",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "288:3435"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "DropdownMenuTrigger",
+          "type": "FRAME",
+          "children": [
+            {
+              "name": "Button",
+              "set": "Button",
+              "variant": "variant=ghost, size=sm, state=enabled, dir=ltr",
+              "text": "Title",
+              "children": [
+                {
+                  "name": "label",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "text",
+                      "type": "TEXT",
+                      "characters": "Title"
+                    }
+                  ]
+                },
+                {
+                  "name": "icon-right",
+                  "set": "Icon",
+                  "variant": "size=14, strokeWidth=2, color=foreground",
+                  "icon": "arrow-down"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "DropdownMenuContent",
+          "set": "DropdownMenuContent",
+          "children": [
+            {
+              "name": "Items",
+              "type": "SLOT",
+              "children": [
+                {
+                  "name": "DropdownMenuGroup",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "DropdownMenuItem",
+                      "set": "DropdownMenuItem",
+                      "variant": "variant=default, state=default, dir=ltr",
+                      "icon": "arrow-up",
+                      "text": "Asc",
+                      "children": [
+                        {
+                          "name": "icon",
+                          "set": "arrow-up",
+                          "infrastructure": "icon-infrastructure"
+                        },
+                        {
+                          "name": "label",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "DropdownMenuItem",
+                      "set": "DropdownMenuItem",
+                      "variant": "variant=default, state=default, dir=ltr",
+                      "icon": "arrow-down",
+                      "text": "Desc",
+                      "children": [
+                        {
+                          "name": "icon",
+                          "set": "arrow-down",
+                          "infrastructure": "icon-infrastructure"
+                        },
+                        {
+                          "name": "label",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "DropdownMenuSeparator",
+                  "set": "DropdownMenuSeparator",
+                  "children": [
+                    {
+                      "name": "line",
+                      "type": "RECTANGLE",
+                      "paints": [
+                        "Style::menu/separator"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "DropdownMenuGroup",
+                  "type": "FRAME",
+                  "children": [
+                    {
+                      "name": "DropdownMenuItem",
+                      "set": "DropdownMenuItem",
+                      "variant": "variant=default, state=default, dir=ltr",
+                      "icon": "eye-off",
+                      "text": "Hide",
+                      "children": [
+                        {
+                          "name": "icon",
+                          "set": "eye-off",
+                          "infrastructure": "icon-infrastructure"
+                        },
+                        {
+                          "name": "label",
+                          "type": "TEXT"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

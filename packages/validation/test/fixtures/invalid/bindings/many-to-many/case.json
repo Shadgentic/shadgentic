@@ -1,0 +1,39 @@
+{
+  "base": "bindings",
+  "files": {
+    "binding-figma.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/components/0/properties/0/values",
+          "value": [
+            {
+              "canonical": [
+                "default",
+                "outline"
+              ],
+              "platform": [
+                "default",
+                "outline"
+              ],
+              "preferred": "default"
+            },
+            {
+              "canonical": [
+                "link"
+              ],
+              "platform": [
+                "link"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-B005"
+    ]
+  }
+}

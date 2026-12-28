@@ -1,0 +1,28 @@
+{
+  "base": "component-library",
+  "files": {
+    "card-header.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/id",
+          "value": "sg.component.fixture-header"
+        }
+      ]
+    },
+    "card.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/subcomponents/0/component",
+          "value": "sg.component.fixture-header"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-C007"
+    ]
+  }
+}

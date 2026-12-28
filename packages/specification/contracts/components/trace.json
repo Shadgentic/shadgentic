@@ -1,0 +1,398 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.trace",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Trace",
+  "description": "Presents the steps of a process the application reports: lines with an optional icon, a title and a description, each in a status (running, error, pending or none), and steps that expand to show detail. Canonical behavior follows the pinned shadcn/ui base-nova Trace. TraceLine, TraceIcon, TraceTitle, TraceDescription and the collapsible's trigger, chevron and content are parts; TraceCollapsible renders the Collapsible component (sg.component.collapsible) and keeps its behavior and requirements, adding only Trace's styling. Status is presentation of supplied information, distinct from expansion; execution, orchestration, tool calls, logging, persistence and streaming are the application's.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/trace.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "trace",
+    "docs": "https://ui.shadcn.com/docs/components/base/trace"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.status",
+      "title": "Status",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "A line's status as the application reports it (TraceLine status; data-status): running (the title shimmers), error (destructive), pending (dimmed) or default (no status). Distinct from a collapsible's expansion; the component only presents the status.",
+      "values": [
+        "default",
+        "running",
+        "error",
+        "pending"
+      ],
+      "default": "default"
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Consumer content: lines (TraceLine with an icon, a title and a description), links or buttons wrapping a line, and collapsible items whose content is any component."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.open",
+      "kind": "semantic",
+      "description": "The collapsible is open (the trigger's aria-expanded=true; the panel mounted)."
+    },
+    {
+      "id": "state.hover",
+      "kind": "interaction",
+      "description": "The pointer is over the trigger, or over a link or button wrapping a line (:hover)."
+    },
+    {
+      "id": "state.focus-visible",
+      "kind": "interaction",
+      "description": "The trigger, or a link or button wrapping a line, has keyboard focus (:focus-visible)."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "Trace (data-slot=trace): a column of lines and collapsible items with an 8 px gap; a link or button wrapping a line gets a rounded focus ring."
+    },
+    {
+      "id": "part.line",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "TraceLine (data-slot=trace-line, data-status): one step: muted text-sm in a row with an 8 px gap; destructive when it failed, dimmed when pending; foreground when it is inside a hovered link or button."
+    },
+    {
+      "id": "part.icon",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The icon (an svg, 16 px unless sized) in TraceIcon (data-slot=trace-icon, aria-hidden), a decorative 16 px slot."
+    },
+    {
+      "id": "part.title",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "TraceTitle (data-slot=trace-title): the step's text, truncated to one line; it shimmers while running (not under reduced motion)."
+    },
+    {
+      "id": "part.description",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "TraceDescription (data-slot=trace-description): a secondary value such as a duration, at 70 % of the muted foreground with tabular numbers."
+    },
+    {
+      "id": "part.collapsible",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "TraceCollapsible (data-slot=trace-collapsible): a step that expands to show detail; the Collapsible component (sg.component.collapsible), whose behavior it keeps."
+    },
+    {
+      "id": "part.trigger",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "TraceCollapsibleTrigger (data-slot=trace-collapsible-trigger): the Collapsible's trigger (a button with aria-expanded) wrapping a line and followed by a chevron that turns when open; foreground on hover, destructive when its line failed, with a 3 px focus ring."
+    },
+    {
+      "id": "part.chevron",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The trigger's chevron: a right-pointing chevron (an svg) in a TraceIcon, rotated 90 degrees while open."
+    },
+    {
+      "id": "part.content",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "TraceCollapsibleContent (data-slot=trace-collapsible-content): the Collapsible's panel (its height animated) and its inner column, indented with a 1 px rule at the start, muted text with relaxed leading."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.root-gap",
+      "part": "part.root",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.trace.root-gap"
+    },
+    {
+      "id": "binding.line-gap",
+      "part": "part.line",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.base.spacing.2"
+    },
+    {
+      "id": "binding.line-font-size",
+      "part": "part.line",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.trace.text.sm"
+    },
+    {
+      "id": "binding.line-line-height",
+      "part": "part.line",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.component.trace.leading.sm"
+    },
+    {
+      "id": "binding.line-fg",
+      "part": "part.line",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.semantic.muted-foreground"
+    },
+    {
+      "id": "binding.line-fg-error",
+      "part": "part.line",
+      "property": "foreground-color",
+      "priority": 10,
+      "token": "sg.token.semantic.destructive",
+      "when": {
+        "prop": "prop.status",
+        "in": [
+          "error"
+        ]
+      }
+    },
+    {
+      "id": "binding.line-opacity-pending",
+      "part": "part.line",
+      "property": "opacity",
+      "priority": 10,
+      "token": "sg.token.base.opacity.60",
+      "when": {
+        "prop": "prop.status",
+        "in": [
+          "pending"
+        ]
+      }
+    },
+    {
+      "id": "binding.icon-size",
+      "part": "part.icon",
+      "property": "icon-size",
+      "priority": 0,
+      "token": "sg.token.component.trace.icon-size"
+    },
+    {
+      "id": "binding.chevron-size",
+      "part": "part.chevron",
+      "property": "icon-size",
+      "priority": 0,
+      "token": "sg.token.component.trace.icon-size"
+    },
+    {
+      "id": "binding.trigger-gap",
+      "part": "part.trigger",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.base.spacing.1"
+    },
+    {
+      "id": "binding.trigger-radius",
+      "part": "part.trigger",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.trace.trigger-radius"
+    },
+    {
+      "id": "binding.trigger-fg",
+      "part": "part.trigger",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.semantic.muted-foreground"
+    },
+    {
+      "id": "binding.trigger-fg-hover",
+      "part": "part.trigger",
+      "property": "foreground-color",
+      "priority": 10,
+      "token": "sg.token.semantic.foreground",
+      "when": {
+        "state": "state.hover"
+      }
+    },
+    {
+      "id": "binding.trigger-fg-error",
+      "part": "part.trigger",
+      "property": "foreground-color",
+      "priority": 20,
+      "token": "sg.token.semantic.destructive",
+      "when": {
+        "prop": "prop.status",
+        "in": [
+          "error"
+        ]
+      }
+    },
+    {
+      "id": "binding.trigger-ring-width-focus",
+      "part": "part.trigger",
+      "property": "ring-width",
+      "priority": 10,
+      "token": "sg.token.component.trace.trigger-ring-width-focus",
+      "when": {
+        "state": "state.focus-visible"
+      }
+    },
+    {
+      "id": "binding.trigger-ring-color-focus",
+      "part": "part.trigger",
+      "property": "ring-color",
+      "priority": 10,
+      "token": "sg.token.semantic.alpha.ring.50",
+      "when": {
+        "state": "state.focus-visible"
+      }
+    },
+    {
+      "id": "binding.content-fg",
+      "part": "part.content",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.semantic.muted-foreground"
+    },
+    {
+      "id": "binding.content-border-start-color",
+      "part": "part.content",
+      "property": "border-color",
+      "priority": 0,
+      "token": "sg.token.semantic.border"
+    },
+    {
+      "id": "binding.content-padding-start",
+      "part": "part.content",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.base.spacing.4"
+    },
+    {
+      "id": "binding.content-padding-end",
+      "part": "part.content",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.base.spacing.1"
+    },
+    {
+      "id": "binding.content-line-height",
+      "part": "part.content",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.base.leading.relaxed"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.root",
+      "property": "gap"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.status-text",
+      "requirement": "A line's status is conveyed in text, not only by color, opacity or the shimmer (for example \"Failed: Ran pnpm install\").",
+      "source": "shadgentic",
+      "wcag": [
+        "1.4.1",
+        "1.3.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.expansion",
+      "requirement": "A collapsible step is the Collapsible component: its trigger is a button exposing aria-expanded and controlling the panel; Enter and Space toggle it (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "4.1.2",
+        "2.1.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.trigger-name",
+      "requirement": "The trigger's accessible name is the line it wraps; the chevron is decorative (aria-hidden).",
+      "source": "shadgentic",
+      "wcag": [
+        "4.1.2",
+        "1.1.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.focus",
+      "requirement": "The trigger, and a link or button wrapping a line, show a 3 px focus ring.",
+      "source": "upstream",
+      "wcag": [
+        "2.4.7",
+        "1.4.11"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.structure",
+      "requirement": "Trace is a div with no role: the application supplies list semantics when the steps form one; reading order follows the DOM.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.1",
+        "1.3.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.announcements",
+      "requirement": "Trace updates are not announced by default; when a step's completion or failure matters, the application announces it once at the conversation level, not on every update.",
+      "source": "shadgentic",
+      "wcag": [
+        "4.1.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.motion",
+      "requirement": "The running shimmer stops under reduced motion (motion-reduce:shimmer-none) and the panel's height transition respects it (runtime, Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "2.3.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.direction",
+      "requirement": "The panel's rule and indent are physical (left), and the chevron points right in both directions (DSC-142); verified in right-to-left documents in Step 7.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.2"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.statuses",
+    "example.collapsible",
+    "example.link"
+  ]
+}

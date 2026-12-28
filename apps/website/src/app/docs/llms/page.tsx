@@ -1,0 +1,51 @@
+import type { Metadata } from "next"
+import Link from "next/link"
+
+import { ArticleSection, DocsArticle } from "@/components/docs/article"
+import { CopyableCode } from "@/components/docs/code"
+
+export const metadata: Metadata = { title: "AI and LLMs · Shadgentic" }
+
+const link = "underline underline-offset-4"
+
+const PROMPT = `Build the settings screen from the design. Use only Shadgentic components:
+add each one with \`npx shadcn@latest add @shadgentic/<name>\`, and read
+https://shadgentic.com/llms.txt for the list of components and their docs.`
+
+export default function LlmsPage() {
+  return (
+    <DocsArticle
+      title="AI and LLMs"
+      description="Shadgentic is built so an AI agent can build with it as reliably as a person: everything it needs is structured, named and checkable."
+    >
+      <ArticleSection title="llms.txt">
+        <p>
+          <Link href="/llms.txt" className={link}>
+            /llms.txt
+          </Link>{" "}
+          lists every documentation page in plain text: what Shadgentic is, how to set it up, and every component and pattern with a link to its
+          page. Give it to your agent as context.
+        </p>
+      </ArticleSection>
+      <ArticleSection title="Contracts an agent can read">
+        <p>
+          Each component page starts from its contract: parts, props, variants, states, the tokens each part reads and how it maps to Figma. An agent
+          reads facts instead of guessing from screenshots, and names things the way designers and developers do.
+        </p>
+      </ArticleSection>
+      <ArticleSection title="Adding components">
+        <p>
+          Agents already know the shadcn CLI. Pointed at the Shadgentic registry, they add only the components a design needs, already wired to your
+          tokens:
+        </p>
+        <CopyableCode code={PROMPT} language="text" />
+      </ArticleSection>
+      <ArticleSection title="Guardrails">
+        <p>
+          Components take their values from tokens, never from raw values, and <code>shadgentic check</code> fails a pull request whose stylesheet
+          no longer matches the design system. An agent that drifts is caught in CI, not in review.
+        </p>
+      </ArticleSection>
+    </DocsArticle>
+  )
+}

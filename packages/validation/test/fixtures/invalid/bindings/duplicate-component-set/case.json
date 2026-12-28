@@ -1,0 +1,79 @@
+{
+  "base": "bindings",
+  "files": {
+    "binding-figma.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/transformVocabulary",
+          "value": "0.3.0"
+        },
+        {
+          "op": "add",
+          "path": "/components/-",
+          "value": {
+            "use": {
+              "contract": "sg.component.fixture-button",
+              "range": "^0.1.0"
+            },
+            "set": {
+              "name": "Button"
+            },
+            "private": {
+              "setKey": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+              "nodeId": "1:3"
+            },
+            "properties": [
+              {
+                "figma": {
+                  "name": "Show Icon",
+                  "type": "VARIANT",
+                  "options": [
+                    "true",
+                    "false"
+                  ]
+                },
+                "target": {
+                  "partPresent": "part.icon-start"
+                },
+                "transform": {
+                  "name": "presence-as-variant"
+                },
+                "cardinality": "one-to-one",
+                "direction": "bidirectional",
+                "reversibility": "reversible",
+                "fidelity": "exact",
+                "verification": {
+                  "status": "pending"
+                },
+                "values": [
+                  {
+                    "canonical": [
+                      true
+                    ],
+                    "platform": [
+                      "true"
+                    ]
+                  },
+                  {
+                    "canonical": [
+                      false
+                    ],
+                    "platform": [
+                      "false"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-B013"
+    ]
+  }
+}

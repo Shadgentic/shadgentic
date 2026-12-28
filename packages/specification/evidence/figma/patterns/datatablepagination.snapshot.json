@@ -1,0 +1,416 @@
+{
+  "snapshotVersion": 1,
+  "snapshotKind": "composition",
+  "capturedAt": "2026-12-09T20:22:47Z",
+  "source": {
+    "tool": "figma-console-mcp",
+    "method": "Desktop Bridge plugin, read-only traversal of the DataTablePagination component set (Step 6h-2, the Step 6g-3b traversal): visible nodes only; each instance with its main component's set and variant, its text property and, for icon instances, the swapped icon's name; an instance whose main component is on an icon-infrastructure page (Icons, Lucide) is recorded with infrastructure icon-infrastructure and without its content (decision E2); for each node drawn outside an instance, and for the variant root, the variables its visible fills and strokes are bound to (paints); for each node outside a foreign instance, the variables each field is bound to, as Collection::name (vars). Hidden layers are not drawn and are omitted.",
+    "rawCaptureSha256": "ee1318c8893a77b8e0654b49eec882c7a97820fb8a01f02fb0f79e54385fc59a"
+  },
+  "completeness": {
+    "variants": 2,
+    "expected": 2,
+    "cartesian": true
+  },
+  "componentSet": {
+    "name": "DataTablePagination",
+    "description": "Pagination bar for a TanStack data table (shadcn data-table-pagination.tsx): selected row count, Rows per page Select, Page X of Y, and first / previous / next / last buttons. dir ltr|rtl. Selected Rows, Rows Per Page Label and Page set the three texts. The (rtl) props set the same texts in dir=rtl.",
+    "defaultVariant": "dir=ltr",
+    "properties": {
+      "Selected Rows#710:20": {
+        "type": "TEXT",
+        "defaultValue": "0 of 100 row(s) selected."
+      },
+      "Rows Per Page Label#710:23": {
+        "type": "TEXT",
+        "defaultValue": "Rows per page"
+      },
+      "Page#710:26": {
+        "type": "TEXT",
+        "defaultValue": "Page 1 of 10"
+      },
+      "Selected Rows (rtl)#711:6": {
+        "type": "TEXT",
+        "defaultValue": "0 من 100 صف محدد."
+      },
+      "Rows Per Page Label (rtl)#711:9": {
+        "type": "TEXT",
+        "defaultValue": "صفوف لكل صفحة"
+      },
+      "Page (rtl)#711:12": {
+        "type": "TEXT",
+        "defaultValue": "صفحة 1 من 10"
+      },
+      "dir": {
+        "type": "VARIANT",
+        "defaultValue": "ltr",
+        "variantOptions": [
+          "ltr",
+          "rtl"
+        ]
+      }
+    },
+    "private": {
+      "nodeId": "289:3339",
+      "key": "e34e9c45e9c8e9be83de95c749e3a820cd1cf00b"
+    }
+  },
+  "variants": [
+    {
+      "props": {
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "289:3280"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "HORIZONTAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/6",
+          "paddingLeft": "Style::table/cell-padding",
+          "paddingRight": "Style::table/cell-padding",
+          "height": "Primitives::spacing/8"
+        }
+      },
+      "children": [
+        {
+          "name": "selected-rows",
+          "type": "TEXT",
+          "vars": {
+            "fontSize": "Style::table/font-size",
+            "fontFamily": "Font::font/sans",
+            "fontWeight": "Font::font/weight/normal",
+            "fills": [
+              "Mode::muted-foreground"
+            ]
+          },
+          "characters": "0 of 100 row(s) selected."
+        },
+        {
+          "name": "controls",
+          "type": "FRAME",
+          "vars": {
+            "itemSpacing": "Primitives::spacing/8"
+          },
+          "children": [
+            {
+              "name": "rows-per-page",
+              "type": "FRAME",
+              "vars": {
+                "itemSpacing": "Primitives::spacing/2"
+              },
+              "children": [
+                {
+                  "name": "Rows per page",
+                  "type": "TEXT",
+                  "vars": {
+                    "fontSize": "Style::table/font-size",
+                    "fontFamily": "Font::font/sans",
+                    "fontWeight": "Font::font/weight/medium",
+                    "fills": [
+                      "Mode::foreground"
+                    ]
+                  },
+                  "characters": "Rows per page"
+                },
+                {
+                  "name": "SelectTrigger",
+                  "set": "SelectTrigger",
+                  "variant": "Size=sm, State=enabled, Value=selected, dir=ltr",
+                  "children": [
+                    {
+                      "name": "SelectValue",
+                      "set": "SelectValue",
+                      "variant": "Value=selected, dir=ltr",
+                      "text": "10",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "icon",
+                      "set": "chevron-down",
+                      "infrastructure": "icon-infrastructure"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "page",
+              "type": "FRAME",
+              "vars": {
+                "height": "Style::table/line-height"
+              },
+              "children": [
+                {
+                  "name": "Page 1 of 10",
+                  "type": "TEXT",
+                  "vars": {
+                    "fontSize": "Style::table/font-size",
+                    "fontFamily": "Font::font/sans",
+                    "fontWeight": "Font::font/weight/medium",
+                    "fills": [
+                      "Mode::foreground"
+                    ]
+                  },
+                  "characters": "Page 1 of 10"
+                }
+              ]
+            },
+            {
+              "name": "nav",
+              "type": "FRAME",
+              "vars": {
+                "itemSpacing": "Primitives::spacing/2"
+              },
+              "children": [
+                {
+                  "name": "Button",
+                  "set": "Button",
+                  "variant": "variant=outline, size=icon-sm, state=disabled, dir=ltr",
+                  "text": "Label",
+                  "children": [
+                    {
+                      "name": "icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=foreground",
+                      "icon": "chevrons-left"
+                    }
+                  ]
+                },
+                {
+                  "name": "Button",
+                  "set": "Button",
+                  "variant": "variant=outline, size=icon-sm, state=disabled, dir=ltr",
+                  "text": "Label",
+                  "children": [
+                    {
+                      "name": "icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=foreground",
+                      "icon": "chevron-left"
+                    }
+                  ]
+                },
+                {
+                  "name": "Button",
+                  "set": "Button",
+                  "variant": "variant=outline, size=icon-sm, state=enabled, dir=ltr",
+                  "text": "Label",
+                  "children": [
+                    {
+                      "name": "icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                },
+                {
+                  "name": "Button",
+                  "set": "Button",
+                  "variant": "variant=outline, size=icon-sm, state=enabled, dir=ltr",
+                  "text": "Label",
+                  "children": [
+                    {
+                      "name": "icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=foreground",
+                      "icon": "chevrons-right"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "289:3311"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "HORIZONTAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/6",
+          "paddingLeft": "Style::table/cell-padding",
+          "paddingRight": "Style::table/cell-padding",
+          "height": "Primitives::spacing/8"
+        }
+      },
+      "children": [
+        {
+          "name": "controls",
+          "type": "FRAME",
+          "vars": {
+            "itemSpacing": "Primitives::spacing/8"
+          },
+          "children": [
+            {
+              "name": "nav",
+              "type": "FRAME",
+              "vars": {
+                "itemSpacing": "Primitives::spacing/2"
+              },
+              "children": [
+                {
+                  "name": "Button",
+                  "set": "Button",
+                  "variant": "variant=outline, size=icon-sm, state=enabled, dir=ltr",
+                  "text": "Label",
+                  "children": [
+                    {
+                      "name": "icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=foreground",
+                      "icon": "chevrons-left"
+                    }
+                  ]
+                },
+                {
+                  "name": "Button",
+                  "set": "Button",
+                  "variant": "variant=outline, size=icon-sm, state=enabled, dir=ltr",
+                  "text": "Label",
+                  "children": [
+                    {
+                      "name": "icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=foreground",
+                      "icon": "chevron-left"
+                    }
+                  ]
+                },
+                {
+                  "name": "Button",
+                  "set": "Button",
+                  "variant": "variant=outline, size=icon-sm, state=disabled, dir=ltr",
+                  "text": "Label",
+                  "children": [
+                    {
+                      "name": "icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=foreground",
+                      "icon": "chevron-right"
+                    }
+                  ]
+                },
+                {
+                  "name": "Button",
+                  "set": "Button",
+                  "variant": "variant=outline, size=icon-sm, state=disabled, dir=ltr",
+                  "text": "Label",
+                  "children": [
+                    {
+                      "name": "icon",
+                      "set": "Icon",
+                      "variant": "size=16, strokeWidth=2, color=foreground",
+                      "icon": "chevrons-right"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "page",
+              "type": "FRAME",
+              "vars": {
+                "height": "Style::table/line-height"
+              },
+              "children": [
+                {
+                  "name": "صفحة 1 من 10",
+                  "type": "TEXT",
+                  "vars": {
+                    "fontSize": "Style::table/font-size",
+                    "fontFamily": "Primitives::font-family/noto-sans-arabic",
+                    "fontWeight": "Font::font/weight/medium",
+                    "fills": [
+                      "Mode::foreground"
+                    ]
+                  },
+                  "characters": "صفحة 1 من 10"
+                }
+              ]
+            },
+            {
+              "name": "rows-per-page",
+              "type": "FRAME",
+              "vars": {
+                "itemSpacing": "Primitives::spacing/2"
+              },
+              "children": [
+                {
+                  "name": "SelectTrigger",
+                  "set": "SelectTrigger",
+                  "variant": "Size=sm, State=enabled, Value=selected, dir=ltr",
+                  "children": [
+                    {
+                      "name": "SelectValue",
+                      "set": "SelectValue",
+                      "variant": "Value=selected, dir=ltr",
+                      "text": "10",
+                      "children": [
+                        {
+                          "name": "text",
+                          "type": "TEXT"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "icon",
+                      "set": "chevron-down",
+                      "infrastructure": "icon-infrastructure"
+                    }
+                  ]
+                },
+                {
+                  "name": "صفوف لكل صفحة",
+                  "type": "TEXT",
+                  "vars": {
+                    "fontSize": "Style::table/font-size",
+                    "fontFamily": "Primitives::font-family/noto-sans-arabic",
+                    "fontWeight": "Font::font/weight/medium",
+                    "fills": [
+                      "Mode::foreground"
+                    ]
+                  },
+                  "characters": "صفوف لكل صفحة"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "selected-rows",
+          "type": "TEXT",
+          "vars": {
+            "fontSize": "Style::table/font-size",
+            "fontFamily": "Primitives::font-family/noto-sans-arabic",
+            "fontWeight": "Font::font/weight/normal",
+            "fills": [
+              "Mode::muted-foreground"
+            ]
+          },
+          "characters": "0 من 100 صف محدد."
+        }
+      ]
+    }
+  ]
+}

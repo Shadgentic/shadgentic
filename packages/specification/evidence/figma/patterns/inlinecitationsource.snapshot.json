@@ -1,0 +1,170 @@
+{
+  "snapshotVersion": 1,
+  "snapshotKind": "composition",
+  "capturedAt": "2026-12-09T16:37:24Z",
+  "source": {
+    "tool": "figma-console-mcp",
+    "method": "Desktop Bridge plugin, read-only traversal of the InlineCitationSource component set (Step 6g-3b): visible nodes only; each instance with its main component's set and variant, its text property and, for icon instances, the swapped icon's name; for each node drawn outside an instance, and for the variant root, the variables its visible fills and strokes are bound to (paints); for each node outside a foreign instance (nodes the pattern draws, its own sets' instances and their content), the variables each field is bound to, as Collection::name (vars). Hidden layers are not drawn and are omitted.",
+    "rawCaptureSha256": "2cb5ebcf546ce411e8f57c05e98e9caba0c8ce7c4790f8dfe7f3be9427239809"
+  },
+  "completeness": {
+    "variants": 2,
+    "expected": 2,
+    "cartesian": true
+  },
+  "componentSet": {
+    "name": "InlineCitationSource",
+    "description": "InlineCitationSource: the source in the hover card. Title (font-medium), description (muted) and the hostname link (text-xs, muted, opens in a new tab).",
+    "defaultVariant": "dir=ltr",
+    "properties": {
+      "Title#650:0": {
+        "type": "TEXT",
+        "defaultValue": "Linking and Navigating"
+      },
+      "Description#650:3": {
+        "type": "TEXT",
+        "defaultValue": "How the App Router streams a route to the browser."
+      },
+      "URL#650:6": {
+        "type": "TEXT",
+        "defaultValue": "nextjs.org"
+      },
+      "Show Description#650:9": {
+        "type": "BOOLEAN",
+        "defaultValue": true
+      },
+      "dir": {
+        "type": "VARIANT",
+        "defaultValue": "ltr",
+        "variantOptions": [
+          "ltr",
+          "rtl"
+        ]
+      }
+    },
+    "private": {
+      "nodeId": "650:700",
+      "key": "24a6375168d8710a2d4ba0fcc53304517357d9f8"
+    }
+  },
+  "variants": [
+    {
+      "props": {
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "650:692"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "title",
+          "type": "TEXT",
+          "vars": {
+            "fontSize": "Primitives::font-size/sm",
+            "fontFamily": "Font::font/sans",
+            "fontWeight": "Font::font/weight/medium",
+            "fills": [
+              "Mode::foreground"
+            ]
+          },
+          "characters": "Linking and Navigating"
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "vars": {
+            "fontSize": "Primitives::font-size/sm",
+            "fontFamily": "Font::font/sans",
+            "fontWeight": "Font::font/weight/normal",
+            "fills": [
+              "Mode::muted-foreground"
+            ]
+          },
+          "characters": "How the App Router streams a route to the browser."
+        },
+        {
+          "name": "link",
+          "type": "TEXT",
+          "vars": {
+            "fontSize": "Primitives::font-size/xs",
+            "fontFamily": "Font::font/sans",
+            "fontWeight": "Font::font/weight/normal",
+            "fills": [
+              "Mode::muted-foreground"
+            ]
+          },
+          "characters": "nextjs.org"
+        }
+      ]
+    },
+    {
+      "props": {
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "650:696"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0,
+        "vars": {
+          "itemSpacing": "Primitives::spacing/1"
+        }
+      },
+      "children": [
+        {
+          "name": "title",
+          "type": "TEXT",
+          "vars": {
+            "fontSize": "Primitives::font-size/sm",
+            "fontFamily": "Primitives::font-family/noto-sans-arabic",
+            "fontWeight": "Font::font/weight/medium",
+            "fills": [
+              "Mode::foreground"
+            ]
+          },
+          "characters": "Linking and Navigating"
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "vars": {
+            "fontSize": "Primitives::font-size/sm",
+            "fontFamily": "Primitives::font-family/noto-sans-arabic",
+            "fontWeight": "Font::font/weight/normal",
+            "fills": [
+              "Mode::muted-foreground"
+            ]
+          },
+          "characters": "How the App Router streams a route to the browser."
+        },
+        {
+          "name": "link",
+          "type": "TEXT",
+          "vars": {
+            "fontSize": "Primitives::font-size/xs",
+            "fontFamily": "Font::font/sans",
+            "fontWeight": "Font::font/weight/normal",
+            "fills": [
+              "Mode::muted-foreground"
+            ]
+          },
+          "characters": "nextjs.org"
+        }
+      ]
+    }
+  ]
+}

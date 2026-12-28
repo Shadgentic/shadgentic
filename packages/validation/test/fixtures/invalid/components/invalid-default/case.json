@@ -1,0 +1,19 @@
+{
+  "base": "component-library",
+  "files": {
+    "button.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/props/0/default",
+          "value": "huge"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-C002"
+    ]
+  }
+}

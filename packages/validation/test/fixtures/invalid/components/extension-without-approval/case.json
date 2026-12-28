@@ -1,0 +1,23 @@
+{
+  "base": "component-library",
+  "files": {
+    "button.json": {
+      "patch": [
+        {
+          "op": "add",
+          "path": "/props/-",
+          "value": {
+            "id": "prop.tone",
+            "origin": "extension",
+            "type": "boolean"
+          }
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-C003"
+    ]
+  }
+}

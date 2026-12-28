@@ -1,0 +1,386 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.sonner",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Sonner",
+  "description": "Toast notifications on the sonner library. Canonical behavior follows the pinned shadcn/ui base-nova sonner.tsx, a Toaster that configures sonner 2.0.8 Toaster: it passes next-themes' theme, supplies the type icons, maps the toasts' background, text, border and radius to the semantic tokens through the CSS variables sonner's stylesheet reads, and sets the toast class cn-toast. Sonner renders and styles the toasts with its own stylesheet (owned by sonner, digest-pinned, not evaluated); the toast function, queue, timers, stacking, swiping and promise lifecycle are sonner runtime. Shadgentic governs only the configuration the wrapper supplies. Distinct from Toast (Base UI); the Figma Toast page represents Toast, not Sonner (DSC-001).",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/sonner.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream); the toast presentation is owned by the sonner package (MIT), not by Shadgentic."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "sonner",
+    "docs": "https://ui.shadcn.com/docs/components/base/sonner"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.type",
+      "title": "Type",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The toast's type (toast, toast.success, toast.info, toast.warning, toast.error, toast.loading, or set by toast.promise; data-type). The wrapper supplies the icons of success, info, warning, error and loading; default draws none.",
+      "values": [
+        "default",
+        "success",
+        "info",
+        "warning",
+        "error",
+        "loading"
+      ],
+      "default": "default"
+    },
+    {
+      "id": "prop.theme",
+      "title": "Theme",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "Sonner's theme (data-sonner-theme). The wrapper passes next-themes' theme (system when none is set); Sonner resolves system against prefers-color-scheme at runtime. The colors the wrapper maps follow the tokens' color mode, not this prop (DSC-136).",
+      "values": [
+        "light",
+        "dark",
+        "system"
+      ],
+      "default": "system"
+    },
+    {
+      "id": "prop.position",
+      "title": "Position",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "Where the stack is placed (Toaster position; data-x-position and data-y-position).",
+      "values": [
+        "top-left",
+        "top-center",
+        "top-right",
+        "bottom-left",
+        "bottom-center",
+        "bottom-right"
+      ],
+      "default": "bottom-right"
+    },
+    {
+      "id": "prop.expand",
+      "title": "Expand",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Show every toast expanded instead of stacked (Toaster expand).",
+      "default": false
+    },
+    {
+      "id": "prop.rich-colors",
+      "title": "Rich colors",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Color toasts by type with Sonner's own palette (Toaster richColors); those colors are not the tokens the wrapper maps (DSC-136).",
+      "default": false
+    },
+    {
+      "id": "prop.close-button",
+      "title": "Close button",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Render a close button on every toast (Toaster closeButton, or a toast's closeButton).",
+      "default": false
+    },
+    {
+      "id": "prop.duration",
+      "title": "Duration",
+      "origin": "upstream",
+      "type": "number",
+      "description": "Milliseconds before a toast closes (Toaster duration, or a toast's duration); Infinity keeps it. Timers are Sonner runtime.",
+      "default": 4000
+    },
+    {
+      "id": "prop.visible-toasts",
+      "title": "Visible toasts",
+      "origin": "upstream",
+      "type": "number",
+      "description": "The number of toasts shown at once (Toaster visibleToasts).",
+      "default": 3
+    },
+    {
+      "id": "prop.gap",
+      "title": "Gap",
+      "origin": "upstream",
+      "type": "number",
+      "description": "Pixels between expanded toasts (Toaster gap).",
+      "default": 14
+    },
+    {
+      "id": "prop.offset",
+      "title": "Offset",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The stack's distance from the viewport's edges (Toaster offset and mobileOffset)."
+    },
+    {
+      "id": "prop.dir",
+      "title": "Direction",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The stack's direction (Toaster dir; the document's direction when not set).",
+      "values": [
+        "ltr",
+        "rtl",
+        "auto"
+      ],
+      "default": "auto"
+    },
+    {
+      "id": "prop.hotkey",
+      "title": "Hotkey",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The keys that focus the stack (Toaster hotkey; alt and T by default)."
+    },
+    {
+      "id": "prop.invert",
+      "title": "Invert",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Invert the toasts' colors (Toaster invert, or a toast's invert); inverted toasts use Sonner's own colors, not the mapped tokens (DSC-136).",
+      "default": false
+    },
+    {
+      "id": "prop.swipe-directions",
+      "title": "Swipe directions",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The directions a toast can be swiped away in (Toaster swipeDirections); gestures are Sonner runtime."
+    },
+    {
+      "id": "prop.toast-options",
+      "title": "Toast options",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Defaults for every toast (Toaster toastOptions: class names, styles, duration, close button); the wrapper sets classNames.toast to cn-toast (DSC-135)."
+    },
+    {
+      "id": "prop.icons",
+      "title": "Icons",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The type icons (Toaster icons); the wrapper supplies lucide icons for success, info, warning, error and loading."
+    },
+    {
+      "id": "prop.title",
+      "title": "Title",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The toast's message (the first argument of toast)."
+    },
+    {
+      "id": "prop.description",
+      "title": "Description",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The toast's description (description option)."
+    },
+    {
+      "id": "prop.action",
+      "title": "Action",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The toast's action button (action option: a label and onClick, or an element)."
+    },
+    {
+      "id": "prop.cancel",
+      "title": "Cancel",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The toast's cancel button (cancel option)."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.expanded",
+      "kind": "semantic",
+      "description": "The stack is expanded (data-expanded): hovered, focused, or expand set."
+    },
+    {
+      "id": "state.front",
+      "kind": "semantic",
+      "description": "The toast is the frontmost one (data-front)."
+    },
+    {
+      "id": "state.hover",
+      "kind": "interaction",
+      "description": "The pointer is over the toast's buttons (:hover)."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.toaster",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The Toaster's list (an ol, data-sonner-toaster, data-sonner-theme, data-x-position and data-y-position; className toaster group) inside Sonner's labelled section (aria-live=polite, aria-label Notifications alt+T); the wrapper sets the CSS variables of the mapped colors and radius on it. Rendered only while there are toasts."
+    },
+    {
+      "id": "part.toast",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "One toast (an li, data-sonner-toast, data-type, data-styled, data-expanded, data-front, data-visible, data-mounted, data-removed and swipe attributes), styled by Sonner's stylesheet through the variables the wrapper sets."
+    },
+    {
+      "id": "part.icon",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The type icon (in a data-icon div): the wrapper's lucide icon, size-4 (loading also animate-spin)."
+    },
+    {
+      "id": "part.title",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The toast's title (data-title)."
+    },
+    {
+      "id": "part.description",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The toast's description (data-description)."
+    },
+    {
+      "id": "part.action",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The action button (data-button, data-action), rendered when the toast has an action."
+    },
+    {
+      "id": "part.cancel",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The cancel button (data-button, data-cancel), rendered when the toast has a cancel button."
+    },
+    {
+      "id": "part.close",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The close button (data-close-button, aria-label Close toast), rendered when closeButton is set."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.toast-bg",
+      "part": "part.toast",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.semantic.popover"
+    },
+    {
+      "id": "binding.toast-fg",
+      "part": "part.toast",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.semantic.popover-foreground"
+    },
+    {
+      "id": "binding.toast-border-color",
+      "part": "part.toast",
+      "property": "border-color",
+      "priority": 0,
+      "token": "sg.token.semantic.border"
+    },
+    {
+      "id": "binding.toast-radius",
+      "part": "part.toast",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.semantic.radius"
+    },
+    {
+      "id": "binding.icon-size",
+      "part": "part.icon",
+      "property": "icon-size",
+      "priority": 0,
+      "token": "sg.token.base.spacing.4"
+    }
+  ],
+  "required": [],
+  "accessibility": [
+    {
+      "id": "a11y.live-region",
+      "requirement": "The stack is inside a polite live region (a section with aria-live=polite, aria-label Notifications alt+T); toasts are announced without moving focus (Sonner; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "4.1.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.timing",
+      "requirement": "Toasts pause while the pointer is over the stack or the document is hidden; give toasts the user must act on duration Infinity (Sonner; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.2.1",
+        "2.2.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.keyboard",
+      "requirement": "The hotkey (alt and T) focuses the stack; its buttons are reached with Tab; Escape collapses it; focus returns on leaving (Sonner; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1",
+        "2.4.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.dismiss",
+      "requirement": "Without closeButton a toast is dismissed only by swiping or its timer: set closeButton when the user must be able to close a toast with the keyboard or a pointer.",
+      "source": "shadgentic",
+      "wcag": [
+        "2.1.1",
+        "2.5.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.contrast",
+      "requirement": "Rich colors and inverted toasts use Sonner's own palette, whose contrast is unverified (DSC-136).",
+      "source": "shadgentic",
+      "wcag": [
+        "1.4.3",
+        "1.4.11"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.motion",
+      "requirement": "The stacking, entry, exit and swipe transitions respect reduced motion (Sonner's stylesheet; runtime, unverified, Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "2.3.3"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.types",
+    "example.description",
+    "example.action",
+    "example.promise"
+  ]
+}

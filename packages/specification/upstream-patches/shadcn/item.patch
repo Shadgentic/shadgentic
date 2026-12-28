@@ -1,0 +1,71 @@
+--- a/apps/website/src/components/ui/item.tsx
++++ b/apps/website/src/components/ui/item.tsx
+@@ -2,7 +2,7 @@
+ import { mergeProps } from "@base-ui/react/merge-props"
+ import { useRender } from "@base-ui/react/use-render"
+ import { cva, type VariantProps } from "class-variance-authority"
+-import { cn } from "cn"
++import { cn } from "@/lib/cn"
+ 
+ import { Separator } from "@/components/ui/separator"
+ 
+@@ -35,18 +35,18 @@
+ }
+ 
+ const itemVariants = cva(
+-  "group/item flex w-full flex-wrap items-center rounded-lg border text-sm transition-colors duration-100 outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [a]:transition-colors [a]:hover:bg-muted",
++  "group/item flex w-full flex-wrap items-center rounded-item-radius border-item-border-width text-sm transition-colors duration-100 outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [a]:transition-colors [a]:hover:bg-muted",
+   {
+     variants: {
+       variant: {
+         default: "border-transparent",
+-        outline: "border-border",
++        outline: "border-item-border",
+         muted: "border-transparent bg-muted/50",
+       },
+       size: {
+-        default: "gap-2.5 px-3 py-2.5",
+-        sm: "gap-2.5 px-3 py-2.5",
+-        xs: "gap-2 px-2.5 py-2 in-data-[slot=dropdown-menu-content]:p-0 in-data-[slot=menu-content]:p-0",
++        default: "gap-item-gap ps-item-padding-start pe-item-padding-end py-item-padding-y",
++        sm: "gap-item-sm-gap ps-item-sm-padding-start pe-item-sm-padding-end py-item-sm-padding-block",
++        xs: "gap-item-xs-gap px-item-xs-padding-x py-item-xs-padding-y in-data-[slot=dropdown-menu-content]:p-0 in-data-[slot=menu-content]:p-0",
+       },
+     },
+     defaultVariants: {
+@@ -88,7 +88,7 @@
+         default: "bg-transparent",
+         icon: "[&_svg:not([class*='size-'])]:size-4",
+         image:
+-          "size-10 overflow-hidden rounded-sm group-data-[size=sm]/item:size-8 group-data-[size=xs]/item:size-6 [&_img]:size-full [&_img]:object-cover",
++          "w-item-media-width-image h-item-media-height-image overflow-hidden rounded-item-media-radius-image group-data-[size=sm]/item:size-8 group-data-[size=xs]/item:size-6 [&_img]:size-full [&_img]:object-cover",
+       },
+     },
+     defaultVariants: {
+@@ -117,7 +117,7 @@
+     <div
+       data-slot="item-content"
+       className={cn(
+-        "flex flex-1 flex-col gap-1 group-data-[size=xs]/item:gap-0 [&+[data-slot=item-content]]:flex-none",
++        "flex flex-1 flex-col gap-1 group-data-[size=xs]/item:gap-item-content-gap-xs [&+[data-slot=item-content]]:flex-none",
+         className
+       )}
+       {...props}
+@@ -130,7 +130,7 @@
+     <div
+       data-slot="item-title"
+       className={cn(
+-        "line-clamp-1 flex w-fit items-center gap-2 text-sm leading-snug font-medium underline-offset-4",
++        "line-clamp-1 flex w-fit items-center gap-2 text-item-font-size leading-snug font-item-title-font-weight underline-offset-4",
+         className
+       )}
+       {...props}
+@@ -143,7 +143,7 @@
+     <p
+       data-slot="item-description"
+       className={cn(
+-        "line-clamp-2 text-left text-sm leading-normal font-normal text-muted-foreground group-data-[size=xs]/item:text-xs [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
++        "line-clamp-2 text-left text-item-description-font-size leading-item-description-line-height font-normal text-item-desc-fg group-data-[size=xs]/item:text-item-xs-desc-font-size [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
+         className
+       )}
+       {...props}

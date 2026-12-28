@@ -1,0 +1,632 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/binding-figma.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "binding.figma",
+  "id": "sg.binding.figma.fixture-library",
+  "version": "0.1.0",
+  "status": "draft",
+  "title": "Fixture binding",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "original",
+    "notes": "Synthetic test fixture. Not Shadgentic specification data."
+  },
+  "visibility": "private",
+  "owner": {
+    "kind": "shadgentic",
+    "id": "sg"
+  },
+  "transformVocabulary": "0.2.0",
+  "library": {
+    "name": "Fixture Library",
+    "private": {
+      "fileKey": "FIXTUREfileKEY0000000001"
+    }
+  },
+  "tokenSets": [
+    "sg.tokenset.fixture"
+  ],
+  "modes": [
+    {
+      "axis": "sg.config.axis.color-mode",
+      "collection": "Mode",
+      "values": {
+        "sg.config.color-mode.light": "Light",
+        "sg.config.color-mode.dark": "Dark"
+      }
+    }
+  ],
+  "variables": [
+    {
+      "token": "sg.token.base.gray-900",
+      "collection": "Fixture",
+      "name": "base-gray-900",
+      "transform": {
+        "name": "variable"
+      },
+      "direction": "bidirectional",
+      "reversibility": "reversible",
+      "fidelity": "exact",
+      "verification": {
+        "status": "verified",
+        "evidence": {
+          "kind": "manual-inspection",
+          "by": "github:fixture-inspector",
+          "at": "2026-11-24",
+          "notes": "Synthetic inspection record."
+        }
+      },
+      "private": {
+        "variableId": "VariableID:0:0",
+        "key": "0000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "token": "sg.token.base.gray-100",
+      "collection": "Fixture",
+      "name": "base-gray-100",
+      "transform": {
+        "name": "variable"
+      },
+      "direction": "bidirectional",
+      "reversibility": "reversible",
+      "fidelity": "exact",
+      "verification": {
+        "status": "verified",
+        "evidence": {
+          "kind": "snapshot",
+          "digest": "sha256:abababababababababababababababababababababababababababababababab"
+        }
+      },
+      "private": {
+        "variableId": "VariableID:0:1",
+        "key": "0000000000000000000000000000000000000001"
+      }
+    },
+    {
+      "token": "sg.token.component.fixture-button.bg.default",
+      "collection": "Fixture",
+      "name": "component-fixture-button-bg-default",
+      "transform": {
+        "name": "variable"
+      },
+      "direction": "bidirectional",
+      "reversibility": "reversible",
+      "fidelity": "exact",
+      "verification": {
+        "status": "pending"
+      },
+      "private": {
+        "variableId": "VariableID:0:2",
+        "key": "0000000000000000000000000000000000000002"
+      }
+    },
+    {
+      "token": "sg.token.component.fixture-button.bg.default-hover",
+      "collection": "Fixture",
+      "name": "component-fixture-button-bg-default-hover",
+      "transform": {
+        "name": "alpha-as-opacity"
+      },
+      "direction": "bidirectional",
+      "reversibility": "contextual",
+      "fidelity": "exact",
+      "verification": {
+        "status": "pending"
+      },
+      "private": {
+        "variableId": "VariableID:0:3",
+        "key": "0000000000000000000000000000000000000003"
+      }
+    },
+    {
+      "token": "sg.token.component.fixture-button.bg.outline",
+      "collection": "Fixture",
+      "name": "component-fixture-button-bg-outline",
+      "transform": {
+        "name": "variable"
+      },
+      "direction": "bidirectional",
+      "reversibility": "reversible",
+      "fidelity": "exact",
+      "verification": {
+        "status": "pending"
+      },
+      "private": {
+        "variableId": "VariableID:0:4",
+        "key": "0000000000000000000000000000000000000004"
+      }
+    },
+    {
+      "token": "sg.token.component.fixture-button.bg.none",
+      "collection": "Fixture",
+      "name": "component-fixture-button-bg-none",
+      "transform": {
+        "name": "alpha-as-opacity"
+      },
+      "direction": "bidirectional",
+      "reversibility": "contextual",
+      "fidelity": "exact",
+      "verification": {
+        "status": "pending"
+      },
+      "private": {
+        "variableId": "VariableID:0:5",
+        "key": "0000000000000000000000000000000000000005"
+      }
+    },
+    {
+      "token": "sg.token.component.fixture-button.height.default",
+      "collection": "Fixture",
+      "name": "component-fixture-button-height-default",
+      "transform": {
+        "name": "variable"
+      },
+      "direction": "bidirectional",
+      "reversibility": "reversible",
+      "fidelity": "exact",
+      "verification": {
+        "status": "pending"
+      },
+      "private": {
+        "variableId": "VariableID:0:6",
+        "key": "0000000000000000000000000000000000000006"
+      }
+    },
+    {
+      "token": "sg.token.component.fixture-button.height.icon",
+      "collection": "Fixture",
+      "name": "component-fixture-button-height-icon",
+      "transform": {
+        "name": "variable"
+      },
+      "direction": "bidirectional",
+      "reversibility": "reversible",
+      "fidelity": "exact",
+      "verification": {
+        "status": "pending"
+      },
+      "private": {
+        "variableId": "VariableID:0:7",
+        "key": "0000000000000000000000000000000000000007"
+      }
+    },
+    {
+      "token": "sg.token.component.fixture-button.radius",
+      "collection": "Fixture",
+      "name": "component-fixture-button-radius",
+      "transform": {
+        "name": "variable"
+      },
+      "direction": "bidirectional",
+      "reversibility": "reversible",
+      "fidelity": "exact",
+      "verification": {
+        "status": "pending"
+      },
+      "private": {
+        "variableId": "VariableID:0:8",
+        "key": "0000000000000000000000000000000000000008"
+      }
+    },
+    {
+      "token": "sg.token.component.fixture-button.opacity.full",
+      "collection": "Fixture",
+      "name": "component-fixture-button-opacity-full",
+      "transform": {
+        "name": "variable"
+      },
+      "direction": "bidirectional",
+      "reversibility": "reversible",
+      "fidelity": "exact",
+      "verification": {
+        "status": "pending"
+      },
+      "private": {
+        "variableId": "VariableID:0:9",
+        "key": "0000000000000000000000000000000000000009"
+      }
+    },
+    {
+      "token": "sg.token.component.fixture-button.opacity.disabled",
+      "collection": "Fixture",
+      "name": "component-fixture-button-opacity-disabled",
+      "transform": {
+        "name": "variable"
+      },
+      "direction": "bidirectional",
+      "reversibility": "reversible",
+      "fidelity": "exact",
+      "verification": {
+        "status": "pending"
+      },
+      "private": {
+        "variableId": "VariableID:0:10",
+        "key": "000000000000000000000000000000000000000a"
+      }
+    },
+    {
+      "token": "sg.token.spacing.field-gap",
+      "collection": "Fixture",
+      "name": "spacing-field-gap",
+      "transform": {
+        "name": "variable"
+      },
+      "direction": "bidirectional",
+      "reversibility": "reversible",
+      "fidelity": "exact",
+      "verification": {
+        "status": "pending"
+      },
+      "private": {
+        "variableId": "VariableID:0:11",
+        "key": "000000000000000000000000000000000000000b"
+      }
+    }
+  ],
+  "components": [
+    {
+      "use": {
+        "contract": "sg.component.fixture-button",
+        "range": "^0.1.0"
+      },
+      "set": {
+        "name": "Button"
+      },
+      "private": {
+        "setKey": "ffffffffffffffffffffffffffffffffffffffff",
+        "nodeId": "1:2"
+      },
+      "properties": [
+        {
+          "figma": {
+            "name": "variant",
+            "type": "VARIANT",
+            "options": [
+              "default",
+              "outline",
+              "link"
+            ]
+          },
+          "target": {
+            "prop": "prop.variant"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "default"
+              ],
+              "platform": [
+                "default"
+              ]
+            },
+            {
+              "canonical": [
+                "outline"
+              ],
+              "platform": [
+                "outline"
+              ]
+            },
+            {
+              "canonical": [
+                "link"
+              ],
+              "platform": [
+                "link"
+              ]
+            }
+          ],
+          "private": {
+            "propertyId": "variant#1:7"
+          }
+        },
+        {
+          "figma": {
+            "name": "size",
+            "type": "VARIANT",
+            "options": [
+              "default",
+              "icon",
+              "icon-lg"
+            ]
+          },
+          "target": {
+            "prop": "prop.size"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-many",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "default"
+              ],
+              "platform": [
+                "default"
+              ]
+            },
+            {
+              "canonical": [
+                "icon"
+              ],
+              "platform": [
+                "icon",
+                "icon-lg"
+              ],
+              "preferred": "icon"
+            }
+          ],
+          "private": {
+            "propertyId": "size#1:4"
+          }
+        },
+        {
+          "figma": {
+            "name": "state",
+            "type": "VARIANT",
+            "options": [
+              "enabled",
+              "hover",
+              "focus",
+              "active",
+              "disabled"
+            ]
+          },
+          "target": {
+            "states": [
+              "state.hover",
+              "state.focus-visible",
+              "state.disabled"
+            ]
+          },
+          "transform": {
+            "name": "state-as-variant",
+            "params": {
+              "precedence": [
+                "state.disabled",
+                "state.focus-visible",
+                "state.hover"
+              ],
+              "rest": "enabled"
+            }
+          },
+          "cardinality": "one-to-one",
+          "direction": "to-platform",
+          "reversibility": "lossy",
+          "fidelity": "equivalent",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "state.hover"
+              ],
+              "platform": [
+                "hover"
+              ]
+            },
+            {
+              "canonical": [
+                "state.focus-visible"
+              ],
+              "platform": [
+                "focus"
+              ]
+            },
+            {
+              "canonical": [
+                "state.disabled"
+              ],
+              "platform": [
+                "disabled"
+              ]
+            }
+          ],
+          "private": {
+            "propertyId": "state#1:5"
+          }
+        },
+        {
+          "figma": {
+            "name": "Icon Start",
+            "type": "BOOLEAN"
+          },
+          "target": {
+            "partPresent": "part.icon-start"
+          },
+          "transform": {
+            "name": "slot-as-boolean"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "when": {
+            "prop": "prop.size",
+            "in": [
+              "default"
+            ]
+          },
+          "private": {
+            "propertyId": "Icon Start#1:10"
+          }
+        },
+        {
+          "figma": {
+            "name": "Icon",
+            "type": "INSTANCE_SWAP"
+          },
+          "target": {
+            "partComponent": "part.icon-start"
+          },
+          "transform": {
+            "name": "instance-swap"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.component.fixture-icon"
+              ],
+              "platform": [
+                "Icon"
+              ]
+            }
+          ],
+          "private": {
+            "propertyId": "Icon#1:4"
+          }
+        },
+        {
+          "figma": {
+            "name": "Label",
+            "type": "TEXT"
+          },
+          "target": {
+            "prop": "prop.children"
+          },
+          "transform": {
+            "name": "content-sample"
+          },
+          "cardinality": "one-to-one",
+          "direction": "to-platform",
+          "reversibility": "lossy",
+          "fidelity": "equivalent",
+          "verification": {
+            "status": "pending"
+          },
+          "private": {
+            "propertyId": "Label#1:5"
+          }
+        },
+        {
+          "figma": {
+            "name": "dir",
+            "type": "VARIANT",
+            "options": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "target": {
+            "context": "sg.config.axis.direction"
+          },
+          "transform": {
+            "name": "value-map"
+          },
+          "cardinality": "one-to-one",
+          "direction": "bidirectional",
+          "reversibility": "reversible",
+          "fidelity": "exact",
+          "verification": {
+            "status": "pending"
+          },
+          "values": [
+            {
+              "canonical": [
+                "sg.config.direction.ltr"
+              ],
+              "platform": [
+                "ltr"
+              ]
+            },
+            {
+              "canonical": [
+                "sg.config.direction.rtl"
+              ],
+              "platform": [
+                "rtl"
+              ]
+            }
+          ],
+          "private": {
+            "propertyId": "dir#1:3"
+          }
+        }
+      ],
+      "platformOnly": [
+        {
+          "property": "state",
+          "option": "active",
+          "reason": "Figma simulates the pressed appearance.",
+          "deviation": "dev.active-simulation"
+        }
+      ],
+      "notRepresented": [
+        {
+          "ref": "state.invalid",
+          "reason": "unsupported",
+          "deviation": "dev.invalid-unsupported"
+        },
+        {
+          "ref": "sg.config.axis.color-mode",
+          "reason": "not-applicable",
+          "note": "Realized by variable modes."
+        }
+      ],
+      "deviations": [
+        {
+          "id": "dev.active-simulation",
+          "ref": "state.hover",
+          "kind": "simulation",
+          "description": "Pressed state shown with the hover fill.",
+          "status": "approved",
+          "approval": {
+            "by": "github:fixture-reviewer",
+            "at": "2026-11-24",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/example/fixture/pull/1"
+            }
+          },
+          "expiresAt": "2027-06-30"
+        },
+        {
+          "id": "dev.invalid-unsupported",
+          "ref": "state.invalid",
+          "kind": "unsupported",
+          "description": "Invalid state has no Figma variant yet.",
+          "status": "approved",
+          "approval": {
+            "by": "github:fixture-reviewer",
+            "at": "2026-11-24",
+            "evidence": {
+              "kind": "pull-request-review",
+              "url": "https://github.com/example/fixture/pull/1"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

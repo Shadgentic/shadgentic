@@ -1,0 +1,104 @@
+// The readable layer flipped for the canonical choice (a company's specification): values unchanged,
+// a valid specification, a stylesheet where shadcn's variables follow the readable ones, and a code
+// change to a readable token that reaches the stylesheet through its declaration alone.
+
+import { join } from "node:path"
+import { fileURLToPath } from "node:url"
+import { describe, expect, it } from "vitest"
+import { serializeResolved } from "@shadgentic/tokens"
+import { runValidation } from "@shadgentic/validation"
+import { canonicalResolvers, connectedTokens, detectFigmaChanges, figmaUpdates, governedStylesheet, modelOf, proposeFromCode, readableSnapshot, readSpecification, reviewProposal, tokenSetsOf, verifyCss, withReadableLayer, writeGovernedCss } from "../src/index.ts"
+
+type Obj = Record<string, any>
+const repo = fileURLToPath(new URL("../../..", import.meta.url))
+const spec = readSpecification(join(repo, "packages/specification"))
+const flipped = withReadableLayer(spec.documents)
+const json = (docs: readonly { path: string; content: string }[], path: string) => JSON.parse(docs.find((d) => d.path === path)!.content) as Obj
+const binding = json(flipped, "bindings/code/website.json")
+const sheet = governedStylesheet(binding, flipped)
+const declared = (name: string) => new RegExp(`\\n\\s*${name}: ([^;]+);`).exec(sheet.css)?.[1]
+const LIGHT = { "sg.config.axis.color-mode": "sg.config.color-mode.light" }
+
+describe("the readable layer for the canonical choice", () => {
+  it("keeps every token's value in light and dark, and the specification valid", () => {
+    const before = canonicalResolvers(modelOf(spec.documents))
+    const after = canonicalResolvers(modelOf(flipped))
+    const ids = [...modelOf(spec.documents).tokens.keys()]
+    expect(ids.length).toBeGreaterThan(2700)
+    for (const mode of ["light", "dark"] as const)
+      for (const id of ids) {
+        const value = (r: ReturnType<typeof canonicalResolvers>) => (serializeResolved(r[mode]!.resolve(id) as never) as Obj).value
+        expect([id, value(after)]).toEqual([id, value(before)])
+      }
+    expect(runValidation([...flipped]).report.diagnostics.filter((d) => d.severity === "error")).toEqual([])
+  })
+
+  it("links readable tokens to readable tokens, and shadcn's tokens follow them", () => {
+    const component = new Map((json(flipped, "contracts/tokens/sg-component.json").tokens as Obj[]).map((t) => [t.id, t]))
+    expect(component.get("sg.token.sg-component.button.default.background")!.value).toEqual({ alias: "sg.token.sg-semantic.color.action.primary" })
+    const style = (json(flipped, "contracts/tokens/style.json").tokens as Obj[]).find((t) => t.id === "sg.token.component.button.default.bg")!
+    expect(style.values.find((v: Obj) => v.select["sg.config.axis.style"] === "sg.config.style.nova").value).toEqual({ alias: "sg.token.sg-component.button.default.background" })
+    expect(() => withReadableLayer(flipped)).toThrow(/already flipped/)
+  })
+
+  it("generates a stylesheet in parity where shadcn's variables point at the readable ones", () => {
+    expect(sheet.skipped).toEqual([])
+    expect(declared("--button-default-bg")).toBe("var(--sg-button-default-background)")
+    expect(declared("--sg-button-default-background")).toBe("var(--sg-color-action-primary)")
+    expect(declared("--primary")).toBe("var(--sg-color-action-primary)")
+    expect(declared("--sg-color-action-primary")).toMatch(/^oklch\(/)
+    const all = new Set((binding.tokens as Obj[]).map((m) => m.token as string))
+    expect(verifyCss(sheet.css, binding, flipped, all)).toEqual([])
+  })
+
+  it("carries a code change to a readable token into readable declarations only", () => {
+    const sets = tokenSetsOf(flipped)
+    const semantic = new Map((json(flipped, "contracts/tokens/sg-semantic.json").tokens as Obj[]).map((t) => [t.id, t]))
+    // Re-point the primary action, in light, at what the danger colour follows.
+    const danger = (semantic.get("sg.token.sg-semantic.color.feedback.danger")!.values as Obj[]).find((v) => v.select["sg.config.axis.color-mode"] === LIGHT["sg.config.axis.color-mode"])!.value.alias
+    const p = proposeFromCode({ tokenSets: sets, requests: [{ token: "sg.token.sg-semantic.color.action.primary", select: LIGHT, alias: danger }], commit: "0".repeat(40), author: "test" })
+    if (!p.ok) throw new Error(p.errors.join("\n"))
+    const r = reviewProposal(flipped, p.proposal)
+    expect([r.ok, r.validation]).toEqual([true, []])
+    const out = writeGovernedCss(sheet.css, binding, flipped, r.applied!)
+    expect(out.surfaced).toEqual([])
+    // Its own declaration, and readable values computed from it (a hover mix); shadcn's follow without an edit.
+    expect(out.edits.map((e) => e.name)).toContain("--sg-color-action-primary")
+    for (const e of out.edits) expect([e.selector, e.name.startsWith("--sg-")]).toEqual([":root", true])
+    const all = new Set((binding.tokens as Obj[]).map((m) => m.token as string))
+    expect(verifyCss(out.css, binding, r.applied!, all)).toEqual([])
+  })
+
+  const figmaBinding = json(flipped, "bindings/figma/shadgentic-library.json")
+  const file = readableSnapshot(spec.baselineSnapshot, flipped)
+  const detect = (snapshot: typeof file, documents = flipped) =>
+    detectFigmaChanges({ snapshot, baseline: file, binding: json(documents, "bindings/figma/shadgentic-library.json"), tokenSets: tokenSetsOf(documents), commit: "0".repeat(40), file: "canonical", connected: connectedTokens(documents) })
+  const at = (snapshot: typeof file, collection: string, name: string) => snapshot.variables.find((v) => v.collection === collection && v.name === name)!
+
+  it("records the company file: one column per collection, the readable collections, shadcn's variables pointing at them", () => {
+    expect(file.collections.find((c) => c.name === "Style")!.modes).toEqual(["Nova"])
+    expect(file.collections.find((c) => c.name === "Mode")!.modes).toEqual(["Light", "Dark"])
+    expect(at(file, "Style", "button/default/bg").values).toEqual({ Nova: { alias: { collection: "Shadgentic – Components", name: "button/default/background" } } })
+    expect(at(file, "Shadgentic – Components", "button/default/background").values).toEqual({ Value: { alias: { collection: "Shadgentic – Semantic", name: "color/action/primary" } } })
+    expect(Object.keys(at(file, "Shadgentic – Semantic", "color/action/primary").values)).toEqual(["Light", "Dark"])
+    expect(at(file, "Mode", "primary").values.Light).toEqual({ alias: { collection: "Shadgentic – Semantic", name: "color/action/primary" } })
+    const p = detect(file)
+    expect([p.changes, p.surfaced]).toEqual([[], []])
+  })
+
+  it("carries a Figma change to a readable variable into the readable token, and a code change back to Figma", () => {
+    const danger = at(file, "Shadgentic – Semantic", "color/feedback/danger").values.Light!
+    const changed = JSON.parse(JSON.stringify(file)) as typeof file
+    at(changed, "Shadgentic – Semantic", "color/action/primary").values.Light = danger
+    const p = detect(changed)
+    expect(p.surfaced).toEqual([])
+    expect(p.changes.map((c) => [c.token, c.select])).toEqual([["sg.token.sg-semantic.color.action.primary", LIGHT]])
+    const r = reviewProposal(flipped, p)
+    expect([r.ok, r.validation]).toEqual([true, []])
+    // The same change made in code is written to the same Figma variable.
+    const types = new Map(tokenSetsOf(flipped).flatMap((f) => (JSON.parse(f.content).tokens as Obj[]).map((t) => [t.id as string, t.type as string])))
+    const back = figmaUpdates(p, figmaBinding, file.collections, types)
+    expect(back).toEqual({ updates: [{ token: "sg.token.sg-semantic.color.action.primary", collection: "Shadgentic – Semantic", name: "color/action/primary", mode: "Light", value: danger }], surfaced: [] })
+  })
+})
+

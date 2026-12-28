@@ -1,0 +1,1404 @@
+{
+ "snapshotVersion": 1,
+ "capturedAt": "2026-12-21T22:30:00.000Z",
+ "source": {
+  "tool": "figma-console-mcp",
+  "method": "Desktop Bridge plugin, read-only traversal of the TraceCollapsible component set",
+  "rawCaptureSha256": "12fb3b8e12bd8ff287cc868115d198ea885fb49ab98fe2965393cec7efb6cf2c",
+  "variableSnapshot": "evidence/figma/variables.snapshot.json"
+ },
+ "completeness": {
+  "variants": 4,
+  "expected": 4,
+  "cartesian": true,
+  "unresolvedVariables": 0
+ },
+ "componentSet": {
+  "name": "TraceCollapsible",
+  "description": "data-slot=\"trace-collapsible\". Base UI Collapsible: TraceCollapsibleTrigger + TraceCollapsibleContent (shown when open).",
+  "documentationLinks": [],
+  "defaultVariant": "open=false, dir=ltr",
+  "properties": {
+   "open": {
+    "type": "VARIANT",
+    "defaultValue": "false",
+    "variantOptions": [
+     "false",
+     "true"
+    ]
+   },
+   "dir": {
+    "type": "VARIANT",
+    "defaultValue": "ltr",
+    "variantOptions": [
+     "ltr",
+     "rtl"
+    ]
+   }
+  },
+  "private": {
+   "nodeId": "621:516",
+   "key": "383fd318c625965b654e03d84f0f817946702875"
+  }
+ },
+ "variants": [
+  {
+   "props": {
+    "open": "false",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 384,
+    "height": 20,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {},
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "TraceCollapsibleTrigger",
+     "type": "INSTANCE",
+     "width": 156,
+     "height": 20,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 4,
+     "radius": [
+      8,
+      8,
+      8,
+      8
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Primitives/spacing/1"
+      ],
+      "topLeftRadius": [
+       "Style/trace/trigger-radius"
+      ],
+      "topRightRadius": [
+       "Style/trace/trigger-radius"
+      ],
+      "bottomLeftRadius": [
+       "Style/trace/trigger-radius"
+      ],
+      "bottomRightRadius": [
+       "Style/trace/trigger-radius"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 112,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Mode/muted-foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/muted-foreground"
+       ],
+       "fontSize": [
+        "Style/trace/text/sm"
+       ],
+       "fontFamily": [
+        "Heading/font/heading"
+       ],
+       "lineHeight": [
+        "Style/trace/leading/sm"
+       ],
+       "fontWeight": [
+        "Heading/font/weight/heading"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#620:3"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Semi Bold",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 600
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 600,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 136,
+      "height": 20,
+      "layout": "HORIZONTAL",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 8,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Primitives/spacing/2"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "status=default, dir=ltr",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Mode/muted-foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/muted-foreground"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "621:384"
+   }
+  },
+  {
+   "props": {
+    "open": "false",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 384,
+    "height": 20,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {},
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "TraceCollapsibleTrigger",
+     "type": "INSTANCE",
+     "width": 155,
+     "height": 20,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 4,
+     "radius": [
+      8,
+      8,
+      8,
+      8
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Primitives/spacing/1"
+      ],
+      "topLeftRadius": [
+       "Style/trace/trigger-radius"
+      ],
+      "topRightRadius": [
+       "Style/trace/trigger-radius"
+      ],
+      "bottomLeftRadius": [
+       "Style/trace/trigger-radius"
+      ],
+      "bottomRightRadius": [
+       "Style/trace/trigger-radius"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 23,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Mode/muted-foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/muted-foreground"
+       ],
+       "fontSize": [
+        "Style/trace/text/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/trace/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#620:6"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Regular",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "HORIZONTAL",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "width": [
+        "Style/trace/icon-size"
+       ],
+       "height": [
+        "Style/trace/icon-size"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "TraceIcon",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Mode/muted-foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/muted-foreground"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "621:417"
+   }
+  },
+  {
+   "props": {
+    "open": "true",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 384,
+    "height": 94,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {},
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "TraceCollapsibleTrigger",
+     "type": "INSTANCE",
+     "width": 156,
+     "height": 20,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 4,
+     "radius": [
+      8,
+      8,
+      8,
+      8
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Primitives/spacing/1"
+      ],
+      "topLeftRadius": [
+       "Style/trace/trigger-radius"
+      ],
+      "topRightRadius": [
+       "Style/trace/trigger-radius"
+      ],
+      "bottomLeftRadius": [
+       "Style/trace/trigger-radius"
+      ],
+      "bottomRightRadius": [
+       "Style/trace/trigger-radius"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 112,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Mode/muted-foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/muted-foreground"
+       ],
+       "fontSize": [
+        "Style/trace/text/sm"
+       ],
+       "fontFamily": [
+        "Heading/font/heading"
+       ],
+       "lineHeight": [
+        "Style/trace/leading/sm"
+       ],
+       "fontWeight": [
+        "Heading/font/weight/heading"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#620:3"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Semi Bold",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 600
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 600,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 136,
+      "height": 20,
+      "layout": "HORIZONTAL",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 8,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "itemSpacing": [
+        "Primitives/spacing/2"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "status=default, dir=ltr",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Mode/muted-foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/muted-foreground"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "TraceCollapsibleContent",
+     "type": "INSTANCE",
+     "width": 384,
+     "height": 74,
+     "layout": "VERTICAL",
+     "padding": [
+      7,
+      0,
+      8,
+      4
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingTop": [
+       "Primitives/spacing/2"
+      ],
+      "paddingBottom": [
+       "Primitives/spacing/1"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 116,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Mode/foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#612:0"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 19.5
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 356,
+      "height": 62,
+      "layout": "VERTICAL",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       10,
+       10,
+       10,
+       10
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "variable": "Mode/component/field/bg"
+       }
+      ],
+      "strokes": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.8980392217636108,
+         0.8980392217636108,
+         0.8980392217636108,
+         1
+        ],
+        "variable": "Mode/input"
+       }
+      ],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "topLeftRadius": [
+        "Style/code-block/root-radius"
+       ],
+       "topRightRadius": [
+        "Style/code-block/root-radius"
+       ],
+       "bottomLeftRadius": [
+        "Style/code-block/root-radius"
+       ],
+       "bottomRightRadius": [
+        "Style/code-block/root-radius"
+       ],
+       "strokeTopWeight": [
+        "Primitives/border-width/1"
+       ],
+       "strokeBottomWeight": [
+        "Primitives/border-width/1"
+       ],
+       "strokeLeftWeight": [
+        "Primitives/border-width/1"
+       ],
+       "strokeRightWeight": [
+        "Primitives/border-width/1"
+       ],
+       "fills": [
+        "Mode/component/field/bg"
+       ],
+       "strokes": [
+        "Mode/input"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "variant=default, size=sm, header=false, dir=ltr, footer=false",
+      "vector": {
+       "strokeWeight": 1,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Mode/foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/foreground"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "621:450"
+   }
+  },
+  {
+   "props": {
+    "open": "true",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 384,
+    "height": 94,
+    "layout": "VERTICAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {},
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "TraceCollapsibleTrigger",
+     "type": "INSTANCE",
+     "width": 155,
+     "height": 20,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 4,
+     "radius": [
+      8,
+      8,
+      8,
+      8
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "itemSpacing": [
+       "Primitives/spacing/1"
+      ],
+      "topLeftRadius": [
+       "Style/trace/trigger-radius"
+      ],
+      "topRightRadius": [
+       "Style/trace/trigger-radius"
+      ],
+      "bottomLeftRadius": [
+       "Style/trace/trigger-radius"
+      ],
+      "bottomRightRadius": [
+       "Style/trace/trigger-radius"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 23,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Mode/muted-foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/muted-foreground"
+       ],
+       "fontSize": [
+        "Style/trace/text/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/trace/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#620:6"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Regular",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 16,
+      "height": 16,
+      "layout": "HORIZONTAL",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "width": [
+        "Style/trace/icon-size"
+       ],
+       "height": [
+        "Style/trace/icon-size"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "TraceIcon",
+      "vector": {
+       "strokeWeight": 1.3329999446868896,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Mode/muted-foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/muted-foreground"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "TraceCollapsibleContent",
+     "type": "INSTANCE",
+     "width": 384,
+     "height": 74,
+     "layout": "VERTICAL",
+     "padding": [
+      7,
+      0,
+      8,
+      4
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingTop": [
+       "Primitives/spacing/2"
+      ],
+      "paddingBottom": [
+       "Primitives/spacing/1"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 116,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Mode/foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#612:0"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 19.5
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "icon": {
+      "width": 356,
+      "height": 62,
+      "layout": "VERTICAL",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       10,
+       10,
+       10,
+       10
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "variable": "Mode/component/field/bg"
+       }
+      ],
+      "strokes": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.8980392217636108,
+         0.8980392217636108,
+         0.8980392217636108,
+         1
+        ],
+        "variable": "Mode/input"
+       }
+      ],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "topLeftRadius": [
+        "Style/code-block/root-radius"
+       ],
+       "topRightRadius": [
+        "Style/code-block/root-radius"
+       ],
+       "bottomLeftRadius": [
+        "Style/code-block/root-radius"
+       ],
+       "bottomRightRadius": [
+        "Style/code-block/root-radius"
+       ],
+       "strokeTopWeight": [
+        "Primitives/border-width/1"
+       ],
+       "strokeBottomWeight": [
+        "Primitives/border-width/1"
+       ],
+       "strokeLeftWeight": [
+        "Primitives/border-width/1"
+       ],
+       "strokeRightWeight": [
+        "Primitives/border-width/1"
+       ],
+       "fills": [
+        "Mode/component/field/bg"
+       ],
+       "strokes": [
+        "Mode/input"
+       ]
+      },
+      "propertyRefs": {},
+      "main": "variant=default, size=sm, header=false, dir=ltr, footer=false",
+      "vector": {
+       "strokeWeight": 1,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Mode/foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/foreground"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "621:483"
+   }
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/pattern.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "pattern",
+  "id": "sg.pattern.ai.chat",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Chat",
+  "description": "The thread of a conversation with an agent. A composition with no component of its own: a header with Card's title and description (sg.component.card) and an icon Button (sg.component.button) to start over; a body holding either a Message Scroller (sg.component.message-scroller) of turns, each a Message (sg.component.message) with a Bubble (sg.component.bubble) for the user's prompt and, for the assistant, its reply text as consumer content, Trace lines (sg.component.trace) for its work and Code Blocks (sg.component.code-block), or an Empty state (sg.component.empty) before the first prompt; and a footer with an Input Group (sg.component.input-group) to write the next prompt. Replies are untrusted model output, rendered by the consumer as text. Scrolling, layout, keyboard behavior and accessibility are the composed components', unchanged; the pattern adds no state or token. The library draws the thread on the background surface (DSC-183).",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "original",
+    "notes": "Authored from the Shadgentic library's Chat page, a composition of house components with no upstream source (DSC-007, ADR S6-95, S6-96)."
+  },
+  "uses": [
+    {
+      "contract": "sg.component.card",
+      "range": "~0.1.0"
+    },
+    {
+      "contract": "sg.component.button",
+      "range": "~0.1.0"
+    },
+    {
+      "contract": "sg.component.message-scroller",
+      "range": "~0.1.0"
+    },
+    {
+      "contract": "sg.component.message",
+      "range": "~0.1.0"
+    },
+    {
+      "contract": "sg.component.bubble",
+      "range": "~0.1.0"
+    },
+    {
+      "contract": "sg.component.trace",
+      "range": "~0.1.0"
+    },
+    {
+      "contract": "sg.component.code-block",
+      "range": "~0.1.0"
+    },
+    {
+      "contract": "sg.component.empty",
+      "range": "~0.1.0"
+    },
+    {
+      "contract": "sg.component.input-group",
+      "range": "~0.1.0"
+    }
+  ],
+  "regions": [
+    {
+      "id": "region.title",
+      "title": "Title",
+      "cardinality": "1",
+      "accepts": [
+        "sg.component.card"
+      ]
+    },
+    {
+      "id": "region.description",
+      "title": "Description",
+      "cardinality": "0..1",
+      "accepts": [
+        "sg.component.card"
+      ]
+    },
+    {
+      "id": "region.actions",
+      "title": "Actions",
+      "cardinality": "0..1",
+      "accepts": [
+        "sg.component.button"
+      ]
+    },
+    {
+      "id": "region.messages",
+      "title": "Messages",
+      "cardinality": "0..1",
+      "accepts": [
+        "sg.component.message-scroller"
+      ]
+    },
+    {
+      "id": "region.empty",
+      "title": "Empty state",
+      "cardinality": "0..1",
+      "accepts": [
+        "sg.component.empty"
+      ]
+    },
+    {
+      "id": "region.composer",
+      "title": "Composer",
+      "cardinality": "1",
+      "accepts": [
+        "sg.component.input-group"
+      ]
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [],
+  "required": []
+}

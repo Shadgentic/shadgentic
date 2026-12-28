@@ -1,0 +1,216 @@
+{
+  "snapshotVersion": 1,
+  "snapshotKind": "composition",
+  "capturedAt": "2026-12-09T16:37:24Z",
+  "source": {
+    "tool": "figma-console-mcp",
+    "method": "Desktop Bridge plugin, read-only traversal of the FileTreeFile component set (Step 6g-3b): visible nodes only; each instance with its main component's set and variant, its text property and, for icon instances, the swapped icon's name; for each node drawn outside an instance, and for the variant root, the variables its visible fills and strokes are bound to (paints); for each node outside a foreign instance (nodes the pattern draws, its own sets' instances and their content), the variables each field is bound to, as Collection::name (vars). Hidden layers are not drawn and are omitted.",
+    "rawCaptureSha256": "2cb5ebcf546ce411e8f57c05e98e9caba0c8ce7c4790f8dfe7f3be9427239809"
+  },
+  "completeness": {
+    "variants": 4,
+    "expected": 4,
+    "cartesian": true
+  },
+  "componentSet": {
+    "name": "FileTreeFile",
+    "description": "FileTreeFile: a ghost sm Button with a file icon, justify-start and font-normal. selected=true is bg-accent (the Button hover look).",
+    "defaultVariant": "selected=false, dir=ltr",
+    "properties": {
+      "selected": {
+        "type": "VARIANT",
+        "defaultValue": "false",
+        "variantOptions": [
+          "false",
+          "true"
+        ]
+      },
+      "dir": {
+        "type": "VARIANT",
+        "defaultValue": "ltr",
+        "variantOptions": [
+          "ltr",
+          "rtl"
+        ]
+      }
+    },
+    "private": {
+      "nodeId": "646:578",
+      "key": "9e1917ab1190984b59881352c143b9c3d50c5b87"
+    }
+  },
+  "variants": [
+    {
+      "props": {
+        "selected": "false",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "646:517"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "HORIZONTAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0
+      },
+      "children": [
+        {
+          "name": "Button",
+          "set": "Button",
+          "variant": "variant=ghost, size=sm, state=enabled, dir=ltr",
+          "text": "button.tsx",
+          "children": [
+            {
+              "name": "icon (inline-start)",
+              "set": "Icon",
+              "variant": "size=14, strokeWidth=2, color=foreground",
+              "icon": "file"
+            },
+            {
+              "name": "label",
+              "type": "FRAME",
+              "children": [
+                {
+                  "name": "text",
+                  "type": "TEXT",
+                  "characters": "button.tsx"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "selected": "true",
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "646:533"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "HORIZONTAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0
+      },
+      "children": [
+        {
+          "name": "Button",
+          "set": "Button",
+          "variant": "variant=ghost, size=sm, state=hover, dir=ltr",
+          "text": "button.tsx",
+          "children": [
+            {
+              "name": "icon (inline-start)",
+              "set": "Icon",
+              "variant": "size=14, strokeWidth=2, color=foreground",
+              "icon": "file"
+            },
+            {
+              "name": "label",
+              "type": "FRAME",
+              "children": [
+                {
+                  "name": "text",
+                  "type": "TEXT",
+                  "characters": "button.tsx"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "selected": "false",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "646:548"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "HORIZONTAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0
+      },
+      "children": [
+        {
+          "name": "Button",
+          "set": "Button",
+          "variant": "variant=ghost, size=sm, state=enabled, dir=rtl",
+          "text": "button.tsx",
+          "children": [
+            {
+              "name": "label",
+              "type": "FRAME",
+              "children": [
+                {
+                  "name": "text",
+                  "type": "TEXT",
+                  "characters": "button.tsx"
+                }
+              ]
+            },
+            {
+              "name": "icon (inline-start)",
+              "set": "Icon",
+              "variant": "size=14, strokeWidth=2, color=foreground",
+              "icon": "file"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "selected": "true",
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "646:563"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "HORIZONTAL",
+        "fills": 0,
+        "strokes": 0,
+        "radius": 0
+      },
+      "children": [
+        {
+          "name": "Button",
+          "set": "Button",
+          "variant": "variant=ghost, size=sm, state=hover, dir=rtl",
+          "text": "button.tsx",
+          "children": [
+            {
+              "name": "label",
+              "type": "FRAME",
+              "children": [
+                {
+                  "name": "text",
+                  "type": "TEXT",
+                  "characters": "button.tsx"
+                }
+              ]
+            },
+            {
+              "name": "icon (inline-start)",
+              "set": "Icon",
+              "variant": "size=14, strokeWidth=2, color=foreground",
+              "icon": "file"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

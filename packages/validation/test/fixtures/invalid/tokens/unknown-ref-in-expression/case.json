@@ -1,0 +1,177 @@
+{
+  "base": "minimal",
+  "files": {
+    "configuration.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/axes",
+          "value": [
+            {
+              "id": "sg.config.axis.style",
+              "title": "Style",
+              "kind": "token-mode",
+              "values": [
+                {
+                  "id": "sg.config.style.fixture-a",
+                  "title": "fixture-a",
+                  "verification": "verified",
+                  "evidence": [
+                    {
+                      "scope": "token-value-parity",
+                      "platform": "code",
+                      "basis": "Synthetic fixture evidence."
+                    }
+                  ]
+                },
+                {
+                  "id": "sg.config.style.fixture-b",
+                  "title": "fixture-b",
+                  "verification": "unverified"
+                }
+              ],
+              "default": "sg.config.style.fixture-a"
+            },
+            {
+              "id": "sg.config.axis.color-mode",
+              "title": "Color-Mode",
+              "kind": "color-mode",
+              "values": [
+                {
+                  "id": "sg.config.color-mode.light",
+                  "title": "light",
+                  "verification": "verified",
+                  "evidence": [
+                    {
+                      "scope": "token-value-parity",
+                      "platform": "code",
+                      "basis": "Synthetic fixture evidence."
+                    }
+                  ]
+                },
+                {
+                  "id": "sg.config.color-mode.dark",
+                  "title": "dark",
+                  "verification": "unverified"
+                }
+              ]
+            },
+            {
+              "id": "sg.config.axis.direction",
+              "title": "Direction",
+              "kind": "context",
+              "values": [
+                {
+                  "id": "sg.config.direction.ltr",
+                  "title": "ltr",
+                  "verification": "verified",
+                  "evidence": [
+                    {
+                      "scope": "token-value-parity",
+                      "platform": "code",
+                      "basis": "Synthetic fixture evidence."
+                    }
+                  ]
+                },
+                {
+                  "id": "sg.config.direction.rtl",
+                  "title": "rtl",
+                  "verification": "unverified"
+                }
+              ]
+            },
+            {
+              "id": "sg.config.axis.primitive",
+              "title": "Primitive",
+              "kind": "implementation",
+              "values": [
+                {
+                  "id": "sg.config.primitive.base-ui",
+                  "title": "base-ui",
+                  "verification": "verified",
+                  "evidence": [
+                    {
+                      "scope": "token-value-parity",
+                      "platform": "code",
+                      "basis": "Synthetic fixture evidence."
+                    }
+                  ]
+                }
+              ],
+              "default": "sg.config.primitive.base-ui"
+            }
+          ]
+        }
+      ]
+    },
+    "tokens.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/tokens",
+          "value": [
+            {
+              "id": "sg.token.base.gray-900",
+              "type": "color",
+              "tier": "primitive",
+              "value": {
+                "literal": {
+                  "color": {
+                    "space": "srgb",
+                    "components": [
+                      0.09,
+                      0.09,
+                      0.09
+                    ],
+                    "alpha": 1
+                  }
+                }
+              }
+            },
+            {
+              "id": "sg.token.base.gray-100",
+              "type": "color",
+              "tier": "primitive",
+              "value": {
+                "literal": {
+                  "color": {
+                    "space": "srgb",
+                    "components": [
+                      0.96,
+                      0.96,
+                      0.96
+                    ],
+                    "alpha": 1
+                  }
+                }
+              }
+            },
+            {
+              "id": "sg.token.color.x",
+              "type": "color",
+              "tier": "semantic",
+              "value": {
+                "derive": {
+                  "op": "alpha",
+                  "args": [
+                    {
+                      "ref": "sg.token.base.missing"
+                    },
+                    {
+                      "number": 0.5
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-T001"
+    ]
+  }
+}

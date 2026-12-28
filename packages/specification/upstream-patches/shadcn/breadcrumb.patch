@@ -1,0 +1,65 @@
+--- a/apps/website/src/components/ui/breadcrumb.tsx
++++ b/apps/website/src/components/ui/breadcrumb.tsx
+@@ -1,7 +1,7 @@
+ import * as React from "react"
+ import { mergeProps } from "@base-ui/react/merge-props"
+ import { useRender } from "@base-ui/react/use-render"
+-import { cn } from "cn"
++import { cn } from "@/lib/cn"
+ import { ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
+ 
+ function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
+@@ -20,7 +20,7 @@
+     <ol
+       data-slot="breadcrumb-list"
+       className={cn(
+-        "flex flex-wrap items-center gap-1.5 text-sm wrap-break-word text-muted-foreground",
++        "flex flex-wrap items-center gap-breadcrumb-list-gap text-breadcrumb-text-sm leading-breadcrumb-line-height wrap-break-word text-breadcrumb-link",
+         className
+       )}
+       {...props}
+@@ -32,7 +32,7 @@
+   return (
+     <li
+       data-slot="breadcrumb-item"
+-      className={cn("inline-flex items-center gap-1", className)}
++      className={cn("inline-flex items-center gap-breadcrumb-item-gap", className)}
+       {...props}
+     />
+   )
+@@ -47,7 +47,7 @@
+     defaultTagName: "a",
+     props: mergeProps<"a">(
+       {
+-        className: cn("transition-colors hover:text-foreground", className),
++        className: cn("transition-colors hover:text-breadcrumb-link-hover", className),
+       },
+       props
+     ),
+@@ -65,7 +65,7 @@
+       role="link"
+       aria-disabled="true"
+       aria-current="page"
+-      className={cn("font-normal text-foreground", className)}
++      className={cn("font-normal text-breadcrumb-page", className)}
+       {...props}
+     />
+   )
+@@ -81,7 +81,7 @@
+       data-slot="breadcrumb-separator"
+       role="presentation"
+       aria-hidden="true"
+-      className={cn("[&>svg]:size-3.5", className)}
++      className={cn("[&>svg]:size-breadcrumb-separator-size", className)}
+       {...props}
+     >
+       {children ?? (
+@@ -101,7 +101,7 @@
+       role="presentation"
+       aria-hidden="true"
+       className={cn(
+-        "flex size-5 items-center justify-center [&>svg]:size-4",
++        "flex w-breadcrumb-ellipsis-size h-breadcrumb-ellipsis-size items-center justify-center [&>svg]:size-breadcrumb-ellipsis-icon-size",
+         className
+       )}
+       {...props}

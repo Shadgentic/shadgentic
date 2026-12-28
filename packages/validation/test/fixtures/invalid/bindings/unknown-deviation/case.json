@@ -1,0 +1,20 @@
+{
+  "base": "bindings",
+  "files": {
+    "binding-figma.json": {
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/components/0/platformOnly/0/deviation",
+          "value": "dev.missing"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-D002",
+      "SG-D003"
+    ]
+  }
+}

@@ -1,0 +1,6324 @@
+{
+ "snapshotVersion": 1,
+ "capturedAt": "2026-12-21T21:07:00Z",
+ "source": {
+  "tool": "figma-console-mcp",
+  "method": "Desktop Bridge plugin, read-only traversal of the CodeBlockLine component set",
+  "rawCaptureSha256": "16c4ebf815e14c5f017556629524472c6faecd90e4f34717ba5edde8a99988c7",
+  "variableSnapshot": "evidence/figma/variables.snapshot.json"
+ },
+ "completeness": {
+  "variants": 16,
+  "expected": 16,
+  "cartesian": true,
+  "unresolvedVariables": 0
+ },
+ "componentSet": {
+  "name": "CodeBlockLine",
+  "description": "CodeBlockLine (data-slot=\"code-block-line\"): one line of code. highlighted / added are bg-muted, removed is bg-destructive/10; added and removed draw a + / − marker at start-1. numbered adds a right-aligned muted line number (min-w-6, gap-x-3).",
+  "documentationLinks": [],
+  "defaultVariant": "variant=default, numbered=false, size=default",
+  "properties": {
+   "Text#612:0": {
+    "type": "TEXT",
+    "defaultValue": "const result = streamText({ model, messages })"
+   },
+   "Number#612:17": {
+    "type": "TEXT",
+    "defaultValue": "1"
+   },
+   "variant": {
+    "type": "VARIANT",
+    "defaultValue": "default",
+    "variantOptions": [
+     "default",
+     "highlighted",
+     "added",
+     "removed"
+    ]
+   },
+   "numbered": {
+    "type": "VARIANT",
+    "defaultValue": "false",
+    "variantOptions": [
+     "false",
+     "true"
+    ]
+   },
+   "size": {
+    "type": "VARIANT",
+    "defaultValue": "default",
+    "variantOptions": [
+     "default",
+     "sm"
+    ]
+   }
+  },
+  "private": {
+   "nodeId": "612:292",
+   "key": "33d5a2edb4775cd166b0b9b93120073b002ce86e"
+  }
+ },
+ "variants": [
+  {
+   "props": {
+    "variant": "default",
+    "numbered": "false",
+    "size": "default"
+   },
+   "root": {
+    "width": 448,
+    "height": 23,
+    "layout": "HORIZONTAL",
+    "padding": [
+     12,
+     12,
+     0,
+     0
+    ],
+    "gap": 12,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/3"
+     ],
+     "paddingLeft": [
+      "Style/code-block/line-padding-start"
+     ],
+     "paddingRight": [
+      "Style/code-block/line-padding-end"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "content",
+     "type": "TEXT",
+     "width": 387,
+     "height": 23,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ],
+      "fontSize": [
+       "Primitives/font-size/sm"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/geist-mono"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Text#612:0"
+     },
+     "text": {
+      "width": 387,
+      "height": 23,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Mode/foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#612:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 22.75
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "612:244"
+   }
+  },
+  {
+   "props": {
+    "variant": "default",
+    "numbered": "false",
+    "size": "sm"
+   },
+   "root": {
+    "width": 448,
+    "height": 20,
+    "layout": "HORIZONTAL",
+    "padding": [
+     10,
+     10,
+     0,
+     0
+    ],
+    "gap": 12,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/3"
+     ],
+     "paddingLeft": [
+      "Style/code-block/line-padding-start-sm"
+     ],
+     "paddingRight": [
+      "Style/code-block/line-padding-end-sm"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "content",
+     "type": "TEXT",
+     "width": 331,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ],
+      "fontSize": [
+       "Primitives/font-size/xs"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/geist-mono"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Text#612:0"
+     },
+     "text": {
+      "width": 331,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Mode/foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#612:0"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 19.5
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "612:268"
+   }
+  },
+  {
+   "props": {
+    "variant": "default",
+    "numbered": "true",
+    "size": "default"
+   },
+   "root": {
+    "width": 448,
+    "height": 23,
+    "layout": "HORIZONTAL",
+    "padding": [
+     12,
+     12,
+     0,
+     0
+    ],
+    "gap": 12,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/3"
+     ],
+     "paddingLeft": [
+      "Style/code-block/line-padding-start"
+     ],
+     "paddingRight": [
+      "Style/code-block/line-padding-end"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "gutter",
+     "type": "FRAME",
+     "width": 24,
+     "height": 23,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {},
+     "text": {
+      "width": 9,
+      "height": 23,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Mode/muted-foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/muted-foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Number#612:17"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 22.75
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "children": [
+      {
+       "name": "number",
+       "type": "TEXT",
+       "width": 9,
+       "height": 23,
+       "padding": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "radius": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "stroke": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Mode/muted-foreground"
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "fills": [
+         "Mode/muted-foreground"
+        ],
+        "fontSize": [
+         "Primitives/font-size/sm"
+        ],
+        "fontFamily": [
+         "Primitives/font-family/geist-mono"
+        ],
+        "fontWeight": [
+         "Font/font/weight/normal"
+        ]
+       },
+       "propertyRefs": {
+        "characters": "Number#612:17"
+       },
+       "text": {
+        "width": 9,
+        "height": 23,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.45098039507865906,
+           0.45098039507865906,
+           0.45098039507865906,
+           1
+          ],
+          "variable": "Mode/muted-foreground"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Mode/muted-foreground"
+         ],
+         "fontSize": [
+          "Primitives/font-size/sm"
+         ],
+         "fontFamily": [
+          "Primitives/font-family/geist-mono"
+         ],
+         "fontWeight": [
+          "Font/font/weight/normal"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Number#612:17"
+        },
+        "fontSize": 14,
+        "fontName": {
+         "family": "Geist Mono",
+         "style": "Regular",
+         "variationSettings": {
+          "wght": 400
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 22.75
+        },
+        "fontWeight": 400,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      }
+     ]
+    },
+    {
+     "name": "content",
+     "type": "TEXT",
+     "width": 387,
+     "height": 23,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ],
+      "fontSize": [
+       "Primitives/font-size/sm"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/geist-mono"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Text#612:0"
+     },
+     "text": {
+      "width": 387,
+      "height": 23,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Mode/foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#612:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 22.75
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "612:254"
+   }
+  },
+  {
+   "props": {
+    "variant": "default",
+    "numbered": "true",
+    "size": "sm"
+   },
+   "root": {
+    "width": 448,
+    "height": 20,
+    "layout": "HORIZONTAL",
+    "padding": [
+     10,
+     10,
+     0,
+     0
+    ],
+    "gap": 12,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/3"
+     ],
+     "paddingLeft": [
+      "Style/code-block/line-padding-start-sm"
+     ],
+     "paddingRight": [
+      "Style/code-block/line-padding-end-sm"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "gutter",
+     "type": "FRAME",
+     "width": 24,
+     "height": 20,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {},
+     "text": {
+      "width": 8,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Mode/muted-foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/muted-foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Number#612:17"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 19.5
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "children": [
+      {
+       "name": "number",
+       "type": "TEXT",
+       "width": 8,
+       "height": 20,
+       "padding": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "radius": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "stroke": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Mode/muted-foreground"
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "fills": [
+         "Mode/muted-foreground"
+        ],
+        "fontSize": [
+         "Primitives/font-size/xs"
+        ],
+        "fontFamily": [
+         "Primitives/font-family/geist-mono"
+        ],
+        "fontWeight": [
+         "Font/font/weight/normal"
+        ]
+       },
+       "propertyRefs": {
+        "characters": "Number#612:17"
+       },
+       "text": {
+        "width": 8,
+        "height": 20,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.45098039507865906,
+           0.45098039507865906,
+           0.45098039507865906,
+           1
+          ],
+          "variable": "Mode/muted-foreground"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Mode/muted-foreground"
+         ],
+         "fontSize": [
+          "Primitives/font-size/xs"
+         ],
+         "fontFamily": [
+          "Primitives/font-family/geist-mono"
+         ],
+         "fontWeight": [
+          "Font/font/weight/normal"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Number#612:17"
+        },
+        "fontSize": 12,
+        "fontName": {
+         "family": "Geist Mono",
+         "style": "Regular",
+         "variationSettings": {
+          "wght": 400
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 19.5
+        },
+        "fontWeight": 400,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      }
+     ]
+    },
+    {
+     "name": "content",
+     "type": "TEXT",
+     "width": 331,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ],
+      "fontSize": [
+       "Primitives/font-size/xs"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/geist-mono"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Text#612:0"
+     },
+     "text": {
+      "width": 331,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Mode/foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#612:0"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 19.5
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "612:278"
+   }
+  },
+  {
+   "props": {
+    "variant": "highlighted",
+    "numbered": "false",
+    "size": "default"
+   },
+   "root": {
+    "width": 448,
+    "height": 23,
+    "layout": "HORIZONTAL",
+    "padding": [
+     12,
+     12,
+     0,
+     0
+    ],
+    "gap": 12,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9607843160629272,
+       0.9607843160629272,
+       0.9607843160629272,
+       1
+      ],
+      "variable": "Mode/muted"
+     }
+    ],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/3"
+     ],
+     "paddingLeft": [
+      "Style/code-block/line-padding-start"
+     ],
+     "paddingRight": [
+      "Style/code-block/line-padding-end"
+     ],
+     "fills": [
+      "Mode/muted"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "content",
+     "type": "TEXT",
+     "width": 387,
+     "height": 23,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ],
+      "fontSize": [
+       "Primitives/font-size/sm"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/geist-mono"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Text#612:0"
+     },
+     "text": {
+      "width": 387,
+      "height": 23,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Mode/foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#612:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 22.75
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "612:246"
+   }
+  },
+  {
+   "props": {
+    "variant": "highlighted",
+    "numbered": "false",
+    "size": "sm"
+   },
+   "root": {
+    "width": 448,
+    "height": 20,
+    "layout": "HORIZONTAL",
+    "padding": [
+     10,
+     10,
+     0,
+     0
+    ],
+    "gap": 12,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9607843160629272,
+       0.9607843160629272,
+       0.9607843160629272,
+       1
+      ],
+      "variable": "Mode/muted"
+     }
+    ],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/3"
+     ],
+     "paddingLeft": [
+      "Style/code-block/line-padding-start-sm"
+     ],
+     "paddingRight": [
+      "Style/code-block/line-padding-end-sm"
+     ],
+     "fills": [
+      "Mode/muted"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "content",
+     "type": "TEXT",
+     "width": 331,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ],
+      "fontSize": [
+       "Primitives/font-size/xs"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/geist-mono"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Text#612:0"
+     },
+     "text": {
+      "width": 331,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Mode/foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#612:0"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 19.5
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "612:270"
+   }
+  },
+  {
+   "props": {
+    "variant": "highlighted",
+    "numbered": "true",
+    "size": "default"
+   },
+   "root": {
+    "width": 448,
+    "height": 23,
+    "layout": "HORIZONTAL",
+    "padding": [
+     12,
+     12,
+     0,
+     0
+    ],
+    "gap": 12,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9607843160629272,
+       0.9607843160629272,
+       0.9607843160629272,
+       1
+      ],
+      "variable": "Mode/muted"
+     }
+    ],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/3"
+     ],
+     "paddingLeft": [
+      "Style/code-block/line-padding-start"
+     ],
+     "paddingRight": [
+      "Style/code-block/line-padding-end"
+     ],
+     "fills": [
+      "Mode/muted"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "gutter",
+     "type": "FRAME",
+     "width": 24,
+     "height": 23,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {},
+     "text": {
+      "width": 9,
+      "height": 23,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Mode/muted-foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/muted-foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Number#612:17"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 22.75
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "children": [
+      {
+       "name": "number",
+       "type": "TEXT",
+       "width": 9,
+       "height": 23,
+       "padding": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "radius": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "stroke": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Mode/muted-foreground"
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "fills": [
+         "Mode/muted-foreground"
+        ],
+        "fontSize": [
+         "Primitives/font-size/sm"
+        ],
+        "fontFamily": [
+         "Primitives/font-family/geist-mono"
+        ],
+        "fontWeight": [
+         "Font/font/weight/normal"
+        ]
+       },
+       "propertyRefs": {
+        "characters": "Number#612:17"
+       },
+       "text": {
+        "width": 9,
+        "height": 23,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.45098039507865906,
+           0.45098039507865906,
+           0.45098039507865906,
+           1
+          ],
+          "variable": "Mode/muted-foreground"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Mode/muted-foreground"
+         ],
+         "fontSize": [
+          "Primitives/font-size/sm"
+         ],
+         "fontFamily": [
+          "Primitives/font-family/geist-mono"
+         ],
+         "fontWeight": [
+          "Font/font/weight/normal"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Number#612:17"
+        },
+        "fontSize": 14,
+        "fontName": {
+         "family": "Geist Mono",
+         "style": "Regular",
+         "variationSettings": {
+          "wght": 400
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 22.75
+        },
+        "fontWeight": 400,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      }
+     ]
+    },
+    {
+     "name": "content",
+     "type": "TEXT",
+     "width": 387,
+     "height": 23,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ],
+      "fontSize": [
+       "Primitives/font-size/sm"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/geist-mono"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Text#612:0"
+     },
+     "text": {
+      "width": 387,
+      "height": 23,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Mode/foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#612:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 22.75
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "612:257"
+   }
+  },
+  {
+   "props": {
+    "variant": "highlighted",
+    "numbered": "true",
+    "size": "sm"
+   },
+   "root": {
+    "width": 448,
+    "height": 20,
+    "layout": "HORIZONTAL",
+    "padding": [
+     10,
+     10,
+     0,
+     0
+    ],
+    "gap": 12,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9607843160629272,
+       0.9607843160629272,
+       0.9607843160629272,
+       1
+      ],
+      "variable": "Mode/muted"
+     }
+    ],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/3"
+     ],
+     "paddingLeft": [
+      "Style/code-block/line-padding-start-sm"
+     ],
+     "paddingRight": [
+      "Style/code-block/line-padding-end-sm"
+     ],
+     "fills": [
+      "Mode/muted"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "gutter",
+     "type": "FRAME",
+     "width": 24,
+     "height": 20,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {},
+     "text": {
+      "width": 8,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Mode/muted-foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/muted-foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Number#612:17"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 19.5
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "children": [
+      {
+       "name": "number",
+       "type": "TEXT",
+       "width": 8,
+       "height": 20,
+       "padding": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "radius": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "stroke": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Mode/muted-foreground"
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "fills": [
+         "Mode/muted-foreground"
+        ],
+        "fontSize": [
+         "Primitives/font-size/xs"
+        ],
+        "fontFamily": [
+         "Primitives/font-family/geist-mono"
+        ],
+        "fontWeight": [
+         "Font/font/weight/normal"
+        ]
+       },
+       "propertyRefs": {
+        "characters": "Number#612:17"
+       },
+       "text": {
+        "width": 8,
+        "height": 20,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.45098039507865906,
+           0.45098039507865906,
+           0.45098039507865906,
+           1
+          ],
+          "variable": "Mode/muted-foreground"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Mode/muted-foreground"
+         ],
+         "fontSize": [
+          "Primitives/font-size/xs"
+         ],
+         "fontFamily": [
+          "Primitives/font-family/geist-mono"
+         ],
+         "fontWeight": [
+          "Font/font/weight/normal"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Number#612:17"
+        },
+        "fontSize": 12,
+        "fontName": {
+         "family": "Geist Mono",
+         "style": "Regular",
+         "variationSettings": {
+          "wght": 400
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 19.5
+        },
+        "fontWeight": 400,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      }
+     ]
+    },
+    {
+     "name": "content",
+     "type": "TEXT",
+     "width": 331,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ],
+      "fontSize": [
+       "Primitives/font-size/xs"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/geist-mono"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Text#612:0"
+     },
+     "text": {
+      "width": 331,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Mode/foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#612:0"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 19.5
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "612:281"
+   }
+  },
+  {
+   "props": {
+    "variant": "added",
+    "numbered": "false",
+    "size": "default"
+   },
+   "root": {
+    "width": 448,
+    "height": 23,
+    "layout": "HORIZONTAL",
+    "padding": [
+     12,
+     12,
+     0,
+     0
+    ],
+    "gap": 12,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9607843160629272,
+       0.9607843160629272,
+       0.9607843160629272,
+       1
+      ],
+      "variable": "Mode/muted"
+     }
+    ],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/3"
+     ],
+     "paddingLeft": [
+      "Style/code-block/line-padding-start"
+     ],
+     "paddingRight": [
+      "Style/code-block/line-padding-end"
+     ],
+     "fills": [
+      "Mode/muted"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "content",
+     "type": "TEXT",
+     "width": 387,
+     "height": 23,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ],
+      "fontSize": [
+       "Primitives/font-size/sm"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/geist-mono"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Text#612:0"
+     },
+     "text": {
+      "width": 387,
+      "height": 23,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Mode/foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#612:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 22.75
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "marker",
+     "type": "TEXT",
+     "width": 9,
+     "height": 23,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.45098039507865906,
+        0.45098039507865906,
+        0.45098039507865906,
+        1
+       ],
+       "variable": "Mode/muted-foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/muted-foreground"
+      ],
+      "fontSize": [
+       "Primitives/font-size/sm"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/geist-mono"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 9,
+      "height": 23,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Mode/muted-foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/muted-foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {},
+      "fontSize": 14,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 22.75
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "612:248"
+   }
+  },
+  {
+   "props": {
+    "variant": "added",
+    "numbered": "false",
+    "size": "sm"
+   },
+   "root": {
+    "width": 448,
+    "height": 20,
+    "layout": "HORIZONTAL",
+    "padding": [
+     10,
+     10,
+     0,
+     0
+    ],
+    "gap": 12,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9607843160629272,
+       0.9607843160629272,
+       0.9607843160629272,
+       1
+      ],
+      "variable": "Mode/muted"
+     }
+    ],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/3"
+     ],
+     "paddingLeft": [
+      "Style/code-block/line-padding-start-sm"
+     ],
+     "paddingRight": [
+      "Style/code-block/line-padding-end-sm"
+     ],
+     "fills": [
+      "Mode/muted"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "content",
+     "type": "TEXT",
+     "width": 331,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ],
+      "fontSize": [
+       "Primitives/font-size/xs"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/geist-mono"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Text#612:0"
+     },
+     "text": {
+      "width": 331,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Mode/foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#612:0"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 19.5
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "marker",
+     "type": "TEXT",
+     "width": 8,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.45098039507865906,
+        0.45098039507865906,
+        0.45098039507865906,
+        1
+       ],
+       "variable": "Mode/muted-foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/muted-foreground"
+      ],
+      "fontSize": [
+       "Primitives/font-size/xs"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/geist-mono"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 8,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Mode/muted-foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/muted-foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {},
+      "fontSize": 12,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 19.5
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "612:272"
+   }
+  },
+  {
+   "props": {
+    "variant": "added",
+    "numbered": "true",
+    "size": "default"
+   },
+   "root": {
+    "width": 448,
+    "height": 23,
+    "layout": "HORIZONTAL",
+    "padding": [
+     12,
+     12,
+     0,
+     0
+    ],
+    "gap": 12,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9607843160629272,
+       0.9607843160629272,
+       0.9607843160629272,
+       1
+      ],
+      "variable": "Mode/muted"
+     }
+    ],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/3"
+     ],
+     "paddingLeft": [
+      "Style/code-block/line-padding-start"
+     ],
+     "paddingRight": [
+      "Style/code-block/line-padding-end"
+     ],
+     "fills": [
+      "Mode/muted"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "gutter",
+     "type": "FRAME",
+     "width": 24,
+     "height": 23,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {},
+     "text": {
+      "width": 9,
+      "height": 23,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Mode/muted-foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/muted-foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Number#612:17"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 22.75
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "children": [
+      {
+       "name": "number",
+       "type": "TEXT",
+       "width": 9,
+       "height": 23,
+       "padding": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "radius": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "stroke": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Mode/muted-foreground"
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "fills": [
+         "Mode/muted-foreground"
+        ],
+        "fontSize": [
+         "Primitives/font-size/sm"
+        ],
+        "fontFamily": [
+         "Primitives/font-family/geist-mono"
+        ],
+        "fontWeight": [
+         "Font/font/weight/normal"
+        ]
+       },
+       "propertyRefs": {
+        "characters": "Number#612:17"
+       },
+       "text": {
+        "width": 9,
+        "height": 23,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.45098039507865906,
+           0.45098039507865906,
+           0.45098039507865906,
+           1
+          ],
+          "variable": "Mode/muted-foreground"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Mode/muted-foreground"
+         ],
+         "fontSize": [
+          "Primitives/font-size/sm"
+         ],
+         "fontFamily": [
+          "Primitives/font-family/geist-mono"
+         ],
+         "fontWeight": [
+          "Font/font/weight/normal"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Number#612:17"
+        },
+        "fontSize": 14,
+        "fontName": {
+         "family": "Geist Mono",
+         "style": "Regular",
+         "variationSettings": {
+          "wght": 400
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 22.75
+        },
+        "fontWeight": 400,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      }
+     ]
+    },
+    {
+     "name": "content",
+     "type": "TEXT",
+     "width": 387,
+     "height": 23,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ],
+      "fontSize": [
+       "Primitives/font-size/sm"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/geist-mono"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Text#612:0"
+     },
+     "text": {
+      "width": 387,
+      "height": 23,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Mode/foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#612:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 22.75
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "marker",
+     "type": "TEXT",
+     "width": 9,
+     "height": 23,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.45098039507865906,
+        0.45098039507865906,
+        0.45098039507865906,
+        1
+       ],
+       "variable": "Mode/muted-foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/muted-foreground"
+      ],
+      "fontSize": [
+       "Primitives/font-size/sm"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/geist-mono"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 9,
+      "height": 23,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Mode/muted-foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/muted-foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {},
+      "fontSize": 14,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 22.75
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "612:260"
+   }
+  },
+  {
+   "props": {
+    "variant": "added",
+    "numbered": "true",
+    "size": "sm"
+   },
+   "root": {
+    "width": 448,
+    "height": 20,
+    "layout": "HORIZONTAL",
+    "padding": [
+     10,
+     10,
+     0,
+     0
+    ],
+    "gap": 12,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9607843160629272,
+       0.9607843160629272,
+       0.9607843160629272,
+       1
+      ],
+      "variable": "Mode/muted"
+     }
+    ],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/3"
+     ],
+     "paddingLeft": [
+      "Style/code-block/line-padding-start-sm"
+     ],
+     "paddingRight": [
+      "Style/code-block/line-padding-end-sm"
+     ],
+     "fills": [
+      "Mode/muted"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "gutter",
+     "type": "FRAME",
+     "width": 24,
+     "height": 20,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {},
+     "text": {
+      "width": 8,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Mode/muted-foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/muted-foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Number#612:17"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 19.5
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "children": [
+      {
+       "name": "number",
+       "type": "TEXT",
+       "width": 8,
+       "height": 20,
+       "padding": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "radius": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "stroke": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Mode/muted-foreground"
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "fills": [
+         "Mode/muted-foreground"
+        ],
+        "fontSize": [
+         "Primitives/font-size/xs"
+        ],
+        "fontFamily": [
+         "Primitives/font-family/geist-mono"
+        ],
+        "fontWeight": [
+         "Font/font/weight/normal"
+        ]
+       },
+       "propertyRefs": {
+        "characters": "Number#612:17"
+       },
+       "text": {
+        "width": 8,
+        "height": 20,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.45098039507865906,
+           0.45098039507865906,
+           0.45098039507865906,
+           1
+          ],
+          "variable": "Mode/muted-foreground"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Mode/muted-foreground"
+         ],
+         "fontSize": [
+          "Primitives/font-size/xs"
+         ],
+         "fontFamily": [
+          "Primitives/font-family/geist-mono"
+         ],
+         "fontWeight": [
+          "Font/font/weight/normal"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Number#612:17"
+        },
+        "fontSize": 12,
+        "fontName": {
+         "family": "Geist Mono",
+         "style": "Regular",
+         "variationSettings": {
+          "wght": 400
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 19.5
+        },
+        "fontWeight": 400,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      }
+     ]
+    },
+    {
+     "name": "content",
+     "type": "TEXT",
+     "width": 331,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ],
+      "fontSize": [
+       "Primitives/font-size/xs"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/geist-mono"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Text#612:0"
+     },
+     "text": {
+      "width": 331,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Mode/foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#612:0"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 19.5
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "marker",
+     "type": "TEXT",
+     "width": 8,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.45098039507865906,
+        0.45098039507865906,
+        0.45098039507865906,
+        1
+       ],
+       "variable": "Mode/muted-foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/muted-foreground"
+      ],
+      "fontSize": [
+       "Primitives/font-size/xs"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/geist-mono"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 8,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Mode/muted-foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/muted-foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {},
+      "fontSize": 12,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 19.5
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "612:284"
+   }
+  },
+  {
+   "props": {
+    "variant": "removed",
+    "numbered": "false",
+    "size": "default"
+   },
+   "root": {
+    "width": 448,
+    "height": 23,
+    "layout": "HORIZONTAL",
+    "padding": [
+     12,
+     12,
+     0,
+     0
+    ],
+    "gap": 12,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9058823585510254,
+       0,
+       0.04313725605607033,
+       0.10000000149011612
+      ],
+      "variable": "Mode/alpha/destructive/10"
+     }
+    ],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/3"
+     ],
+     "paddingLeft": [
+      "Style/code-block/line-padding-start"
+     ],
+     "paddingRight": [
+      "Style/code-block/line-padding-end"
+     ],
+     "fills": [
+      "Mode/alpha/destructive/10"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "diff tint",
+     "type": "RECTANGLE",
+     "width": 448,
+     "height": 23,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 0.10000000149011612,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.9058823585510254,
+        0,
+        0.04313725605607033,
+        1
+       ],
+       "variable": "Mode/destructive"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/destructive"
+      ]
+     },
+     "propertyRefs": {}
+    },
+    {
+     "name": "content",
+     "type": "TEXT",
+     "width": 387,
+     "height": 23,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ],
+      "fontSize": [
+       "Primitives/font-size/sm"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/geist-mono"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Text#612:0"
+     },
+     "text": {
+      "width": 387,
+      "height": 23,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Mode/foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#612:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 22.75
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "marker",
+     "type": "TEXT",
+     "width": 9,
+     "height": 23,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.9058823585510254,
+        0,
+        0.04313725605607033,
+        1
+       ],
+       "variable": "Mode/destructive"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/destructive"
+      ],
+      "fontSize": [
+       "Primitives/font-size/sm"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/geist-mono"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 9,
+      "height": 23,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.9058823585510254,
+         0,
+         0.04313725605607033,
+         1
+        ],
+        "variable": "Mode/destructive"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/destructive"
+       ],
+       "fontSize": [
+        "Primitives/font-size/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {},
+      "fontSize": 14,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 22.75
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "612:251"
+   }
+  },
+  {
+   "props": {
+    "variant": "removed",
+    "numbered": "false",
+    "size": "sm"
+   },
+   "root": {
+    "width": 448,
+    "height": 20,
+    "layout": "HORIZONTAL",
+    "padding": [
+     10,
+     10,
+     0,
+     0
+    ],
+    "gap": 12,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9058823585510254,
+       0,
+       0.04313725605607033,
+       0.10000000149011612
+      ],
+      "variable": "Mode/alpha/destructive/10"
+     }
+    ],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/3"
+     ],
+     "paddingLeft": [
+      "Style/code-block/line-padding-start-sm"
+     ],
+     "paddingRight": [
+      "Style/code-block/line-padding-end-sm"
+     ],
+     "fills": [
+      "Mode/alpha/destructive/10"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "diff tint",
+     "type": "RECTANGLE",
+     "width": 448,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 0.10000000149011612,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.9058823585510254,
+        0,
+        0.04313725605607033,
+        1
+       ],
+       "variable": "Mode/destructive"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/destructive"
+      ]
+     },
+     "propertyRefs": {}
+    },
+    {
+     "name": "content",
+     "type": "TEXT",
+     "width": 331,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ],
+      "fontSize": [
+       "Primitives/font-size/xs"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/geist-mono"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Text#612:0"
+     },
+     "text": {
+      "width": 331,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Mode/foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#612:0"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 19.5
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "marker",
+     "type": "TEXT",
+     "width": 8,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.9058823585510254,
+        0,
+        0.04313725605607033,
+        1
+       ],
+       "variable": "Mode/destructive"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/destructive"
+      ],
+      "fontSize": [
+       "Primitives/font-size/xs"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/geist-mono"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 8,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.9058823585510254,
+         0,
+         0.04313725605607033,
+         1
+        ],
+        "variable": "Mode/destructive"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/destructive"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {},
+      "fontSize": 12,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 19.5
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "612:275"
+   }
+  },
+  {
+   "props": {
+    "variant": "removed",
+    "numbered": "true",
+    "size": "default"
+   },
+   "root": {
+    "width": 448,
+    "height": 23,
+    "layout": "HORIZONTAL",
+    "padding": [
+     12,
+     12,
+     0,
+     0
+    ],
+    "gap": 12,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9058823585510254,
+       0,
+       0.04313725605607033,
+       0.10000000149011612
+      ],
+      "variable": "Mode/alpha/destructive/10"
+     }
+    ],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/3"
+     ],
+     "paddingLeft": [
+      "Style/code-block/line-padding-start"
+     ],
+     "paddingRight": [
+      "Style/code-block/line-padding-end"
+     ],
+     "fills": [
+      "Mode/alpha/destructive/10"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "diff tint",
+     "type": "RECTANGLE",
+     "width": 448,
+     "height": 23,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 0.10000000149011612,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.9058823585510254,
+        0,
+        0.04313725605607033,
+        1
+       ],
+       "variable": "Mode/destructive"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/destructive"
+      ]
+     },
+     "propertyRefs": {}
+    },
+    {
+     "name": "gutter",
+     "type": "FRAME",
+     "width": 24,
+     "height": 23,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {},
+     "text": {
+      "width": 9,
+      "height": 23,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Mode/muted-foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/muted-foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Number#612:17"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 22.75
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "children": [
+      {
+       "name": "number",
+       "type": "TEXT",
+       "width": 9,
+       "height": 23,
+       "padding": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "radius": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "stroke": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Mode/muted-foreground"
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "fills": [
+         "Mode/muted-foreground"
+        ],
+        "fontSize": [
+         "Primitives/font-size/sm"
+        ],
+        "fontFamily": [
+         "Primitives/font-family/geist-mono"
+        ],
+        "fontWeight": [
+         "Font/font/weight/normal"
+        ]
+       },
+       "propertyRefs": {
+        "characters": "Number#612:17"
+       },
+       "text": {
+        "width": 9,
+        "height": 23,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.45098039507865906,
+           0.45098039507865906,
+           0.45098039507865906,
+           1
+          ],
+          "variable": "Mode/muted-foreground"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Mode/muted-foreground"
+         ],
+         "fontSize": [
+          "Primitives/font-size/sm"
+         ],
+         "fontFamily": [
+          "Primitives/font-family/geist-mono"
+         ],
+         "fontWeight": [
+          "Font/font/weight/normal"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Number#612:17"
+        },
+        "fontSize": 14,
+        "fontName": {
+         "family": "Geist Mono",
+         "style": "Regular",
+         "variationSettings": {
+          "wght": 400
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 22.75
+        },
+        "fontWeight": 400,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      }
+     ]
+    },
+    {
+     "name": "content",
+     "type": "TEXT",
+     "width": 387,
+     "height": 23,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ],
+      "fontSize": [
+       "Primitives/font-size/sm"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/geist-mono"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Text#612:0"
+     },
+     "text": {
+      "width": 387,
+      "height": 23,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Mode/foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#612:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 22.75
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "marker",
+     "type": "TEXT",
+     "width": 9,
+     "height": 23,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.9058823585510254,
+        0,
+        0.04313725605607033,
+        1
+       ],
+       "variable": "Mode/destructive"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/destructive"
+      ],
+      "fontSize": [
+       "Primitives/font-size/sm"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/geist-mono"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 9,
+      "height": 23,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.9058823585510254,
+         0,
+         0.04313725605607033,
+         1
+        ],
+        "variable": "Mode/destructive"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/destructive"
+       ],
+       "fontSize": [
+        "Primitives/font-size/sm"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {},
+      "fontSize": 14,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 22.75
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "612:264"
+   }
+  },
+  {
+   "props": {
+    "variant": "removed",
+    "numbered": "true",
+    "size": "sm"
+   },
+   "root": {
+    "width": 448,
+    "height": 20,
+    "layout": "HORIZONTAL",
+    "padding": [
+     10,
+     10,
+     0,
+     0
+    ],
+    "gap": 12,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9058823585510254,
+       0,
+       0.04313725605607033,
+       0.10000000149011612
+      ],
+      "variable": "Mode/alpha/destructive/10"
+     }
+    ],
+    "strokes": [],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/3"
+     ],
+     "paddingLeft": [
+      "Style/code-block/line-padding-start-sm"
+     ],
+     "paddingRight": [
+      "Style/code-block/line-padding-end-sm"
+     ],
+     "fills": [
+      "Mode/alpha/destructive/10"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "diff tint",
+     "type": "RECTANGLE",
+     "width": 448,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 0.10000000149011612,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.9058823585510254,
+        0,
+        0.04313725605607033,
+        1
+       ],
+       "variable": "Mode/destructive"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/destructive"
+      ]
+     },
+     "propertyRefs": {}
+    },
+    {
+     "name": "gutter",
+     "type": "FRAME",
+     "width": 24,
+     "height": 20,
+     "layout": "HORIZONTAL",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {},
+     "text": {
+      "width": 8,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.45098039507865906,
+         0.45098039507865906,
+         0.45098039507865906,
+         1
+        ],
+        "variable": "Mode/muted-foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/muted-foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Number#612:17"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 19.5
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "children": [
+      {
+       "name": "number",
+       "type": "TEXT",
+       "width": 8,
+       "height": 20,
+       "padding": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "radius": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "stroke": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.45098039507865906,
+          0.45098039507865906,
+          0.45098039507865906,
+          1
+         ],
+         "variable": "Mode/muted-foreground"
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "fills": [
+         "Mode/muted-foreground"
+        ],
+        "fontSize": [
+         "Primitives/font-size/xs"
+        ],
+        "fontFamily": [
+         "Primitives/font-family/geist-mono"
+        ],
+        "fontWeight": [
+         "Font/font/weight/normal"
+        ]
+       },
+       "propertyRefs": {
+        "characters": "Number#612:17"
+       },
+       "text": {
+        "width": 8,
+        "height": 20,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.45098039507865906,
+           0.45098039507865906,
+           0.45098039507865906,
+           1
+          ],
+          "variable": "Mode/muted-foreground"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Mode/muted-foreground"
+         ],
+         "fontSize": [
+          "Primitives/font-size/xs"
+         ],
+         "fontFamily": [
+          "Primitives/font-family/geist-mono"
+         ],
+         "fontWeight": [
+          "Font/font/weight/normal"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Number#612:17"
+        },
+        "fontSize": 12,
+        "fontName": {
+         "family": "Geist Mono",
+         "style": "Regular",
+         "variationSettings": {
+          "wght": 400
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 19.5
+        },
+        "fontWeight": 400,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      }
+     ]
+    },
+    {
+     "name": "content",
+     "type": "TEXT",
+     "width": 331,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ],
+      "fontSize": [
+       "Primitives/font-size/xs"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/geist-mono"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "characters": "Text#612:0"
+     },
+     "text": {
+      "width": 331,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Mode/foreground"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/foreground"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Text#612:0"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 19.5
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "marker",
+     "type": "TEXT",
+     "width": 8,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.9058823585510254,
+        0,
+        0.04313725605607033,
+        1
+       ],
+       "variable": "Mode/destructive"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/destructive"
+      ],
+      "fontSize": [
+       "Primitives/font-size/xs"
+      ],
+      "fontFamily": [
+       "Primitives/font-family/geist-mono"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 8,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.9058823585510254,
+         0,
+         0.04313725605607033,
+         1
+        ],
+        "variable": "Mode/destructive"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Mode/destructive"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/geist-mono"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {},
+      "fontSize": 12,
+      "fontName": {
+       "family": "Geist Mono",
+       "style": "Regular",
+       "variationSettings": {
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 19.5
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "612:288"
+   }
+  }
+ ]
+}

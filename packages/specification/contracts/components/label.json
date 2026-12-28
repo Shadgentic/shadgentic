@@ -1,0 +1,199 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.label",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Label",
+  "description": "Labels a form control. Canonical behavior follows the pinned shadcn/ui base-nova Label (a native label element).",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/label.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "label",
+    "docs": "https://ui.shadcn.com/docs/components/label"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Label text, optionally with an icon or a control before it."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The native label element: a horizontal flex row with a gap between its children."
+    },
+    {
+      "id": "part.icon",
+      "role": "slot",
+      "cardinality": "0..1",
+      "description": "An optional icon or control before the text."
+    },
+    {
+      "id": "part.label",
+      "role": "content",
+      "cardinality": "1",
+      "description": "The label text."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.group-disabled",
+      "kind": "semantic",
+      "description": "External: an enclosing group (Tailwind group, data-disabled=true, for example a disabled field) is disabled. The label has no disabled prop of its own."
+    },
+    {
+      "id": "state.peer-disabled",
+      "kind": "semantic",
+      "description": "External: a preceding sibling control marked as a peer is disabled. The label has no disabled prop of its own."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.fg",
+      "part": "part.root",
+      "property": "foreground-color",
+      "priority": 0,
+      "keyword": "inherit"
+    },
+    {
+      "id": "binding.font-size",
+      "part": "part.root",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.label.font-size"
+    },
+    {
+      "id": "binding.font-weight",
+      "part": "part.root",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.component.label.font-weight"
+    },
+    {
+      "id": "binding.gap",
+      "part": "part.root",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.base.spacing.2"
+    },
+    {
+      "id": "binding.peer-disabled-opacity",
+      "part": "part.root",
+      "property": "opacity",
+      "priority": 10,
+      "when": {
+        "state": "state.peer-disabled"
+      },
+      "token": "sg.token.base.opacity.50"
+    },
+    {
+      "id": "binding.group-disabled-opacity",
+      "part": "part.root",
+      "property": "opacity",
+      "priority": 11,
+      "when": {
+        "state": "state.group-disabled"
+      },
+      "token": "sg.token.base.opacity.50"
+    },
+    {
+      "id": "binding.group-disabled-pointer-events",
+      "part": "part.root",
+      "property": "pointer-events",
+      "priority": 10,
+      "when": {
+        "state": "state.group-disabled"
+      },
+      "keyword": "none"
+    },
+    {
+      "id": "binding.root-line-height",
+      "part": "part.root",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.base.leading.none"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.root",
+      "property": "font-size"
+    },
+    {
+      "part": "part.root",
+      "property": "font-weight"
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule.associated-control",
+      "require": {
+        "accessibleName": true
+      },
+      "description": "A label is associated with exactly the control it names: by htmlFor matching the control's id, or by containing the control."
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.association",
+      "requirement": "The label is programmatically associated with its control (htmlFor and id, or nesting), so the control's accessible name includes the label text.",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1",
+        "4.1.2",
+        "2.5.3"
+      ],
+      "verification": "automated-and-manual"
+    },
+    {
+      "id": "a11y.activation",
+      "requirement": "Activating the label moves focus to or toggles its associated control (native label behavior).",
+      "source": "upstream",
+      "wcag": [
+        "2.5.5"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.disabled-context",
+      "requirement": "A disabled associated control is conveyed by the control itself; the label's reduced opacity is visual only and is not the disabled semantics.",
+      "source": "shadgentic",
+      "wcag": [
+        "1.4.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.with-control",
+    "example.disabled-field"
+  ]
+}

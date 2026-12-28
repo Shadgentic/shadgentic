@@ -1,0 +1,423 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.accordion",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Accordion",
+  "description": "A vertically stacked set of disclosures. Canonical behavior follows the pinned shadcn/ui base-nova Accordion on Base UI Accordion: Accordion (the root: value, single or multiple expansion, orientation, disabled), AccordionItem (one disclosure, its value and disabled), AccordionTrigger (a heading with a native button and its open and closed chevrons) and AccordionContent (the panel and an inner body). Item values and content are consumer data. It shares disclosure semantics with Collapsible through Base UI, not the Collapsible component.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/accordion.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "accordion",
+    "docs": "https://ui.shadcn.com/docs/components/accordion"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.value",
+      "title": "Value",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Controlled values of the open items (an array)."
+    },
+    {
+      "id": "prop.default-value",
+      "title": "Default value",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Uncontrolled initial values of the open items."
+    },
+    {
+      "id": "prop.multiple",
+      "title": "Multiple",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Several items may be open at once (Accordion multiple).",
+      "default": false
+    },
+    {
+      "id": "prop.orientation",
+      "title": "Orientation",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "Keyboard navigation axis (Accordion orientation).",
+      "values": [
+        "vertical",
+        "horizontal"
+      ],
+      "default": "vertical"
+    },
+    {
+      "id": "prop.disabled",
+      "title": "Disabled",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Disables every item (Accordion), or one item (AccordionItem).",
+      "default": false
+    },
+    {
+      "id": "prop.loop-focus",
+      "title": "Loop focus",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Arrow keys wrap from the last trigger to the first (Accordion loopFocus).",
+      "default": true
+    },
+    {
+      "id": "prop.keep-mounted",
+      "title": "Keep mounted",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Keep closed panels in the DOM (hidden).",
+      "default": false
+    },
+    {
+      "id": "prop.hidden-until-found",
+      "title": "Hidden until found",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Keep closed panels findable by find in page.",
+      "default": false
+    },
+    {
+      "id": "prop.item-value",
+      "title": "Item value",
+      "origin": "upstream",
+      "type": "content",
+      "description": "AccordionItem: the item's value."
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Items, triggers and content."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.open",
+      "kind": "semantic",
+      "description": "The item is open: data-open on the item, data-panel-open and aria-expanded=true on its trigger."
+    },
+    {
+      "id": "state.disabled",
+      "kind": "derived",
+      "description": "The item is disabled (data-disabled; Base UI 1.9.0 renders the native disabled attribute on the trigger).",
+      "derivedFrom": {
+        "prop": "prop.disabled",
+        "in": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "state.hover",
+      "kind": "interaction",
+      "description": "Pointer over the trigger."
+    },
+    {
+      "id": "state.focus-visible",
+      "kind": "interaction",
+      "description": "Keyboard focus on the trigger."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The root: a column of items."
+    },
+    {
+      "id": "part.item",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "AccordionItem: one disclosure; items other than the last are separated by a bottom border."
+    },
+    {
+      "id": "part.header",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "The heading (h3) that wraps each trigger."
+    },
+    {
+      "id": "part.trigger",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "AccordionTrigger: a native button that toggles its item.",
+      "ariaRole": "button"
+    },
+    {
+      "id": "part.indicator",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "The chevron: down while closed, up while open (two icons, one displayed)."
+    },
+    {
+      "id": "part.content",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "AccordionContent: the panel, mounted while its item is open (or kept mounted)."
+    },
+    {
+      "id": "part.body",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The panel's inner body: its padding and the measured panel height."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.item-border-width",
+      "part": "part.item",
+      "property": "border-block-end-width",
+      "priority": 0,
+      "token": "sg.token.component.accordion.border-width"
+    },
+    {
+      "id": "binding.item-border",
+      "part": "part.item",
+      "property": "border-color",
+      "priority": 0,
+      "token": "sg.token.component.accordion.border"
+    },
+    {
+      "id": "binding.trigger-radius",
+      "part": "part.trigger",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.accordion.trigger-radius"
+    },
+    {
+      "id": "binding.trigger-border-width",
+      "part": "part.trigger",
+      "property": "border-width",
+      "priority": 0,
+      "token": "sg.token.component.accordion.border-width"
+    },
+    {
+      "id": "binding.trigger-border",
+      "part": "part.trigger",
+      "property": "border-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.trigger-border-focus",
+      "part": "part.trigger",
+      "property": "border-color",
+      "priority": 10,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.component.input.border-focus"
+    },
+    {
+      "id": "binding.trigger-padding-block",
+      "part": "part.trigger",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.accordion.trigger-py"
+    },
+    {
+      "id": "binding.trigger-font-size",
+      "part": "part.trigger",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.accordion.text.sm"
+    },
+    {
+      "id": "binding.trigger-line-height",
+      "part": "part.trigger",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.component.accordion.line-height"
+    },
+    {
+      "id": "binding.trigger-font-weight",
+      "part": "part.trigger",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.base.font-weight.medium"
+    },
+    {
+      "id": "binding.trigger-underline-hover",
+      "part": "part.trigger",
+      "property": "text-decoration",
+      "priority": 10,
+      "when": {
+        "state": "state.hover"
+      },
+      "keyword": "underline"
+    },
+    {
+      "id": "binding.trigger-ring-width",
+      "part": "part.trigger",
+      "property": "ring-width",
+      "priority": 10,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.component.accordion.ring-width"
+    },
+    {
+      "id": "binding.trigger-ring-color",
+      "part": "part.trigger",
+      "property": "ring-color",
+      "priority": 10,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.semantic.alpha.ring.50"
+    },
+    {
+      "id": "binding.trigger-opacity-disabled",
+      "part": "part.trigger",
+      "property": "opacity",
+      "priority": 10,
+      "when": {
+        "state": "state.disabled"
+      },
+      "token": "sg.token.base.opacity.50"
+    },
+    {
+      "id": "binding.indicator-size",
+      "part": "part.indicator",
+      "property": "icon-size",
+      "priority": 0,
+      "token": "sg.token.component.accordion.icon-size"
+    },
+    {
+      "id": "binding.indicator-fg",
+      "part": "part.indicator",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.accordion.icon"
+    },
+    {
+      "id": "binding.content-font-size",
+      "part": "part.content",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.accordion.text.sm"
+    },
+    {
+      "id": "binding.content-animation",
+      "part": "part.content",
+      "property": "animation-name",
+      "priority": 0,
+      "keyword": "accordion-up"
+    },
+    {
+      "id": "binding.content-animation-open",
+      "part": "part.content",
+      "property": "animation-name",
+      "priority": 10,
+      "when": {
+        "state": "state.open"
+      },
+      "keyword": "accordion-down"
+    },
+    {
+      "id": "binding.body-padding-end",
+      "part": "part.body",
+      "property": "padding-block-end",
+      "priority": 0,
+      "token": "sg.token.component.accordion.content-pb"
+    },
+    {
+      "id": "binding.body-padding-start",
+      "part": "part.body",
+      "property": "padding-block-start",
+      "priority": 0,
+      "token": "sg.token.base.spacing.0"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.trigger",
+      "property": "font-size"
+    },
+    {
+      "part": "part.item",
+      "property": "border-block-end-width"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.heading",
+      "requirement": "Each trigger is a button inside a heading element; choose the heading level for the page outline (runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1",
+        "2.4.6"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.trigger",
+      "requirement": "Triggers expose aria-expanded and aria-controls; panels are regions labelled by their trigger (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.keyboard",
+      "requirement": "Arrow keys move between triggers along the orientation (wrapping with loopFocus), Home and End to the first and last, Enter and Space toggle (runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.disabled",
+      "requirement": "Disabled items are not operable. Base UI 1.9.0 renders the native disabled attribute, so upstream's aria-disabled: styles do not apply (DSC-006, OI-011).",
+      "source": "shadgentic",
+      "wcag": [
+        "2.1.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.reduced-motion",
+      "requirement": "Panels animate open and closed; no reduced-motion rule stops it (runtime, Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "2.3.3"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.multiple",
+    "example.default-open",
+    "example.disabled",
+    "example.controlled"
+  ]
+}

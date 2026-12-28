@@ -1,0 +1,219 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.scroll-area",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Scroll Area",
+  "description": "A scrolling region with custom scrollbars. Canonical behavior follows the pinned shadcn/ui base-nova ScrollArea on Base UI ScrollArea: ScrollArea (the root, a viewport around the consumer's content, a vertical scrollbar and a corner) and ScrollBar (a scrollbar for an orientation, with its thumb). Dimensions are the consumer's; overflow, scroll position and thumb size are measured by Base UI at runtime.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/scroll-area.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "scroll-area",
+    "docs": "https://ui.shadcn.com/docs/components/scroll-area"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.orientation",
+      "title": "Orientation",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "ScrollBar: the axis of a scrollbar.",
+      "values": [
+        "vertical",
+        "horizontal"
+      ],
+      "default": "vertical"
+    },
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The scrolled content (and extra scrollbars)."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.focus-visible",
+      "kind": "interaction",
+      "description": "Keyboard focus on the viewport."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "ScrollArea: the root."
+    },
+    {
+      "id": "part.viewport",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The viewport: the scrolling element around the content."
+    },
+    {
+      "id": "part.scrollbar",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "ScrollBar: a scrollbar track for one orientation (mounted while content overflows)."
+    },
+    {
+      "id": "part.thumb",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The scrollbar's thumb."
+    },
+    {
+      "id": "part.corner",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "The corner where both scrollbars meet."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.viewport-ring-width",
+      "part": "part.viewport",
+      "property": "ring-width",
+      "priority": 10,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.base.ring-width.3"
+    },
+    {
+      "id": "binding.viewport-ring-color",
+      "part": "part.viewport",
+      "property": "ring-color",
+      "priority": 10,
+      "when": {
+        "state": "state.focus-visible"
+      },
+      "token": "sg.token.semantic.alpha.ring.50"
+    },
+    {
+      "id": "binding.scrollbar-padding-block",
+      "part": "part.scrollbar",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.base.spacing.px"
+    },
+    {
+      "id": "binding.scrollbar-padding-start",
+      "part": "part.scrollbar",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.base.spacing.px"
+    },
+    {
+      "id": "binding.scrollbar-padding-end",
+      "part": "part.scrollbar",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.base.spacing.px"
+    },
+    {
+      "id": "binding.scrollbar-width",
+      "part": "part.scrollbar",
+      "property": "width",
+      "priority": 0,
+      "when": {
+        "prop": "prop.orientation",
+        "in": [
+          "vertical"
+        ]
+      },
+      "token": "sg.token.base.spacing.2-5"
+    },
+    {
+      "id": "binding.scrollbar-height",
+      "part": "part.scrollbar",
+      "property": "height",
+      "priority": 0,
+      "when": {
+        "prop": "prop.orientation",
+        "in": [
+          "horizontal"
+        ]
+      },
+      "token": "sg.token.base.spacing.2-5"
+    },
+    {
+      "id": "binding.thumb-bg",
+      "part": "part.thumb",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.scroll-area.thumb"
+    },
+    {
+      "id": "binding.thumb-radius",
+      "part": "part.thumb",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.radius.full"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.thumb",
+      "property": "background-color"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.keyboard",
+      "requirement": "The viewport is focusable and scrolls with the keyboard (Base UI; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.scrollbars",
+      "requirement": "Custom scrollbars are presentational; native scrolling (wheel, touch, keyboard) stays available (runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1",
+        "2.5.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.direction",
+      "requirement": "The vertical scrollbar sits at the inline end in both directions as Base UI positions it (runtime, Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.2"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.vertical",
+    "example.horizontal",
+    "example.both"
+  ]
+}

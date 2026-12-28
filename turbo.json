@@ -1,0 +1,124 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": [
+    "pnpm-lock.yaml"
+  ],
+  "tasks": {
+    "transit": {
+      "dependsOn": [
+        "^transit"
+      ]
+    },
+    "@shadgentic/specification#transit": {
+      "dependsOn": [
+        "^transit"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/apps/website/package.json",
+        "$TURBO_ROOT$/apps/website/src/app/globals.css",
+        "$TURBO_ROOT$/apps/website/src/components/ui/**",
+        "$TURBO_ROOT$/apps/website/src/components/ai-elements/**"
+      ]
+    },
+    "@shadgentic/docs#transit": {
+      "dependsOn": [
+        "^transit"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/tools/tracking/outstanding.json"
+      ]
+    },
+    "@shadgentic/figma-plugin#transit": {
+      "dependsOn": [
+        "^transit"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/packages/specification/evidence/figma/variables.snapshot.json"
+      ]
+    },
+    "build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        ".next/**",
+        "!.next/cache/**",
+        "dist/**"
+      ]
+    },
+    "@shadgentic/contracts#build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        "dist/**",
+        "src/generated/**"
+      ]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "lint": {
+      "dependsOn": [
+        "^lint"
+      ]
+    },
+    "generate": {
+      "inputs": [
+        "schemas/**",
+        "scripts/**"
+      ],
+      "outputs": [
+        "src/generated/**"
+      ]
+    },
+    "@shadgentic/docs#generate": {
+      "dependsOn": [
+        "transit",
+        "^generate"
+      ],
+      "outputs": [
+        "generated/public/**"
+      ]
+    },
+    "typecheck": {
+      "dependsOn": [
+        "^typecheck",
+        "^generate",
+        "generate",
+        "transit"
+      ]
+    },
+    "test": {
+      "dependsOn": [
+        "^generate",
+        "generate",
+        "transit"
+      ]
+    },
+    "@shadgentic/website#build": {
+      "dependsOn": [
+        "^build",
+        "transit"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$"
+      ],
+      "env": [
+        "SHADGENTIC_DOCS_AUDIENCE",
+        "NODE_ENV",
+        "CI",
+        "VERCEL"
+      ],
+      "outputs": [
+        ".next/**",
+        "!.next/cache/**",
+        "!.next/dev/**"
+      ]
+    }
+  }
+}

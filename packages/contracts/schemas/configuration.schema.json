@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shadgentic.com/schemas/contracts/0.1/configuration.schema.json",
+  "title": "Shadgentic configuration contract",
+  "description": "Declares configuration axes, their values, and named configurations that select axis values.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/header"
+    }
+  ],
+  "properties": {
+    "kind": {
+      "const": "configuration"
+    },
+    "axes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/$defs/axis"
+      }
+    },
+    "configurations": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/configuration"
+      }
+    }
+  },
+  "required": [
+    "axes"
+  ],
+  "unevaluatedProperties": false,
+  "$defs": {
+    "axisKind": {
+      "description": "implementation: selected per configuration, code only. token-mode: selected per configuration, drives token values. color-mode: switched at runtime, never selected. context: set per instance (for example direction), never selected.",
+      "enum": [
+        "implementation",
+        "token-mode",
+        "color-mode",
+        "context"
+      ]
+    },
+    "verification": {
+      "description": "Evidence level for an axis value. Independent of approval status. verified: implementation parity established by recorded evidence. unverified: values exist but parity is not established. unconfigured: a placeholder with no defined values of its own (for example a Figma Custom mode that repeats the default).",
+      "enum": [
+        "verified",
+        "unverified",
+        "unconfigured"
+      ]
+    },
+    "axisValue": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/configId"
+        },
+        "title": {
+          "$ref": "common.schema.json#/$defs/title"
+        },
+        "verification": {
+          "$ref": "#/$defs/verification"
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/verificationEvidence"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "verification"
+      ],
+      "unevaluatedProperties": false,
+      "if": {
+        "properties": {
+          "verification": {
+            "const": "verified"
+          }
+        },
+        "required": [
+          "verification"
+        ]
+      },
+      "then": {
+        "properties": {
+          "evidence": true
+        },
+        "required": [
+          "evidence"
+        ]
+      }
+    },
+    "axis": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/configId"
+        },
+        "title": {
+          "$ref": "common.schema.json#/$defs/title"
+        },
+        "kind": {
+          "$ref": "#/$defs/axisKind"
+        },
+        "description": {
+          "$ref": "common.schema.json#/$defs/description"
+        },
+        "values": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/axisValue"
+          }
+        },
+        "default": {
+          "$ref": "common.schema.json#/$defs/configId"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "kind",
+        "values"
+      ],
+      "unevaluatedProperties": false
+    },
+    "configuration": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/configId"
+        },
+        "title": {
+          "$ref": "common.schema.json#/$defs/title"
+        },
+        "description": {
+          "$ref": "common.schema.json#/$defs/description"
+        },
+        "extends": {
+          "$ref": "common.schema.json#/$defs/configId"
+        },
+        "select": {
+          "description": "Axis id to selected value id. Overrides the selection inherited through extends.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "common.schema.json#/$defs/configId"
+          },
+          "additionalProperties": {
+            "$ref": "common.schema.json#/$defs/configId"
+          },
+          "maxProperties": 64
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "select"
+      ],
+      "unevaluatedProperties": false
+    },
+    "verificationEvidence": {
+      "description": "What a verification establishes and on which platform. Token value parity never establishes configuration or component conformance. Upstream option parity: the platform's option values equal the upstream option data at the locked commit.",
+      "type": "object",
+      "properties": {
+        "scope": {
+          "enum": [
+            "upstream-reproduction",
+            "token-value-parity",
+            "upstream-option-parity",
+            "component-parity",
+            "rendering"
+          ]
+        },
+        "platform": {
+          "enum": [
+            "upstream",
+            "code",
+            "figma"
+          ]
+        },
+        "basis": {
+          "$ref": "common.schema.json#/$defs/description"
+        }
+      },
+      "required": [
+        "scope",
+        "platform",
+        "basis"
+      ],
+      "unevaluatedProperties": false
+    }
+  }
+}

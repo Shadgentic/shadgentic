@@ -1,0 +1,46 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/pattern.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "pattern",
+  "id": "sg.pattern.ai.subagent",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Subagent",
+  "description": "Shows a run of a subagent, collapsed behind what it did. A composition of Trace (sg.component.trace), with no component of its own: a TraceCollapsible whose trigger is a TraceLine reading \"Running …\" (a running line) while the subagent works and \"Ran …\" when it is done, and whose content holds a nested Trace of the subagent's tool calls followed by its result text, as consumer content. The result is untrusted model output, rendered by the consumer. Expansion, status presentation, keyboard behavior and accessibility are Trace's and Collapsible's, unchanged; the pattern adds no state, token or styling.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "original",
+    "notes": "Authored from the Shadgentic library's Subagent page, a Trace composition with no upstream source (DSC-008, ADR S6-95, S6-96)."
+  },
+  "uses": [
+    {
+      "contract": "sg.component.trace",
+      "range": "~0.1.0"
+    }
+  ],
+  "regions": [
+    {
+      "id": "region.trigger",
+      "title": "Trigger",
+      "cardinality": "1",
+      "accepts": [
+        "sg.component.trace"
+      ]
+    },
+    {
+      "id": "region.content",
+      "title": "Content",
+      "cardinality": "1",
+      "accepts": [
+        "sg.component.trace"
+      ]
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [],
+  "required": []
+}

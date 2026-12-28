@@ -1,0 +1,837 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.calendar",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Calendar",
+  "description": "A month calendar for picking dates. Canonical behavior follows the pinned shadcn/ui base-nova Calendar on react-day-picker (DayPicker): Calendar renders DayPicker with the site's class names, its navigation buttons with buttonVariants (sg.component.button) and its days as CalendarDayButton, the Button component (variant ghost, size icon) with the day's selection and range attributes. Dates, the selected value, disabled and hidden matchers, the displayed month, the locale and the time zone are consumer data; date arithmetic, month calculation, locale formatting, selection and keyboard navigation are react-day-picker's. Months, weeks and days are repeated parts of variable cardinality.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/calendar.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "calendar",
+    "docs": "https://ui.shadcn.com/docs/components/calendar"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.mode",
+      "title": "Mode",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "Selection mode (DayPicker mode); without one the calendar selects nothing.",
+      "values": [
+        "single",
+        "multiple",
+        "range"
+      ]
+    },
+    {
+      "id": "prop.selected",
+      "title": "Selected",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The selected value: a date, dates or a range, by mode (controlled)."
+    },
+    {
+      "id": "prop.default-month",
+      "title": "Default month",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The month shown first (uncontrolled)."
+    },
+    {
+      "id": "prop.month",
+      "title": "Month",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The month shown (controlled)."
+    },
+    {
+      "id": "prop.number-of-months",
+      "title": "Number of months",
+      "origin": "upstream",
+      "type": "number",
+      "description": "Months shown side by side (DayPicker numberOfMonths).",
+      "default": 1
+    },
+    {
+      "id": "prop.show-outside-days",
+      "title": "Show outside days",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Show days of the previous and next months in the grid (Calendar default true).",
+      "default": true
+    },
+    {
+      "id": "prop.caption-layout",
+      "title": "Caption layout",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The caption: a label, or month and year dropdowns.",
+      "values": [
+        "label",
+        "dropdown",
+        "dropdown-months",
+        "dropdown-years"
+      ],
+      "default": "label"
+    },
+    {
+      "id": "prop.button-variant",
+      "title": "Button variant",
+      "origin": "upstream",
+      "type": "enum",
+      "description": "The Button variant of the navigation buttons.",
+      "values": [
+        "default",
+        "outline",
+        "secondary",
+        "ghost",
+        "destructive",
+        "link"
+      ],
+      "default": "ghost"
+    },
+    {
+      "id": "prop.show-week-number",
+      "title": "Show week number",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Show a week number column.",
+      "default": false
+    },
+    {
+      "id": "prop.week-starts-on",
+      "title": "Week starts on",
+      "origin": "upstream",
+      "type": "number",
+      "description": "First day of the week (0 Sunday to 6 Saturday), otherwise the locale's."
+    },
+    {
+      "id": "prop.fixed-weeks",
+      "title": "Fixed weeks",
+      "origin": "upstream",
+      "type": "boolean",
+      "description": "Always show six weeks.",
+      "default": false
+    },
+    {
+      "id": "prop.disabled",
+      "title": "Disabled",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Matcher of disabled days (consumer data)."
+    },
+    {
+      "id": "prop.hidden",
+      "title": "Hidden",
+      "origin": "upstream",
+      "type": "content",
+      "description": "Matcher of hidden days."
+    },
+    {
+      "id": "prop.today",
+      "title": "Today",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The date treated as today (default: the current date in the time zone)."
+    },
+    {
+      "id": "prop.locale",
+      "title": "Locale",
+      "origin": "upstream",
+      "type": "content",
+      "description": "A date-fns locale (formatting, week start)."
+    },
+    {
+      "id": "prop.time-zone",
+      "title": "Time zone",
+      "origin": "upstream",
+      "type": "string",
+      "description": "The time zone dates are interpreted in."
+    },
+    {
+      "id": "prop.start-month",
+      "title": "Start month",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The earliest month navigable."
+    },
+    {
+      "id": "prop.end-month",
+      "title": "End month",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The latest month navigable."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.today",
+      "kind": "semantic",
+      "description": "The day is today (data-today)."
+    },
+    {
+      "id": "state.selected",
+      "kind": "semantic",
+      "description": "The day is selected (data-selected; aria-selected on the cell)."
+    },
+    {
+      "id": "state.range-start",
+      "kind": "semantic",
+      "description": "The day starts the selected range (data-range-start on the day button)."
+    },
+    {
+      "id": "state.range-middle",
+      "kind": "semantic",
+      "description": "The day is strictly inside the selected range (data-range-middle)."
+    },
+    {
+      "id": "state.range-end",
+      "kind": "semantic",
+      "description": "The day ends the selected range (data-range-end)."
+    },
+    {
+      "id": "state.outside",
+      "kind": "semantic",
+      "description": "The day belongs to the previous or next month (data-outside)."
+    },
+    {
+      "id": "state.disabled",
+      "kind": "semantic",
+      "description": "The day matches the disabled matcher (data-disabled); its button is disabled unless focused."
+    },
+    {
+      "id": "state.focused",
+      "kind": "interaction",
+      "description": "The day holds the calendar's keyboard focus (data-focused)."
+    },
+    {
+      "id": "state.hover",
+      "kind": "interaction",
+      "description": "Pointer over a day or a navigation button."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The root (data-slot=calendar): the calendar's surface and cell variables."
+    },
+    {
+      "id": "part.months",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The months container (rdp-months)."
+    },
+    {
+      "id": "part.month",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "One month (rdp-month)."
+    },
+    {
+      "id": "part.nav",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The navigation (rdp-nav)."
+    },
+    {
+      "id": "part.button-previous",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The previous month button: buttonVariants of the button variant.",
+      "accepts": [
+        "sg.component.button"
+      ]
+    },
+    {
+      "id": "part.button-next",
+      "role": "element",
+      "cardinality": "1",
+      "description": "The next month button.",
+      "accepts": [
+        "sg.component.button"
+      ]
+    },
+    {
+      "id": "part.month-caption",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "A month's caption (rdp-month_caption)."
+    },
+    {
+      "id": "part.caption-label",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "The caption label (rdp-caption_label)."
+    },
+    {
+      "id": "part.dropdowns",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The month and year dropdowns (caption layout dropdown)."
+    },
+    {
+      "id": "part.month-grid",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "A month's grid (a table, role=grid)."
+    },
+    {
+      "id": "part.weekdays",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "The weekday header row."
+    },
+    {
+      "id": "part.weekday",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "A weekday header cell."
+    },
+    {
+      "id": "part.week",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "A week row."
+    },
+    {
+      "id": "part.week-number",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "A week number cell (show week number)."
+    },
+    {
+      "id": "part.day",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "A day cell (gridcell) with the day's state attributes."
+    },
+    {
+      "id": "part.day-button",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "CalendarDayButton: the Button component (ghost, icon) for an interactive, visible day.",
+      "accepts": [
+        "sg.component.button"
+      ]
+    },
+    {
+      "id": "part.chevron",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "The navigation chevrons (lucide icons)."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.root-bg",
+      "part": "part.root",
+      "property": "background-color",
+      "priority": 0,
+      "token": "sg.token.component.calendar.bg"
+    },
+    {
+      "id": "binding.root-padding-start",
+      "part": "part.root",
+      "property": "padding-inline-start",
+      "priority": 0,
+      "token": "sg.token.component.calendar.padding"
+    },
+    {
+      "id": "binding.root-padding-end",
+      "part": "part.root",
+      "property": "padding-inline-end",
+      "priority": 0,
+      "token": "sg.token.component.calendar.padding"
+    },
+    {
+      "id": "binding.root-padding-block",
+      "part": "part.root",
+      "property": "padding-block",
+      "priority": 0,
+      "token": "sg.token.component.calendar.padding"
+    },
+    {
+      "id": "binding.nav-width",
+      "part": "part.button-previous",
+      "property": "width",
+      "priority": 0,
+      "token": "sg.token.component.calendar.cell-size"
+    },
+    {
+      "id": "binding.nav-height",
+      "part": "part.button-previous",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.component.calendar.cell-size"
+    },
+    {
+      "id": "binding.caption-font-size",
+      "part": "part.caption-label",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.calendar.font-size"
+    },
+    {
+      "id": "binding.caption-font-weight",
+      "part": "part.caption-label",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.base.font-weight.medium"
+    },
+    {
+      "id": "binding.weekday-font-size",
+      "part": "part.weekday",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.calendar.weekday-font-size"
+    },
+    {
+      "id": "binding.weekday-fg",
+      "part": "part.weekday",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.calendar.weekday-fg"
+    },
+    {
+      "id": "binding.weekday-font-weight",
+      "part": "part.weekday",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.base.font-weight.normal"
+    },
+    {
+      "id": "binding.week-number-font-size",
+      "part": "part.week-number",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.calendar.weekday-font-size"
+    },
+    {
+      "id": "binding.day-radius",
+      "part": "part.day",
+      "property": "radius",
+      "priority": 0,
+      "token": "sg.token.component.calendar.cell-radius"
+    },
+    {
+      "id": "binding.day-radius-range-middle",
+      "part": "part.day",
+      "property": "radius",
+      "priority": 10,
+      "when": {
+        "state": "state.range-middle"
+      },
+      "token": "sg.token.base.spacing.0"
+    },
+    {
+      "id": "binding.day-radius-today-selected",
+      "part": "part.day",
+      "property": "radius",
+      "priority": 5,
+      "when": {
+        "all": [
+          {
+            "state": "state.today"
+          },
+          {
+            "state": "state.selected"
+          }
+        ]
+      },
+      "token": "sg.token.base.spacing.0"
+    },
+    {
+      "id": "binding.day-bg",
+      "part": "part.day",
+      "property": "background-color",
+      "priority": 0,
+      "keyword": "transparent"
+    },
+    {
+      "id": "binding.day-bg-today",
+      "part": "part.day",
+      "property": "background-color",
+      "priority": 10,
+      "when": {
+        "state": "state.today"
+      },
+      "token": "sg.token.semantic.muted"
+    },
+    {
+      "id": "binding.day-bg-range-start",
+      "part": "part.day",
+      "property": "background-color",
+      "priority": 20,
+      "when": {
+        "state": "state.range-start"
+      },
+      "token": "sg.token.semantic.muted"
+    },
+    {
+      "id": "binding.day-bg-range-end",
+      "part": "part.day",
+      "property": "background-color",
+      "priority": 21,
+      "when": {
+        "state": "state.range-end"
+      },
+      "token": "sg.token.semantic.muted"
+    },
+    {
+      "id": "binding.day-fg-today",
+      "part": "part.day",
+      "property": "foreground-color",
+      "priority": 5,
+      "when": {
+        "state": "state.today"
+      },
+      "token": "sg.token.component.calendar.day-fg"
+    },
+    {
+      "id": "binding.day-fg-outside",
+      "part": "part.day",
+      "property": "foreground-color",
+      "priority": 10,
+      "when": {
+        "state": "state.outside"
+      },
+      "token": "sg.token.component.calendar.outside-fg"
+    },
+    {
+      "id": "binding.day-fg-disabled",
+      "part": "part.day",
+      "property": "foreground-color",
+      "priority": 20,
+      "when": {
+        "state": "state.disabled"
+      },
+      "token": "sg.token.component.calendar.disabled-fg"
+    },
+    {
+      "id": "binding.day-opacity-disabled",
+      "part": "part.day",
+      "property": "opacity",
+      "priority": 10,
+      "when": {
+        "state": "state.disabled"
+      },
+      "token": "sg.token.base.opacity.50"
+    },
+    {
+      "id": "binding.day-button-font-weight",
+      "part": "part.day-button",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.base.font-weight.normal"
+    },
+    {
+      "id": "binding.day-button-bg-selected",
+      "part": "part.day-button",
+      "property": "background-color",
+      "priority": 10,
+      "when": {
+        "all": [
+          {
+            "state": "state.selected"
+          },
+          {
+            "not": {
+              "state": "state.range-start"
+            }
+          },
+          {
+            "not": {
+              "state": "state.range-middle"
+            }
+          },
+          {
+            "not": {
+              "state": "state.range-end"
+            }
+          }
+        ]
+      },
+      "token": "sg.token.component.calendar.selected-bg"
+    },
+    {
+      "id": "binding.day-button-fg-selected",
+      "part": "part.day-button",
+      "property": "foreground-color",
+      "priority": 10,
+      "when": {
+        "all": [
+          {
+            "state": "state.selected"
+          },
+          {
+            "not": {
+              "state": "state.range-start"
+            }
+          },
+          {
+            "not": {
+              "state": "state.range-middle"
+            }
+          },
+          {
+            "not": {
+              "state": "state.range-end"
+            }
+          }
+        ]
+      },
+      "token": "sg.token.component.calendar.selected-fg"
+    },
+    {
+      "id": "binding.day-button-bg-range-middle",
+      "part": "part.day-button",
+      "property": "background-color",
+      "priority": 10,
+      "when": {
+        "state": "state.range-middle"
+      },
+      "token": "sg.token.semantic.muted"
+    },
+    {
+      "id": "binding.day-button-fg-range-middle",
+      "part": "part.day-button",
+      "property": "foreground-color",
+      "priority": 10,
+      "when": {
+        "state": "state.range-middle"
+      },
+      "token": "sg.token.component.calendar.day-fg"
+    },
+    {
+      "id": "binding.day-button-bg-range-start",
+      "part": "part.day-button",
+      "property": "background-color",
+      "priority": 20,
+      "when": {
+        "state": "state.range-start"
+      },
+      "token": "sg.token.component.calendar.selected-bg"
+    },
+    {
+      "id": "binding.day-button-fg-range-start",
+      "part": "part.day-button",
+      "property": "foreground-color",
+      "priority": 20,
+      "when": {
+        "state": "state.range-start"
+      },
+      "token": "sg.token.component.calendar.selected-fg"
+    },
+    {
+      "id": "binding.day-button-bg-range-end",
+      "part": "part.day-button",
+      "property": "background-color",
+      "priority": 21,
+      "when": {
+        "state": "state.range-end"
+      },
+      "token": "sg.token.component.calendar.selected-bg"
+    },
+    {
+      "id": "binding.day-button-fg-range-end",
+      "part": "part.day-button",
+      "property": "foreground-color",
+      "priority": 21,
+      "when": {
+        "state": "state.range-end"
+      },
+      "token": "sg.token.component.calendar.selected-fg"
+    },
+    {
+      "id": "binding.day-button-radius-range-middle",
+      "part": "part.day-button",
+      "property": "radius",
+      "priority": 10,
+      "when": {
+        "state": "state.range-middle"
+      },
+      "token": "sg.token.base.spacing.0"
+    },
+    {
+      "id": "binding.day-button-radius-range-start",
+      "part": "part.day-button",
+      "property": "radius",
+      "priority": 20,
+      "when": {
+        "state": "state.range-start"
+      },
+      "token": "sg.token.component.calendar.cell-radius"
+    },
+    {
+      "id": "binding.day-button-radius-range-end",
+      "part": "part.day-button",
+      "property": "radius",
+      "priority": 21,
+      "when": {
+        "state": "state.range-end"
+      },
+      "token": "sg.token.component.calendar.cell-radius"
+    },
+    {
+      "id": "binding.day-button-ring-width",
+      "part": "part.day-button",
+      "property": "ring-width",
+      "priority": 10,
+      "when": {
+        "state": "state.focused"
+      },
+      "token": "sg.token.base.ring-width.3"
+    },
+    {
+      "id": "binding.day-button-ring-color",
+      "part": "part.day-button",
+      "property": "ring-color",
+      "priority": 10,
+      "when": {
+        "state": "state.focused"
+      },
+      "token": "sg.token.semantic.alpha.ring.50"
+    },
+    {
+      "id": "binding.chevron-size",
+      "part": "part.chevron",
+      "property": "icon-size",
+      "priority": 0,
+      "token": "sg.token.base.spacing.4"
+    },
+    {
+      "id": "binding.day-button-line-height",
+      "part": "part.day-button",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.base.leading.none"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.root",
+      "property": "background-color"
+    },
+    {
+      "part": "part.caption-label",
+      "property": "font-size"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.grid",
+      "requirement": "Each month is a grid (role=grid, aria-multiselectable for multiple and range) labelled by its month; days are gridcells with aria-selected (react-day-picker; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.keyboard",
+      "requirement": "Arrow keys move the focused day, Page Up and Page Down the month, Home and End the week; Enter and Space select (react-day-picker; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1",
+        "2.4.3"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.labels",
+      "requirement": "Day buttons are named by their full date in the locale; navigation buttons are labelled previous and next month (react-day-picker; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.4.6",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.disabled",
+      "requirement": "Disabled days are not selectable; a focused disabled day uses aria-disabled to stay reachable (react-day-picker; runtime, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "2.1.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.direction",
+      "requirement": "In right-to-left documents the navigation chevrons rotate (rtl:**:[.rdp-button_next>svg]:rotate-180); arrow keys follow the reading direction (runtime, Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.consumer",
+      "requirement": "Availability, booking rules and date constraints are the consumer's (matchers); announce them in the page when they are not obvious.",
+      "source": "shadgentic",
+      "wcag": [
+        "3.3.2"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.single",
+    "example.range",
+    "example.multiple",
+    "example.dropdown",
+    "example.week-number",
+    "example.two-months",
+    "example.disabled-days"
+  ],
+  "exclusions": [
+    {
+      "states": [
+        "state.range-start",
+        "state.range-middle"
+      ],
+      "evidence": {
+        "source": "upstream-behavior",
+        "reference": "react-day-picker 10.0.2 DayPicker.js: range_middle = rangeIncludesDate(range, date, true) excludes the range ends",
+        "verification": "verified"
+      }
+    },
+    {
+      "states": [
+        "state.range-end",
+        "state.range-middle"
+      ],
+      "evidence": {
+        "source": "upstream-behavior",
+        "reference": "react-day-picker 10.0.2 DayPicker.js: range_middle = rangeIncludesDate(range, date, true) excludes the range ends",
+        "verification": "verified"
+      }
+    }
+  ]
+}

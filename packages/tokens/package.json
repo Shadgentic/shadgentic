@@ -1,0 +1,47 @@
+{
+  "name": "@shadgentic/tokens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pure, deterministic token engine: configuration resolution, alias and expression evaluation, color and dimension math, dependency graphs, parity comparison and impact analysis.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./snapshot-hash": "./src/snapshot-hash.ts",
+    "./figma-snapshot": "./src/figma-snapshot.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@shadgentic/contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "typescript": "5.9.3",
+    "vitest": "5.1.0"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./snapshot-hash": {
+        "types": "./dist/snapshot-hash.d.ts",
+        "default": "./dist/snapshot-hash.js"
+      },
+      "./figma-snapshot": {
+        "types": "./dist/figma-snapshot.d.ts",
+        "default": "./dist/figma-snapshot.js"
+      }
+    }
+  }
+}

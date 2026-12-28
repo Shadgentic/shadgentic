@@ -1,0 +1,309 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/token-set.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "token-set",
+  "id": "sg.tokenset.heading",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Heading font",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "055aa6b7837b1808456a24beb4c97a677864aa82",
+        "license": "MIT"
+      }
+    ],
+    "notes": "Imported from the Shadgentic Figma library (bootstrap). The collection mirrors a shadcn/ui configuration option; per-token derivation is verified only where the parity report records it."
+  },
+  "tokens": [
+    {
+      "id": "sg.token.heading.font.heading",
+      "type": "fontFamily",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.heading"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.heading": "sg.config.heading.inherit"
+          },
+          "value": {
+            "alias": "sg.token.font.sans"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.heading": "sg.config.heading.inter"
+          },
+          "value": {
+            "alias": "sg.token.base.font-family.inter"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.heading": "sg.config.heading.geist"
+          },
+          "value": {
+            "alias": "sg.token.base.font-family.geist"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.heading": "sg.config.heading.figtree"
+          },
+          "value": {
+            "alias": "sg.token.base.font-family.figtree"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.heading": "sg.config.heading.space-grotesk"
+          },
+          "value": {
+            "alias": "sg.token.base.font-family.space-grotesk"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.heading": "sg.config.heading.montserrat"
+          },
+          "value": {
+            "alias": "sg.token.base.font-family.montserrat"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.heading": "sg.config.heading.playfair-display"
+          },
+          "value": {
+            "alias": "sg.token.base.font-family.playfair-display"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.heading": "sg.config.heading.lora"
+          },
+          "value": {
+            "alias": "sg.token.base.font-family.lora"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.heading": "sg.config.heading.eb-garamond"
+          },
+          "value": {
+            "alias": "sg.token.base.font-family.eb-garamond"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.heading": "sg.config.heading.custom"
+          },
+          "value": {
+            "alias": "sg.token.font.sans"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.heading.letter-spacing.tight",
+      "type": "dimension",
+      "tier": "semantic",
+      "description": "The headings' tracking, relative to the font size: Figma's −2.5 % and Tailwind's tracking-tight (Step 6h-3, docs/specs/typography-vocabulary.md §6). Figma variables hold px, so this em value is represented in Figma only as a text-style literal, not as a variable (§8).",
+      "value": {
+        "literal": {
+          "dimension": {
+            "value": -0.025,
+            "unit": "em"
+          }
+        }
+      }
+    },
+    {
+      "id": "sg.token.heading.font.weight.display",
+      "type": "fontWeight",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.heading"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.heading": "sg.config.heading.inherit"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.extrabold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.heading": "sg.config.heading.inter"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.extrabold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.heading": "sg.config.heading.geist"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.extrabold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.heading": "sg.config.heading.figtree"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.extrabold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.heading": "sg.config.heading.space-grotesk"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.extrabold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.heading": "sg.config.heading.montserrat"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.extrabold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.heading": "sg.config.heading.playfair-display"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.extrabold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.heading": "sg.config.heading.lora"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.extrabold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.heading": "sg.config.heading.eb-garamond"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.extrabold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.heading": "sg.config.heading.custom"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.extrabold"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sg.token.heading.font.weight.heading",
+      "type": "fontWeight",
+      "tier": "semantic",
+      "axes": [
+        "sg.config.axis.heading"
+      ],
+      "values": [
+        {
+          "select": {
+            "sg.config.axis.heading": "sg.config.heading.inherit"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.semibold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.heading": "sg.config.heading.inter"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.semibold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.heading": "sg.config.heading.geist"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.semibold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.heading": "sg.config.heading.figtree"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.semibold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.heading": "sg.config.heading.space-grotesk"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.semibold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.heading": "sg.config.heading.montserrat"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.semibold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.heading": "sg.config.heading.playfair-display"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.semibold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.heading": "sg.config.heading.lora"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.semibold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.heading": "sg.config.heading.eb-garamond"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.semibold"
+          }
+        },
+        {
+          "select": {
+            "sg.config.axis.heading": "sg.config.heading.custom"
+          },
+          "value": {
+            "alias": "sg.token.base.font-weight.semibold"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/pattern.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "pattern",
+  "id": "sg.pattern.fixture-field",
+  "version": "0.1.0",
+  "status": "draft",
+  "title": "Fixture",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "original",
+    "notes": "Synthetic test fixture. Not Shadgentic specification data."
+  },
+  "uses": [
+    {
+      "contract": "sg.component.fixture-label",
+      "range": "^0.1.0"
+    },
+    {
+      "contract": "sg.component.fixture-input",
+      "range": "~0.1.0"
+    }
+  ],
+  "regions": [
+    {
+      "id": "region.label",
+      "cardinality": "1",
+      "accepts": [
+        "sg.component.fixture-label"
+      ]
+    },
+    {
+      "id": "region.control",
+      "cardinality": "1",
+      "accepts": [
+        "sg.component.fixture-input"
+      ],
+      "landmark": "form"
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.direction"
+  ],
+  "layouts": [
+    {
+      "id": "layout.label",
+      "region": "region.label",
+      "arrangement": "stack",
+      "when": {
+        "context": "sg.config.axis.direction",
+        "in": [
+          "sg.config.direction.ltr",
+          "sg.config.direction.rtl"
+        ]
+      }
+    }
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.control-gap",
+      "part": "region.control",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.spacing.field-gap"
+    }
+  ],
+  "required": [
+    {
+      "part": "region.control",
+      "property": "gap"
+    }
+  ]
+}

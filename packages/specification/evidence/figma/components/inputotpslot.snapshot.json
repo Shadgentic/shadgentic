@@ -1,0 +1,7133 @@
+{
+ "snapshotVersion": 1,
+ "capturedAt": "2026-12-21T21:20:00Z",
+ "source": {
+  "tool": "figma-console-mcp",
+  "method": "Desktop Bridge plugin, read-only traversal of the InputOTPSlot component set",
+  "rawCaptureSha256": "f0c2299dc98c2047c5a61851161b199cb300a8c0d0efba93abacba5db803f6c4",
+  "variableSnapshot": "evidence/figma/variables.snapshot.json"
+ },
+ "completeness": {
+  "variants": 24,
+  "expected": 24,
+  "cartesian": true,
+  "unresolvedVariables": 0
+ },
+ "componentSet": {
+  "name": "InputOTPSlot",
+  "description": "",
+  "documentationLinks": [],
+  "defaultVariant": "position=first, state=default, size=default",
+  "properties": {
+   "Char#477:0": {
+    "type": "TEXT",
+    "defaultValue": "1"
+   },
+   "Show Caret#477:13": {
+    "type": "BOOLEAN",
+    "defaultValue": false
+   },
+   "Show Char#477:26": {
+    "type": "BOOLEAN",
+    "defaultValue": true
+   },
+   "position": {
+    "type": "VARIANT",
+    "defaultValue": "first",
+    "variantOptions": [
+     "first",
+     "middle",
+     "last",
+     "single"
+    ]
+   },
+   "state": {
+    "type": "VARIANT",
+    "defaultValue": "default",
+    "variantOptions": [
+     "default",
+     "active",
+     "invalid"
+    ]
+   },
+   "size": {
+    "type": "VARIANT",
+    "defaultValue": "default",
+    "variantOptions": [
+     "default",
+     "lg"
+    ]
+   }
+  },
+  "private": {
+   "nodeId": "477:296",
+   "key": "485044fbdf01cdb1f8d4183724e5bbbf21438576"
+  }
+ },
+ "variants": [
+  {
+   "props": {
+    "position": "first",
+    "state": "default",
+    "size": "default"
+   },
+   "root": {
+    "width": 32,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     8,
+     0,
+     0,
+     8
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/otp/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/otp/border"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "width": [
+      "Style/otp/size"
+     ],
+     "height": [
+      "Style/otp/size"
+     ],
+     "topLeftRadius": [
+      "Style/otp/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/otp/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/otp/border-width"
+     ],
+     "fills": [
+      "Style/otp/bg"
+     ],
+     "strokes": [
+      "Style/otp/border"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "char",
+     "type": "TEXT",
+     "width": 7,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/otp/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/otp/fg"
+      ],
+      "fontSize": [
+       "Style/otp/text/sm"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Style/otp/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Char#477:26",
+      "characters": "Char#477:0"
+     },
+     "text": {
+      "width": 7,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/otp/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/otp/fg"
+       ],
+       "fontSize": [
+        "Style/otp/text/sm"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/otp/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Char#477:26",
+       "characters": "Char#477:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "caret",
+     "type": "RECTANGLE",
+     "width": 1,
+     "height": 16,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Caret#477:13"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "477:260"
+   }
+  },
+  {
+   "props": {
+    "position": "first",
+    "state": "default",
+    "size": "lg"
+   },
+   "root": {
+    "width": 44,
+    "height": 48,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     8,
+     0,
+     0,
+     8
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/otp/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/otp/border"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "height": [
+      "Primitives/spacing/12"
+     ],
+     "topLeftRadius": [
+      "Style/otp/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/otp/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/otp/border-width"
+     ],
+     "fills": [
+      "Style/otp/bg"
+     ],
+     "strokes": [
+      "Style/otp/border"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "char",
+     "type": "TEXT",
+     "width": 10,
+     "height": 28,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/otp/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/otp/fg"
+      ],
+      "fontSize": [
+       "Primitives/font-size/xl"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Primitives/line-height/xl"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Char#477:26",
+      "characters": "Char#477:0"
+     },
+     "text": {
+      "width": 10,
+      "height": 28,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/otp/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/otp/fg"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xl"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/xl"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Char#477:26",
+       "characters": "Char#477:0"
+      },
+      "fontSize": 20,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 28
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "caret",
+     "type": "RECTANGLE",
+     "width": 1,
+     "height": 16,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Caret#477:13"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "478:1297"
+   }
+  },
+  {
+   "props": {
+    "position": "first",
+    "state": "active",
+    "size": "default"
+   },
+   "root": {
+    "width": 32,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     8,
+     0,
+     0,
+     8
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/otp/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       1
+      ],
+      "variable": "Style/input/border-focus"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 3,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       0.5
+      ],
+      "variables": {
+       "color": "Style/button/focus/ring",
+       "spread": "Style/button/ring-width"
+      }
+     }
+    ],
+    "effectStyle": "focus/ring",
+    "variables": {
+     "width": [
+      "Style/otp/size"
+     ],
+     "height": [
+      "Style/otp/size"
+     ],
+     "topLeftRadius": [
+      "Style/otp/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/otp/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/otp/border-width"
+     ],
+     "fills": [
+      "Style/otp/bg"
+     ],
+     "strokes": [
+      "Style/input/border-focus"
+     ],
+     "effects": [
+      "Style/button/focus/ring",
+      "Style/button/ring-width"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "char",
+     "type": "TEXT",
+     "width": 7,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/otp/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/otp/fg"
+      ],
+      "fontSize": [
+       "Style/otp/text/sm"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Style/otp/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Char#477:26",
+      "characters": "Char#477:0"
+     },
+     "text": {
+      "width": 7,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/otp/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/otp/fg"
+       ],
+       "fontSize": [
+        "Style/otp/text/sm"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/otp/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Char#477:26",
+       "characters": "Char#477:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "caret",
+     "type": "RECTANGLE",
+     "width": 1,
+     "height": 16,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Caret#477:13"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "477:263"
+   }
+  },
+  {
+   "props": {
+    "position": "first",
+    "state": "active",
+    "size": "lg"
+   },
+   "root": {
+    "width": 44,
+    "height": 48,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     8,
+     0,
+     0,
+     8
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/otp/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       1
+      ],
+      "variable": "Style/input/border-focus"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 3,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       0.5
+      ],
+      "variables": {
+       "color": "Style/button/focus/ring",
+       "spread": "Style/button/ring-width"
+      }
+     }
+    ],
+    "effectStyle": "focus/ring",
+    "variables": {
+     "height": [
+      "Primitives/spacing/12"
+     ],
+     "topLeftRadius": [
+      "Style/otp/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/otp/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/otp/border-width"
+     ],
+     "fills": [
+      "Style/otp/bg"
+     ],
+     "strokes": [
+      "Style/input/border-focus"
+     ],
+     "effects": [
+      "Style/button/focus/ring",
+      "Style/button/ring-width"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "char",
+     "type": "TEXT",
+     "width": 10,
+     "height": 28,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/otp/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/otp/fg"
+      ],
+      "fontSize": [
+       "Primitives/font-size/xl"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Primitives/line-height/xl"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Char#477:26",
+      "characters": "Char#477:0"
+     },
+     "text": {
+      "width": 10,
+      "height": 28,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/otp/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/otp/fg"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xl"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/xl"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Char#477:26",
+       "characters": "Char#477:0"
+      },
+      "fontSize": 20,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 28
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "caret",
+     "type": "RECTANGLE",
+     "width": 1,
+     "height": 16,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Caret#477:13"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "478:1300"
+   }
+  },
+  {
+   "props": {
+    "position": "first",
+    "state": "invalid",
+    "size": "default"
+   },
+   "root": {
+    "width": 32,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     8,
+     0,
+     0,
+     8
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/otp/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9058823585510254,
+       0,
+       0.04313725605607033,
+       1
+      ],
+      "variable": "Style/input/border-invalid"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "width": [
+      "Style/otp/size"
+     ],
+     "height": [
+      "Style/otp/size"
+     ],
+     "topLeftRadius": [
+      "Style/otp/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/otp/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/otp/border-width"
+     ],
+     "fills": [
+      "Style/otp/bg"
+     ],
+     "strokes": [
+      "Style/input/border-invalid"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "char",
+     "type": "TEXT",
+     "width": 7,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/otp/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/otp/fg"
+      ],
+      "fontSize": [
+       "Style/otp/text/sm"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Style/otp/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Char#477:26",
+      "characters": "Char#477:0"
+     },
+     "text": {
+      "width": 7,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/otp/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/otp/fg"
+       ],
+       "fontSize": [
+        "Style/otp/text/sm"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/otp/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Char#477:26",
+       "characters": "Char#477:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "caret",
+     "type": "RECTANGLE",
+     "width": 1,
+     "height": 16,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Caret#477:13"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "477:266"
+   }
+  },
+  {
+   "props": {
+    "position": "first",
+    "state": "invalid",
+    "size": "lg"
+   },
+   "root": {
+    "width": 44,
+    "height": 48,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     8,
+     0,
+     0,
+     8
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/otp/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9058823585510254,
+       0,
+       0.04313725605607033,
+       1
+      ],
+      "variable": "Style/input/border-invalid"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "height": [
+      "Primitives/spacing/12"
+     ],
+     "topLeftRadius": [
+      "Style/otp/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/otp/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/otp/border-width"
+     ],
+     "fills": [
+      "Style/otp/bg"
+     ],
+     "strokes": [
+      "Style/input/border-invalid"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "char",
+     "type": "TEXT",
+     "width": 10,
+     "height": 28,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/otp/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/otp/fg"
+      ],
+      "fontSize": [
+       "Primitives/font-size/xl"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Primitives/line-height/xl"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Char#477:26",
+      "characters": "Char#477:0"
+     },
+     "text": {
+      "width": 10,
+      "height": 28,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/otp/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/otp/fg"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xl"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/xl"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Char#477:26",
+       "characters": "Char#477:0"
+      },
+      "fontSize": 20,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 28
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "caret",
+     "type": "RECTANGLE",
+     "width": 1,
+     "height": 16,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Caret#477:13"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "478:1303"
+   }
+  },
+  {
+   "props": {
+    "position": "middle",
+    "state": "default",
+    "size": "default"
+   },
+   "root": {
+    "width": 32,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     0
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/otp/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/otp/border"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "width": [
+      "Style/otp/size"
+     ],
+     "height": [
+      "Style/otp/size"
+     ],
+     "strokeTopWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/otp/border-width"
+     ],
+     "fills": [
+      "Style/otp/bg"
+     ],
+     "strokes": [
+      "Style/otp/border"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "char",
+     "type": "TEXT",
+     "width": 7,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/otp/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/otp/fg"
+      ],
+      "fontSize": [
+       "Style/otp/text/sm"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Style/otp/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Char#477:26",
+      "characters": "Char#477:0"
+     },
+     "text": {
+      "width": 7,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/otp/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/otp/fg"
+       ],
+       "fontSize": [
+        "Style/otp/text/sm"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/otp/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Char#477:26",
+       "characters": "Char#477:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "caret",
+     "type": "RECTANGLE",
+     "width": 1,
+     "height": 16,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Caret#477:13"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "477:269"
+   }
+  },
+  {
+   "props": {
+    "position": "middle",
+    "state": "default",
+    "size": "lg"
+   },
+   "root": {
+    "width": 44,
+    "height": 48,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     0
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/otp/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/otp/border"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "height": [
+      "Primitives/spacing/12"
+     ],
+     "strokeTopWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/otp/border-width"
+     ],
+     "fills": [
+      "Style/otp/bg"
+     ],
+     "strokes": [
+      "Style/otp/border"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "char",
+     "type": "TEXT",
+     "width": 10,
+     "height": 28,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/otp/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/otp/fg"
+      ],
+      "fontSize": [
+       "Primitives/font-size/xl"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Primitives/line-height/xl"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Char#477:26",
+      "characters": "Char#477:0"
+     },
+     "text": {
+      "width": 10,
+      "height": 28,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/otp/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/otp/fg"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xl"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/xl"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Char#477:26",
+       "characters": "Char#477:0"
+      },
+      "fontSize": 20,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 28
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "caret",
+     "type": "RECTANGLE",
+     "width": 1,
+     "height": 16,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Caret#477:13"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "478:1306"
+   }
+  },
+  {
+   "props": {
+    "position": "middle",
+    "state": "active",
+    "size": "default"
+   },
+   "root": {
+    "width": 32,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     0
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/otp/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       1
+      ],
+      "variable": "Style/input/border-focus"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 3,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       0.5
+      ],
+      "variables": {
+       "color": "Style/button/focus/ring",
+       "spread": "Style/button/ring-width"
+      }
+     }
+    ],
+    "effectStyle": "focus/ring",
+    "variables": {
+     "width": [
+      "Style/otp/size"
+     ],
+     "height": [
+      "Style/otp/size"
+     ],
+     "strokeTopWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/otp/border-width"
+     ],
+     "fills": [
+      "Style/otp/bg"
+     ],
+     "strokes": [
+      "Style/input/border-focus"
+     ],
+     "effects": [
+      "Style/button/focus/ring",
+      "Style/button/ring-width"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "char",
+     "type": "TEXT",
+     "width": 7,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/otp/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/otp/fg"
+      ],
+      "fontSize": [
+       "Style/otp/text/sm"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Style/otp/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Char#477:26",
+      "characters": "Char#477:0"
+     },
+     "text": {
+      "width": 7,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/otp/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/otp/fg"
+       ],
+       "fontSize": [
+        "Style/otp/text/sm"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/otp/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Char#477:26",
+       "characters": "Char#477:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "caret",
+     "type": "RECTANGLE",
+     "width": 1,
+     "height": 16,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Caret#477:13"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "477:272"
+   }
+  },
+  {
+   "props": {
+    "position": "middle",
+    "state": "active",
+    "size": "lg"
+   },
+   "root": {
+    "width": 44,
+    "height": 48,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     0
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/otp/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       1
+      ],
+      "variable": "Style/input/border-focus"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 3,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       0.5
+      ],
+      "variables": {
+       "color": "Style/button/focus/ring",
+       "spread": "Style/button/ring-width"
+      }
+     }
+    ],
+    "effectStyle": "focus/ring",
+    "variables": {
+     "height": [
+      "Primitives/spacing/12"
+     ],
+     "strokeTopWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/otp/border-width"
+     ],
+     "fills": [
+      "Style/otp/bg"
+     ],
+     "strokes": [
+      "Style/input/border-focus"
+     ],
+     "effects": [
+      "Style/button/focus/ring",
+      "Style/button/ring-width"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "char",
+     "type": "TEXT",
+     "width": 10,
+     "height": 28,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/otp/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/otp/fg"
+      ],
+      "fontSize": [
+       "Primitives/font-size/xl"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Primitives/line-height/xl"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Char#477:26",
+      "characters": "Char#477:0"
+     },
+     "text": {
+      "width": 10,
+      "height": 28,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/otp/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/otp/fg"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xl"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/xl"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Char#477:26",
+       "characters": "Char#477:0"
+      },
+      "fontSize": 20,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 28
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "caret",
+     "type": "RECTANGLE",
+     "width": 1,
+     "height": 16,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Caret#477:13"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "478:1309"
+   }
+  },
+  {
+   "props": {
+    "position": "middle",
+    "state": "invalid",
+    "size": "default"
+   },
+   "root": {
+    "width": 32,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     0
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/otp/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9058823585510254,
+       0,
+       0.04313725605607033,
+       1
+      ],
+      "variable": "Style/input/border-invalid"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "width": [
+      "Style/otp/size"
+     ],
+     "height": [
+      "Style/otp/size"
+     ],
+     "strokeTopWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/otp/border-width"
+     ],
+     "fills": [
+      "Style/otp/bg"
+     ],
+     "strokes": [
+      "Style/input/border-invalid"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "char",
+     "type": "TEXT",
+     "width": 7,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/otp/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/otp/fg"
+      ],
+      "fontSize": [
+       "Style/otp/text/sm"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Style/otp/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Char#477:26",
+      "characters": "Char#477:0"
+     },
+     "text": {
+      "width": 7,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/otp/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/otp/fg"
+       ],
+       "fontSize": [
+        "Style/otp/text/sm"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/otp/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Char#477:26",
+       "characters": "Char#477:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "caret",
+     "type": "RECTANGLE",
+     "width": 1,
+     "height": 16,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Caret#477:13"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "477:275"
+   }
+  },
+  {
+   "props": {
+    "position": "middle",
+    "state": "invalid",
+    "size": "lg"
+   },
+   "root": {
+    "width": 44,
+    "height": 48,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     0
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/otp/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9058823585510254,
+       0,
+       0.04313725605607033,
+       1
+      ],
+      "variable": "Style/input/border-invalid"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "height": [
+      "Primitives/spacing/12"
+     ],
+     "strokeTopWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/otp/border-width"
+     ],
+     "fills": [
+      "Style/otp/bg"
+     ],
+     "strokes": [
+      "Style/input/border-invalid"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "char",
+     "type": "TEXT",
+     "width": 10,
+     "height": 28,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/otp/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/otp/fg"
+      ],
+      "fontSize": [
+       "Primitives/font-size/xl"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Primitives/line-height/xl"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Char#477:26",
+      "characters": "Char#477:0"
+     },
+     "text": {
+      "width": 10,
+      "height": 28,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/otp/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/otp/fg"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xl"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/xl"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Char#477:26",
+       "characters": "Char#477:0"
+      },
+      "fontSize": 20,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 28
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "caret",
+     "type": "RECTANGLE",
+     "width": 1,
+     "height": 16,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Caret#477:13"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "478:1312"
+   }
+  },
+  {
+   "props": {
+    "position": "last",
+    "state": "default",
+    "size": "default"
+   },
+   "root": {
+    "width": 32,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     8,
+     8,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     0
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/otp/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/otp/border"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "width": [
+      "Style/otp/size"
+     ],
+     "height": [
+      "Style/otp/size"
+     ],
+     "topRightRadius": [
+      "Style/otp/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/otp/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/otp/border-width"
+     ],
+     "fills": [
+      "Style/otp/bg"
+     ],
+     "strokes": [
+      "Style/otp/border"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "char",
+     "type": "TEXT",
+     "width": 7,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/otp/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/otp/fg"
+      ],
+      "fontSize": [
+       "Style/otp/text/sm"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Style/otp/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Char#477:26",
+      "characters": "Char#477:0"
+     },
+     "text": {
+      "width": 7,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/otp/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/otp/fg"
+       ],
+       "fontSize": [
+        "Style/otp/text/sm"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/otp/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Char#477:26",
+       "characters": "Char#477:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "caret",
+     "type": "RECTANGLE",
+     "width": 1,
+     "height": 16,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Caret#477:13"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "477:278"
+   }
+  },
+  {
+   "props": {
+    "position": "last",
+    "state": "default",
+    "size": "lg"
+   },
+   "root": {
+    "width": 44,
+    "height": 48,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     8,
+     8,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     0
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/otp/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/otp/border"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "height": [
+      "Primitives/spacing/12"
+     ],
+     "topRightRadius": [
+      "Style/otp/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/otp/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/otp/border-width"
+     ],
+     "fills": [
+      "Style/otp/bg"
+     ],
+     "strokes": [
+      "Style/otp/border"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "char",
+     "type": "TEXT",
+     "width": 10,
+     "height": 28,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/otp/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/otp/fg"
+      ],
+      "fontSize": [
+       "Primitives/font-size/xl"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Primitives/line-height/xl"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Char#477:26",
+      "characters": "Char#477:0"
+     },
+     "text": {
+      "width": 10,
+      "height": 28,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/otp/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/otp/fg"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xl"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/xl"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Char#477:26",
+       "characters": "Char#477:0"
+      },
+      "fontSize": 20,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 28
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "caret",
+     "type": "RECTANGLE",
+     "width": 1,
+     "height": 16,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Caret#477:13"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "478:1315"
+   }
+  },
+  {
+   "props": {
+    "position": "last",
+    "state": "active",
+    "size": "default"
+   },
+   "root": {
+    "width": 32,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     8,
+     8,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     0
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/otp/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       1
+      ],
+      "variable": "Style/input/border-focus"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 3,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       0.5
+      ],
+      "variables": {
+       "color": "Style/button/focus/ring",
+       "spread": "Style/button/ring-width"
+      }
+     }
+    ],
+    "effectStyle": "focus/ring",
+    "variables": {
+     "width": [
+      "Style/otp/size"
+     ],
+     "height": [
+      "Style/otp/size"
+     ],
+     "topRightRadius": [
+      "Style/otp/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/otp/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/otp/border-width"
+     ],
+     "fills": [
+      "Style/otp/bg"
+     ],
+     "strokes": [
+      "Style/input/border-focus"
+     ],
+     "effects": [
+      "Style/button/focus/ring",
+      "Style/button/ring-width"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "char",
+     "type": "TEXT",
+     "width": 7,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/otp/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/otp/fg"
+      ],
+      "fontSize": [
+       "Style/otp/text/sm"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Style/otp/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Char#477:26",
+      "characters": "Char#477:0"
+     },
+     "text": {
+      "width": 7,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/otp/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/otp/fg"
+       ],
+       "fontSize": [
+        "Style/otp/text/sm"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/otp/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Char#477:26",
+       "characters": "Char#477:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "caret",
+     "type": "RECTANGLE",
+     "width": 1,
+     "height": 16,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Caret#477:13"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "477:281"
+   }
+  },
+  {
+   "props": {
+    "position": "last",
+    "state": "active",
+    "size": "lg"
+   },
+   "root": {
+    "width": 44,
+    "height": 48,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     8,
+     8,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     0
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/otp/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       1
+      ],
+      "variable": "Style/input/border-focus"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 3,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       0.5
+      ],
+      "variables": {
+       "color": "Style/button/focus/ring",
+       "spread": "Style/button/ring-width"
+      }
+     }
+    ],
+    "effectStyle": "focus/ring",
+    "variables": {
+     "height": [
+      "Primitives/spacing/12"
+     ],
+     "topRightRadius": [
+      "Style/otp/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/otp/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/otp/border-width"
+     ],
+     "fills": [
+      "Style/otp/bg"
+     ],
+     "strokes": [
+      "Style/input/border-focus"
+     ],
+     "effects": [
+      "Style/button/focus/ring",
+      "Style/button/ring-width"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "char",
+     "type": "TEXT",
+     "width": 10,
+     "height": 28,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/otp/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/otp/fg"
+      ],
+      "fontSize": [
+       "Primitives/font-size/xl"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Primitives/line-height/xl"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Char#477:26",
+      "characters": "Char#477:0"
+     },
+     "text": {
+      "width": 10,
+      "height": 28,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/otp/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/otp/fg"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xl"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/xl"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Char#477:26",
+       "characters": "Char#477:0"
+      },
+      "fontSize": 20,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 28
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "caret",
+     "type": "RECTANGLE",
+     "width": 1,
+     "height": 16,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Caret#477:13"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "478:1318"
+   }
+  },
+  {
+   "props": {
+    "position": "last",
+    "state": "invalid",
+    "size": "default"
+   },
+   "root": {
+    "width": 32,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     8,
+     8,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     0
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/otp/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9058823585510254,
+       0,
+       0.04313725605607033,
+       1
+      ],
+      "variable": "Style/input/border-invalid"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "width": [
+      "Style/otp/size"
+     ],
+     "height": [
+      "Style/otp/size"
+     ],
+     "topRightRadius": [
+      "Style/otp/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/otp/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/otp/border-width"
+     ],
+     "fills": [
+      "Style/otp/bg"
+     ],
+     "strokes": [
+      "Style/input/border-invalid"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "char",
+     "type": "TEXT",
+     "width": 7,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/otp/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/otp/fg"
+      ],
+      "fontSize": [
+       "Style/otp/text/sm"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Style/otp/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Char#477:26",
+      "characters": "Char#477:0"
+     },
+     "text": {
+      "width": 7,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/otp/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/otp/fg"
+       ],
+       "fontSize": [
+        "Style/otp/text/sm"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/otp/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Char#477:26",
+       "characters": "Char#477:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "caret",
+     "type": "RECTANGLE",
+     "width": 1,
+     "height": 16,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Caret#477:13"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "477:284"
+   }
+  },
+  {
+   "props": {
+    "position": "last",
+    "state": "invalid",
+    "size": "lg"
+   },
+   "root": {
+    "width": 44,
+    "height": 48,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     0,
+     8,
+     8,
+     0
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     0
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/otp/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9058823585510254,
+       0,
+       0.04313725605607033,
+       1
+      ],
+      "variable": "Style/input/border-invalid"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "height": [
+      "Primitives/spacing/12"
+     ],
+     "topRightRadius": [
+      "Style/otp/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/otp/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/otp/border-width"
+     ],
+     "fills": [
+      "Style/otp/bg"
+     ],
+     "strokes": [
+      "Style/input/border-invalid"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "char",
+     "type": "TEXT",
+     "width": 10,
+     "height": 28,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/otp/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/otp/fg"
+      ],
+      "fontSize": [
+       "Primitives/font-size/xl"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Primitives/line-height/xl"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Char#477:26",
+      "characters": "Char#477:0"
+     },
+     "text": {
+      "width": 10,
+      "height": 28,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/otp/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/otp/fg"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xl"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/xl"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Char#477:26",
+       "characters": "Char#477:0"
+      },
+      "fontSize": 20,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 28
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "caret",
+     "type": "RECTANGLE",
+     "width": 1,
+     "height": 16,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Caret#477:13"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "478:1321"
+   }
+  },
+  {
+   "props": {
+    "position": "single",
+    "state": "default",
+    "size": "default"
+   },
+   "root": {
+    "width": 32,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     8,
+     8,
+     8,
+     8
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/otp/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/input/border"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "width": [
+      "Style/otp/size"
+     ],
+     "height": [
+      "Style/otp/size"
+     ],
+     "topLeftRadius": [
+      "Style/otp/radius"
+     ],
+     "topRightRadius": [
+      "Style/otp/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/otp/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/otp/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/otp/border-width"
+     ],
+     "fills": [
+      "Style/otp/bg"
+     ],
+     "strokes": [
+      "Style/input/border"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "char",
+     "type": "TEXT",
+     "width": 7,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/otp/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/otp/fg"
+      ],
+      "fontSize": [
+       "Style/otp/text/sm"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Style/otp/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Char#477:26",
+      "characters": "Char#477:0"
+     },
+     "text": {
+      "width": 7,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/otp/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/otp/fg"
+       ],
+       "fontSize": [
+        "Style/otp/text/sm"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/otp/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Char#477:26",
+       "characters": "Char#477:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "caret",
+     "type": "RECTANGLE",
+     "width": 1,
+     "height": 16,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Caret#477:13"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "477:287"
+   }
+  },
+  {
+   "props": {
+    "position": "single",
+    "state": "default",
+    "size": "lg"
+   },
+   "root": {
+    "width": 44,
+    "height": 48,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     8,
+     8,
+     8,
+     8
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/otp/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/otp/border"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "height": [
+      "Primitives/spacing/12"
+     ],
+     "topLeftRadius": [
+      "Style/otp/radius"
+     ],
+     "topRightRadius": [
+      "Style/otp/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/otp/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/otp/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/otp/border-width"
+     ],
+     "fills": [
+      "Style/otp/bg"
+     ],
+     "strokes": [
+      "Style/otp/border"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "char",
+     "type": "TEXT",
+     "width": 10,
+     "height": 28,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/otp/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/otp/fg"
+      ],
+      "fontSize": [
+       "Primitives/font-size/xl"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Primitives/line-height/xl"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Char#477:26",
+      "characters": "Char#477:0"
+     },
+     "text": {
+      "width": 10,
+      "height": 28,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/otp/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/otp/fg"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xl"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/xl"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Char#477:26",
+       "characters": "Char#477:0"
+      },
+      "fontSize": 20,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 28
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "caret",
+     "type": "RECTANGLE",
+     "width": 1,
+     "height": 16,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Caret#477:13"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "478:1324"
+   }
+  },
+  {
+   "props": {
+    "position": "single",
+    "state": "active",
+    "size": "default"
+   },
+   "root": {
+    "width": 32,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     8,
+     8,
+     8,
+     8
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/otp/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       1
+      ],
+      "variable": "Style/input/border-focus"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 3,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       0.5
+      ],
+      "variables": {
+       "color": "Style/button/focus/ring",
+       "spread": "Style/button/ring-width"
+      }
+     }
+    ],
+    "effectStyle": "focus/ring",
+    "variables": {
+     "width": [
+      "Style/otp/size"
+     ],
+     "height": [
+      "Style/otp/size"
+     ],
+     "topLeftRadius": [
+      "Style/otp/radius"
+     ],
+     "topRightRadius": [
+      "Style/otp/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/otp/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/otp/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/otp/border-width"
+     ],
+     "fills": [
+      "Style/otp/bg"
+     ],
+     "strokes": [
+      "Style/input/border-focus"
+     ],
+     "effects": [
+      "Style/button/focus/ring",
+      "Style/button/ring-width"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "char",
+     "type": "TEXT",
+     "width": 7,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/otp/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/otp/fg"
+      ],
+      "fontSize": [
+       "Style/otp/text/sm"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Style/otp/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Char#477:26",
+      "characters": "Char#477:0"
+     },
+     "text": {
+      "width": 7,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/otp/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/otp/fg"
+       ],
+       "fontSize": [
+        "Style/otp/text/sm"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/otp/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Char#477:26",
+       "characters": "Char#477:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "caret",
+     "type": "RECTANGLE",
+     "width": 1,
+     "height": 16,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Caret#477:13"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "477:290"
+   }
+  },
+  {
+   "props": {
+    "position": "single",
+    "state": "active",
+    "size": "lg"
+   },
+   "root": {
+    "width": 44,
+    "height": 48,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     8,
+     8,
+     8,
+     8
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/otp/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       1
+      ],
+      "variable": "Style/input/border-focus"
+     }
+    ],
+    "effects": [
+     {
+      "type": "DROP_SHADOW",
+      "visible": true,
+      "spread": 3,
+      "radius": 0,
+      "offset": {
+       "x": 0,
+       "y": 0
+      },
+      "color": [
+       0.6313725709915161,
+       0.6313725709915161,
+       0.6313725709915161,
+       0.5
+      ],
+      "variables": {
+       "color": "Style/button/focus/ring",
+       "spread": "Style/button/ring-width"
+      }
+     }
+    ],
+    "effectStyle": "focus/ring",
+    "variables": {
+     "height": [
+      "Primitives/spacing/12"
+     ],
+     "topLeftRadius": [
+      "Style/otp/radius"
+     ],
+     "topRightRadius": [
+      "Style/otp/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/otp/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/otp/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/otp/border-width"
+     ],
+     "fills": [
+      "Style/otp/bg"
+     ],
+     "strokes": [
+      "Style/input/border-focus"
+     ],
+     "effects": [
+      "Style/button/focus/ring",
+      "Style/button/ring-width"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "char",
+     "type": "TEXT",
+     "width": 10,
+     "height": 28,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/otp/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/otp/fg"
+      ],
+      "fontSize": [
+       "Primitives/font-size/xl"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Primitives/line-height/xl"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Char#477:26",
+      "characters": "Char#477:0"
+     },
+     "text": {
+      "width": 10,
+      "height": 28,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/otp/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/otp/fg"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xl"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/xl"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Char#477:26",
+       "characters": "Char#477:0"
+      },
+      "fontSize": 20,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 28
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "caret",
+     "type": "RECTANGLE",
+     "width": 1,
+     "height": 16,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Caret#477:13"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "478:1327"
+   }
+  },
+  {
+   "props": {
+    "position": "single",
+    "state": "invalid",
+    "size": "default"
+   },
+   "root": {
+    "width": 32,
+    "height": 32,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     8,
+     8,
+     8,
+     8
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/otp/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9058823585510254,
+       0,
+       0.04313725605607033,
+       1
+      ],
+      "variable": "Style/input/border-invalid"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "width": [
+      "Style/otp/size"
+     ],
+     "height": [
+      "Style/otp/size"
+     ],
+     "topLeftRadius": [
+      "Style/otp/radius"
+     ],
+     "topRightRadius": [
+      "Style/otp/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/otp/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/otp/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/otp/border-width"
+     ],
+     "fills": [
+      "Style/otp/bg"
+     ],
+     "strokes": [
+      "Style/input/border-invalid"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "char",
+     "type": "TEXT",
+     "width": 7,
+     "height": 20,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/otp/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/otp/fg"
+      ],
+      "fontSize": [
+       "Style/otp/text/sm"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Style/otp/leading/sm"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Char#477:26",
+      "characters": "Char#477:0"
+     },
+     "text": {
+      "width": 7,
+      "height": 20,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/otp/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/otp/fg"
+       ],
+       "fontSize": [
+        "Style/otp/text/sm"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/otp/leading/sm"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Char#477:26",
+       "characters": "Char#477:0"
+      },
+      "fontSize": 14,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 20
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "caret",
+     "type": "RECTANGLE",
+     "width": 1,
+     "height": 16,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Caret#477:13"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "477:293"
+   }
+  },
+  {
+   "props": {
+    "position": "single",
+    "state": "invalid",
+    "size": "lg"
+   },
+   "root": {
+    "width": 44,
+    "height": 48,
+    "layout": "HORIZONTAL",
+    "padding": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "gap": 0,
+    "radius": [
+     8,
+     8,
+     8,
+     8
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": "Style/otp/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9058823585510254,
+       0,
+       0.04313725605607033,
+       1
+      ],
+      "variable": "Style/input/border-invalid"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "height": [
+      "Primitives/spacing/12"
+     ],
+     "topLeftRadius": [
+      "Style/otp/radius"
+     ],
+     "topRightRadius": [
+      "Style/otp/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/otp/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/otp/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/otp/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/otp/border-width"
+     ],
+     "fills": [
+      "Style/otp/bg"
+     ],
+     "strokes": [
+      "Style/input/border-invalid"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "char",
+     "type": "TEXT",
+     "width": 10,
+     "height": 28,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "stroke": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Style/otp/fg"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Style/otp/fg"
+      ],
+      "fontSize": [
+       "Primitives/font-size/xl"
+      ],
+      "fontFamily": [
+       "Font/font/sans"
+      ],
+      "lineHeight": [
+       "Primitives/line-height/xl"
+      ],
+      "fontWeight": [
+       "Font/font/weight/normal"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Char#477:26",
+      "characters": "Char#477:0"
+     },
+     "text": {
+      "width": 10,
+      "height": 28,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/otp/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/otp/fg"
+       ],
+       "fontSize": [
+        "Primitives/font-size/xl"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Primitives/line-height/xl"
+       ],
+       "fontWeight": [
+        "Font/font/weight/normal"
+       ]
+      },
+      "propertyRefs": {
+       "visible": "Show Char#477:26",
+       "characters": "Char#477:0"
+      },
+      "fontSize": 20,
+      "fontName": {
+       "family": "Inter",
+       "style": "Regular",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 400
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 28
+      },
+      "fontWeight": 400,
+      "textDecoration": "NONE",
+      "textStyle": null
+     }
+    },
+    {
+     "name": "caret",
+     "type": "RECTANGLE",
+     "width": 1,
+     "height": 16,
+     "padding": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "visible": true,
+       "color": [
+        0.03921568766236305,
+        0.03921568766236305,
+        0.03921568766236305,
+        1
+       ],
+       "variable": "Mode/foreground"
+      }
+     ],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "fills": [
+       "Mode/foreground"
+      ]
+     },
+     "propertyRefs": {
+      "visible": "Show Caret#477:13"
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "478:1330"
+   }
+  }
+ ]
+}

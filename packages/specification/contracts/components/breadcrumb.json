@@ -1,0 +1,257 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/component.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "component",
+  "id": "sg.component.breadcrumb",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Breadcrumb",
+  "description": "The path to the current page in a hierarchy. Canonical behavior follows the pinned shadcn/ui base-nova Breadcrumb: Breadcrumb (a nav named breadcrumb), BreadcrumbList (an ordered list), BreadcrumbItem, BreadcrumbLink (an anchor through Base UI useRender, replaceable with a router link), BreadcrumbPage (the current page: a span with aria-current=page), BreadcrumbSeparator (a presentational list item with a chevron by default or the consumer's children) and BreadcrumbEllipsis (collapsed items). The route hierarchy and item count are consumer data; there is no routing or automatic collapsing.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "shadcn-ui/ui",
+        "revision": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+        "path": "apps/v4/registry/bases/base/ui/breadcrumb.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notes": "API, behavior and accessibility preserved from upstream (apiPolicy preserve-upstream)."
+  },
+  "upstream": {
+    "registry": "shadcn",
+    "item": "breadcrumb",
+    "docs": "https://ui.shadcn.com/docs/components/breadcrumb"
+  },
+  "apiPolicy": "preserve-upstream",
+  "props": [
+    {
+      "id": "prop.children",
+      "title": "Children",
+      "origin": "upstream",
+      "type": "content",
+      "description": "The list, its items, links, the page, separators and ellipses."
+    }
+  ],
+  "states": [
+    {
+      "id": "state.hover",
+      "kind": "interaction",
+      "description": "Pointer over a link."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part.root",
+      "role": "element",
+      "cardinality": "1",
+      "description": "Breadcrumb: a nav element (aria-label=breadcrumb)."
+    },
+    {
+      "id": "part.list",
+      "role": "element",
+      "cardinality": "1",
+      "description": "BreadcrumbList: an ordered list."
+    },
+    {
+      "id": "part.item",
+      "role": "element",
+      "cardinality": "1..n",
+      "description": "BreadcrumbItem: one list item."
+    },
+    {
+      "id": "part.link",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "BreadcrumbLink: an anchor (or the consumer's rendered element)."
+    },
+    {
+      "id": "part.page",
+      "role": "element",
+      "cardinality": "0..1",
+      "description": "BreadcrumbPage: the current page (aria-current=page).",
+      "ariaRole": "link"
+    },
+    {
+      "id": "part.separator",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "BreadcrumbSeparator: a presentational list item between items."
+    },
+    {
+      "id": "part.separator-icon",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The separator's icon (ChevronRightIcon unless the consumer supplies children)."
+    },
+    {
+      "id": "part.ellipsis",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "BreadcrumbEllipsis: collapsed items (presentational, with screen-reader text More)."
+    },
+    {
+      "id": "part.ellipsis-icon",
+      "role": "element",
+      "cardinality": "0..n",
+      "description": "The ellipsis icon (MoreHorizontalIcon)."
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.color-mode",
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [
+    {
+      "id": "binding.list-gap",
+      "part": "part.list",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.breadcrumb.list-gap"
+    },
+    {
+      "id": "binding.list-font-size",
+      "part": "part.list",
+      "property": "font-size",
+      "priority": 0,
+      "token": "sg.token.component.breadcrumb.text.sm"
+    },
+    {
+      "id": "binding.list-line-height",
+      "part": "part.list",
+      "property": "line-height",
+      "priority": 0,
+      "token": "sg.token.component.breadcrumb.line-height"
+    },
+    {
+      "id": "binding.list-fg",
+      "part": "part.list",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.breadcrumb.link"
+    },
+    {
+      "id": "binding.item-gap",
+      "part": "part.item",
+      "property": "gap",
+      "priority": 0,
+      "token": "sg.token.component.breadcrumb.item-gap"
+    },
+    {
+      "id": "binding.link-fg",
+      "part": "part.link",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.breadcrumb.link"
+    },
+    {
+      "id": "binding.link-fg-hover",
+      "part": "part.link",
+      "property": "foreground-color",
+      "priority": 10,
+      "when": {
+        "state": "state.hover"
+      },
+      "token": "sg.token.component.breadcrumb.link-hover"
+    },
+    {
+      "id": "binding.page-fg",
+      "part": "part.page",
+      "property": "foreground-color",
+      "priority": 0,
+      "token": "sg.token.component.breadcrumb.page"
+    },
+    {
+      "id": "binding.page-font-weight",
+      "part": "part.page",
+      "property": "font-weight",
+      "priority": 0,
+      "token": "sg.token.base.font-weight.normal"
+    },
+    {
+      "id": "binding.separator-icon-size",
+      "part": "part.separator-icon",
+      "property": "icon-size",
+      "priority": 0,
+      "token": "sg.token.component.breadcrumb.separator-size"
+    },
+    {
+      "id": "binding.ellipsis-width",
+      "part": "part.ellipsis",
+      "property": "width",
+      "priority": 0,
+      "token": "sg.token.component.breadcrumb.ellipsis-size"
+    },
+    {
+      "id": "binding.ellipsis-height",
+      "part": "part.ellipsis",
+      "property": "height",
+      "priority": 0,
+      "token": "sg.token.component.breadcrumb.ellipsis-size"
+    },
+    {
+      "id": "binding.ellipsis-icon-size",
+      "part": "part.ellipsis-icon",
+      "property": "icon-size",
+      "priority": 0,
+      "token": "sg.token.component.breadcrumb.ellipsis-icon-size"
+    }
+  ],
+  "required": [
+    {
+      "part": "part.list",
+      "property": "font-size"
+    }
+  ],
+  "accessibility": [
+    {
+      "id": "a11y.nav",
+      "requirement": "The root is a nav landmark named breadcrumb (aria-label); a page with several breadcrumbs names each.",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1",
+        "2.4.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.current",
+      "requirement": "The current page is marked aria-current=page (BreadcrumbPage); it is a span with role=link and aria-disabled=true, not a link (runtime and assistive technology, Step 7).",
+      "source": "upstream",
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.separators",
+      "requirement": "Separators and the ellipsis are presentational (aria-hidden); the ellipsis has screen-reader text More.",
+      "source": "upstream",
+      "wcag": [
+        "1.1.1",
+        "1.3.1"
+      ],
+      "verification": "manual"
+    },
+    {
+      "id": "a11y.direction",
+      "requirement": "The default separator is a chevron pointing right in both directions (DSC; runtime, Step 7).",
+      "source": "shadgentic",
+      "wcag": [
+        "1.3.2"
+      ],
+      "verification": "manual"
+    }
+  ],
+  "examples": [
+    "example.basic",
+    "example.ellipsis",
+    "example.custom-separator",
+    "example.router-link"
+  ]
+}

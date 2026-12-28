@@ -1,0 +1,3128 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/upstream-lock.schema.json",
+  "lockVersion": "0.1.1",
+  "upstreams": [
+    {
+      "id": "shadcn-ui",
+      "repository": "https://github.com/shadcn-ui/ui",
+      "commit": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+      "tree": "77232fae96b65836879fabefa174a3ef41e791c6",
+      "committedAt": "2026-12-07T21:07:39Z",
+      "license": "MIT",
+      "configuration": {
+        "cli": "4.24.1",
+        "preset": "b2fA",
+        "primitiveLibrary": "base",
+        "style": "nova",
+        "theme": "neutral",
+        "baseColor": "neutral",
+        "iconLibrary": "lucide"
+      },
+      "reproduction": {
+        "method": "upstream-build-harness",
+        "ranAt": "2026-12-16T16:57:18Z",
+        "toolchain": {
+          "node": "20.5.1",
+          "nodeArchive": "node-v20.5.1-darwin-arm64.tar.gz",
+          "nodeArchiveSha256": "9cc794517788aee103dfcffa04d0b90ac33854b0d10eb11a26ba4be38403f731",
+          "pnpm": "10.33.4",
+          "install": "pnpm install --frozen-lockfile --ignore-scripts --filter v4... --filter shadcn...",
+          "platform": "darwin-arm64"
+        },
+        "evidence": [
+          {
+            "path": "packages/upstream/scripts/reproduce-shadcn.mjs",
+            "sha256": "9e0241a98cd8c7fa24dac9f267de09c8a8a7344c43ab30029813a4dbafbef280",
+            "description": "Harness mirroring build-registry.mts getCachedStyledContent for styles/base-nova (stage A: temporary registry output); a path argument reproduces a registry hook or lib file (Step 6f-2)."
+          },
+          {
+            "path": "upstream:pnpm-lock.yaml",
+            "sha256": "f39289aad10d237b4e84de999de3d7f65b5187abb3da527ccbd7c85986efe0b0",
+            "description": "Upstream lockfile used for the frozen install."
+          },
+          {
+            "path": "upstream:apps/v4/scripts/build-registry.mts",
+            "sha256": "430b043ce3a86ae685904aadc12bd18bcfb4fba1265f5c7bed73e3df40807dc1",
+            "description": "Upstream registry build script the harness mirrors."
+          },
+          {
+            "path": "upstream:apps/v4/package.json",
+            "sha256": "f8a8efb1a20e80e45015000d85596a504da4dec9c5b045a2fbff300ee945593c",
+            "description": "Prettier configuration used for formatting."
+          },
+          {
+            "path": "upstream:apps/v4/registry/styles/style-nova.css",
+            "sha256": "980a427d441a2503d05f22f7809e60f6d88cc1754e4a1f88df970fd6ffb07ceb",
+            "description": "Nova style rules applied by transformStyle."
+          }
+        ]
+      },
+      "install": {
+        "method": "shadcn-cli-add",
+        "cli": "4.24.1",
+        "ranAt": "2026-12-14T18:53:48Z"
+      },
+      "registryFetchedAt": "2026-12-14T18:53:48Z",
+      "files": [
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/alert.tsx",
+            "sha256": "39e6f7b195181e18de44a37fdcd2f247209d05e28f0de2447541133da3c8fb12"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/alert.tsx",
+            "sha256": "639c846b57885d8af4dbdf7ddab7b15fd4d392c051f7496c67e811154e7861d9"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/alert.json",
+            "contentSha256": "f253568242c1c69b343f12474002fdbe229f603158171c59e21c491ab79f2e6e"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "f253568242c1c69b343f12474002fdbe229f603158171c59e21c491ab79f2e6e"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "f253568242c1c69b343f12474002fdbe229f603158171c59e21c491ab79f2e6e"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/alert.patch",
+              "sha256": "51e6cd2a07805707051514cc99ce02647ac26ffc5d0130763fe71b3061edc8e7"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Physical inline paddings and indicator offsets become logical (start/end): identical in left-to-right documents, following the logical contract in right-to-left ones (founder decision, 2026-12-12). No arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/263"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:3a73727e8ed49d90c13b91a0dd1df787a88bb1a12f534b8770d720f558fa53ce",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/avatar.tsx",
+            "sha256": "8a6a84b375208029684723c47cbc7319975b87f75682323c481f75c572290fe4"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/avatar.tsx",
+            "sha256": "d9850dc6f9aaccf9f7aab3c730c3aef62b42ef8cd9404b2d7133f771e14a6cbd"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/avatar.json",
+            "contentSha256": "bff76087ea9af25c6aa5a5306088dc66e62204a126752c38561736acff00717f"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "bff76087ea9af25c6aa5a5306088dc66e62204a126752c38561736acff00717f"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "bff76087ea9af25c6aa5a5306088dc66e62204a126752c38561736acff00717f"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/avatar.patch",
+              "sha256": "dba68e38ae8f53c88cdbb82984370c8bc290897fbb50a3d7a835332dc1eb3b1b"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values.",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-12",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/156"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:34b54e1914d03e122d1e7fdee4252570a7d7ee709cd3c83f9f675582394c5c90",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/badge.tsx",
+            "sha256": "7ad1bc5d91d7ab07f0ff4e3b166380e80c763eee09589cf865471d3a3328185c"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/badge.tsx",
+            "sha256": "cad65ac68df79093dc7e9655a94cc60011a2f82b45fc42a0ad74a6e6323c4389"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/badge.json",
+            "contentSha256": "d9fb280e266119c4b62a4c518e63152de27b094c68d3e5f8929d05bfb0c1bc6c"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "d9fb280e266119c4b62a4c518e63152de27b094c68d3e5f8929d05bfb0c1bc6c"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "d9fb280e266119c4b62a4c518e63152de27b094c68d3e5f8929d05bfb0c1bc6c"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/badge.patch",
+              "sha256": "1a2ad77a6c509870c99218dfd3f8990d7ce4635caf7c286966838cad3be90836"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Physical inline paddings and indicator offsets become logical (start/end): identical in left-to-right documents, following the logical contract in right-to-left ones (founder decision, 2026-12-12). No arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/263"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:cf2edee96cc19ce5c5cf1aeb5b214a0aa89521271c8ded6b3d0e24109573a17e",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/button.tsx",
+            "sha256": "ed9354150d47bda33a2c17428d6ea2ffacf4b1f77ff7f36959d54eae55f1a963"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/button.tsx",
+            "sha256": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/button.json",
+            "contentSha256": "313353436d0fcc8e44ab470adb614b9fd013d28626f624328ea0d66d41a6c81b"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "313353436d0fcc8e44ab470adb614b9fd013d28626f624328ea0d66d41a6c81b"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "313353436d0fcc8e44ab470adb614b9fd013d28626f624328ea0d66d41a6c81b"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/button.patch",
+              "sha256": "c5a94a8abeab3db261130572bbb97d32ec2843bc9b42b140fe725b2bb6058870"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/263"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:bbfd83e5cbcd2071e0c775622a30d8597cb4e514ca6a220540ea6e3dc9f17ea6",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/calendar.tsx",
+            "sha256": "7b6b2b282158a980aae5c68f22b0110d175683042751c3f4b0464d512e620ce7"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/calendar.tsx",
+            "sha256": "0a492edf3888b88a5505786c48165159285cfde7e6c52eb5e4c2fdc44b09ba21"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/calendar.json",
+            "contentSha256": "18a4f7615b8996a9eae65568610aacfd99c1650236facc1c94d229eeb5d939b4"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "18a4f7615b8996a9eae65568610aacfd99c1650236facc1c94d229eeb5d939b4"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "f27bdee7bff15b40047071310ff6b6ea6f77f2b7d0a35011f593708ca09e3934"
+          },
+          "modification": {
+            "status": "functional-extension",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/calendar.patch",
+              "sha256": "b1dd6a475615503c08d1c1f7c9385d950614d5bb61e1ed68fa9d719d73f091c9"
+            },
+            "summary": "Reads its design tokens: the weekday labels and week numbers follow the weekday font-size token (12px instead of 0.8rem); the selected day and range ends read the selected background and foreground tokens. Fixes keyboard navigation: the day button receives the ref it focuses when the day picker moves focus (upstream base calendar omits ref={ref}; OI-062).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-16",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/223"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:198790b02abd03dda453ea839a94c26b93dac64997fe45b1e74effaa675b1f0f",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/card.tsx",
+            "sha256": "1b8b56ee91c983fd4f8c33221355911fc2e7c1e88fbfdaa81eb8f663083fa11e"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/card.tsx",
+            "sha256": "0d525c03e086b0047f7c0700850281023359cfc020eb233fdb0d74ec870ebea0"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/card.json",
+            "contentSha256": "645c3d73e387a99f1492220cc619453b0c7f5454134ee3cd548be7a80f7eccde"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "645c3d73e387a99f1492220cc619453b0c7f5454134ee3cd548be7a80f7eccde"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "7620e0f122bb5aa0a422254909bd11d5b088bb368eb60e6ba28010c332163cc0"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/card.patch",
+              "sha256": "887bfa31c54abdce07496a58dd0edc842a4430d8b35746823d79b0ddaac4ac6d"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/263"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:9206b660ab331ae00050e6b1638507efe674106eca936070082bd0400806d864",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/checkbox.tsx",
+            "sha256": "925b012c0635fdbba077f75c10e19d4a3969975a8884fc5deca705176a0accc4"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/checkbox.tsx",
+            "sha256": "67d7935d6fd74b026cd464acd0c4f60dd8519667364b4ca2c584c0c486c72f3a"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/checkbox.json",
+            "contentSha256": "0cc30ddee3fa93818799f48ad47a58a30652c956ce940373c3feb3559167f0af"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "0cc30ddee3fa93818799f48ad47a58a30652c956ce940373c3feb3559167f0af"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "d1b341a2b439da009e42388cde8a829adcf55ecb0d447449271aacad752e73ba"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/checkbox.patch",
+              "sha256": "3053bd40b9f23732705191482e6c14193ffe1644da9085d16e9e755312c4633b"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/260"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:6557f03284a121ba92e8517e970138c6bb15e68c02fae0e7775d4af90298c25c",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/collapsible.tsx",
+            "sha256": "ead4349ff7b01d696ef89294a81d18ee1d3f732321398896462c834ab9b9e065"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/collapsible.tsx",
+            "sha256": "ead4349ff7b01d696ef89294a81d18ee1d3f732321398896462c834ab9b9e065"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/collapsible.json",
+            "contentSha256": "ead4349ff7b01d696ef89294a81d18ee1d3f732321398896462c834ab9b9e065"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "ead4349ff7b01d696ef89294a81d18ee1d3f732321398896462c834ab9b9e065"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "ead4349ff7b01d696ef89294a81d18ee1d3f732321398896462c834ab9b9e065"
+          },
+          "modification": {
+            "status": "untouched"
+          },
+          "api": {
+            "digest": "sha256:222c1acf44bb3953974447856f90ee19b19260be84065c486a50e507e7bd24f0",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/command.tsx",
+            "sha256": "387ff3d969c6622df8d6d1ee899b95f7dc81678a998283037137cae398102032"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/command.tsx",
+            "sha256": "65c077360299bf07e26db0954e1f2472f0ecc4568e881b4b956634fa65ca6c80"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/command.json",
+            "contentSha256": "8364ab717110bce154b9d452119d4f87a23a91160516cc0986865b709e407d2c"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "8364ab717110bce154b9d452119d4f87a23a91160516cc0986865b709e407d2c"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "eaccda4b82a74406fc744a6ec084f56951a0a613e9c2a4f762b54fa548b376e9"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/command.patch",
+              "sha256": "65af8138d41e27cb506965887c71fc3888be1365809d2639a3faca1a82f157d2"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/263"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:c95b3ad7a01b1109d764813c857a43776cff2daab3255c79d70dbf0f5e112c85",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/dialog.tsx",
+            "sha256": "1c5b1eda8e1e238a641ab5b64a4bf40e31f306ed281084c95fa3323cc5ce0448"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/dialog.tsx",
+            "sha256": "aba6df6cbf51a1edcc22e415a3a46a666fc8cb66729e47b3ed2ecd97f166adff"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/dialog.json",
+            "contentSha256": "5be79d2cf2d2152a29d9f14c8e209ad57b696e9dfbf0b9cdf4523a7c710c8d02"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "5be79d2cf2d2152a29d9f14c8e209ad57b696e9dfbf0b9cdf4523a7c710c8d02"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "715536e56196579e1203204d6a6fa7ceb31b3c37d60431da7bcd3bf0243175b1"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/dialog.patch",
+              "sha256": "877846eb694f2ba77525a8356c119f03b52cc9afffccfc2040fcdd30a20d7d83"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/263"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:f14c860be01ce6ccda5aba54f35871700e14fef4dc39e4c0b07076927c34447a",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/dropdown-menu.tsx",
+            "sha256": "fb9e04e925cdef82f7e45198e9e7f887226219b1984a43f9f355274a2c359901"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/dropdown-menu.tsx",
+            "sha256": "18c1829679694a9b9850afcabf1158a80ec3624fb5e03d0d4b13339b729e0503"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/dropdown-menu.json",
+            "contentSha256": "ba92acc16e141ad77880f8c4a27f9854b8024075130df6f04b6b0bf9cfa9d3f2"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "ba92acc16e141ad77880f8c4a27f9854b8024075130df6f04b6b0bf9cfa9d3f2"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "ffd69006ed9c79e16ffefffbf8a9ebbf1c34ca38f40cb9939c946a71943127d7"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/dropdown-menu.patch",
+              "sha256": "c91499ca7296b86ab4db72a5d572ce144970c942bd64d527ccdeb3d0f6d097e9"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/263"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:60770bd845049141d5fe3c835ad3c67621750532c19a91112d04a8c624d1b8d7",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/field.tsx",
+            "sha256": "d3ef52d669da8e0f378d8ebc88247e0295b771a4e38323e880fa3c59fbb2531f"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/field.tsx",
+            "sha256": "e7305c507a3f777b0193045fdd5ebfb1c58020d3d8e0821cb9e8d19b203576b9"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/field.json",
+            "contentSha256": "d8a8444942021d020de9b5358a0a3d4f3a5ea572ceabaa38c318a9916903a5f8"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "d8a8444942021d020de9b5358a0a3d4f3a5ea572ceabaa38c318a9916903a5f8"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "8e54d2838051eeb741f6925863b690c98928b25bbb26f3cd26a5b75121d06acb"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/field.patch",
+              "sha256": "f2f1632ffd6c13446dbadb022130eb72a450e303f14907d3aabb8b0ce31e5fc6"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/263"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:e889b7ecd2b91142131bb074cadba9a5b0e3612dfb0444003ee99078a63fb301",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/hover-card.tsx",
+            "sha256": "712033329ddbd7cc4c85341f11a4f6b0eb254d9b88bc34a07b7d4da6e55fa4a0"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/hover-card.tsx",
+            "sha256": "9c1412f06a968da1a5f7fd6d30d0f615445ac8e48b04fcc40bd70c8dfdfc7cb5"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/hover-card.json",
+            "contentSha256": "dbac09bf55d501e4f22e52dffe298f009b8cce8f1539902b3104a5c029163d0c"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "dbac09bf55d501e4f22e52dffe298f009b8cce8f1539902b3104a5c029163d0c"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "dbac09bf55d501e4f22e52dffe298f009b8cce8f1539902b3104a5c029163d0c"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/hover-card.patch",
+              "sha256": "beee1662c808229bafbd2cf9607192db0e687a7e58b37c50ae21c0a2e478d359"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-21",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/259"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:bd11ff90c73ce0240604e52c0c0a92bff44eacdc575c8fe23ec1391adfcfc4a1",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/input.tsx",
+            "sha256": "e76895a60b1297e5facd7f6acbe9208e3d99a45dba51355be523bff7403db07f"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/input.tsx",
+            "sha256": "00213ec177e4556e69b6680128c18023d859a8e4eaf4106fbcf6abdc4f2c419b"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/input.json",
+            "contentSha256": "dab990dfefa0ba78854ab6602ad074270dba9d7d1262184d9bfbb62bd990903b"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "dab990dfefa0ba78854ab6602ad074270dba9d7d1262184d9bfbb62bd990903b"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "dab990dfefa0ba78854ab6602ad074270dba9d7d1262184d9bfbb62bd990903b"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/input.patch",
+              "sha256": "d0ba85ed6ace931aee397cff810146479a5831b6033f4c80b6cb8bec95ff6c69"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Invalid borders and the switch thumb read component tokens that follow the code in light and dark (founder decision, 2026-12-13). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-21",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/259"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:ac747d22d9c662e1418bb637e4b23ca5e67722526f03e50da56bb9a2a2675d9d",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/input-group.tsx",
+            "sha256": "a30051ca122a90e8e03cef6724a4fce5b7dc01d921d32ba8ddf0b9ad240097d3"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/input-group.tsx",
+            "sha256": "b1ed344e05b4161c240fff21b6e224fcc61cbe35d5a3aaa997de02c8fb25e1fe"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/input-group.json",
+            "contentSha256": "e9572638981a991d9b39608d8dc29b73fb6871a8308d35d0864bfca8fcd6421e"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "e9572638981a991d9b39608d8dc29b73fb6871a8308d35d0864bfca8fcd6421e"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "24b49e40a0908ef1566ede77e0bda9b3ba76f7c3f1da9a88526c6a53b625099f"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/input-group.patch",
+              "sha256": "8fb17f4fac24a060c0bb27e11c859c4c46767a9d764efcb3eafc4016953f2e31"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/260"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:c01a7d7fd6bf37e4508e20d054568f74b95ef4466ae6e793fe9a8f25623c42b0",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/kbd.tsx",
+            "sha256": "400615e7d7eef2a400e53d7f4ee1bba1a6aad51eeb8e17a4350ab45ebb9b4ea4"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/kbd.tsx",
+            "sha256": "f04fe8ce9c10023fa4d9907030ec5e26a4c714e5377e6b3864cb03548bd0a56f"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/kbd.json",
+            "contentSha256": "d17724eb15923ea4f0432cd1cf22538addb14a386f4f9326661efcce7f97e33b"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "d17724eb15923ea4f0432cd1cf22538addb14a386f4f9326661efcce7f97e33b"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "d17724eb15923ea4f0432cd1cf22538addb14a386f4f9326661efcce7f97e33b"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/kbd.patch",
+              "sha256": "63a6b66c7fa97459736d1d5564435bc1c932c7177eb1ee79f92e179a403b5c7a"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values.",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-11",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/148"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:b20b42cd961e099c5bb5b5fc2e3b0e9dd4b0edcc50de949da82d64e38fcd3d54",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/label.tsx",
+            "sha256": "e85ef45cfdd99422ef115140934fb0c4c08cc1c5cdda38b165a909c1ead3be1c"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/label.tsx",
+            "sha256": "d11f6ddea1304473d829329f36238c164dbee9fe04c038fd169d70d352b75704"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/label.json",
+            "contentSha256": "b3b7b21d2877838fc73713df48a47248392de04a3b3fafa8961369f33ab14530"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "b3b7b21d2877838fc73713df48a47248392de04a3b3fafa8961369f33ab14530"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "b3b7b21d2877838fc73713df48a47248392de04a3b3fafa8961369f33ab14530"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/label.patch",
+              "sha256": "94f90fde510b008c0af7d18f5d85990514543e5918fa066220ec76a6d6fa3768"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/263"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:253520d593ba3cbb807f2471d5d26017fa67760849f3e69bca5448b719804f36",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/progress.tsx",
+            "sha256": "841eaaeb6d663587448a3762b0aaee3314e9fa61d26b1ace71f33d2d41c6554f"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/progress.tsx",
+            "sha256": "00afc4c7f319f5f5e78c5e294250abc656e2f7e2839821b9e086555fbd91cd76"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/progress.json",
+            "contentSha256": "2c104695a495968e9ee426039e291abc4fb2ff32f36b5faa4e8b450c2a4cc14c"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "2c104695a495968e9ee426039e291abc4fb2ff32f36b5faa4e8b450c2a4cc14c"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "2c104695a495968e9ee426039e291abc4fb2ff32f36b5faa4e8b450c2a4cc14c"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/progress.patch",
+              "sha256": "25a066701da88335d02d5dee311730f6d81d84c842921a40c05ff0234df6d684"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/263"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:fc72af98b95e95a861f6e1a8b00ac112a75f83bb39fd1390148c8ee6c2a72b37",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/select.tsx",
+            "sha256": "0cf06525f16f77c0f38d5d125dbf7988608a347d0e9cccb5f31055acf86d87d3"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/select.tsx",
+            "sha256": "6348d30035b68867d5efffe9b0b1611718226bef9fdeef9554349d6b98252110"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/select.json",
+            "contentSha256": "6918ba753234e510c57db3fe395f8b67936421db1efa2ed88694d186aa736c59"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "6918ba753234e510c57db3fe395f8b67936421db1efa2ed88694d186aa736c59"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "4ba225fb838887a2493a8908774f1294ffbc2030af1e372425c6de76f598f0eb"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/select.patch",
+              "sha256": "d07245876600d7f7764b6bdad28b10921d1a582ebfa293b0f272a84ceca6b705"
+            },
+            "summary": "Reads its design tokens: the trigger's text reads its trigger text token, and inside an invalid Field the Field's invalid label token, which the value inherited from the Field (data-[invalid=true]:text-destructive) upstream; identical colours (OI-058). Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/262"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:5c2c4e079d1ddeec26752bd890cd60c18b953d61696c35ccc89b5ff1e22df1cd",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/separator.tsx",
+            "sha256": "bf27ba18b7404d5b948647d8c443f8e12ed204f3154e155ef2328b3d8bf320c8"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/separator.tsx",
+            "sha256": "9a80ff8c110e0c55489509f4f82ebcc929c0174b59544047147b7134f86a54e7"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/separator.json",
+            "contentSha256": "9a80ff8c110e0c55489509f4f82ebcc929c0174b59544047147b7134f86a54e7"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "9a80ff8c110e0c55489509f4f82ebcc929c0174b59544047147b7134f86a54e7"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "9a80ff8c110e0c55489509f4f82ebcc929c0174b59544047147b7134f86a54e7"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/separator.patch",
+              "sha256": "5b81d4b1c03c4673cfc4590ae858da274a496471cac017352d7616fa3c5ea948"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values.",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-11",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/139"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:22245fa5606b909f99ebe2a724dccdf4a7c2475ef4602f3bc1cf58cdd2a429bb",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/skeleton.tsx",
+            "sha256": "3c501a7bb09a0d0bebcc0169ea02499bc908fae182a5335869d0b27c5bab576d"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/skeleton.tsx",
+            "sha256": "8fcbad84e494a75484a0975221fb40f54c4a7d68f79cfc305cb158d1feb1badf"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/skeleton.json",
+            "contentSha256": "4c2af7fa9c645358a0fb188779deab6f0b981733b62befc25e18aaebea1350dc"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "4c2af7fa9c645358a0fb188779deab6f0b981733b62befc25e18aaebea1350dc"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "4c2af7fa9c645358a0fb188779deab6f0b981733b62befc25e18aaebea1350dc"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/skeleton.patch",
+              "sha256": "f60af368ca0588939802b5b0fe1191dd86eda010d7c69f3afcd558dde5e28fbf"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values.",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-11",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/139"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:3983a2efd53df8219cfb95b5035b3620beece951950816c3247755bc9bcb6651",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/slider.tsx",
+            "sha256": "b95d7fb2e4b774c705d1705066df045aefc57a059f8bb5d87b785400b81d6aff"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/slider.tsx",
+            "sha256": "0255828e9c4477580d1428ae633f322434d2d652939272720d6980736465d712"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/slider.json",
+            "contentSha256": "1fd32ee03ddaa382aabccce0bd88669aa8f91e4fe487622a68745d2ed1d5f5b9"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "1fd32ee03ddaa382aabccce0bd88669aa8f91e4fe487622a68745d2ed1d5f5b9"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "1fd32ee03ddaa382aabccce0bd88669aa8f91e4fe487622a68745d2ed1d5f5b9"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/slider.patch",
+              "sha256": "30bd8597eeeecc26f87d04888161a6f5586617420eff2cbab4bbfcd24fd123a4"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/262"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:b0f394b4965531abc65f62932de3364c6098ff9c42714441a570f5bdb63b6fc7",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/sonner.tsx",
+            "sha256": "2dd975ad2170ba2570b00e58713dcbda90f26a7fffdaceb1ef7255f450c2d2a6"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/sonner.tsx",
+            "sha256": "d5178ce4c7834d3f46d261698395b498b8f45fef29975585df7e26cb43aa3cc7"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/sonner.json",
+            "contentSha256": "d5178ce4c7834d3f46d261698395b498b8f45fef29975585df7e26cb43aa3cc7"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "d5178ce4c7834d3f46d261698395b498b8f45fef29975585df7e26cb43aa3cc7"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "2dd975ad2170ba2570b00e58713dcbda90f26a7fffdaceb1ef7255f450c2d2a6"
+          },
+          "modification": {
+            "status": "untouched"
+          },
+          "api": {
+            "digest": "sha256:20e7b633f862d2fe6949286b0d74d594cd384f9856fbfe7483f48d85fcdfdad8",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/spinner.tsx",
+            "sha256": "0082f12837c5e33784d1c1195fe141e0ffc05040defa2333e8ad1ffd74b1e494"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/spinner.tsx",
+            "sha256": "494f71fd2733709d0e43be44e3353d9df215b370137af0195251cbdfdcc9e17b"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/spinner.json",
+            "contentSha256": "494f71fd2733709d0e43be44e3353d9df215b370137af0195251cbdfdcc9e17b"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "494f71fd2733709d0e43be44e3353d9df215b370137af0195251cbdfdcc9e17b"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "6916679a40ad1c7624520de5eaa7b337635e81f9a76413201267f8619844646f"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/spinner.patch",
+              "sha256": "eb338ee3af6142f8e84bcc9d1ce8e9e65bade6c931fdaf214cc46d518f2331ef"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values.",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-11",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/139"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:97570dd701764cad60c48793a1ae7bf1fe06bef88da4ddcb20f7a914b2d0752a",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/switch.tsx",
+            "sha256": "90007b3117d764ebb33ab250bdb1fa436347e71d3601e30438117d017f29be61"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/switch.tsx",
+            "sha256": "87aaf20b3209fabbcf0a9520c8b34733ddf2c91524c80ec72ed3dd3684f1bca3"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/switch.json",
+            "contentSha256": "d232e2ffcfa122c59099872bcb8395eaad36d42fa9d2e0e40382ad19994065e2"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "d232e2ffcfa122c59099872bcb8395eaad36d42fa9d2e0e40382ad19994065e2"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "d232e2ffcfa122c59099872bcb8395eaad36d42fa9d2e0e40382ad19994065e2"
+          },
+          "modification": {
+            "status": "functional-extension",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/switch.patch",
+              "sha256": "112546ea773dc8db6081e16f68db2dfc78de9b4d6a9e28c7ac0215342e9827da"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Invalid borders and the switch thumb read component tokens that follow the code in light and dark (founder decision, 2026-12-13). The checked thumb offset reads component.switch.default.thumb-offset and component.switch.sm.thumb-offset instead of translate-x-[calc(100%-2px)] (same resolved values) and is negated in right-to-left documents, where upstream's physical offset moves the thumb out of its track (founder decision, 2026-12-17; OI-063). Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-17",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/227"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:a47e3a855c12320745c6c9dbe61916fefd41e464e6d0923a04975a357b2e96a8",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/tabs.tsx",
+            "sha256": "072f709b64a082df66375512d4a6dd82823f05ee099590934a5bc9fa07e98f2c"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/tabs.tsx",
+            "sha256": "1eda25325a7aae9184224247d837b94f98f162d4f697740cc2b1bd53bd35cec6"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/tabs.json",
+            "contentSha256": "958b817b256cffae986d046168b70dd0153d542b4c521ee8bbdda349010011ef"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "958b817b256cffae986d046168b70dd0153d542b4c521ee8bbdda349010011ef"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "958b817b256cffae986d046168b70dd0153d542b4c521ee8bbdda349010011ef"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/tabs.patch",
+              "sha256": "ae4075925b86efeaa48b404db5dfe9aba47e1623ffa28544f54eec9dfd59edb5"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Dark-mode colours read light/dark semantic colours that follow the code (founder decision, 2026-12-12). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/263"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:5988d8acdaefc537ff7261544d2626fbc11fffa6480ecfb5542848c92cc950dd",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/textarea.tsx",
+            "sha256": "737dd7d159df1e73790af7cc78f53f74b3af4e5f8249275e56a59c059dda6355"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/textarea.tsx",
+            "sha256": "8f527c89dec40a9b372376dc93d2ebb149bfd82f209856d110ead1aabec19c6a"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/textarea.json",
+            "contentSha256": "82601c91ffc6c727d924162c78d7cb853114bcced4e2eb922a68ca12d4239c0f"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "82601c91ffc6c727d924162c78d7cb853114bcced4e2eb922a68ca12d4239c0f"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "82601c91ffc6c727d924162c78d7cb853114bcced4e2eb922a68ca12d4239c0f"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/textarea.patch",
+              "sha256": "7b131c08e9b2bb90f6426b3d8507740ce6663931b9314c162de98d36982ab1b5"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Dark-mode colours read light/dark semantic colours that follow the code (founder decision, 2026-12-12). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-21",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/259"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:e4d416220b4daf2abc593c6d1e2b4f9f30f1cb598eb6651ac733533301ecdebd",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/toggle.tsx",
+            "sha256": "d71985ae335dbf2ea2c6f139a7048ee6e08b1ae2fa46ea8496abc61303f016b2"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/toggle.tsx",
+            "sha256": "b53df3a8d6ad7ae3853a5e72f8bbf11e39daababfc8b0e369347b355eb9af120"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/toggle.json",
+            "contentSha256": "48ab6456afc25c4cf79537252cb9512c5c2846d2b1796170eab8aca91ebf7ddf"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "48ab6456afc25c4cf79537252cb9512c5c2846d2b1796170eab8aca91ebf7ddf"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "48ab6456afc25c4cf79537252cb9512c5c2846d2b1796170eab8aca91ebf7ddf"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/toggle.patch",
+              "sha256": "a26ba6a1d5e64b5bb7e80e7827597de17749c7a7109161b3e80fd1b0ac6b4256"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Physical inline paddings and indicator offsets become logical (start/end): identical in left-to-right documents, following the logical contract in right-to-left ones (founder decision, 2026-12-12). No arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/263"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:c943bdcdcd92c62382137c85c5635905fc0f3dc1b483ab5ed21a93be9aebdcbb",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/toggle-group.tsx",
+            "sha256": "3acc834b49ed53c0a51df273d1588c0e2dfcb9f1bfed31af61f4b6f60a69ad52"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/toggle-group.tsx",
+            "sha256": "2562e00c69ad2ad15e4ce9fdbcf4c9cc42223b7ce7340db0ad3d203f23177c21"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/toggle-group.json",
+            "contentSha256": "143ec051e67e2d31729ba87f2a4bd7ab82efe9b82c6e68c0358bc814fbdea997"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "143ec051e67e2d31729ba87f2a4bd7ab82efe9b82c6e68c0358bc814fbdea997"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "ea72fb41374a94a1585e282cc77b4c90de0c50715f912286646ec24f4c092c2d"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/toggle-group.patch",
+              "sha256": "0662cac9de74b64b86eeece751629a34ad342507c3cc4830979b99e41cd97cc6"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/265"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:a93a5de13d0c0813bc1c2d30e088de2e47cbce26d5b6659741d3d15913fe55aa",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/tooltip.tsx",
+            "sha256": "6abfac982a9453ade9d6af7936cfacd30ccf58ed55a39299989929dc0b3b25ee"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/tooltip.tsx",
+            "sha256": "dc5ec917d8276af9d66e7c951b0608d67c149bcb311072166bc8ce67ee2b7488"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/tooltip.json",
+            "contentSha256": "f83d5f511812573f4ac98b866d397a46fda0f27eeb0af0ea89af01969eefbc5a"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "f83d5f511812573f4ac98b866d397a46fda0f27eeb0af0ea89af01969eefbc5a"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "f83d5f511812573f4ac98b866d397a46fda0f27eeb0af0ea89af01969eefbc5a"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/tooltip.patch",
+              "sha256": "fb619f450198813490d6a9fa4047a0559a72d5eada9d0aeb804db8e48cab6ad5"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values.",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-11",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/140"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:605f3d83cca1ee2c4cd37acd24da08e5633bb0e928e72a8baf75210459a796c1",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/aspect-ratio.tsx",
+            "sha256": "6df19df6b983c450361081b695dbf3541a6fe4a9d2ec148766991e4eb0bf6473"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/aspect-ratio.tsx",
+            "sha256": "6df19df6b983c450361081b695dbf3541a6fe4a9d2ec148766991e4eb0bf6473"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/aspect-ratio.json",
+            "contentSha256": "6df19df6b983c450361081b695dbf3541a6fe4a9d2ec148766991e4eb0bf6473",
+            "fetchedAt": "2026-11-27T08:53:10Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "6df19df6b983c450361081b695dbf3541a6fe4a9d2ec148766991e4eb0bf6473"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "6df19df6b983c450361081b695dbf3541a6fe4a9d2ec148766991e4eb0bf6473"
+          },
+          "modification": {
+            "status": "untouched"
+          },
+          "api": {
+            "digest": "sha256:9f1fc3077a5c78b555a225a09e566d2a8f47a798b92564139088030fa8ca169c",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/empty.tsx",
+            "sha256": "30f35ffad879d136359d54416223f11e70f8960a7875878412d1c38e19e9ee39"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/empty.tsx",
+            "sha256": "05c419160ac0226973f6f00d7d8865dc46645a75ea0697138992cdbc736efec4"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/empty.json",
+            "contentSha256": "5cac88b6f80f40cf4aa5e4c3d5a6810f43e132a24032d1c55a7aecdae446cf15",
+            "fetchedAt": "2026-11-27T08:53:10Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "5cac88b6f80f40cf4aa5e4c3d5a6810f43e132a24032d1c55a7aecdae446cf15"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "e339e4d7659e7225968edc5c2cea047eb6946e723ea0591cde93877000bc1808"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/empty.patch",
+              "sha256": "3f297d542f2c41809ee783deca9d3bb3ac1b68063a2dc02bf59705c5e2cf0743"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/263"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:d590b9077655d304630d8d6d52ca9b70329df53d0438d24ab913693be8a82907",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/item.tsx",
+            "sha256": "a36f3ffbd963033d2bfc67a8ad14e650030771c50f8f19efbec2b8cc2f044171"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/item.tsx",
+            "sha256": "dcc8a3fbb7d58d32413b31b51d5ec636b9573c5ad3ebe258a3b4a03ec23670cc"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/item.json",
+            "contentSha256": "978f1936e52629e7039037221be56be9b82473a3303fefa660fa7a57dd332516",
+            "fetchedAt": "2026-11-27T08:53:10Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "978f1936e52629e7039037221be56be9b82473a3303fefa660fa7a57dd332516"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "454afc1c01cb353f69bb6214501ebdc7c911d1ac8c2ebfdd71d2a88808125e71"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/item.patch",
+              "sha256": "764321f05c739674befcc2fff681d88757048730fcf1dd0cad71c66807c66ecd"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/263"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:bd51567d906ef458cc38bcd899d5d19b095db3942c2b2349b4897f27f68c3dc1",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/radio-group.tsx",
+            "sha256": "9b2ce11e7f7b3c54094a110d0c8459d6c077b5786a65e7fc475dc5fa57d22608"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/radio-group.tsx",
+            "sha256": "c27fecb49f924d324d8c3d1354434508be0b59f202878d9713b8c1af1ebf5afa"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/radio-group.json",
+            "contentSha256": "f779542f2370b82fcbb91278fb94f7ad4af59d0f36512633492604b27da48e8d",
+            "fetchedAt": "2026-11-27T10:50:31Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "f779542f2370b82fcbb91278fb94f7ad4af59d0f36512633492604b27da48e8d"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "f779542f2370b82fcbb91278fb94f7ad4af59d0f36512633492604b27da48e8d"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/radio-group.patch",
+              "sha256": "141bfa82f4f87e373ce0d35ee565fdd4e20124d9feed4eedcd5719c257ac7154"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/263"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:f2fbfe470943189cca3b7397cce28a6ded1ed2e7fd29fe340e9808913458e495",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/button-group.tsx",
+            "sha256": "46c4f10aa2caf21e543e3720399eb196bb54b6bed3647a577678b5d64403f70e"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/button-group.tsx",
+            "sha256": "23c66d61df078fb1604fa7ba3ad8d16550adbb2243af36584bb94d62f014914f"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/button-group.json",
+            "contentSha256": "caa93aa4cfa2f60d40f6160e23b2e44a7ea3e4c5938b6dc6e0ed891b4bf0aa06",
+            "fetchedAt": "2026-11-27T12:17:07Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "caa93aa4cfa2f60d40f6160e23b2e44a7ea3e4c5938b6dc6e0ed891b4bf0aa06"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "8c091198a9a4fe7fa3359834087727addfd5ac4c1259689632220389215b33c1"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/button-group.patch",
+              "sha256": "1e32763de4dbb61ea3889d3a7198523a521c8cc5fb0bb21d1582f59f6ad5f5fa"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/263"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:89a70906af8ebe740ec7b9a6f36884b3b983054e0e9ef65c423bce69201272ad",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/native-select.tsx",
+            "sha256": "dbfd8ab5829208effaffe8326af8223ce1f0de1b9af4e2b524b613eb004b3133"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/native-select.tsx",
+            "sha256": "a96068a0bf403eac169f8b1e605f314dd268dde7ee2841ed72ff2b41cd944875"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/native-select.json",
+            "contentSha256": "17552c2df3b8f5ee44675979c3c29a02f48454e9204f2a02b64f4b7f28bdfc2c",
+            "fetchedAt": "2026-11-27T12:17:07Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "17552c2df3b8f5ee44675979c3c29a02f48454e9204f2a02b64f4b7f28bdfc2c"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "93262e9e6c108df664725a0043f0c06ef844e173088b18c0f807e753e2f86d22"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/native-select.patch",
+              "sha256": "dc4ed4152c829d942a3bccf7d6b6da45a8c5707cebac41ce63f35c56c19cacfc"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Invalid borders and the switch thumb read component tokens that follow the code in light and dark (founder decision, 2026-12-13). Identical resolved values; no arbitrary values.",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-13",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/164"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:218124204ada23d2f3a8177e595eec8a9dd9a09a656097894ec6ede8789a709c",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/input-otp.tsx",
+            "sha256": "fa4ba1c6c2993adcb58a67d0b6b886558148dcb43b151f1b2b6628d36cd27ea5"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/input-otp.tsx",
+            "sha256": "8f540b9de861859602b3fbfffa5af76045877498aad5401aa4d1e8d94e1f8922"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/input-otp.json",
+            "contentSha256": "800f2398fc404a1fa529d7af8c7647e22553205c482a15bc0c26775f145a6465",
+            "fetchedAt": "2026-11-27T17:41:20Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "800f2398fc404a1fa529d7af8c7647e22553205c482a15bc0c26775f145a6465"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "bde6c6132e01a75f3dcb890028304cd9929e85a5d6ec81150fa30d2206fb190d"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/input-otp.patch",
+              "sha256": "de1ce0e39f8bbbddc25844a1c3a483117273665fcb2fad6be6b02df00c181411"
+            },
+            "summary": "Reads its design tokens: the container's gap reads the Input OTP gap token (8 px), which base-nova's cn-input-otp marker class (gap-2) gives upstream but the registry build leaves unexpanded in containerClassName (DSC-075), so groups and separators are 8 px apart as in shadcn's Nova style. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/263"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:c56d1d9ac380375f0078b4fe376a14ebea6bbb5e22a6d4e17c557f3cd6ee4b79",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/accordion.tsx",
+            "sha256": "38ff6418a104451f3609e0e061a8740d533d570f2de57538db901a52441bee5a"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/accordion.tsx",
+            "sha256": "2322a35cef124ca359476584e209bb21bc5c4b233b4dfdffc1a2c7a7839cad4f"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/accordion.json",
+            "contentSha256": "ad36d3b4996e7ca212175c5f9e0f5b19f8dc737572a0ca1a685ebd4193ed8351",
+            "fetchedAt": "2026-11-30T13:59:21Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "ad36d3b4996e7ca212175c5f9e0f5b19f8dc737572a0ca1a685ebd4193ed8351"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "1ec19686c56b2df3c1ab4f7cf8c3aae03dbbf959dce207c7c12a9dcd1e1d3bb2"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/accordion.patch",
+              "sha256": "fd5862858bb1431e8a723df0b337597aa0001881cdb08aab8de0a45b7b7df761"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values.",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-11",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/139"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:d0d32bdfa990ecb356c7c51c336a8a6e8a5772d6b37b85a72e6de50bf4a0b372",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/breadcrumb.tsx",
+            "sha256": "9958482797cc42819350270057a95e0c6f58d61a1b423f25b036be7ede447074"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/breadcrumb.tsx",
+            "sha256": "006bb74f110ce68ff5a0bc4846616561aada5f1df8dac042a2c8aef80d55ab73"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/breadcrumb.json",
+            "contentSha256": "ff4288a3629605b172ba5222a51215e16b9b3ada29aafc47ca0fa27963f391b0",
+            "fetchedAt": "2026-11-30T15:07:29Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "ff4288a3629605b172ba5222a51215e16b9b3ada29aafc47ca0fa27963f391b0"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "cbd2b85e7a0097438855ff1bba8ac0cc3d1229e4c94bda3d52176fd22ea2ac62"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/breadcrumb.patch",
+              "sha256": "8e7ae7a8f7b6082dd71aa59d25d7554373a5a9d8bcc756ec55868f0517101858"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values.",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-11",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/139"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:142c80ac9e8138f5c3e2828c2327d1a63e97648ccc76cdc4ce5409ec67878334",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/pagination.tsx",
+            "sha256": "22b93853e1072cf7184bbf807de88f93739c3670b4af7fec0b399a7f8885de9e"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/pagination.tsx",
+            "sha256": "71bc2c0a87e62898ddb261af9b9f66959dbd806dd231704c4b54c7452fc725c7"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/pagination.json",
+            "contentSha256": "704e344b37ef890df419b5c226dca59d00605e59bde705f5e4aa2bdedef3dbcc",
+            "fetchedAt": "2026-11-30T15:07:29Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "704e344b37ef890df419b5c226dca59d00605e59bde705f5e4aa2bdedef3dbcc"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "cc9f341b4c2599fe9b2b0a3dea86630b3fcfe3e1647185fd7d8d5a7a96da3c50"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/pagination.patch",
+              "sha256": "1b864da4a0661c675a021a5c74b76506ffb20a25307898d52078f4622526d6ca"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Physical inline paddings and indicator offsets become logical (start/end): identical in left-to-right documents, following the logical contract in right-to-left ones (founder decision, 2026-12-12). No arbitrary values.",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-12",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/158"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:e27010ee22f8c314228613c6133444c1ca7dafc6a6eb7d30e96060968e7b3a74",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/table.tsx",
+            "sha256": "e37b4d002a2c8efd5d5df6c6e138c1b855eb54cc2d1a24114af4cde015a9ed42"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/table.tsx",
+            "sha256": "77d15e11fcf1fb2f5e1b814aa64868e7644bb59c5e1498ecb93bcbdca1c7a070"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/table.json",
+            "contentSha256": "749b0501e97591f8d7c9ef81366d636e4b47857a15a28e6cf3b87841232e74bf",
+            "fetchedAt": "2026-11-30T15:07:29Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "749b0501e97591f8d7c9ef81366d636e4b47857a15a28e6cf3b87841232e74bf"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "749b0501e97591f8d7c9ef81366d636e4b47857a15a28e6cf3b87841232e74bf"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/table.patch",
+              "sha256": "5c2ea89c7fdf728c096cfac604877023d1a01872e99c44832a4dbaa86aa6dd32"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values.",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-11",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/143"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:c2eff969261720597ebaae9a8eed0566e7542d02ead0294987b0103cb3e7d1a2",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/scroll-area.tsx",
+            "sha256": "5741a1214fe857dba47d26e0602c9804b1b89a0a2489dee4473385bec2805534"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/scroll-area.tsx",
+            "sha256": "7e49845827447091a6493473779a05ba45cb8302e3703a6f9e4225dd6315cce2"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/scroll-area.json",
+            "contentSha256": "829549f352f1e56dfe887446bcc3d1707c0ced739a9efcb75f0af364cd88c581",
+            "fetchedAt": "2026-11-30T15:07:29Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "829549f352f1e56dfe887446bcc3d1707c0ced739a9efcb75f0af364cd88c581"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "829549f352f1e56dfe887446bcc3d1707c0ced739a9efcb75f0af364cd88c581"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/scroll-area.patch",
+              "sha256": "be3b3f55c378755b603043cc3ecbfe9c3cc4d0f7049397a15091c43295ecfe75"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values.",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-11",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/139"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:5085548c3fb2224f86d34e972a95c7f76762a2047fe0ec1b5a999970b1ec5477",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/resizable.tsx",
+            "sha256": "bf6969e5c72c4374c27daba8201bc84de117ff810472e6c40ade3dd25c08651d"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/resizable.tsx",
+            "sha256": "7971b48619d5e322ca95e29b2a2ff72eacb95b730d1fcbdead94511dae056e83"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/resizable.json",
+            "contentSha256": "c45c4e1a32aefb83d60406366e2368b9d8a6e772406f8b964154e7202d6304f7",
+            "fetchedAt": "2026-11-30T17:12:37Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "c45c4e1a32aefb83d60406366e2368b9d8a6e772406f8b964154e7202d6304f7"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "c45c4e1a32aefb83d60406366e2368b9d8a6e772406f8b964154e7202d6304f7"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/resizable.patch",
+              "sha256": "57921a580f66ff5e3e7a539a7c45d3c0a4e91c4083f7a079efdc16b287db89a3"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values.",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-11",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/139"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:e323b3ff90909088054c2e134a02a484aea9917357ec06afd8dd0d645ed76494",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/carousel.tsx",
+            "sha256": "057b6d68aa1bf20aec40a51e8d2585d7c90c31c6fb2f261390a1db9b2cc16f88"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/carousel.tsx",
+            "sha256": "d2c33f0ae6b64f5d6ba8d6ad467322008008621fff6b09e9f6d8e21011849123"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/carousel.json",
+            "contentSha256": "64df310fc76336a5b1307bb736d5457fa3767393d4c5ff884851ccee568c8b6c",
+            "fetchedAt": "2026-11-30T17:12:37Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "64df310fc76336a5b1307bb736d5457fa3767393d4c5ff884851ccee568c8b6c"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "7cb0820eb976544895da1efa2b7d350bd73e65586c62c0a7fad9a6896c9fdb8d"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/carousel.patch",
+              "sha256": "cf23cdf693fc529c5e64abb57fd68e96e755926c1f5d7f7eef02f8e250520fda"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts). Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/264"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:ec5f5a03caea75445c1840b7c38543015740851c73bd212d9abec804d1009a80",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/popover.tsx",
+            "sha256": "d2e8a5346992e8754db3e7fbcf7a2133862d99e7502630dfaebb2c45223f92b5"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/popover.tsx",
+            "sha256": "935bab728b60fd867384ebc6097d6a46c937423e015503e0251999b686f38bb7"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/popover.json",
+            "contentSha256": "b6bc5045e7b67414816f813788b5f699d0cc5e4a23debe76c89a6ddb68079c26",
+            "fetchedAt": "2026-11-30T19:19:34Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "b6bc5045e7b67414816f813788b5f699d0cc5e4a23debe76c89a6ddb68079c26"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "b6bc5045e7b67414816f813788b5f699d0cc5e4a23debe76c89a6ddb68079c26"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/popover.patch",
+              "sha256": "3fcf4ad09193374fa7b3f4a914ec03add56c8cbe719bb1852fee25107f1c64a4"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/263"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:bb50f2d5e16ab8956631f09720f097f41eb62daded5a164f09281ab8f1a15913",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/alert-dialog.tsx",
+            "sha256": "b74fc1f6f30fc477a52e1ceeb76c12b804ff99d070884ea0cd17fa811472f7f8"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/alert-dialog.tsx",
+            "sha256": "86a20c2cae7d8a686dded2ca61b84f8c0bb4c9e56cd5f423eddac87827469caf"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/alert-dialog.json",
+            "contentSha256": "c84bd1caf46c3e7bb2d2e5b654aa87b2bcdc6bacc2a985cb30d6ccd8dce4e1fe",
+            "fetchedAt": "2026-11-30T19:53:06Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "c84bd1caf46c3e7bb2d2e5b654aa87b2bcdc6bacc2a985cb30d6ccd8dce4e1fe"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "b50ef7efc40a41078736e0635159aa5977bf49247c5709de3430419d38eba63a"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/alert-dialog.patch",
+              "sha256": "4d752fc9ef202982d79363f2126f5a223a664285291b1c6f200470ce6b701bb1"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/263"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:93c3f90711184875e3802049be58433674b533751e2a1ef4a202e605f7e8abc3",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/sheet.tsx",
+            "sha256": "5b0a4502630c7004bd800a72580b5f232614d0c470280cdf5918321ff98895f0"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/sheet.tsx",
+            "sha256": "5816119da5f3468b0b91d2c65bcf6befe1d769b7867e236b9f18db83908581cb"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/sheet.json",
+            "contentSha256": "7db65922fb40d9a1204527620b7469040259758595ae871bd7274305398c03de",
+            "fetchedAt": "2026-11-30T19:53:06Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "7db65922fb40d9a1204527620b7469040259758595ae871bd7274305398c03de"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "f5754bb9574b943fd219aa02d29ce701632a9f14d713f2ea5d68f097032e8d21"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/sheet.patch",
+              "sha256": "68c2fd0b4efd49cf777a870b6b886d1b63b585033524e366f5a3847616e56e75"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/263"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:f5550ba96a1f706fae644265a1b7b4113c440ee6beecad32d19f12c6ac0900ae",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/drawer.tsx",
+            "sha256": "211b7786bc921046ee61212a476bc29f00a2a887627c73299aab7789fd0baf24"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/drawer.tsx",
+            "sha256": "7180299dff3cc1659ab75130f0521ba485e18b38625b904e1da4049f23479060"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/drawer.json",
+            "contentSha256": "bf78b90781d6000c16d299f938875767356a250799909f56f0a783b172489f00",
+            "fetchedAt": "2026-11-30T19:53:06Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "bf78b90781d6000c16d299f938875767356a250799909f56f0a783b172489f00"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "a2e2ca83d554ddc7a9579d2e67fee66f2d4300f9c9d5bf4c75446141cd6cc63a"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/drawer.patch",
+              "sha256": "ee2871d750e91a4069228f3521492c2a2b3229a0a6fca4a14cc7a833e07765c8"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/263"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:e93cb21e8ac8b075b8a850b104007537f3283fabc14f1b93a9c631cc455f8c01",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/context-menu.tsx",
+            "sha256": "9d717fd284387908baa7a548fabc5acdb50d31952e9eb7dd6f2d289d8393077f"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/context-menu.tsx",
+            "sha256": "e4359306eb2242681388aa1b3a541de49dce46c375db1593f8d3362f6bb023ca"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/context-menu.json",
+            "contentSha256": "5be9c316de7e552c1a80e8d3ac8b1a94f9e6692b884632c47a14e9e8e5db0b22",
+            "fetchedAt": "2026-12-01T13:14:21Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "5be9c316de7e552c1a80e8d3ac8b1a94f9e6692b884632c47a14e9e8e5db0b22"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "e21f114b58310cb4d14e24932d228923ad2dfaea39587659236728d59a8fe548"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/context-menu.patch",
+              "sha256": "a867189bfcb8750f2e94995a01adac1d7799efa9a2ec9a3c4ddb83781fdba01f"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/263"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:e39f71865af46ebdba691306a2d91305fba7a0637a9b4cef057f55ced22ca7b7",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/menubar.tsx",
+            "sha256": "2ce82d71b0b1234fc32e7fe75f95b9066d5e627d69466c979cbba1a537096145"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/menubar.tsx",
+            "sha256": "0abe1b7b30525404044f1bf693e2a31f624260aec61a6d19271ac1c21f9cc26d"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/menubar.json",
+            "contentSha256": "6fae0773219629adf30c3ae5e8f68adc3ea8890f1c909f9e60bce5a0831b5a35",
+            "fetchedAt": "2026-12-01T15:20:35Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "6fae0773219629adf30c3ae5e8f68adc3ea8890f1c909f9e60bce5a0831b5a35"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "e3f170bf9e9bc3dfce956f6f21213650779952fd7b9f586ce2068f6439654117"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/menubar.patch",
+              "sha256": "2e93ca0463840a7c1aaf5517ce794537669c9542ab7c7ac167781ace24ba06ff"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/263"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:7d2d7b19b141e95e341bdccb48148e8b1c0644be6ef87881e9740940e1a13fe0",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/combobox.tsx",
+            "sha256": "ffc97f088a26359e10b77d06c1bd95901f139ed9616703e44f314aa0b12935ae"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/combobox.tsx",
+            "sha256": "214523dfe45facff2d8ddf4e07fe048a963278431bea997387fd5d21466e19fc"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/combobox.json",
+            "contentSha256": "0df11848e07ee063e55845f475fe89797299079b0951a016a0784ddd832aff65",
+            "fetchedAt": "2026-12-01T19:51:11Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "0df11848e07ee063e55845f475fe89797299079b0951a016a0784ddd832aff65"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "ccc44c4aa4afca181f04a174359689b1cd55989f511271ac738c79c881e90010"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/combobox.patch",
+              "sha256": "fdaef5c6751b7df50dcb39d79b9aea3625a3f6cdef680b8ede1ce60b2549b46d"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/262"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:2d39272d58ede8b0a9a1776769acfd8197a62ebe63660f4fb0ed0a6347ec4538",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/navigation-menu.tsx",
+            "sha256": "063799481c89441c949ca3a870e2d927562c83ddfbf972835eaca702acf9cc8f"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/navigation-menu.tsx",
+            "sha256": "37074909a349319adc1f90ab122c46730103b5bf752915de27fb10ab25b90f65"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/navigation-menu.json",
+            "contentSha256": "c5a00b4a8247724a86f93ccc6e128954b6dfdc721b000ab3eecce36bfca15f84",
+            "fetchedAt": "2026-12-02T11:51:19Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "c5a00b4a8247724a86f93ccc6e128954b6dfdc721b000ab3eecce36bfca15f84"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "ff6d85222a27ffa54ce6a20ec3203e293b04e188ac05d28fc43f28dc1aaa175e"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/navigation-menu.patch",
+              "sha256": "bfc6331a00d44a7c27de3acb5cc7c4a0b55354d1d23169d6701ff18ae8b8d1e3"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/260"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:baacdcff2496681128adc2b9cbd25b67cd199c0828ab31e1400192ca7ee67002",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/toast.tsx",
+            "sha256": "e51a5d2e9876c04db7e16259620964cf5031a55e4b263df11856be37f50ff9b9"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/toast.tsx",
+            "sha256": "7109c9718288d39c49fe62e5a55a19a63a56ab60e950619df64d30d63564c0b9"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/toast.json",
+            "contentSha256": "6d85d6762db4d66461a06db4f531a606357a2d8a554f1f094cda4662db7e85bf",
+            "fetchedAt": "2026-12-02T15:05:00Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "6d85d6762db4d66461a06db4f531a606357a2d8a554f1f094cda4662db7e85bf"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "55d80cff3e6734c679f106ca3eaf2899711a7e49222af10a9f1dcd393d383dcc"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/toast.patch",
+              "sha256": "0d14e72a5916bc0150e2d426f6e34d610ad0023ce6b9a929161b6d35ed4470ca"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values.",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-11",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/152"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:37ba8d17db0935b5b81db3637ef8b3f971e20745a1a4c043ab113e360b8594fb",
+            "unresolved": 3
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/message.tsx",
+            "sha256": "2d1512bc60d95f21c82420d2d47e069660acd17259fd6de6c2ccf4cadb75d8c0"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/message.tsx",
+            "sha256": "b57f3c9921ceb0695cb8164c7be8ce229519f2b485b95923bb980a5e39e11c72"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/message.json",
+            "contentSha256": "64e9ae0f9d1e268b0ed7b738a53d374d273fe1e7e2dd7b35ad7417e50a9bbe6c",
+            "fetchedAt": "2026-12-03T10:26:00Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "64e9ae0f9d1e268b0ed7b738a53d374d273fe1e7e2dd7b35ad7417e50a9bbe6c"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "64e9ae0f9d1e268b0ed7b738a53d374d273fe1e7e2dd7b35ad7417e50a9bbe6c"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/message.patch",
+              "sha256": "e488226c0450d2ac664c75db8983e7ad01bfc1c8d008c2314521c041600bd81c"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/261"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:efe364f3b5a72ccba8b3435563ebc685fed500808baf09600f4c276f76285d95",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/bubble.tsx",
+            "sha256": "5ca619a6668a0399686b2d3a18ea08757e067ba59ba5b65e9fcef3aca3ccbf3e"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/bubble.tsx",
+            "sha256": "7b997c07146c49b4d3371272b937bc4f1b9852b3c47150de1537997de0ea85a0"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/bubble.json",
+            "contentSha256": "cef49b9490c90d90451037247adedb8671eae234d388f8c30c7b2eac37356983",
+            "fetchedAt": "2026-12-03T10:26:00Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "cef49b9490c90d90451037247adedb8671eae234d388f8c30c7b2eac37356983"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "cef49b9490c90d90451037247adedb8671eae234d388f8c30c7b2eac37356983"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/bubble.patch",
+              "sha256": "a6a6a0c8735a9ed3a642d84ee58cf9d8323dadd6a40522b20bce3a168d42a9c0"
+            },
+            "summary": "Reads its design tokens: the destructive variant's background, and the tinted variant's background and hover, read their tokens (the tinted ones instead of relative colors from the primary; the same values at the canonical configuration to three decimals). Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/263"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:54bf09bfb0fab0a9adef4ad943c6c8a0cc9099cc97eb767e5cb8aac19670fab2",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/marker.tsx",
+            "sha256": "f50ae04209a1aaf6d97057db33263fdef11d39088fd88fdeaf10cdbdc20a3f16"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/marker.tsx",
+            "sha256": "f7daf3c6f9ae5eee31820cd9576d6df3d30b7f348beb9fe4372704812e76384e"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/marker.json",
+            "contentSha256": "6b0a6a0f510ac210bbc71808e2efa9195947db91e9962685e9674f5e802e30ed",
+            "fetchedAt": "2026-12-03T10:26:00Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "6b0a6a0f510ac210bbc71808e2efa9195947db91e9962685e9674f5e802e30ed"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "6b0a6a0f510ac210bbc71808e2efa9195947db91e9962685e9674f5e802e30ed"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/marker.patch",
+              "sha256": "59091335484b0865aef440ef28f6b3f5917f200fe0dc9e788ac4c3a9db6db4c3"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-21",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/259"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:ad4c87333e148bf676a334dc38f1316d6699d694d2cba3410d6bcfd0a68af874",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/attachment.tsx",
+            "sha256": "3714c8a3cfa1c967cfd08d4b3d397637a595c62506b628b503492bf55e60846e"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/attachment.tsx",
+            "sha256": "8990c8ba1b1737acdbaf847aae6360ae544700beac7f3f53e559a57b04a48bfe"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/attachment.json",
+            "contentSha256": "a9f6d071c1e70bda93ed42d690e52bc1fecbf27d3afcf05e3096dbdc42f08a24",
+            "fetchedAt": "2026-12-03T11:27:19Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "a9f6d071c1e70bda93ed42d690e52bc1fecbf27d3afcf05e3096dbdc42f08a24"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "c2e378aed9b2d11e0b0d910443a128a5fa67e58a748e1acc8cfb9d8122036c77"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/attachment.patch",
+              "sha256": "09b4574627fb44dfe11c99e05d7dd7b1315ce3451229787aa2c6fc928488f70f"
+            },
+            "summary": "Reads its design tokens: the error state's border, icon background and description read their error tokens (Figma's red, a very slight shift from the code's red; transparency levels unchanged). Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/263"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:97c4fe75e7928b478864cbb22055f5591ce440d3d78fa45b2696eed9ae552135",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/trace.tsx",
+            "sha256": "a31fca3ee83ea9d001a634578539b4e9c220f93fe8eabd65789f9b37366baeb2"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/trace.tsx",
+            "sha256": "39aa939c4845029793d98bb9f4d9814686be0198ccee257cc198da276294ca79"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/trace.json",
+            "contentSha256": "caf842955e70affef04f8082f54d90e027e1f267d2eb3ba8b69290ed7a6ac924",
+            "fetchedAt": "2026-12-03T11:27:19Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "caf842955e70affef04f8082f54d90e027e1f267d2eb3ba8b69290ed7a6ac924"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "f03ab1824e7312d00623f052a611497372a654cb33f5e6683b19ac53952f93e0"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/trace.patch",
+              "sha256": "f1b0125e0ba63addd63cfe7e4bbeb32532ea8fd922bd55f87e0c08a85c3c15d3"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-21",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/259"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:0083c423d43be0521a4a9d505cf09c545c060dff155a40c314682097d2e78d0d",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/code-block.tsx",
+            "sha256": "24e188ea7e916eba234da400e2ad7ea8275d53160feb9a4d2b7f085c0862ace5"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/code-block.tsx",
+            "sha256": "66ae50e6a08ca54a0ffd8be7f71cb4f60002a0e0cb592910d85e8e2d839cca0a"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/code-block.json",
+            "contentSha256": "226b3c2e6114a8e1adaf5d594276ce0bcc92da80a6c85dfdc20478eccfbf7657",
+            "fetchedAt": "2026-12-03T16:32:13Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "226b3c2e6114a8e1adaf5d594276ce0bcc92da80a6c85dfdc20478eccfbf7657"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "83d58cbb22cca362ceea61a9f9f8b25d046d6dda4a4dbfbd3a8f6dbb85c1b38e"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/code-block.patch",
+              "sha256": "2bb61c520077788f7c2ca9583e3fd5145e7fcb6542a148ead6b98b165a00c041"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts). Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-21",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/259"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:90e8cc4d1fad2993b5ddd4cddbdd4ca7ac13d1a7b3e2fe8f3a755056d35e39c8",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/hooks/use-highlighted-code.ts",
+            "sha256": "52c87d08f21b66b45ae7b724c9e1bd20694dd86ff75ee03e9ff35aa7af5461e0"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/hooks/use-highlighted-code.ts",
+            "sha256": "9b38f33a1d4ff92cc8bfccd171779a00d95567fdd479532771c8616f9203b3a0"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/use-highlighted-code.json",
+            "contentSha256": "289f262ccce5c36040e2c9b9fbaad04354ca6fb036186bf2180cf1e711a48d3e",
+            "fetchedAt": "2026-12-03T16:32:13Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "289f262ccce5c36040e2c9b9fbaad04354ca6fb036186bf2180cf1e711a48d3e"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "52c87d08f21b66b45ae7b724c9e1bd20694dd86ff75ee03e9ff35aa7af5461e0"
+          },
+          "modification": {
+            "status": "untouched"
+          },
+          "api": {
+            "digest": "sha256:f4be4827074e61243166224886e72a1d12da9a694538daca6574f43846c0efa9",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/lib/highlighter.tsx",
+            "sha256": "ab3cfd4e09735bf90735e851dfe5bc4f17151f3f36b9d4d55e9cd809b1aa2b9c"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/lib/highlighter.tsx",
+            "sha256": "ab3cfd4e09735bf90735e851dfe5bc4f17151f3f36b9d4d55e9cd809b1aa2b9c"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/use-highlighted-code.json",
+            "contentSha256": "ab3cfd4e09735bf90735e851dfe5bc4f17151f3f36b9d4d55e9cd809b1aa2b9c",
+            "fetchedAt": "2026-12-03T16:32:13Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "ab3cfd4e09735bf90735e851dfe5bc4f17151f3f36b9d4d55e9cd809b1aa2b9c"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "ab3cfd4e09735bf90735e851dfe5bc4f17151f3f36b9d4d55e9cd809b1aa2b9c"
+          },
+          "modification": {
+            "status": "untouched"
+          },
+          "api": {
+            "digest": "sha256:e68b5a5138516690485dc7e33369357b8ca9c79a7fd20d354bc00b756e8a52df",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/questionnaire.tsx",
+            "sha256": "aaa4a65dc7f8a1b6db25c0c6dbac534cd1b35f980d874e654127b23d7faffcde"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/questionnaire.tsx",
+            "sha256": "8db2dcd740e76717774c62f0bd834f5f260c737c2c5d4f003364a9414cedd94d"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/questionnaire.json",
+            "contentSha256": "a55c087c6f6c0c7669cca4009f155ef90f1434ec4f5c60e5f0b6ffe024d4a219",
+            "fetchedAt": "2026-12-03T19:40:10Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "a55c087c6f6c0c7669cca4009f155ef90f1434ec4f5c60e5f0b6ffe024d4a219"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "69055933125041d2850cda62188fece151780e1236bb4892eca9659509bff685"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/questionnaire.patch",
+              "sha256": "76ee45eb54d64235509e16a1de0cb211432034ac87410e83dc238781f0c66d48"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Invalid borders and the switch thumb read component tokens that follow the code in light and dark (founder decision, 2026-12-13). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/262"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:7e9c06445a7e31d6c6cc57bc99066d6eb4b9693ee7d051a6c15945ffc0fd96a1",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/message-scroller.tsx",
+            "sha256": "527177152bbd0fdc7b84fab7397694562429e081dac1405525812f5e4fc45eca"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/message-scroller.tsx",
+            "sha256": "385d9b66036e6fcf4b21997914791121c55749223d4f28f95d72862c4bd724c0"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/message-scroller.json",
+            "contentSha256": "aacf4a03cb083bf009758e88faaacb4d8e407506a22aa0841dcc83f6f2b47133",
+            "fetchedAt": "2026-12-04T09:48:25Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "aacf4a03cb083bf009758e88faaacb4d8e407506a22aa0841dcc83f6f2b47133"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "59c562ae19bb1d3ae5e51385f7f957824e94a86b790567ecef4d9e895424a819"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/message-scroller.patch",
+              "sha256": "3e408b6f8a8fb2228ccdfec95d1033c37e39914095a3044f4af6853a453233b1"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-21",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/258"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:9a455106bd02836962a30dfc0cac5d3bcebb60cd0758d32214e2006540aad7d4",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/chart.tsx",
+            "sha256": "e05acf87c929e88d944555d8e1e2db15457c7e10d4d601e04949636002a32f77"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/chart.tsx",
+            "sha256": "cdaa7c2e82aaf7b233c4764cf506cd9912aa1a49d5a02d4fd2f9a8c134687877"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/chart.json",
+            "contentSha256": "1869f68f2eb0108071681c78f3827280fb38212ce7b145139d7ed5d65823ec40",
+            "fetchedAt": "2026-12-04T11:04:57Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "1869f68f2eb0108071681c78f3827280fb38212ce7b145139d7ed5d65823ec40"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "1869f68f2eb0108071681c78f3827280fb38212ce7b145139d7ed5d65823ec40"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/chart.patch",
+              "sha256": "457dce83e75fb9f569851a8f9b433bfd92df960bfa5038465061f1ee88a2963c"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Identical resolved values; no arbitrary values.",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-11",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/147"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:b0a016ec3300afb1057a44da896bc077089e73871834d68a788ae90787d63642",
+            "unresolved": 1
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/sidebar.tsx",
+            "sha256": "659583ea4b60623689a4aeaa4aa8c831c842174c9b98bd7b1e8265fddadb9930"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/sidebar.tsx",
+            "sha256": "f0f4c21b8fa1b4750711711ac7a6833c713cf93a23f1d2143cf5ec26f1661d56"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/sidebar.json",
+            "contentSha256": "d08ce0624ed0a9a5ecb35698dadd11fe12ca87dd7dc78e02e7c5d9b7b5485a70",
+            "fetchedAt": "2026-12-07T18:13:02Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "d08ce0624ed0a9a5ecb35698dadd11fe12ca87dd7dc78e02e7c5d9b7b5485a70"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "29f85b8b5997eeab0ee5efe54f853a7acfdd22a7f64f0e86cb384b2668786e71"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/shadcn/sidebar.patch",
+              "sha256": "ceb6cf78dd1b25a52e313e3dfd1b1a1b5d38f4a6879343759699f030513c55fd"
+            },
+            "summary": "Reads its design tokens: fixed classes replaced by named theme utilities backed by its governed CSS variables (packages/sync/scripts/connect-tokens.ts), merged by the design system's cn (@/lib/cn). Dark-mode colours read light/dark semantic colours that follow the code (founder decision, 2026-12-12). Identical resolved values; no arbitrary values. Parts that differ by shadcn style read their own per-style tokens (2026-12-21).",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-12-22",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/265"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:65b4bda4f9d341ae1fb5d073fc20a500139138e8fd5f14f1213f2f3425fde152",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/hooks/use-mobile.ts",
+            "sha256": "ad0936f84f1df79d3697bfbff9c18f8ad58431c1cbaf2359c6a853b0fcc9f28b"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/hooks/use-mobile.ts",
+            "sha256": "ad0936f84f1df79d3697bfbff9c18f8ad58431c1cbaf2359c6a853b0fcc9f28b"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/use-mobile.json",
+            "contentSha256": "ad0936f84f1df79d3697bfbff9c18f8ad58431c1cbaf2359c6a853b0fcc9f28b",
+            "fetchedAt": "2026-12-07T18:13:02Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "ad0936f84f1df79d3697bfbff9c18f8ad58431c1cbaf2359c6a853b0fcc9f28b"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "ad0936f84f1df79d3697bfbff9c18f8ad58431c1cbaf2359c6a853b0fcc9f28b"
+          },
+          "modification": {
+            "status": "untouched"
+          },
+          "api": {
+            "digest": "sha256:eea6f1fdd0f9a13214053efd444ccbba2ccebe3f95a28978218b48a85a4bf0dd",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ui/direction.tsx",
+            "sha256": "661ff5b9c0dc26edde1226bfedc0ab50976d84f8bae42ca83a38dc3b478fd4d4"
+          },
+          "source": {
+            "path": "apps/v4/registry/bases/base/ui/direction.tsx",
+            "sha256": "661ff5b9c0dc26edde1226bfedc0ab50976d84f8bae42ca83a38dc3b478fd4d4"
+          },
+          "registry": {
+            "url": "https://ui.shadcn.com/r/styles/base-nova/direction.json",
+            "contentSha256": "661ff5b9c0dc26edde1226bfedc0ab50976d84f8bae42ca83a38dc3b478fd4d4",
+            "fetchedAt": "2026-12-08T13:26:21Z"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "661ff5b9c0dc26edde1226bfedc0ab50976d84f8bae42ca83a38dc3b478fd4d4"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "661ff5b9c0dc26edde1226bfedc0ab50976d84f8bae42ca83a38dc3b478fd4d4"
+          },
+          "modification": {
+            "status": "untouched"
+          },
+          "api": {
+            "digest": "sha256:36c671218938f584e1066e81ab6a1ff828384dc9715cee98496ddd981b0b934e",
+            "unresolved": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai-elements",
+      "repository": "https://github.com/vercel/ai-elements",
+      "commit": "ca8be600bfd01b3131f9bf6134b51602a71f4374",
+      "tree": "fe578acf37b83cdc0f0756e105ab61e304bda609",
+      "committedAt": "2026-10-14T17:02:55Z",
+      "license": "Apache-2.0",
+      "reproduction": {
+        "method": "upstream-rewrite-rules",
+        "ranAt": "2026-11-24T18:06:27Z",
+        "toolchain": {
+          "rules": "replaceAll @repo/shadcn-ui/components/ui/ -> @/registry/default/ui/; replaceAll @repo/shadcn-ui/lib/ -> @/lib/"
+        },
+        "evidence": [
+          {
+            "path": "upstream:apps/docs/app/api/registry/[component]/route.ts",
+            "sha256": "f3905e6acaa6ae4e3fb1d9f392a6e342752ee62cc932afa71c6f84c776117e2d",
+            "description": "Upstream registry route defining the content rewrite rules (lines 113-115)."
+          }
+        ]
+      },
+      "install": {
+        "method": "shadcn-cli-dry-run",
+        "cli": "4.23.0",
+        "ranAt": "2026-11-24T18:10:04Z"
+      },
+      "registryFetchedAt": "2026-11-24T18:06:16Z",
+      "files": [
+        {
+          "local": {
+            "path": "apps/website/src/components/ai-elements/chain-of-thought.tsx",
+            "sha256": "fc5dbf976c10d86514a3744a36fe9770d6efd7c0a8b7f011d713d88c5c4d4c59"
+          },
+          "source": {
+            "path": "packages/elements/src/chain-of-thought.tsx",
+            "sha256": "ddc63b036299d636483b2041599248226e05ef01afd9c5e32724e3a849def8c4"
+          },
+          "registry": {
+            "url": "https://elements.ai-sdk.dev/api/registry/chain-of-thought.json",
+            "contentSha256": "5ccfddc925c98161c2508f63632380bb9976bfe95ffede4b9332451dcb6f0b70"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "5ccfddc925c98161c2508f63632380bb9976bfe95ffede4b9332451dcb6f0b70"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "fc5dbf976c10d86514a3744a36fe9770d6efd7c0a8b7f011d713d88c5c4d4c59"
+          },
+          "modification": {
+            "status": "untouched"
+          },
+          "api": {
+            "digest": "sha256:57674316ba055e2f71051abe6f70250a4b4dc402a5b6308cf1818eb648a1acec",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ai-elements/code-block.tsx",
+            "sha256": "691ccd82abf8c573b7b1f9393527990fe26a3d6b98999597b98974054668d8e9"
+          },
+          "source": {
+            "path": "packages/elements/src/code-block.tsx",
+            "sha256": "5c7285171c5aa741749a1642a85f492a9b5e80dc4ccb704b5c3f58c45efebd04"
+          },
+          "registry": {
+            "url": "https://elements.ai-sdk.dev/api/registry/code-block.json",
+            "contentSha256": "ebb49caa19633483de34b191552eb8d0a9b06266dc7180e1a357b45e74c510bf"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "ebb49caa19633483de34b191552eb8d0a9b06266dc7180e1a357b45e74c510bf"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "691ccd82abf8c573b7b1f9393527990fe26a3d6b98999597b98974054668d8e9"
+          },
+          "modification": {
+            "status": "untouched"
+          },
+          "api": {
+            "digest": "sha256:1876f232bbc2d292f9c0fc9fd4f3a79b0e1a381f25ede2aa0211457d4d463c94",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ai-elements/prompt-input.tsx",
+            "sha256": "b41454ba952d2248bb967ee6a92b530225025f786e3cb6cb343d0558bc61e55f"
+          },
+          "source": {
+            "path": "packages/elements/src/prompt-input.tsx",
+            "sha256": "cf43baf5baa444b4ae06d250643b3fb2efd329c85f9b31a43e3aaf481dd27305"
+          },
+          "registry": {
+            "url": "https://elements.ai-sdk.dev/api/registry/prompt-input.json",
+            "contentSha256": "9402979f8ce84d58e889971370567a8f97f9940154862fa43c52c71f54a0ede2"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "9402979f8ce84d58e889971370567a8f97f9940154862fa43c52c71f54a0ede2"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "6b032a8efeb41e9dcf7383518367da6b21c3c63e906543fc8c90e1a1d59b4f6d"
+          },
+          "modification": {
+            "status": "functional-extension",
+            "patch": {
+              "path": "packages/specification/upstream-patches/ai-elements/prompt-input.patch",
+              "sha256": "d8c6be7ca635ffa1329b1f55e6ef9ce832ce08765278af99110d0d3082c83101"
+            },
+            "summary": "Adapts Radix-style event handlers and hover-card delays to Base UI APIs (DropdownMenuItem onSelect to onClick, typed click events, delays moved to HoverCardTrigger); adds the Apache-2.0 modification notice.",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-11-24",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/2"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:0788d4883548319eb700c49bb6910845ba6417284ad7e9a255a81dec7c3c127a",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ai-elements/reasoning.tsx",
+            "sha256": "efe4d92ee54441133bcb2d45cb327551719bcfd95ffd13e840adb98eaa0e8b8a"
+          },
+          "source": {
+            "path": "packages/elements/src/reasoning.tsx",
+            "sha256": "f138cddde35854f73632ff51d48230f8d6e16e0a49a74b44a93b51993a65550e"
+          },
+          "registry": {
+            "url": "https://elements.ai-sdk.dev/api/registry/reasoning.json",
+            "contentSha256": "f2047dec91f18c922c56c04edc53398d981ac43fa47be583703d9138fbdb03e8"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "f2047dec91f18c922c56c04edc53398d981ac43fa47be583703d9138fbdb03e8"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "efe4d92ee54441133bcb2d45cb327551719bcfd95ffd13e840adb98eaa0e8b8a"
+          },
+          "modification": {
+            "status": "untouched"
+          },
+          "api": {
+            "digest": "sha256:454f28ffbc699bcd8ff5b4dd6b1bad6bd615150be5a8999a1c024dd6a8fd9d8b",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ai-elements/shimmer.tsx",
+            "sha256": "24bcb9b1dd45d616bd50dc6500e9f414ccabf440efb249e8d92522344b9057d6"
+          },
+          "source": {
+            "path": "packages/elements/src/shimmer.tsx",
+            "sha256": "89d2284ee165aa57fec960e17c6c71078d22ad3fb3798ca683d7e3d850919a46"
+          },
+          "registry": {
+            "url": "https://elements.ai-sdk.dev/api/registry/shimmer.json",
+            "contentSha256": "24bcb9b1dd45d616bd50dc6500e9f414ccabf440efb249e8d92522344b9057d6"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "24bcb9b1dd45d616bd50dc6500e9f414ccabf440efb249e8d92522344b9057d6"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "24bcb9b1dd45d616bd50dc6500e9f414ccabf440efb249e8d92522344b9057d6"
+          },
+          "modification": {
+            "status": "untouched"
+          },
+          "api": {
+            "digest": "sha256:6eb37778200bb115de68e6d44fda05d29ce52bd12b95ccf90501b054dc8c463b",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ai-elements/task.tsx",
+            "sha256": "d119d60ab90cadf9c178dfd1c77c851e86f6390e442662c9826a6cc59805e6cd"
+          },
+          "source": {
+            "path": "packages/elements/src/task.tsx",
+            "sha256": "cc9fb7138ded75f17c37c28a2b23425c98f4d06bead436531ad6e65ae553507e"
+          },
+          "registry": {
+            "url": "https://elements.ai-sdk.dev/api/registry/task.json",
+            "contentSha256": "ecc83dc185a0b0fecba918adab5bfce14c712d72595be074ed8b428ca02d7efa"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "ecc83dc185a0b0fecba918adab5bfce14c712d72595be074ed8b428ca02d7efa"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "1b566d9cda580442691acd5725a55c4c8e77edad3fe0181a51d3b222ae92a74c"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/ai-elements/task.patch",
+              "sha256": "4825a75e4988b307ce4c60d78272fdb801a7d3920915724a3e3c77fec56d1180"
+            },
+            "summary": "Updates the collapsible open-state selector for Base UI (data-panel-open); adds the Apache-2.0 modification notice.",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-11-24",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/2"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:0f45699ef308cbd001768a1283fde94602fa028eb8875e30b3630757738d8be4",
+            "unresolved": 0
+          }
+        },
+        {
+          "local": {
+            "path": "apps/website/src/components/ai-elements/tool.tsx",
+            "sha256": "e29d3458594211d5ab12a01cdf1af1710f06797f4b7407023177b7fe254c3d26"
+          },
+          "source": {
+            "path": "packages/elements/src/tool.tsx",
+            "sha256": "5b520e0c33792cba0ceb04e1cb18c69b212cffacdb52d7297e292c7af568dda4"
+          },
+          "registry": {
+            "url": "https://elements.ai-sdk.dev/api/registry/tool.json",
+            "contentSha256": "b142e6ab3889bb9e8462b5d9af55f7880082ed60f98f0d3234eabdafd3ab32ca"
+          },
+          "reproduction": {
+            "status": "verified",
+            "outputSha256": "b142e6ab3889bb9e8462b5d9af55f7880082ed60f98f0d3234eabdafd3ab32ca"
+          },
+          "install": {
+            "status": "identical",
+            "expectedSha256": "4e920248cf250ca34dc2e77792922bd8e393e26f8ba81c0e100008a285b73878"
+          },
+          "modification": {
+            "status": "visual-only",
+            "patch": {
+              "path": "packages/specification/upstream-patches/ai-elements/tool.patch",
+              "sha256": "1cd13468443c7d70b36233657231da16e3d738407c6547ec2d9b7845bded50a8"
+            },
+            "summary": "Adds the group class and updates the collapsible open-state selector for Base UI (data-panel-open); adds the Apache-2.0 modification notice.",
+            "approval": {
+              "by": "github:matmac",
+              "at": "2026-11-24",
+              "evidence": {
+                "kind": "pull-request-review",
+                "url": "https://github.com/matmac/shadgentic/pull/2"
+              }
+            }
+          },
+          "api": {
+            "digest": "sha256:11a979b73848bf5476764b5f91b1c2d0be5e997b51d5969b43292996b7ff6c35",
+            "unresolved": 0
+          }
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "name": "@base-ui/react",
+      "version": "1.9.0",
+      "integrity": "sha512-S8CSYosASBKtpL8SWUfS78rFElfLijiCgA7oHOK22jCJ95FULsYyKwBNFOgudt0RA+/7yNc7F81bOvQnRgbBiQ==",
+      "license": "MIT"
+    },
+    {
+      "name": "class-variance-authority",
+      "version": "0.7.1",
+      "integrity": "sha512-Ka+9Trutv7G8M6WT6SeiRWz792K5qEqIGEGzXKhAE6xOWAY6pPH8U+9IY3oCMv6kqTmLsv7Xh/2w2RigkePMsg==",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "cn",
+      "version": "0.5.2",
+      "integrity": "sha512-wm10E6iuJ37rALOw3D+3cfaXXZSLNMh2uxpQn3dNICqfJM59yXqgbA9/9Iiz155j5kYNLdK6WreNdW3NQtx3OQ==",
+      "license": "MIT"
+    },
+    {
+      "name": "lucide-react",
+      "version": "1.78.0",
+      "integrity": "sha512-61NFdT5ZfAY8xs3LWKkB78GVeuiCcjYFEXeHWxWP+mQhP+UWLGsA9hJZQPtIyXRDhOvT8kgmWwAIyH5L7RIhAA==",
+      "license": "ISC"
+    }
+  ]
+}

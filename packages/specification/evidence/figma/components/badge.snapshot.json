@@ -1,0 +1,6986 @@
+{
+ "snapshotVersion": 1,
+ "capturedAt": "2026-12-22T12:25:00.000Z",
+ "source": {
+  "tool": "figma-console-mcp",
+  "method": "Desktop Bridge plugin, read-only traversal of the Badge component set",
+  "rawCaptureSha256": "ec9d18b6e641c52d9479666800e8b444e35bb90eeb5876c63428d14530df5e77",
+  "variableSnapshot": "evidence/figma/variables.snapshot.json"
+ },
+ "completeness": {
+  "variants": 12,
+  "expected": 12,
+  "cartesian": true,
+  "unresolvedVariables": 0
+ },
+ "componentSet": {
+  "name": "Badge",
+  "description": "Badge — shadcn badge.tsx (Nova): h-5 rounded-4xl border border-transparent px-2 py-0.5 gap-1 text-xs font-medium, icons size-3. variant default | secondary | destructive (bg-destructive/10 text-destructive, dark /20) | outline (border-border) | ghost | link (text-primary, underline on hover). Icon Start / Icon End mirror data-icon=&quot;inline-start|inline-end&quot; (they swap sides in rtl). Padding: px-1.5 on the badge plus 2px around the label, so the side next to an icon is 6px (pl-1.5 / pr-1.5) and a text-only side is 8px (px-2), as in code. Icon slots are exposed Icon instances (size 12, color follows the variant); swap one to Spinner for the loading state.",
+  "documentationLinks": [],
+  "defaultVariant": "variant=default, dir=ltr",
+  "properties": {
+   "Label#36:27": {
+    "type": "TEXT",
+    "defaultValue": "Badge"
+   },
+   "Icon Start#36:34": {
+    "type": "BOOLEAN",
+    "defaultValue": false
+   },
+   "Icon End#36:48": {
+    "type": "BOOLEAN",
+    "defaultValue": false
+   },
+   "variant": {
+    "type": "VARIANT",
+    "defaultValue": "default",
+    "variantOptions": [
+     "default",
+     "secondary",
+     "destructive",
+     "outline",
+     "ghost",
+     "link"
+    ]
+   },
+   "dir": {
+    "type": "VARIANT",
+    "defaultValue": "ltr",
+    "variantOptions": [
+     "ltr",
+     "rtl"
+    ]
+   }
+  },
+  "private": {
+   "nodeId": "36:6001",
+   "key": "278dcdb8647bcef9a91dbe3875c73a2bbc855ca5"
+  }
+ },
+ "variants": [
+  {
+   "props": {
+    "variant": "default",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 55,
+    "height": 20,
+    "layout": "HORIZONTAL",
+    "padding": [
+     6,
+     6,
+     2,
+     2
+    ],
+    "gap": 2,
+    "radius": [
+     26,
+     26,
+     26,
+     26
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.09019608050584793,
+       0.09019608050584793,
+       0.09019608050584793,
+       1
+      ],
+      "variable": "Style/badge/default/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": null
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/0-5"
+     ],
+     "paddingLeft": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingTop": [
+      "Style/badge/padding-y"
+     ],
+     "paddingRight": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingBottom": [
+      "Style/badge/padding-y"
+     ],
+     "height": [
+      "Style/badge/height"
+     ],
+     "topLeftRadius": [
+      "Style/badge/radius"
+     ],
+     "topRightRadius": [
+      "Style/badge/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/badge/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/badge/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/badge/border-width"
+     ],
+     "fills": [
+      "Style/badge/default/bg"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "icon (inline-start)",
+     "type": "INSTANCE",
+     "width": 12,
+     "height": 12,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "visible": "Icon Start#36:34"
+     },
+     "icon": {
+      "width": 12,
+      "height": 12,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {
+       "mainComponent": "Icon#382:0"
+      },
+      "main": "circle",
+      "vector": {
+       "strokeWeight": 1,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.9803921580314636,
+          0.9803921580314636,
+          0.9803921580314636,
+          1
+         ],
+         "variable": "Mode/primary-foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/primary-foreground"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "label",
+     "type": "FRAME",
+     "width": 41,
+     "height": 16,
+     "layout": "HORIZONTAL",
+     "padding": [
+      2,
+      2,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingLeft": [
+       "Primitives/spacing/0-5"
+      ],
+      "paddingRight": [
+       "Primitives/spacing/0-5"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 37,
+      "height": 16,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.9803921580314636,
+         0.9803921580314636,
+         0.9803921580314636,
+         1
+        ],
+        "variable": "Style/badge/default/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/badge/default/fg"
+       ],
+       "fontSize": [
+        "Style/badge/text/xs"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/badge/leading/xs"
+       ],
+       "fontWeight": [
+        "Style/badge/font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#36:27"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 16
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "children": [
+      {
+       "name": "text",
+       "type": "TEXT",
+       "width": 37,
+       "height": 16,
+       "padding": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "radius": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "stroke": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.9803921580314636,
+          0.9803921580314636,
+          0.9803921580314636,
+          1
+         ],
+         "variable": "Style/badge/default/fg"
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "fills": [
+         "Style/badge/default/fg"
+        ],
+        "fontSize": [
+         "Style/badge/text/xs"
+        ],
+        "fontFamily": [
+         "Font/font/sans"
+        ],
+        "lineHeight": [
+         "Style/badge/leading/xs"
+        ],
+        "fontWeight": [
+         "Style/badge/font-weight"
+        ]
+       },
+       "propertyRefs": {
+        "characters": "Label#36:27"
+       },
+       "text": {
+        "width": 37,
+        "height": 16,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.9803921580314636,
+           0.9803921580314636,
+           0.9803921580314636,
+           1
+          ],
+          "variable": "Style/badge/default/fg"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Style/badge/default/fg"
+         ],
+         "fontSize": [
+          "Style/badge/text/xs"
+         ],
+         "fontFamily": [
+          "Font/font/sans"
+         ],
+         "lineHeight": [
+          "Style/badge/leading/xs"
+         ],
+         "fontWeight": [
+          "Style/badge/font-weight"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Label#36:27"
+        },
+        "fontSize": 12,
+        "fontName": {
+         "family": "Inter",
+         "style": "Medium",
+         "variationSettings": {
+          "slnt": 0,
+          "wght": 500
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 16
+        },
+        "fontWeight": 500,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      }
+     ]
+    },
+    {
+     "name": "icon (inline-end)",
+     "type": "INSTANCE",
+     "width": 12,
+     "height": 12,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "visible": "Icon End#36:48"
+     },
+     "icon": {
+      "width": 12,
+      "height": 12,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {
+       "mainComponent": "Icon#382:0"
+      },
+      "main": "circle",
+      "vector": {
+       "strokeWeight": 1,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.9803921580314636,
+          0.9803921580314636,
+          0.9803921580314636,
+          1
+         ],
+         "variable": "Mode/primary-foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/primary-foreground"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "36:5965"
+   }
+  },
+  {
+   "props": {
+    "variant": "default",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 55,
+    "height": 20,
+    "layout": "HORIZONTAL",
+    "padding": [
+     6,
+     6,
+     2,
+     2
+    ],
+    "gap": 2,
+    "radius": [
+     26,
+     26,
+     26,
+     26
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.09019608050584793,
+       0.09019608050584793,
+       0.09019608050584793,
+       1
+      ],
+      "variable": "Style/badge/default/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": null
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/0-5"
+     ],
+     "paddingLeft": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingTop": [
+      "Style/badge/padding-y"
+     ],
+     "paddingRight": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingBottom": [
+      "Style/badge/padding-y"
+     ],
+     "height": [
+      "Style/badge/height"
+     ],
+     "topLeftRadius": [
+      "Style/badge/radius"
+     ],
+     "topRightRadius": [
+      "Style/badge/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/badge/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/badge/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/badge/border-width"
+     ],
+     "fills": [
+      "Style/badge/default/bg"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "icon (inline-end)",
+     "type": "INSTANCE",
+     "width": 12,
+     "height": 12,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "visible": "Icon End#36:48"
+     },
+     "icon": {
+      "width": 12,
+      "height": 12,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {
+       "mainComponent": "Icon#382:0"
+      },
+      "main": "circle",
+      "vector": {
+       "strokeWeight": 1,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.9803921580314636,
+          0.9803921580314636,
+          0.9803921580314636,
+          1
+         ],
+         "variable": "Mode/primary-foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/primary-foreground"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "label",
+     "type": "FRAME",
+     "width": 41,
+     "height": 16,
+     "layout": "HORIZONTAL",
+     "padding": [
+      2,
+      2,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingLeft": [
+       "Primitives/spacing/0-5"
+      ],
+      "paddingRight": [
+       "Primitives/spacing/0-5"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 37,
+      "height": 16,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.9803921580314636,
+         0.9803921580314636,
+         0.9803921580314636,
+         1
+        ],
+        "variable": "Style/badge/default/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/badge/default/fg"
+       ],
+       "fontSize": [
+        "Style/badge/text/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/badge/leading/xs"
+       ],
+       "fontWeight": [
+        "Style/badge/font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#36:27"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 16
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "children": [
+      {
+       "name": "text",
+       "type": "TEXT",
+       "width": 37,
+       "height": 16,
+       "padding": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "radius": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "stroke": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.9803921580314636,
+          0.9803921580314636,
+          0.9803921580314636,
+          1
+         ],
+         "variable": "Style/badge/default/fg"
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "fills": [
+         "Style/badge/default/fg"
+        ],
+        "fontSize": [
+         "Style/badge/text/xs"
+        ],
+        "fontFamily": [
+         "Primitives/font-family/noto-sans-arabic"
+        ],
+        "lineHeight": [
+         "Style/badge/leading/xs"
+        ],
+        "fontWeight": [
+         "Style/badge/font-weight"
+        ]
+       },
+       "propertyRefs": {
+        "characters": "Label#36:27"
+       },
+       "text": {
+        "width": 37,
+        "height": 16,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.9803921580314636,
+           0.9803921580314636,
+           0.9803921580314636,
+           1
+          ],
+          "variable": "Style/badge/default/fg"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Style/badge/default/fg"
+         ],
+         "fontSize": [
+          "Style/badge/text/xs"
+         ],
+         "fontFamily": [
+          "Primitives/font-family/noto-sans-arabic"
+         ],
+         "lineHeight": [
+          "Style/badge/leading/xs"
+         ],
+         "fontWeight": [
+          "Style/badge/font-weight"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Label#36:27"
+        },
+        "fontSize": 12,
+        "fontName": {
+         "family": "Noto Sans Arabic",
+         "style": "Medium",
+         "variationSettings": {
+          "wdth": 100,
+          "wght": 500
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 16
+        },
+        "fontWeight": 500,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      }
+     ]
+    },
+    {
+     "name": "icon (inline-start)",
+     "type": "INSTANCE",
+     "width": 12,
+     "height": 12,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "visible": "Icon Start#36:34"
+     },
+     "icon": {
+      "width": 12,
+      "height": 12,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {
+       "mainComponent": "Icon#382:0"
+      },
+      "main": "circle",
+      "vector": {
+       "strokeWeight": 1,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.9803921580314636,
+          0.9803921580314636,
+          0.9803921580314636,
+          1
+         ],
+         "variable": "Mode/primary-foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/primary-foreground"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "378:117"
+   }
+  },
+  {
+   "props": {
+    "variant": "secondary",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 55,
+    "height": 20,
+    "layout": "HORIZONTAL",
+    "padding": [
+     6,
+     6,
+     2,
+     2
+    ],
+    "gap": 2,
+    "radius": [
+     26,
+     26,
+     26,
+     26
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9607843160629272,
+       0.9607843160629272,
+       0.9607843160629272,
+       1
+      ],
+      "variable": "Style/badge/secondary/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": null
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/0-5"
+     ],
+     "paddingLeft": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingTop": [
+      "Style/badge/padding-y"
+     ],
+     "paddingRight": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingBottom": [
+      "Style/badge/padding-y"
+     ],
+     "height": [
+      "Style/badge/height"
+     ],
+     "topLeftRadius": [
+      "Style/badge/radius"
+     ],
+     "topRightRadius": [
+      "Style/badge/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/badge/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/badge/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/badge/border-width"
+     ],
+     "fills": [
+      "Style/badge/secondary/bg"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "icon (inline-start)",
+     "type": "INSTANCE",
+     "width": 12,
+     "height": 12,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "visible": "Icon Start#36:34"
+     },
+     "icon": {
+      "width": 12,
+      "height": 12,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {
+       "mainComponent": "Icon#382:0"
+      },
+      "main": "circle",
+      "vector": {
+       "strokeWeight": 1,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.09019608050584793,
+          0.09019608050584793,
+          0.09019608050584793,
+          1
+         ],
+         "variable": "Mode/secondary-foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/secondary-foreground"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "label",
+     "type": "FRAME",
+     "width": 41,
+     "height": 16,
+     "layout": "HORIZONTAL",
+     "padding": [
+      2,
+      2,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingLeft": [
+       "Primitives/spacing/0-5"
+      ],
+      "paddingRight": [
+       "Primitives/spacing/0-5"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 37,
+      "height": 16,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.09019608050584793,
+         0.09019608050584793,
+         0.09019608050584793,
+         1
+        ],
+        "variable": "Style/badge/secondary/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/badge/secondary/fg"
+       ],
+       "fontSize": [
+        "Style/badge/text/xs"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/badge/leading/xs"
+       ],
+       "fontWeight": [
+        "Style/badge/font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#36:27"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 16
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "children": [
+      {
+       "name": "text",
+       "type": "TEXT",
+       "width": 37,
+       "height": 16,
+       "padding": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "radius": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "stroke": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.09019608050584793,
+          0.09019608050584793,
+          0.09019608050584793,
+          1
+         ],
+         "variable": "Style/badge/secondary/fg"
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "fills": [
+         "Style/badge/secondary/fg"
+        ],
+        "fontSize": [
+         "Style/badge/text/xs"
+        ],
+        "fontFamily": [
+         "Font/font/sans"
+        ],
+        "lineHeight": [
+         "Style/badge/leading/xs"
+        ],
+        "fontWeight": [
+         "Style/badge/font-weight"
+        ]
+       },
+       "propertyRefs": {
+        "characters": "Label#36:27"
+       },
+       "text": {
+        "width": 37,
+        "height": 16,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.09019608050584793,
+           0.09019608050584793,
+           0.09019608050584793,
+           1
+          ],
+          "variable": "Style/badge/secondary/fg"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Style/badge/secondary/fg"
+         ],
+         "fontSize": [
+          "Style/badge/text/xs"
+         ],
+         "fontFamily": [
+          "Font/font/sans"
+         ],
+         "lineHeight": [
+          "Style/badge/leading/xs"
+         ],
+         "fontWeight": [
+          "Style/badge/font-weight"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Label#36:27"
+        },
+        "fontSize": 12,
+        "fontName": {
+         "family": "Inter",
+         "style": "Medium",
+         "variationSettings": {
+          "slnt": 0,
+          "wght": 500
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 16
+        },
+        "fontWeight": 500,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      }
+     ]
+    },
+    {
+     "name": "icon (inline-end)",
+     "type": "INSTANCE",
+     "width": 12,
+     "height": 12,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "visible": "Icon End#36:48"
+     },
+     "icon": {
+      "width": 12,
+      "height": 12,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {
+       "mainComponent": "Icon#382:0"
+      },
+      "main": "circle",
+      "vector": {
+       "strokeWeight": 1,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.09019608050584793,
+          0.09019608050584793,
+          0.09019608050584793,
+          1
+         ],
+         "variable": "Mode/secondary-foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/secondary-foreground"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "36:5971"
+   }
+  },
+  {
+   "props": {
+    "variant": "secondary",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 55,
+    "height": 20,
+    "layout": "HORIZONTAL",
+    "padding": [
+     6,
+     6,
+     2,
+     2
+    ],
+    "gap": 2,
+    "radius": [
+     26,
+     26,
+     26,
+     26
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9607843160629272,
+       0.9607843160629272,
+       0.9607843160629272,
+       1
+      ],
+      "variable": "Style/badge/secondary/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": null
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/0-5"
+     ],
+     "paddingLeft": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingTop": [
+      "Style/badge/padding-y"
+     ],
+     "paddingRight": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingBottom": [
+      "Style/badge/padding-y"
+     ],
+     "height": [
+      "Style/badge/height"
+     ],
+     "topLeftRadius": [
+      "Style/badge/radius"
+     ],
+     "topRightRadius": [
+      "Style/badge/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/badge/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/badge/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/badge/border-width"
+     ],
+     "fills": [
+      "Style/badge/secondary/bg"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "icon (inline-end)",
+     "type": "INSTANCE",
+     "width": 12,
+     "height": 12,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "visible": "Icon End#36:48"
+     },
+     "icon": {
+      "width": 12,
+      "height": 12,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {
+       "mainComponent": "Icon#382:0"
+      },
+      "main": "circle",
+      "vector": {
+       "strokeWeight": 1,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.09019608050584793,
+          0.09019608050584793,
+          0.09019608050584793,
+          1
+         ],
+         "variable": "Mode/secondary-foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/secondary-foreground"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "label",
+     "type": "FRAME",
+     "width": 41,
+     "height": 16,
+     "layout": "HORIZONTAL",
+     "padding": [
+      2,
+      2,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingLeft": [
+       "Primitives/spacing/0-5"
+      ],
+      "paddingRight": [
+       "Primitives/spacing/0-5"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 37,
+      "height": 16,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.09019608050584793,
+         0.09019608050584793,
+         0.09019608050584793,
+         1
+        ],
+        "variable": "Style/badge/secondary/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/badge/secondary/fg"
+       ],
+       "fontSize": [
+        "Style/badge/text/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/badge/leading/xs"
+       ],
+       "fontWeight": [
+        "Style/badge/font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#36:27"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 16
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "children": [
+      {
+       "name": "text",
+       "type": "TEXT",
+       "width": 37,
+       "height": 16,
+       "padding": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "radius": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "stroke": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.09019608050584793,
+          0.09019608050584793,
+          0.09019608050584793,
+          1
+         ],
+         "variable": "Style/badge/secondary/fg"
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "fills": [
+         "Style/badge/secondary/fg"
+        ],
+        "fontSize": [
+         "Style/badge/text/xs"
+        ],
+        "fontFamily": [
+         "Primitives/font-family/noto-sans-arabic"
+        ],
+        "lineHeight": [
+         "Style/badge/leading/xs"
+        ],
+        "fontWeight": [
+         "Style/badge/font-weight"
+        ]
+       },
+       "propertyRefs": {
+        "characters": "Label#36:27"
+       },
+       "text": {
+        "width": 37,
+        "height": 16,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.09019608050584793,
+           0.09019608050584793,
+           0.09019608050584793,
+           1
+          ],
+          "variable": "Style/badge/secondary/fg"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Style/badge/secondary/fg"
+         ],
+         "fontSize": [
+          "Style/badge/text/xs"
+         ],
+         "fontFamily": [
+          "Primitives/font-family/noto-sans-arabic"
+         ],
+         "lineHeight": [
+          "Style/badge/leading/xs"
+         ],
+         "fontWeight": [
+          "Style/badge/font-weight"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Label#36:27"
+        },
+        "fontSize": 12,
+        "fontName": {
+         "family": "Noto Sans Arabic",
+         "style": "Medium",
+         "variationSettings": {
+          "wdth": 100,
+          "wght": 500
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 16
+        },
+        "fontWeight": 500,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      }
+     ]
+    },
+    {
+     "name": "icon (inline-start)",
+     "type": "INSTANCE",
+     "width": 12,
+     "height": 12,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "visible": "Icon Start#36:34"
+     },
+     "icon": {
+      "width": 12,
+      "height": 12,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {
+       "mainComponent": "Icon#382:0"
+      },
+      "main": "circle",
+      "vector": {
+       "strokeWeight": 1,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.09019608050584793,
+          0.09019608050584793,
+          0.09019608050584793,
+          1
+         ],
+         "variable": "Mode/secondary-foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/secondary-foreground"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "378:121"
+   }
+  },
+  {
+   "props": {
+    "variant": "destructive",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 55,
+    "height": 20,
+    "layout": "HORIZONTAL",
+    "padding": [
+     6,
+     6,
+     2,
+     2
+    ],
+    "gap": 2,
+    "radius": [
+     26,
+     26,
+     26,
+     26
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9058823585510254,
+       0,
+       0.04313725605607033,
+       0.10000000149011612
+      ],
+      "variable": "Style/badge/destructive/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": null
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/0-5"
+     ],
+     "paddingLeft": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingTop": [
+      "Style/badge/padding-y"
+     ],
+     "paddingRight": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingBottom": [
+      "Style/badge/padding-y"
+     ],
+     "height": [
+      "Style/badge/height"
+     ],
+     "topLeftRadius": [
+      "Style/badge/radius"
+     ],
+     "topRightRadius": [
+      "Style/badge/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/badge/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/badge/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/badge/border-width"
+     ],
+     "fills": [
+      "Style/badge/destructive/bg"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "icon (inline-start)",
+     "type": "INSTANCE",
+     "width": 12,
+     "height": 12,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "visible": "Icon Start#36:34"
+     },
+     "icon": {
+      "width": 12,
+      "height": 12,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {
+       "mainComponent": "Icon#382:0"
+      },
+      "main": "circle",
+      "vector": {
+       "strokeWeight": 1,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.9058823585510254,
+          0,
+          0.04313725605607033,
+          1
+         ],
+         "variable": "Mode/destructive"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/destructive"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "label",
+     "type": "FRAME",
+     "width": 41,
+     "height": 16,
+     "layout": "HORIZONTAL",
+     "padding": [
+      2,
+      2,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingLeft": [
+       "Primitives/spacing/0-5"
+      ],
+      "paddingRight": [
+       "Primitives/spacing/0-5"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 37,
+      "height": 16,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.9058823585510254,
+         0,
+         0.04313725605607033,
+         1
+        ],
+        "variable": "Style/badge/destructive/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/badge/destructive/fg"
+       ],
+       "fontSize": [
+        "Style/badge/text/xs"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/badge/leading/xs"
+       ],
+       "fontWeight": [
+        "Style/badge/font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#36:27"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 16
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "children": [
+      {
+       "name": "text",
+       "type": "TEXT",
+       "width": 37,
+       "height": 16,
+       "padding": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "radius": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "stroke": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.9058823585510254,
+          0,
+          0.04313725605607033,
+          1
+         ],
+         "variable": "Style/badge/destructive/fg"
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "fills": [
+         "Style/badge/destructive/fg"
+        ],
+        "fontSize": [
+         "Style/badge/text/xs"
+        ],
+        "fontFamily": [
+         "Font/font/sans"
+        ],
+        "lineHeight": [
+         "Style/badge/leading/xs"
+        ],
+        "fontWeight": [
+         "Style/badge/font-weight"
+        ]
+       },
+       "propertyRefs": {
+        "characters": "Label#36:27"
+       },
+       "text": {
+        "width": 37,
+        "height": 16,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.9058823585510254,
+           0,
+           0.04313725605607033,
+           1
+          ],
+          "variable": "Style/badge/destructive/fg"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Style/badge/destructive/fg"
+         ],
+         "fontSize": [
+          "Style/badge/text/xs"
+         ],
+         "fontFamily": [
+          "Font/font/sans"
+         ],
+         "lineHeight": [
+          "Style/badge/leading/xs"
+         ],
+         "fontWeight": [
+          "Style/badge/font-weight"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Label#36:27"
+        },
+        "fontSize": 12,
+        "fontName": {
+         "family": "Inter",
+         "style": "Medium",
+         "variationSettings": {
+          "slnt": 0,
+          "wght": 500
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 16
+        },
+        "fontWeight": 500,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      }
+     ]
+    },
+    {
+     "name": "icon (inline-end)",
+     "type": "INSTANCE",
+     "width": 12,
+     "height": 12,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "visible": "Icon End#36:48"
+     },
+     "icon": {
+      "width": 12,
+      "height": 12,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {
+       "mainComponent": "Icon#382:0"
+      },
+      "main": "circle",
+      "vector": {
+       "strokeWeight": 1,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.9058823585510254,
+          0,
+          0.04313725605607033,
+          1
+         ],
+         "variable": "Mode/destructive"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/destructive"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "36:5977"
+   }
+  },
+  {
+   "props": {
+    "variant": "destructive",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 55,
+    "height": 20,
+    "layout": "HORIZONTAL",
+    "padding": [
+     6,
+     6,
+     2,
+     2
+    ],
+    "gap": 2,
+    "radius": [
+     26,
+     26,
+     26,
+     26
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.9058823585510254,
+       0,
+       0.04313725605607033,
+       0.10000000149011612
+      ],
+      "variable": "Style/badge/destructive/bg"
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": null
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/0-5"
+     ],
+     "paddingLeft": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingTop": [
+      "Style/badge/padding-y"
+     ],
+     "paddingRight": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingBottom": [
+      "Style/badge/padding-y"
+     ],
+     "height": [
+      "Style/badge/height"
+     ],
+     "topLeftRadius": [
+      "Style/badge/radius"
+     ],
+     "topRightRadius": [
+      "Style/badge/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/badge/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/badge/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/badge/border-width"
+     ],
+     "fills": [
+      "Style/badge/destructive/bg"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "icon (inline-end)",
+     "type": "INSTANCE",
+     "width": 12,
+     "height": 12,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "visible": "Icon End#36:48"
+     },
+     "icon": {
+      "width": 12,
+      "height": 12,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {
+       "mainComponent": "Icon#382:0"
+      },
+      "main": "circle",
+      "vector": {
+       "strokeWeight": 1,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.9058823585510254,
+          0,
+          0.04313725605607033,
+          1
+         ],
+         "variable": "Mode/destructive"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/destructive"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "label",
+     "type": "FRAME",
+     "width": 41,
+     "height": 16,
+     "layout": "HORIZONTAL",
+     "padding": [
+      2,
+      2,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingLeft": [
+       "Primitives/spacing/0-5"
+      ],
+      "paddingRight": [
+       "Primitives/spacing/0-5"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 37,
+      "height": 16,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.9058823585510254,
+         0,
+         0.04313725605607033,
+         1
+        ],
+        "variable": "Style/badge/destructive/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/badge/destructive/fg"
+       ],
+       "fontSize": [
+        "Style/badge/text/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/badge/leading/xs"
+       ],
+       "fontWeight": [
+        "Style/badge/font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#36:27"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 16
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "children": [
+      {
+       "name": "text",
+       "type": "TEXT",
+       "width": 37,
+       "height": 16,
+       "padding": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "radius": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "stroke": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.9058823585510254,
+          0,
+          0.04313725605607033,
+          1
+         ],
+         "variable": "Style/badge/destructive/fg"
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "fills": [
+         "Style/badge/destructive/fg"
+        ],
+        "fontSize": [
+         "Style/badge/text/xs"
+        ],
+        "fontFamily": [
+         "Primitives/font-family/noto-sans-arabic"
+        ],
+        "lineHeight": [
+         "Style/badge/leading/xs"
+        ],
+        "fontWeight": [
+         "Style/badge/font-weight"
+        ]
+       },
+       "propertyRefs": {
+        "characters": "Label#36:27"
+       },
+       "text": {
+        "width": 37,
+        "height": 16,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.9058823585510254,
+           0,
+           0.04313725605607033,
+           1
+          ],
+          "variable": "Style/badge/destructive/fg"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Style/badge/destructive/fg"
+         ],
+         "fontSize": [
+          "Style/badge/text/xs"
+         ],
+         "fontFamily": [
+          "Primitives/font-family/noto-sans-arabic"
+         ],
+         "lineHeight": [
+          "Style/badge/leading/xs"
+         ],
+         "fontWeight": [
+          "Style/badge/font-weight"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Label#36:27"
+        },
+        "fontSize": 12,
+        "fontName": {
+         "family": "Noto Sans Arabic",
+         "style": "Medium",
+         "variationSettings": {
+          "wdth": 100,
+          "wght": 500
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 16
+        },
+        "fontWeight": 500,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      }
+     ]
+    },
+    {
+     "name": "icon (inline-start)",
+     "type": "INSTANCE",
+     "width": 12,
+     "height": 12,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "visible": "Icon Start#36:34"
+     },
+     "icon": {
+      "width": 12,
+      "height": 12,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {
+       "mainComponent": "Icon#382:0"
+      },
+      "main": "circle",
+      "vector": {
+       "strokeWeight": 1,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.9058823585510254,
+          0,
+          0.04313725605607033,
+          1
+         ],
+         "variable": "Mode/destructive"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/destructive"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "378:125"
+   }
+  },
+  {
+   "props": {
+    "variant": "outline",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 55,
+    "height": 20,
+    "layout": "HORIZONTAL",
+    "padding": [
+     6,
+     6,
+     2,
+     2
+    ],
+    "gap": 2,
+    "radius": [
+     26,
+     26,
+     26,
+     26
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": null
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/badge/outline/border"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/0-5"
+     ],
+     "paddingLeft": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingTop": [
+      "Style/badge/padding-y"
+     ],
+     "paddingRight": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingBottom": [
+      "Style/badge/padding-y"
+     ],
+     "height": [
+      "Style/badge/height"
+     ],
+     "topLeftRadius": [
+      "Style/badge/radius"
+     ],
+     "topRightRadius": [
+      "Style/badge/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/badge/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/badge/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokes": [
+      "Style/badge/outline/border"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "icon (inline-start)",
+     "type": "INSTANCE",
+     "width": 12,
+     "height": 12,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "visible": "Icon Start#36:34"
+     },
+     "icon": {
+      "width": 12,
+      "height": 12,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {
+       "mainComponent": "Icon#382:0"
+      },
+      "main": "circle",
+      "vector": {
+       "strokeWeight": 1,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Mode/foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/foreground"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "label",
+     "type": "FRAME",
+     "width": 41,
+     "height": 16,
+     "layout": "HORIZONTAL",
+     "padding": [
+      2,
+      2,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingLeft": [
+       "Primitives/spacing/0-5"
+      ],
+      "paddingRight": [
+       "Primitives/spacing/0-5"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 37,
+      "height": 16,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/badge/outline/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/badge/outline/fg"
+       ],
+       "fontSize": [
+        "Style/badge/text/xs"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/badge/leading/xs"
+       ],
+       "fontWeight": [
+        "Style/badge/font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#36:27"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 16
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "children": [
+      {
+       "name": "text",
+       "type": "TEXT",
+       "width": 37,
+       "height": 16,
+       "padding": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "radius": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "stroke": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Style/badge/outline/fg"
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "fills": [
+         "Style/badge/outline/fg"
+        ],
+        "fontSize": [
+         "Style/badge/text/xs"
+        ],
+        "fontFamily": [
+         "Font/font/sans"
+        ],
+        "lineHeight": [
+         "Style/badge/leading/xs"
+        ],
+        "fontWeight": [
+         "Style/badge/font-weight"
+        ]
+       },
+       "propertyRefs": {
+        "characters": "Label#36:27"
+       },
+       "text": {
+        "width": 37,
+        "height": 16,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.03921568766236305,
+           0.03921568766236305,
+           0.03921568766236305,
+           1
+          ],
+          "variable": "Style/badge/outline/fg"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Style/badge/outline/fg"
+         ],
+         "fontSize": [
+          "Style/badge/text/xs"
+         ],
+         "fontFamily": [
+          "Font/font/sans"
+         ],
+         "lineHeight": [
+          "Style/badge/leading/xs"
+         ],
+         "fontWeight": [
+          "Style/badge/font-weight"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Label#36:27"
+        },
+        "fontSize": 12,
+        "fontName": {
+         "family": "Inter",
+         "style": "Medium",
+         "variationSettings": {
+          "slnt": 0,
+          "wght": 500
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 16
+        },
+        "fontWeight": 500,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      }
+     ]
+    },
+    {
+     "name": "icon (inline-end)",
+     "type": "INSTANCE",
+     "width": 12,
+     "height": 12,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "visible": "Icon End#36:48"
+     },
+     "icon": {
+      "width": 12,
+      "height": 12,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {
+       "mainComponent": "Icon#382:0"
+      },
+      "main": "circle",
+      "vector": {
+       "strokeWeight": 1,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Mode/foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/foreground"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "36:5983"
+   }
+  },
+  {
+   "props": {
+    "variant": "outline",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 55,
+    "height": 20,
+    "layout": "HORIZONTAL",
+    "padding": [
+     6,
+     6,
+     2,
+     2
+    ],
+    "gap": 2,
+    "radius": [
+     26,
+     26,
+     26,
+     26
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": null
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0.8980392217636108,
+       0.8980392217636108,
+       0.8980392217636108,
+       1
+      ],
+      "variable": "Style/badge/outline/border"
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/0-5"
+     ],
+     "paddingLeft": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingTop": [
+      "Style/badge/padding-y"
+     ],
+     "paddingRight": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingBottom": [
+      "Style/badge/padding-y"
+     ],
+     "height": [
+      "Style/badge/height"
+     ],
+     "topLeftRadius": [
+      "Style/badge/radius"
+     ],
+     "topRightRadius": [
+      "Style/badge/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/badge/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/badge/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokes": [
+      "Style/badge/outline/border"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "icon (inline-end)",
+     "type": "INSTANCE",
+     "width": 12,
+     "height": 12,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "visible": "Icon End#36:48"
+     },
+     "icon": {
+      "width": 12,
+      "height": 12,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {
+       "mainComponent": "Icon#382:0"
+      },
+      "main": "circle",
+      "vector": {
+       "strokeWeight": 1,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Mode/foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/foreground"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "label",
+     "type": "FRAME",
+     "width": 41,
+     "height": 16,
+     "layout": "HORIZONTAL",
+     "padding": [
+      2,
+      2,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingLeft": [
+       "Primitives/spacing/0-5"
+      ],
+      "paddingRight": [
+       "Primitives/spacing/0-5"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 37,
+      "height": 16,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/badge/outline/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/badge/outline/fg"
+       ],
+       "fontSize": [
+        "Style/badge/text/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/badge/leading/xs"
+       ],
+       "fontWeight": [
+        "Style/badge/font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#36:27"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 16
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "children": [
+      {
+       "name": "text",
+       "type": "TEXT",
+       "width": 37,
+       "height": 16,
+       "padding": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "radius": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "stroke": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Style/badge/outline/fg"
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "fills": [
+         "Style/badge/outline/fg"
+        ],
+        "fontSize": [
+         "Style/badge/text/xs"
+        ],
+        "fontFamily": [
+         "Primitives/font-family/noto-sans-arabic"
+        ],
+        "lineHeight": [
+         "Style/badge/leading/xs"
+        ],
+        "fontWeight": [
+         "Style/badge/font-weight"
+        ]
+       },
+       "propertyRefs": {
+        "characters": "Label#36:27"
+       },
+       "text": {
+        "width": 37,
+        "height": 16,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.03921568766236305,
+           0.03921568766236305,
+           0.03921568766236305,
+           1
+          ],
+          "variable": "Style/badge/outline/fg"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Style/badge/outline/fg"
+         ],
+         "fontSize": [
+          "Style/badge/text/xs"
+         ],
+         "fontFamily": [
+          "Primitives/font-family/noto-sans-arabic"
+         ],
+         "lineHeight": [
+          "Style/badge/leading/xs"
+         ],
+         "fontWeight": [
+          "Style/badge/font-weight"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Label#36:27"
+        },
+        "fontSize": 12,
+        "fontName": {
+         "family": "Noto Sans Arabic",
+         "style": "Medium",
+         "variationSettings": {
+          "wdth": 100,
+          "wght": 500
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 16
+        },
+        "fontWeight": 500,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      }
+     ]
+    },
+    {
+     "name": "icon (inline-start)",
+     "type": "INSTANCE",
+     "width": 12,
+     "height": 12,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "visible": "Icon Start#36:34"
+     },
+     "icon": {
+      "width": 12,
+      "height": 12,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {
+       "mainComponent": "Icon#382:0"
+      },
+      "main": "circle",
+      "vector": {
+       "strokeWeight": 1,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Mode/foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/foreground"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "378:129"
+   }
+  },
+  {
+   "props": {
+    "variant": "ghost",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 55,
+    "height": 20,
+    "layout": "HORIZONTAL",
+    "padding": [
+     6,
+     6,
+     2,
+     2
+    ],
+    "gap": 2,
+    "radius": [
+     26,
+     26,
+     26,
+     26
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": null
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": null
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/0-5"
+     ],
+     "paddingLeft": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingTop": [
+      "Style/badge/padding-y"
+     ],
+     "paddingRight": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingBottom": [
+      "Style/badge/padding-y"
+     ],
+     "height": [
+      "Style/badge/height"
+     ],
+     "topLeftRadius": [
+      "Style/badge/radius"
+     ],
+     "topRightRadius": [
+      "Style/badge/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/badge/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/badge/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/badge/border-width"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "icon (inline-start)",
+     "type": "INSTANCE",
+     "width": 12,
+     "height": 12,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "visible": "Icon Start#36:34"
+     },
+     "icon": {
+      "width": 12,
+      "height": 12,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {
+       "mainComponent": "Icon#382:0"
+      },
+      "main": "circle",
+      "vector": {
+       "strokeWeight": 1,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Mode/foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/foreground"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "label",
+     "type": "FRAME",
+     "width": 41,
+     "height": 16,
+     "layout": "HORIZONTAL",
+     "padding": [
+      2,
+      2,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingLeft": [
+       "Primitives/spacing/0-5"
+      ],
+      "paddingRight": [
+       "Primitives/spacing/0-5"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 37,
+      "height": 16,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/badge/ghost/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/badge/ghost/fg"
+       ],
+       "fontSize": [
+        "Style/badge/text/xs"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/badge/leading/xs"
+       ],
+       "fontWeight": [
+        "Style/badge/font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#36:27"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 16
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "children": [
+      {
+       "name": "text",
+       "type": "TEXT",
+       "width": 37,
+       "height": 16,
+       "padding": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "radius": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "stroke": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Style/badge/ghost/fg"
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "fills": [
+         "Style/badge/ghost/fg"
+        ],
+        "fontSize": [
+         "Style/badge/text/xs"
+        ],
+        "fontFamily": [
+         "Font/font/sans"
+        ],
+        "lineHeight": [
+         "Style/badge/leading/xs"
+        ],
+        "fontWeight": [
+         "Style/badge/font-weight"
+        ]
+       },
+       "propertyRefs": {
+        "characters": "Label#36:27"
+       },
+       "text": {
+        "width": 37,
+        "height": 16,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.03921568766236305,
+           0.03921568766236305,
+           0.03921568766236305,
+           1
+          ],
+          "variable": "Style/badge/ghost/fg"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Style/badge/ghost/fg"
+         ],
+         "fontSize": [
+          "Style/badge/text/xs"
+         ],
+         "fontFamily": [
+          "Font/font/sans"
+         ],
+         "lineHeight": [
+          "Style/badge/leading/xs"
+         ],
+         "fontWeight": [
+          "Style/badge/font-weight"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Label#36:27"
+        },
+        "fontSize": 12,
+        "fontName": {
+         "family": "Inter",
+         "style": "Medium",
+         "variationSettings": {
+          "slnt": 0,
+          "wght": 500
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 16
+        },
+        "fontWeight": 500,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      }
+     ]
+    },
+    {
+     "name": "icon (inline-end)",
+     "type": "INSTANCE",
+     "width": 12,
+     "height": 12,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "visible": "Icon End#36:48"
+     },
+     "icon": {
+      "width": 12,
+      "height": 12,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {
+       "mainComponent": "Icon#382:0"
+      },
+      "main": "circle",
+      "vector": {
+       "strokeWeight": 1,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Mode/foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/foreground"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "36:5989"
+   }
+  },
+  {
+   "props": {
+    "variant": "ghost",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 55,
+    "height": 20,
+    "layout": "HORIZONTAL",
+    "padding": [
+     6,
+     6,
+     2,
+     2
+    ],
+    "gap": 2,
+    "radius": [
+     26,
+     26,
+     26,
+     26
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": null
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": null
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/0-5"
+     ],
+     "paddingLeft": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingTop": [
+      "Style/badge/padding-y"
+     ],
+     "paddingRight": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingBottom": [
+      "Style/badge/padding-y"
+     ],
+     "height": [
+      "Style/badge/height"
+     ],
+     "topLeftRadius": [
+      "Style/badge/radius"
+     ],
+     "topRightRadius": [
+      "Style/badge/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/badge/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/badge/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/badge/border-width"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "icon (inline-end)",
+     "type": "INSTANCE",
+     "width": 12,
+     "height": 12,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "visible": "Icon End#36:48"
+     },
+     "icon": {
+      "width": 12,
+      "height": 12,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {
+       "mainComponent": "Icon#382:0"
+      },
+      "main": "circle",
+      "vector": {
+       "strokeWeight": 1,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Mode/foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/foreground"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "label",
+     "type": "FRAME",
+     "width": 41,
+     "height": 16,
+     "layout": "HORIZONTAL",
+     "padding": [
+      2,
+      2,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingLeft": [
+       "Primitives/spacing/0-5"
+      ],
+      "paddingRight": [
+       "Primitives/spacing/0-5"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 37,
+      "height": 16,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.03921568766236305,
+         0.03921568766236305,
+         0.03921568766236305,
+         1
+        ],
+        "variable": "Style/badge/ghost/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/badge/ghost/fg"
+       ],
+       "fontSize": [
+        "Style/badge/text/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/badge/leading/xs"
+       ],
+       "fontWeight": [
+        "Style/badge/font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#36:27"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 16
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "children": [
+      {
+       "name": "text",
+       "type": "TEXT",
+       "width": 37,
+       "height": 16,
+       "padding": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "radius": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "stroke": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Style/badge/ghost/fg"
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "fills": [
+         "Style/badge/ghost/fg"
+        ],
+        "fontSize": [
+         "Style/badge/text/xs"
+        ],
+        "fontFamily": [
+         "Primitives/font-family/noto-sans-arabic"
+        ],
+        "lineHeight": [
+         "Style/badge/leading/xs"
+        ],
+        "fontWeight": [
+         "Style/badge/font-weight"
+        ]
+       },
+       "propertyRefs": {
+        "characters": "Label#36:27"
+       },
+       "text": {
+        "width": 37,
+        "height": 16,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.03921568766236305,
+           0.03921568766236305,
+           0.03921568766236305,
+           1
+          ],
+          "variable": "Style/badge/ghost/fg"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Style/badge/ghost/fg"
+         ],
+         "fontSize": [
+          "Style/badge/text/xs"
+         ],
+         "fontFamily": [
+          "Primitives/font-family/noto-sans-arabic"
+         ],
+         "lineHeight": [
+          "Style/badge/leading/xs"
+         ],
+         "fontWeight": [
+          "Style/badge/font-weight"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Label#36:27"
+        },
+        "fontSize": 12,
+        "fontName": {
+         "family": "Noto Sans Arabic",
+         "style": "Medium",
+         "variationSettings": {
+          "wdth": 100,
+          "wght": 500
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 16
+        },
+        "fontWeight": 500,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      }
+     ]
+    },
+    {
+     "name": "icon (inline-start)",
+     "type": "INSTANCE",
+     "width": 12,
+     "height": 12,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "visible": "Icon Start#36:34"
+     },
+     "icon": {
+      "width": 12,
+      "height": 12,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {
+       "mainComponent": "Icon#382:0"
+      },
+      "main": "circle",
+      "vector": {
+       "strokeWeight": 1,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.03921568766236305,
+          0.03921568766236305,
+          0.03921568766236305,
+          1
+         ],
+         "variable": "Mode/foreground"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/foreground"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "378:133"
+   }
+  },
+  {
+   "props": {
+    "variant": "link",
+    "dir": "ltr"
+   },
+   "root": {
+    "width": 55,
+    "height": 20,
+    "layout": "HORIZONTAL",
+    "padding": [
+     6,
+     6,
+     2,
+     2
+    ],
+    "gap": 2,
+    "radius": [
+     26,
+     26,
+     26,
+     26
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": null
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": null
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/0-5"
+     ],
+     "paddingLeft": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingTop": [
+      "Style/badge/padding-y"
+     ],
+     "paddingRight": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingBottom": [
+      "Style/badge/padding-y"
+     ],
+     "height": [
+      "Style/badge/height"
+     ],
+     "topLeftRadius": [
+      "Style/badge/radius"
+     ],
+     "topRightRadius": [
+      "Style/badge/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/badge/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/badge/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/badge/border-width"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "icon (inline-start)",
+     "type": "INSTANCE",
+     "width": 12,
+     "height": 12,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "visible": "Icon Start#36:34"
+     },
+     "icon": {
+      "width": 12,
+      "height": 12,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {
+       "mainComponent": "Icon#382:0"
+      },
+      "main": "circle",
+      "vector": {
+       "strokeWeight": 1,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.09019608050584793,
+          0.09019608050584793,
+          0.09019608050584793,
+          1
+         ],
+         "variable": "Mode/primary"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/primary"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "label",
+     "type": "FRAME",
+     "width": 41,
+     "height": 16,
+     "layout": "HORIZONTAL",
+     "padding": [
+      2,
+      2,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingLeft": [
+       "Primitives/spacing/0-5"
+      ],
+      "paddingRight": [
+       "Primitives/spacing/0-5"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 37,
+      "height": 16,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.09019608050584793,
+         0.09019608050584793,
+         0.09019608050584793,
+         1
+        ],
+        "variable": "Style/badge/link/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/badge/link/fg"
+       ],
+       "fontSize": [
+        "Style/badge/text/xs"
+       ],
+       "fontFamily": [
+        "Font/font/sans"
+       ],
+       "lineHeight": [
+        "Style/badge/leading/xs"
+       ],
+       "fontWeight": [
+        "Style/badge/font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#36:27"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Inter",
+       "style": "Medium",
+       "variationSettings": {
+        "slnt": 0,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 16
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "children": [
+      {
+       "name": "text",
+       "type": "TEXT",
+       "width": 37,
+       "height": 16,
+       "padding": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "radius": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "stroke": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.09019608050584793,
+          0.09019608050584793,
+          0.09019608050584793,
+          1
+         ],
+         "variable": "Style/badge/link/fg"
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "fills": [
+         "Style/badge/link/fg"
+        ],
+        "fontSize": [
+         "Style/badge/text/xs"
+        ],
+        "fontFamily": [
+         "Font/font/sans"
+        ],
+        "lineHeight": [
+         "Style/badge/leading/xs"
+        ],
+        "fontWeight": [
+         "Style/badge/font-weight"
+        ]
+       },
+       "propertyRefs": {
+        "characters": "Label#36:27"
+       },
+       "text": {
+        "width": 37,
+        "height": 16,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.09019608050584793,
+           0.09019608050584793,
+           0.09019608050584793,
+           1
+          ],
+          "variable": "Style/badge/link/fg"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Style/badge/link/fg"
+         ],
+         "fontSize": [
+          "Style/badge/text/xs"
+         ],
+         "fontFamily": [
+          "Font/font/sans"
+         ],
+         "lineHeight": [
+          "Style/badge/leading/xs"
+         ],
+         "fontWeight": [
+          "Style/badge/font-weight"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Label#36:27"
+        },
+        "fontSize": 12,
+        "fontName": {
+         "family": "Inter",
+         "style": "Medium",
+         "variationSettings": {
+          "slnt": 0,
+          "wght": 500
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 16
+        },
+        "fontWeight": 500,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      }
+     ]
+    },
+    {
+     "name": "icon (inline-end)",
+     "type": "INSTANCE",
+     "width": 12,
+     "height": 12,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "visible": "Icon End#36:48"
+     },
+     "icon": {
+      "width": 12,
+      "height": 12,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {
+       "mainComponent": "Icon#382:0"
+      },
+      "main": "circle",
+      "vector": {
+       "strokeWeight": 1,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.09019608050584793,
+          0.09019608050584793,
+          0.09019608050584793,
+          1
+         ],
+         "variable": "Mode/primary"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/primary"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "36:5995"
+   }
+  },
+  {
+   "props": {
+    "variant": "link",
+    "dir": "rtl"
+   },
+   "root": {
+    "width": 55,
+    "height": 20,
+    "layout": "HORIZONTAL",
+    "padding": [
+     6,
+     6,
+     2,
+     2
+    ],
+    "gap": 2,
+    "radius": [
+     26,
+     26,
+     26,
+     26
+    ],
+    "stroke": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "opacity": 1,
+    "visible": true,
+    "fills": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": null
+     }
+    ],
+    "strokes": [
+     {
+      "type": "SOLID",
+      "visible": true,
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "variable": null
+     }
+    ],
+    "effects": [],
+    "effectStyle": null,
+    "variables": {
+     "itemSpacing": [
+      "Primitives/spacing/0-5"
+     ],
+     "paddingLeft": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingTop": [
+      "Style/badge/padding-y"
+     ],
+     "paddingRight": [
+      "Primitives/spacing/1-5"
+     ],
+     "paddingBottom": [
+      "Style/badge/padding-y"
+     ],
+     "height": [
+      "Style/badge/height"
+     ],
+     "topLeftRadius": [
+      "Style/badge/radius"
+     ],
+     "topRightRadius": [
+      "Style/badge/radius"
+     ],
+     "bottomLeftRadius": [
+      "Style/badge/radius"
+     ],
+     "bottomRightRadius": [
+      "Style/badge/radius"
+     ],
+     "strokeTopWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeBottomWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeLeftWeight": [
+      "Style/badge/border-width"
+     ],
+     "strokeRightWeight": [
+      "Style/badge/border-width"
+     ]
+    },
+    "propertyRefs": {}
+   },
+   "children": [
+    {
+     "name": "icon (inline-end)",
+     "type": "INSTANCE",
+     "width": 12,
+     "height": 12,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "visible": "Icon End#36:48"
+     },
+     "icon": {
+      "width": 12,
+      "height": 12,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {
+       "mainComponent": "Icon#382:0"
+      },
+      "main": "circle",
+      "vector": {
+       "strokeWeight": 1,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.09019608050584793,
+          0.09019608050584793,
+          0.09019608050584793,
+          1
+         ],
+         "variable": "Mode/primary"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/primary"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "name": "label",
+     "type": "FRAME",
+     "width": 41,
+     "height": 16,
+     "layout": "HORIZONTAL",
+     "padding": [
+      2,
+      2,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": true,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {
+      "paddingLeft": [
+       "Primitives/spacing/0-5"
+      ],
+      "paddingRight": [
+       "Primitives/spacing/0-5"
+      ]
+     },
+     "propertyRefs": {},
+     "text": {
+      "width": 37,
+      "height": 16,
+      "padding": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "radius": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "stroke": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": true,
+        "color": [
+         0.09019608050584793,
+         0.09019608050584793,
+         0.09019608050584793,
+         1
+        ],
+        "variable": "Style/badge/link/fg"
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {
+       "fills": [
+        "Style/badge/link/fg"
+       ],
+       "fontSize": [
+        "Style/badge/text/xs"
+       ],
+       "fontFamily": [
+        "Primitives/font-family/noto-sans-arabic"
+       ],
+       "lineHeight": [
+        "Style/badge/leading/xs"
+       ],
+       "fontWeight": [
+        "Style/badge/font-weight"
+       ]
+      },
+      "propertyRefs": {
+       "characters": "Label#36:27"
+      },
+      "fontSize": 12,
+      "fontName": {
+       "family": "Noto Sans Arabic",
+       "style": "Medium",
+       "variationSettings": {
+        "wdth": 100,
+        "wght": 500
+       }
+      },
+      "lineHeight": {
+       "unit": "PIXELS",
+       "value": 16
+      },
+      "fontWeight": 500,
+      "textDecoration": "NONE",
+      "textStyle": null
+     },
+     "children": [
+      {
+       "name": "text",
+       "type": "TEXT",
+       "width": 37,
+       "height": 16,
+       "padding": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "radius": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "stroke": [
+        null,
+        null,
+        null,
+        null
+       ],
+       "opacity": 1,
+       "visible": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.09019608050584793,
+          0.09019608050584793,
+          0.09019608050584793,
+          1
+         ],
+         "variable": "Style/badge/link/fg"
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "effectStyle": null,
+       "variables": {
+        "fills": [
+         "Style/badge/link/fg"
+        ],
+        "fontSize": [
+         "Style/badge/text/xs"
+        ],
+        "fontFamily": [
+         "Primitives/font-family/noto-sans-arabic"
+        ],
+        "lineHeight": [
+         "Style/badge/leading/xs"
+        ],
+        "fontWeight": [
+         "Style/badge/font-weight"
+        ]
+       },
+       "propertyRefs": {
+        "characters": "Label#36:27"
+       },
+       "text": {
+        "width": 37,
+        "height": 16,
+        "padding": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "radius": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "stroke": [
+         null,
+         null,
+         null,
+         null
+        ],
+        "opacity": 1,
+        "visible": true,
+        "fills": [
+         {
+          "type": "SOLID",
+          "visible": true,
+          "color": [
+           0.09019608050584793,
+           0.09019608050584793,
+           0.09019608050584793,
+           1
+          ],
+          "variable": "Style/badge/link/fg"
+         }
+        ],
+        "strokes": [],
+        "effects": [],
+        "effectStyle": null,
+        "variables": {
+         "fills": [
+          "Style/badge/link/fg"
+         ],
+         "fontSize": [
+          "Style/badge/text/xs"
+         ],
+         "fontFamily": [
+          "Primitives/font-family/noto-sans-arabic"
+         ],
+         "lineHeight": [
+          "Style/badge/leading/xs"
+         ],
+         "fontWeight": [
+          "Style/badge/font-weight"
+         ]
+        },
+        "propertyRefs": {
+         "characters": "Label#36:27"
+        },
+        "fontSize": 12,
+        "fontName": {
+         "family": "Noto Sans Arabic",
+         "style": "Medium",
+         "variationSettings": {
+          "wdth": 100,
+          "wght": 500
+         }
+        },
+        "lineHeight": {
+         "unit": "PIXELS",
+         "value": 16
+        },
+        "fontWeight": 500,
+        "textDecoration": "NONE",
+        "textStyle": null
+       }
+      }
+     ]
+    },
+    {
+     "name": "icon (inline-start)",
+     "type": "INSTANCE",
+     "width": 12,
+     "height": 12,
+     "layout": "NONE",
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gap": 0,
+     "radius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "stroke": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "opacity": 1,
+     "visible": false,
+     "fills": [],
+     "strokes": [],
+     "effects": [],
+     "effectStyle": null,
+     "variables": {},
+     "propertyRefs": {
+      "visible": "Icon Start#36:34"
+     },
+     "icon": {
+      "width": 12,
+      "height": 12,
+      "layout": "NONE",
+      "padding": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "gap": 0,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "stroke": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "opacity": 1,
+      "visible": true,
+      "fills": [
+       {
+        "type": "SOLID",
+        "visible": false,
+        "color": [
+         1,
+         1,
+         1,
+         1
+        ],
+        "variable": null
+       }
+      ],
+      "strokes": [],
+      "effects": [],
+      "effectStyle": null,
+      "variables": {},
+      "propertyRefs": {
+       "mainComponent": "Icon#382:0"
+      },
+      "main": "circle",
+      "vector": {
+       "strokeWeight": 1,
+       "strokes": [
+        {
+         "type": "SOLID",
+         "visible": true,
+         "color": [
+          0.09019608050584793,
+          0.09019608050584793,
+          0.09019608050584793,
+          1
+         ],
+         "variable": "Mode/primary"
+        }
+       ],
+       "variables": {
+        "strokes": [
+         "Mode/primary"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "private": {
+    "nodeId": "378:137"
+   }
+  }
+ ]
+}

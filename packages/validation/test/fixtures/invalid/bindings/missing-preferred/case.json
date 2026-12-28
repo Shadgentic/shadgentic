@@ -1,0 +1,18 @@
+{
+  "base": "bindings",
+  "files": {
+    "binding-figma.json": {
+      "patch": [
+        {
+          "op": "remove",
+          "path": "/components/0/properties/1/values/1/preferred"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-B007"
+    ]
+  }
+}

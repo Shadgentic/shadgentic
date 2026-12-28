@@ -1,0 +1,25 @@
+{
+  "base": "bindings",
+  "files": {
+    "binding-figma.json": {
+      "patch": [
+        {
+          "op": "add",
+          "path": "/components/0/deviations/-",
+          "value": {
+            "id": "dev.unused",
+            "ref": "state.hover",
+            "kind": "simulation",
+            "description": "Unused.",
+            "status": "proposed"
+          }
+        }
+      ]
+    }
+  },
+  "expected": {
+    "codes": [
+      "SG-D003"
+    ]
+  }
+}

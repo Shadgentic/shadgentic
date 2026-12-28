@@ -1,0 +1,658 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shadgentic.com/schemas/docs/2/docs-dataset.schema.json",
+  "title": "Shadgentic documentation dataset",
+  "description": "Generated from canonical contracts. Public data only: validated public projections, resolved token values and labels. Never edit; regenerate.",
+  "type": "object",
+  "properties": {
+    "datasetVersion": {
+      "const": "3"
+    },
+    "audience": {
+      "enum": [
+        "public",
+        "internal"
+      ]
+    },
+    "generator": {
+      "$ref": "#/$defs/generator"
+    },
+    "notices": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "configuration": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/projected"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "tokenSets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/projected"
+      }
+    },
+    "tokens": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/token"
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/projected"
+      }
+    },
+    "patterns": {
+      "description": "Pattern contracts. Additive in dataset version 3: absent in datasets generated before Step 6g-0.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/projected"
+      }
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/projected"
+      }
+    },
+    "mappings": {
+      "type": "array",
+      "description": "Mapping indexes, one per binding owner.",
+      "items": {
+        "$ref": "https://shadgentic.com/schemas/docs/1/mapping-index.schema.json"
+      }
+    },
+    "parity": {
+      "type": "array",
+      "description": "Sanitized static parity summaries.",
+      "items": {
+        "$ref": "#/$defs/parity"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "description": "Evidence availability for every included component–binding pair, separate from evaluation coverage, technical outcomes and governance.",
+      "items": {
+        "$ref": "#/$defs/evidenceStatus"
+      }
+    },
+    "typography": {
+      "description": "Typography foundation recipes (Step 6h-3), derived from Figma text-style evidence through the Figma library binding. Internal audience only; additive in dataset version 3.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recipes",
+        "notes"
+      ],
+      "properties": {
+        "recipes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "style",
+              "group",
+              "values",
+              "limitations"
+            ],
+            "properties": {
+              "style": {
+                "type": "string"
+              },
+              "group": {
+                "type": "string"
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "property",
+                    "status",
+                    "figma"
+                  ],
+                  "properties": {
+                    "property": {
+                      "enum": [
+                        "font-family",
+                        "font-size",
+                        "line-height",
+                        "font-weight",
+                        "letter-spacing"
+                      ]
+                    },
+                    "status": {
+                      "enum": [
+                        "bound",
+                        "matched",
+                        "default",
+                        "unrepresented"
+                      ]
+                    },
+                    "token": {
+                      "type": "string"
+                    },
+                    "value": {},
+                    "figma": {
+                      "type": "string"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "datasetVersion",
+    "audience",
+    "generator",
+    "notices",
+    "configuration",
+    "tokenSets",
+    "tokens",
+    "components",
+    "bindings",
+    "mappings",
+    "parity",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "generator": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^sg(\\.[a-z0-9]+(-[a-z0-9]+)*)+$"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "publicDigest": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "version",
+        "status",
+        "publicDigest"
+      ]
+    },
+    "projected": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/ref"
+        }
+      ],
+      "properties": {
+        "id": true,
+        "kind": true,
+        "version": true,
+        "status": true,
+        "publicDigest": true,
+        "document": {
+          "type": "object",
+          "description": "The validated public projection.",
+          "not": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "private": true
+                },
+                "required": [
+                  "private"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "approval": true
+                },
+                "required": [
+                  "approval"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "publication": true
+                },
+                "required": [
+                  "publication"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "document"
+      ],
+      "unevaluatedProperties": false,
+      "type": "object"
+    },
+    "token": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^sg\\.token(\\.[a-z0-9]+(-[a-z0-9]+)*)+$"
+        },
+        "tokenSet": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "color",
+            "dimension",
+            "number",
+            "string",
+            "fontFamily",
+            "fontWeight"
+          ]
+        },
+        "tier": {
+          "enum": [
+            "primitive",
+            "semantic",
+            "component"
+          ]
+        },
+        "axes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "definition": {},
+        "license": {
+          "type": "object",
+          "properties": {
+            "spdx": {
+              "type": "string"
+            },
+            "level": {
+              "enum": [
+                "token",
+                "token-set"
+              ]
+            }
+          },
+          "required": [
+            "spdx",
+            "level"
+          ],
+          "additionalProperties": false
+        },
+        "provenance": {
+          "type": "object"
+        },
+        "resolved": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "light": {},
+                "dark": {}
+              },
+              "required": [
+                "light",
+                "dark"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "tokenSet",
+        "type",
+        "tier",
+        "definition",
+        "license",
+        "provenance",
+        "resolved",
+        "references"
+      ],
+      "additionalProperties": false
+    },
+    "parity": {
+      "type": "object",
+      "description": "Static evidence only: never runtime, rendering or accessibility conformance.",
+      "properties": {
+        "component": {
+          "type": "string"
+        },
+        "binding": {
+          "type": "string"
+        },
+        "platform": {
+          "enum": [
+            "code",
+            "figma"
+          ]
+        },
+        "reportVersion": {
+          "type": "integer"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "coverage": {
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          }
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          }
+        },
+        "value": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "dependency": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "categories": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "exclusions": {
+          "type": "object",
+          "properties": {
+            "deferred": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "context": {
+                    "type": "string"
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "context",
+                  "note"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "unrepresented": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "unsupported": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "anatomyProblems": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "deferred",
+            "unrepresented",
+            "unsupported",
+            "anatomyProblems"
+          ],
+          "additionalProperties": false
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "part": {
+                "type": "string"
+              },
+              "property": {
+                "type": "string"
+              },
+              "token": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "dependency": {
+                "type": "string"
+              },
+              "side": {
+                "type": "string"
+              },
+              "assignments": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "part",
+              "property",
+              "value",
+              "assignments"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "observation": {
+          "type": "object",
+          "description": "Figma reports from version 2: the classification of each canonical dimension. Static evidence; never runtime behavior.",
+          "properties": {
+            "complete": {
+              "type": "boolean"
+            },
+            "dimensions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "prop",
+                      "state",
+                      "context",
+                      "part"
+                    ]
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "classification": {
+                    "enum": [
+                      "observed",
+                      "inferred",
+                      "simulated",
+                      "fixed",
+                      "unrepresented",
+                      "unsupported",
+                      "unverified"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "id",
+                  "classification"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "complete",
+            "dimensions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "component",
+        "binding",
+        "platform",
+        "reportVersion",
+        "scope",
+        "assumptions",
+        "coverage",
+        "evidence",
+        "value",
+        "dependency",
+        "categories",
+        "exclusions",
+        "groups"
+      ],
+      "additionalProperties": false
+    },
+    "evidenceStatus": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "type": "string"
+        },
+        "binding": {
+          "type": "string"
+        },
+        "platform": {
+          "enum": [
+            "code",
+            "figma"
+          ]
+        },
+        "availability": {
+          "enum": [
+            "available",
+            "incomplete",
+            "absent",
+            "unsupported"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "component",
+        "binding",
+        "platform",
+        "availability",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

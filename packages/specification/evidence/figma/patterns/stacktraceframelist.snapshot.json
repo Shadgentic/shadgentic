@@ -1,0 +1,283 @@
+{
+  "snapshotVersion": 1,
+  "snapshotKind": "composition",
+  "capturedAt": "2026-12-09T16:37:24Z",
+  "source": {
+    "tool": "figma-console-mcp",
+    "method": "Desktop Bridge plugin, read-only traversal of the StackTraceFrameList component set (Step 6g-3b): visible nodes only; each instance with its main component's set and variant, its text property and, for icon instances, the swapped icon's name; for each node drawn outside an instance, and for the variant root, the variables its visible fills and strokes are bound to (paints); for each node outside a foreign instance (nodes the pattern draws, its own sets' instances and their content), the variables each field is bound to, as Collection::name (vars). Hidden layers are not drawn and are omitted.",
+    "rawCaptureSha256": "2cb5ebcf546ce411e8f57c05e98e9caba0c8ce7c4790f8dfe7f3be9427239809"
+  },
+  "completeness": {
+    "variants": 2,
+    "expected": 2,
+    "cartesian": true
+  },
+  "componentSet": {
+    "name": "StackTraceFrameList",
+    "description": "The framework frames: <ol className=\"flex flex-col gap-1 overflow-x-auto rounded-md bg-muted p-3 font-mono text-xs\">. Frames do not wrap (whitespace-nowrap); the list scrolls horizontally in code and clips in Figma.",
+    "defaultVariant": "dir=ltr",
+    "properties": {
+      "children#672:8": {
+        "type": "SLOT"
+      },
+      "dir": {
+        "type": "VARIANT",
+        "defaultValue": "ltr",
+        "variantOptions": [
+          "ltr",
+          "rtl"
+        ]
+      }
+    },
+    "private": {
+      "nodeId": "672:5385",
+      "key": "218a826533f78154cb92fd185b183a091e4168da"
+    }
+  },
+  "variants": [
+    {
+      "props": {
+        "dir": "ltr"
+      },
+      "private": {
+        "nodeId": "672:5365"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 1,
+        "strokes": 0,
+        "radius": 8,
+        "paints": [
+          "Mode::muted"
+        ],
+        "vars": {
+          "paddingLeft": "Primitives::spacing/3",
+          "paddingTop": "Primitives::spacing/3",
+          "paddingRight": "Primitives::spacing/3",
+          "paddingBottom": "Primitives::spacing/3",
+          "topLeftRadius": "Radius::radius/md",
+          "topRightRadius": "Radius::radius/md",
+          "bottomLeftRadius": "Radius::radius/md",
+          "bottomRightRadius": "Radius::radius/md",
+          "fills": [
+            "Mode::muted"
+          ]
+        }
+      },
+      "children": [
+        {
+          "name": "children",
+          "type": "SLOT",
+          "vars": {
+            "itemSpacing": "Primitives::spacing/1"
+          },
+          "children": [
+            {
+              "name": "StackTraceFrame",
+              "set": "StackTraceFrame",
+              "variant": "dir=ltr",
+              "text": "at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:14985:18)",
+              "children": [
+                {
+                  "name": "text",
+                  "type": "TEXT",
+                  "vars": {
+                    "fontSize": "Primitives::font-size/xs",
+                    "fontFamily": "Primitives::font-family/geist-mono",
+                    "fontWeight": "Font::font/weight/normal",
+                    "fills": [
+                      "Mode::muted-foreground"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "StackTraceFrame",
+              "set": "StackTraceFrame",
+              "variant": "dir=ltr",
+              "text": "at beginWork (node_modules/react-dom/cjs/react-dom.development.js:19049:16)",
+              "children": [
+                {
+                  "name": "text",
+                  "type": "TEXT",
+                  "vars": {
+                    "fontSize": "Primitives::font-size/xs",
+                    "fontFamily": "Primitives::font-family/geist-mono",
+                    "fontWeight": "Font::font/weight/normal",
+                    "fills": [
+                      "Mode::muted-foreground"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "StackTraceFrame",
+              "set": "StackTraceFrame",
+              "variant": "dir=ltr",
+              "text": "at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:22776:12)",
+              "children": [
+                {
+                  "name": "text",
+                  "type": "TEXT",
+                  "vars": {
+                    "fontSize": "Primitives::font-size/xs",
+                    "fontFamily": "Primitives::font-family/geist-mono",
+                    "fontWeight": "Font::font/weight/normal",
+                    "fills": [
+                      "Mode::muted-foreground"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "StackTraceFrame",
+              "set": "StackTraceFrame",
+              "variant": "dir=ltr",
+              "text": "at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:22707:5)",
+              "children": [
+                {
+                  "name": "text",
+                  "type": "TEXT",
+                  "vars": {
+                    "fontSize": "Primitives::font-size/xs",
+                    "fontFamily": "Primitives::font-family/geist-mono",
+                    "fontWeight": "Font::font/weight/normal",
+                    "fills": [
+                      "Mode::muted-foreground"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "props": {
+        "dir": "rtl"
+      },
+      "private": {
+        "nodeId": "672:5375"
+      },
+      "root": {
+        "type": "COMPONENT",
+        "layout": "VERTICAL",
+        "fills": 1,
+        "strokes": 0,
+        "radius": 8,
+        "paints": [
+          "Mode::muted"
+        ],
+        "vars": {
+          "paddingLeft": "Primitives::spacing/3",
+          "paddingTop": "Primitives::spacing/3",
+          "paddingRight": "Primitives::spacing/3",
+          "paddingBottom": "Primitives::spacing/3",
+          "topLeftRadius": "Radius::radius/md",
+          "topRightRadius": "Radius::radius/md",
+          "bottomLeftRadius": "Radius::radius/md",
+          "bottomRightRadius": "Radius::radius/md",
+          "fills": [
+            "Mode::muted"
+          ]
+        }
+      },
+      "children": [
+        {
+          "name": "children",
+          "type": "SLOT",
+          "vars": {
+            "itemSpacing": "Primitives::spacing/1"
+          },
+          "children": [
+            {
+              "name": "StackTraceFrame",
+              "set": "StackTraceFrame",
+              "variant": "dir=rtl",
+              "text": "at renderWithHooks (node_modules/react-dom/cjs/react-dom.development.js:14985:18)",
+              "children": [
+                {
+                  "name": "text",
+                  "type": "TEXT",
+                  "vars": {
+                    "fontSize": "Primitives::font-size/xs",
+                    "fontFamily": "Primitives::font-family/geist-mono",
+                    "fontWeight": "Font::font/weight/normal",
+                    "fills": [
+                      "Mode::muted-foreground"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "StackTraceFrame",
+              "set": "StackTraceFrame",
+              "variant": "dir=rtl",
+              "text": "at beginWork (node_modules/react-dom/cjs/react-dom.development.js:19049:16)",
+              "children": [
+                {
+                  "name": "text",
+                  "type": "TEXT",
+                  "vars": {
+                    "fontSize": "Primitives::font-size/xs",
+                    "fontFamily": "Primitives::font-family/geist-mono",
+                    "fontWeight": "Font::font/weight/normal",
+                    "fills": [
+                      "Mode::muted-foreground"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "StackTraceFrame",
+              "set": "StackTraceFrame",
+              "variant": "dir=rtl",
+              "text": "at performUnitOfWork (node_modules/react-dom/cjs/react-dom.development.js:22776:12)",
+              "children": [
+                {
+                  "name": "text",
+                  "type": "TEXT",
+                  "vars": {
+                    "fontSize": "Primitives::font-size/xs",
+                    "fontFamily": "Primitives::font-family/geist-mono",
+                    "fontWeight": "Font::font/weight/normal",
+                    "fills": [
+                      "Mode::muted-foreground"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "StackTraceFrame",
+              "set": "StackTraceFrame",
+              "variant": "dir=rtl",
+              "text": "at workLoopSync (node_modules/react-dom/cjs/react-dom.development.js:22707:5)",
+              "children": [
+                {
+                  "name": "text",
+                  "type": "TEXT",
+                  "vars": {
+                    "fontSize": "Primitives::font-size/xs",
+                    "fontFamily": "Primitives::font-family/geist-mono",
+                    "fontWeight": "Font::font/weight/normal",
+                    "fills": [
+                      "Mode::muted-foreground"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

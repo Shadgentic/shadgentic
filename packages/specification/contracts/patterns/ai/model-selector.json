@@ -1,0 +1,74 @@
+{
+  "$schema": "https://shadgentic.com/schemas/contracts/0.1/pattern.schema.json",
+  "schemaVersion": "0.1.0",
+  "kind": "pattern",
+  "id": "sg.pattern.ai.model-selector",
+  "version": "0.1.0",
+  "status": "published",
+  "title": "Model Selector",
+  "description": "Lets a person choose the model and the reasoning effort for the next prompt, from menus in the prompt field. A composition of Input Group (sg.component.input-group) and Dropdown Menu (sg.component.dropdown-menu), with no component of its own: in the Input Group's block-end addon, two outline InputGroupButtons trigger Dropdown Menus showing the current choice (the model's name, the effort) with a chevron, and each menu holds labelled groups of radio items, the current choice checked. The attach and send buttons sit in the same addon. Opening, selection, keyboard behavior and accessibility are Dropdown Menu's and Input Group's, unchanged; the pattern adds no state, token or styling. Model names are consumer data.",
+  "license": {
+    "spdx": "MIT"
+  },
+  "provenance": {
+    "class": "upstream-derived",
+    "sources": [
+      {
+        "project": "vercel/ai-elements",
+        "revision": "ca8be600bfd01b3131f9bf6134b51602a71f4374",
+        "path": "packages/elements/src/model-selector.tsx",
+        "license": "Apache-2.0"
+      }
+    ],
+    "notes": "Purpose and content from AI Elements' Model Selector; structure from the Shadgentic library's Model Selector page, a composition of house components (ADR S6-95). No AI Elements code is used."
+  },
+  "uses": [
+    {
+      "contract": "sg.component.input-group",
+      "range": "~0.1.0"
+    },
+    {
+      "contract": "sg.component.dropdown-menu",
+      "range": "~0.1.0"
+    }
+  ],
+  "regions": [
+    {
+      "id": "region.field",
+      "title": "Field",
+      "cardinality": "1",
+      "accepts": [
+        "sg.component.input-group"
+      ]
+    },
+    {
+      "id": "region.model",
+      "title": "Model",
+      "cardinality": "1",
+      "accepts": [
+        "sg.component.input-group"
+      ]
+    },
+    {
+      "id": "region.effort",
+      "title": "Effort",
+      "cardinality": "1",
+      "accepts": [
+        "sg.component.input-group"
+      ]
+    },
+    {
+      "id": "region.menu",
+      "title": "Menu",
+      "cardinality": "0..1",
+      "accepts": [
+        "sg.component.dropdown-menu"
+      ]
+    }
+  ],
+  "contexts": [
+    "sg.config.axis.direction"
+  ],
+  "tokenBindings": [],
+  "required": []
+}

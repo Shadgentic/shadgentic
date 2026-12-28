@@ -1,0 +1,241 @@
+{
+  "vocabulary": "transforms",
+  "version": "0.4.0",
+  "description": "Typed transformation vocabulary for platform bindings. Semantics are declared here once; the validator reads them and implements parameter checks per name. A test fails if names, schema definitions and validator handlers drift apart. Reversibility: reversible, contextual (needs the listed context), lossy, or from-values (decided by the value-pair shape). A binding may declare an earlier vocabulary version; transforms marked since a later version are unavailable to it.",
+  "transforms": {
+    "value-map": {
+      "platforms": [
+        "figma",
+        "code"
+      ],
+      "targets": [
+        "prop",
+        "context"
+      ],
+      "reversibility": "from-values",
+      "valuePairs": "required",
+      "directions": [
+        "bidirectional",
+        "to-platform",
+        "from-platform"
+      ],
+      "figmaPropertyTypes": [
+        "VARIANT",
+        "BOOLEAN"
+      ]
+    },
+    "passthrough": {
+      "platforms": [
+        "code"
+      ],
+      "targets": [
+        "prop"
+      ],
+      "reversibility": "reversible",
+      "valuePairs": "forbidden",
+      "directions": [
+        "bidirectional",
+        "to-platform",
+        "from-platform"
+      ]
+    },
+    "state-as-variant": {
+      "platforms": [
+        "figma"
+      ],
+      "targets": [
+        "states"
+      ],
+      "reversibility": "lossy",
+      "valuePairs": "required",
+      "directions": [
+        "to-platform"
+      ],
+      "figmaPropertyTypes": [
+        "VARIANT"
+      ]
+    },
+    "slot-as-boolean": {
+      "platforms": [
+        "figma"
+      ],
+      "targets": [
+        "partPresent"
+      ],
+      "reversibility": "reversible",
+      "valuePairs": "forbidden",
+      "directions": [
+        "bidirectional",
+        "to-platform",
+        "from-platform"
+      ],
+      "figmaPropertyTypes": [
+        "BOOLEAN"
+      ]
+    },
+    "presence-as-variant": {
+      "platforms": [
+        "figma"
+      ],
+      "targets": [
+        "partPresent"
+      ],
+      "reversibility": "from-values",
+      "valuePairs": "required",
+      "directions": [
+        "bidirectional",
+        "to-platform",
+        "from-platform"
+      ],
+      "figmaPropertyTypes": [
+        "VARIANT"
+      ],
+      "since": "0.3.0"
+    },
+    "instance-swap": {
+      "platforms": [
+        "figma"
+      ],
+      "targets": [
+        "partComponent"
+      ],
+      "reversibility": "from-values",
+      "valuePairs": "required",
+      "directions": [
+        "bidirectional",
+        "to-platform",
+        "from-platform"
+      ],
+      "figmaPropertyTypes": [
+        "INSTANCE_SWAP"
+      ]
+    },
+    "content-sample": {
+      "platforms": [
+        "figma"
+      ],
+      "targets": [
+        "prop"
+      ],
+      "reversibility": "lossy",
+      "valuePairs": "forbidden",
+      "directions": [
+        "to-platform"
+      ],
+      "figmaPropertyTypes": [
+        "TEXT"
+      ]
+    },
+    "variable": {
+      "platforms": [
+        "figma"
+      ],
+      "targets": [
+        "token"
+      ],
+      "reversibility": "reversible",
+      "valuePairs": "forbidden",
+      "directions": [
+        "bidirectional",
+        "to-platform",
+        "from-platform"
+      ]
+    },
+    "alpha-as-opacity": {
+      "platforms": [
+        "figma"
+      ],
+      "targets": [
+        "token"
+      ],
+      "reversibility": "contextual",
+      "requires": [
+        "token-graph"
+      ],
+      "valuePairs": "forbidden",
+      "directions": [
+        "bidirectional",
+        "to-platform",
+        "from-platform"
+      ]
+    },
+    "css-variable": {
+      "platforms": [
+        "code"
+      ],
+      "targets": [
+        "token"
+      ],
+      "reversibility": "reversible",
+      "valuePairs": "forbidden",
+      "directions": [
+        "bidirectional",
+        "to-platform",
+        "from-platform"
+      ]
+    },
+    "css-ratio": {
+      "platforms": [
+        "code"
+      ],
+      "targets": [
+        "token"
+      ],
+      "reversibility": "contextual",
+      "requires": [
+        "token-graph"
+      ],
+      "valuePairs": "forbidden",
+      "directions": [
+        "bidirectional",
+        "to-platform",
+        "from-platform"
+      ],
+      "since": "0.4.0"
+    },
+    "css-derived": {
+      "platforms": [
+        "code"
+      ],
+      "targets": [
+        "token"
+      ],
+      "reversibility": "lossy",
+      "valuePairs": "forbidden",
+      "directions": [
+        "to-platform"
+      ]
+    },
+    "selector": {
+      "platforms": [
+        "code"
+      ],
+      "targets": [
+        "state",
+        "part",
+        "context"
+      ],
+      "reversibility": "from-values",
+      "valuePairs": "optional",
+      "directions": [
+        "bidirectional",
+        "to-platform",
+        "from-platform"
+      ]
+    },
+    "srgb-clip": {
+      "platforms": [
+        "figma"
+      ],
+      "targets": [
+        "token"
+      ],
+      "reversibility": "lossy",
+      "valuePairs": "forbidden",
+      "directions": [
+        "to-platform"
+      ],
+      "description": "Per-channel clipping of the canonical color to the sRGB [0, 1] cube. Not perceptual gamut mapping. Fidelity is an approximation; verification stays pending until the platform's gamut transformation is established."
+    }
+  }
+}

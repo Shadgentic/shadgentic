@@ -52,8 +52,8 @@ describe("code parity", () => {
   it("compares both shortcut sets, single and multiple selection and every combination of checked, invalid, disabled, focused and hovered; every compared value matches", async () => {
     const r = questionnaireCodeReport(loadCodeInputs(root, "questionnaire"), await loadQuestionnaireCode(repo)) as Obj
     expect([r.coverage.assignments, r.coverage.comparisons]).toEqual([512, 27776])
-    // rounded-full is an infinite radius, which the evaluator reports as unverified.
-    expect(counts(r as Parameters<typeof counts>[0])).toEqual({ "part.indicator radius unverified": 256, "part.indicator-dot radius unverified": 128 })
+    // rounded-full reads the design system's full radius (9999px), so it is verified, no longer Tailwind's infinite one.
+    expect(counts(r as Parameters<typeof counts>[0])).toEqual({})
     expect((r.representative as Obj).values.map((v: Obj) => v.status)).toEqual(Array(28).fill("same"))
   }, 120_000)
 

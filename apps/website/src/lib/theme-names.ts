@@ -459,6 +459,7 @@ export const THEME_NAMES = {
     "dialog-radius",
     "empty-media-radius",
     "empty-radius",
+    "full",
     "hover-card-radius",
     "input-group-radius",
     "input-group-root-radius",
@@ -479,6 +480,7 @@ export const THEME_NAMES = {
     "navigation-menu-link-radius",
     "navigation-menu-popup-radius",
     "navigation-menu-trigger-radius",
+    "none",
     "popover-radius",
     "progress-radius",
     "questionnaire-choice-radius",
@@ -513,7 +515,8 @@ export const THEME_NAMES = {
     "tooltip-kbd-radius",
     "tooltip-radius",
     "trace-trigger-radius",
-    "xl"
+    "xl",
+    "xs"
   ],
   "text": [
     "2xl",

@@ -115,7 +115,8 @@ function blockRange(css: string, selector: string): { start: number; end: number
 }
 
 /** The stylesheet with one custom property's value in one block replaced. */
-function redeclare(css: string, selector: string, name: string, text: string): string {
+/** The stylesheet with one declaration in one block given new text. */
+export function redeclare(css: string, selector: string, name: string, text: string): string {
   const range = blockRange(css, selector)!
   const decl = new RegExp(`(\\n\\s*${name.replace(/[-]/g, "\\-")}\\s*:\\s*)([^;]+)(;)`)
   return css.slice(0, range.start) + css.slice(range.start, range.end).replace(decl, (_, a: string, _v: string, b: string) => `${a}${text}${b}`) + css.slice(range.end)

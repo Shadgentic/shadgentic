@@ -71,9 +71,9 @@ describe("code parity", () => {
     expect(rows.map((v) => [v.section, v.index, v.borderBlockEnd])).toEqual([["header", 0, 1], ["body", 0, 1], ["body", 1, 1], ["body", 2, 0], ["footer", 0, 0]])
   })
 
-  it("scroll area: the thumb's full radius is unverified (OI-013); everything else matches", async () => {
+  it("scroll area: everything matches, the thumb's full radius included (it reads the design system's full radius)", async () => {
     const r = scrollAreaCodeReport(loadComponentInputs(root, "scroll-area"), await loadScrollAreaCode(repo))
-    expect(r.issues.filter((i) => i.value !== "match-by-value").map((i) => [i.part, i.property, i.value])).toEqual([["part.thumb", "radius", "unverified"]])
+    expect(r.issues.filter((i) => i.value !== "match-by-value").map((i) => [i.part, i.property, i.value])).toEqual([])
   })
 
   it("memoized and uncached evaluations are identical over every declared scope", async () => {

@@ -17,8 +17,8 @@ import { classes, minus, projectOf, type AdoptData, type TokenProposal } from ".
 export interface ComponentChanges {
   /** Class swaps that are token changes. */
   proposals: TokenProposal[]
-  /** Changed lines that aren't (layout, new classes, markup), by component. */
-  unmapped: { component: string; line: string }[]
+  /** Changed lines that aren't (layout, new classes, markup), by component, with why in plain words. */
+  unmapped: { component: string; line: string; why: string }[]
 }
 
 type Resolver = ReturnType<typeof projectOf>["r"]
@@ -44,6 +44,16 @@ function changedLines(theirs: string, yours: string): [string, string][] {
   }
 }
 
+/** Why classes left over from a swap can't become a token change, for the first one that can't. */
+function whyNot(left: string[], removed: string[], r: Resolver): string {
+  const arbitrary = left.find((c) => c.includes("["))
+  if (arbitrary) return `${arbitrary} isn't on the design system's scale, so it can't become a token. Use a scale class instead (rounded-lg, not rounded-[7px]).`
+  const free = left.find((c) => !r.token(c))
+  if (free) return `${free} isn't a design system token (layout, or a property components don't take from tokens), so it stays a code change.`
+  if (left.length) return `${left[0]} is a token class, but it doesn't replace one of the component's own token classes, so there's no token to change.`
+  return `${removed[0]} was removed: the component no longer reads that token, so it stays a code change.`
+}
+
 /** One component: its class swaps that are token changes, and what else changed. */
 export function changesOf(component: string, theirs: string, yours: string, r: Resolver): ComponentChanges {
   const out: ComponentChanges = { proposals: [], unmapped: [] }
@@ -63,8 +73,8 @@ export function changesOf(component: string, theirs: string, yours: string, r: R
       out.proposals.push({ component, token: r.token(was)!, to, because: `${was} → ${a}`, line: y })
     }
     // What isn't a token class swap is listed: the classes left over, or the line itself (markup, text).
-    if (left.length || removed.length) out.unmapped.push({ component, line: `${removed.join(" ") || "(nothing)"} → ${left.join(" ") || "(removed)"}` })
-    else if (!added.length) out.unmapped.push({ component, line: y.trim().slice(0, 160) || t.trim().slice(0, 160) })
+    if (left.length || removed.length) out.unmapped.push({ component, line: `${removed.join(" ") || "(nothing)"} → ${left.join(" ") || "(removed)"}`, why: whyNot(left, removed, r) })
+    else if (!added.length) out.unmapped.push({ component, line: y.trim().slice(0, 160) || t.trim().slice(0, 160), why: "markup or text changed, not a class, so it stays a code change." })
   }
   return out
 }
@@ -169,21 +179,31 @@ export function stylesheetChanges(project: string): StylesheetChanges {
 }
 
 /** What each token follows in the project's design system: its canonical configuration, light or dark mode. */
-function followed(project: string): (token: string, dark: boolean) => string | undefined {
+/** A project's design system: what each token follows in its own configuration (light, or dark). */
+function designSystem(project: string) {
   const config = readConfig(project)
   if (!config.ok) throw new Error(`Run \`shadgentic init .\` first: ${config.error}`)
   const spec = readSpecification(join(project, config.config.specification))
   const model = modelOf(spec.documents)
-  type Token = { id: string; values: { select?: Record<string, string>; value: { alias?: string } }[] }
+  type Slot = { select?: Record<string, string>; value: { alias?: string } }
+  type Token = { id: string; axes?: string[]; value?: Slot["value"]; values?: Slot[] }
   const tokens = new Map(tokenSetsOf(spec.documents).flatMap((f) => (JSON.parse(f.content).tokens as Token[]).map((t) => [t.id, t] as const)))
   const selection = (dark: boolean) => {
     const r = resolveConfiguration(model, CANONICAL, { [COLOR_MODE]: dark ? MODES.dark : MODES.light })
     return r.ok ? r.selection : new Map<string, string>()
   }
-  return (token, dark) => {
+  const aliasOf = (token: string, dark: boolean) => {
     const s = selection(dark)
-    return tokens.get(token)?.values.find((v) => Object.entries(v.select ?? {}).every(([axis, value]) => s.get(axis) === value))?.value.alias
+    const t = tokens.get(token)
+    return (t?.values ?? (t?.value ? [{ value: t.value }] : [])).find((v) => Object.entries(v.select ?? {}).every(([axis, value]) => s.get(axis) === value))?.value.alias
   }
+  // In a company's specification shadcn's tokens only follow readable ones (button.radius follows
+  // button/radius, the variable designers see in Figma): a change goes to the readable token, so it stays in that layer.
+  const readableOf = (token: string, dark: boolean) => {
+    const a = aliasOf(token, dark)
+    return !token.startsWith("sg.token.sg-") && a?.startsWith("sg.token.sg-") ? a : token
+  }
+  return { spec, tokens, selection, aliasOf, readableOf }
 }
 
 /** Swaps one class on a line for another, as a whole class. */
@@ -195,7 +215,9 @@ const swapClass = (line: string, from: string, to: string) => line.replace(new R
  * the proposed value yet (still in review, or declined) is left alone and listed.
  */
 export function restore(project: string, data: AdoptData): { restored: TokenProposal[]; waiting: TokenProposal[] } {
-  const follows = followed(project)
+  const ds = designSystem(project)
+  // Merged: the token (or the readable token it follows) now follows the proposed value.
+  const merged = (token: string, to: string, dark: boolean) => ds.aliasOf(ds.readableOf(token, dark), dark) === ds.readableOf(to, dark)
   const { dir } = projectOf(project, data, "propose --restore")
   const out = { restored: [] as TokenProposal[], waiting: [] as TokenProposal[] }
   const changes = componentChanges(project, data).proposals
@@ -205,7 +227,7 @@ export function restore(project: string, data: AdoptData): { restored: TokenProp
     const now = new Map<string, string>()
     for (const p of changes.filter((c) => c.component === component)) {
       const [was, cls] = p.because.split(" → ") as [string, string]
-      if (follows(p.token, was.startsWith("dark:")) !== p.to) {
+      if (!merged(p.token, p.to, was.startsWith("dark:"))) {
         out.waiting.push(p)
         continue
       }
@@ -228,23 +250,30 @@ export function restore(project: string, data: AdoptData): { restored: TokenProp
 export function proposalFor(project: string, requests: (CodeChangeRequest & { dark?: boolean })[], intent: Intent): { ok: true; proposal: Proposal } | { ok: false; errors: string[] } {
   const config = readConfig(project)
   if (!config.ok) return { ok: false, errors: [`Run \`shadgentic init .\` first: ${config.error}`] }
-  const spec = readSpecification(join(project, config.config.specification))
   const git = (...a: string[]) => spawnSync("git", a, { cwd: project, encoding: "utf8" }).stdout.trim()
   const commit = git("rev-parse", "HEAD")
   if (!/^[0-9a-f]{40}$/.test(commit)) return { ok: false, errors: ["propose needs a git repository with at least one commit."] }
-  const model = modelOf(spec.documents)
-  const axes = new Map(tokenSetsOf(spec.documents).flatMap((f) => (JSON.parse(f.content).tokens as { id: string; axes?: string[] }[]).map((t) => [t.id, t.axes ?? []] as const)))
-  const selection = (dark: boolean) => {
-    const r = resolveConfiguration(model, CANONICAL, { [COLOR_MODE]: dark ? MODES.dark : MODES.light })
-    return r.ok ? r.selection : new Map<string, string>()
-  }
+  return changeFor(project, requests, intent, commit, git("config", "user.name") || "cli")
+}
+
+/** The proposal for the picked token changes, made against the design system as it is on disk (proposalFor, check --fix). */
+export function changeFor(project: string, requests: (CodeChangeRequest & { dark?: boolean })[], intent: Intent, commit: string, author: string): { ok: true; proposal: Proposal } | { ok: false; errors: string[] } {
+  const { spec, tokens, selection, readableOf } = designSystem(project)
   const resolved = requests.map(({ dark, ...q }): CodeChangeRequest => {
-    const of = axes.get(q.token) ?? []
-    if (q.select || !of.length) return q
+    if (q.select) return q
+    const r = { ...q, token: readableOf(q.token, !!dark), ...(q.alias ? { alias: readableOf(q.alias, !!dark) } : {}) }
+    const of = tokens.get(r.token)?.axes ?? []
+    if (!of.length) return r
     const s = selection(!!dark)
-    return { ...q, select: Object.fromEntries(of.flatMap((a) => (s.get(a) ? [[a, s.get(a)!]] : []))) }
+    return { ...r, select: Object.fromEntries(of.flatMap((a) => (s.get(a) ? [[a, s.get(a)!]] : []))) }
   })
-  return proposeFromCode({ tokenSets: tokenSetsOf(spec.documents), requests: resolved, commit, author: git("config", "user.name") || "cli", connected: connectedTokens(spec.documents), intent })
+  return proposeFromCode({ tokenSets: tokenSetsOf(spec.documents), requests: resolved, commit, author, connected: connectedTokens(spec.documents), intent })
+}
+
+/** A token in plain words: sg.token.sg-component.button.radius → Button radius. */
+export const tokenWords = (token: string) => {
+  const w = token.replace(/^sg\.token\.(sg-component\.|sg-semantic\.|component\.|semantic\.|base\.)?/, "").replace(/[.-]/g, " ")
+  return w.charAt(0).toUpperCase() + w.slice(1)
 }
 
 /** Where the saved sign-in sends to: hosted Studio for hosted access (sgp_…), else Studio on this computer. */

@@ -72,15 +72,13 @@ describe("code parity", () => {
     }
   }, 120_000)
 
-  it("reports genuine findings only: dark hover on selected days and the unitless zero radius (the weekday size reads its token since #189)", async () => {
+  it("reports genuine findings only: dark hover on selected days (the zero radius reads the design system's none radius; the weekday size reads its token since #189)", async () => {
     const r = calendarCodeReport(loadCodeInputs(root, "calendar"), await loadCalendarCode(repo))
     const issues = r.issues.filter((i) => i.value !== "match-by-value")
     expect(issues.map((i) => [i.part, i.property, i.value])).toEqual([
-      ["part.day", "radius", "unverified"],
       ["part.day-button", "background-color", "mismatch"],
       ["part.day-button", "background-color", "mismatch"],
       ["part.day-button", "foreground-color", "mismatch"],
-      ["part.day-button", "radius", "unverified"],
     ])
     for (const i of issues.filter((x) => x.part === "part.day-button" && x.value === "mismatch")) for (const e of i.examples) expect(e).toMatch(/\/dark\/.*hover/)
     expect(r.unsupportedSelectors.every((s) => s.includes("rotate-180") || s.startsWith("@media"))).toBe(true)

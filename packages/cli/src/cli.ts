@@ -5,7 +5,7 @@
 //                                                          an existing app or repository: add Shadgentic to it
 //                                                          --no-app: only the design system, in a new folder too
 //   shadgentic add <component...>                          add Shadgentic components (button, @shadgentic/card) with the shadcn CLI
-//   shadgentic check [directory]                           verify contracts, stylesheet and recorded Figma state
+//   shadgentic check [directory] [--fix]                   verify contracts and stylesheet (--fix first writes stylesheet edits to the contracts); warns when Figma is behind
 //   shadgentic adopt [directory] [--write] [--all]         move a shadcn/ui project's components onto Shadgentic, keeping its changes
 //   shadgentic login                                       sign in to Studio in your browser
 //   shadgentic propose [-m "<why>"] [-t "<title>"] [--all | --only 1,3] [--dry-run]
@@ -23,7 +23,7 @@ import { intentOf, type CodeChangeRequest } from "@shadgentic/sync"
 import { adopt, type AdoptData } from "./adopt.ts"
 import { addArgs, componentsJson, STARTER, STARTER_PAGE, STYLES, type Style } from "./app.ts"
 import { componentChanges, proposalFor, restore, savedCode, send, signIn, stylesheetChanges } from "./propose.ts"
-import { check } from "./check.ts"
+import { check, fix } from "./check.ts"
 import { init } from "./init.ts"
 import { makeTemplate } from "./template.ts"
 
@@ -99,11 +99,26 @@ if (command === "init") {
   const committed = run("git", ["add", "-A"], dir) && run("git", ["commit", "-q", "-m", "Set up Shadgentic"], dir)
   process.stdout.write(`\nYour app is ready${committed ? "" : " (not committed: commit it yourself)"}. Start it:\n  cd ${target}\n  npm run dev\nThen add components as your screens need them: npx shadgentic add dialog\n`)
 } else if (command === "check") {
-  const r = check(resolve(positional[0] ?? "."))
+  const dir = resolve(positional[0] ?? ".")
+  if (rest.includes("--fix")) {
+    let f: ReturnType<typeof fix>
+    try {
+      f = fix(dir)
+    } catch (e) {
+      fail((e as Error).message)
+    }
+    if (f.errors.length) process.stdout.write(`Nothing written: the stylesheet edits can't go into the contracts as they are.\n${f.errors.map((e) => `    ${e}\n`).join("")}`)
+    else if (f.written.length) process.stdout.write(`Written to the contracts and the stylesheet:\n${f.written.map((w) => `    ${w}\n`).join("")}`)
+    else process.stdout.write("No stylesheet edits to write.\n")
+    if (f.refused.length) process.stdout.write(`Left in the stylesheet, not written:\n${f.refused.map((r) => `    ${r}\n`).join("")}`)
+  }
+  const r = check(dir)
   for (const s of r.sections) {
     process.stdout.write(`${s.problems.length ? "✗" : "✓"} ${s.name}${s.problems.length ? `: ${s.problems.length} problem(s)` : ""}\n`)
     for (const p of s.problems.slice(0, 20)) process.stdout.write(`    ${p}\n`)
   }
+  for (const w of r.warnings) process.stdout.write(`! ${w}\n`)
+  if (!r.ok && !rest.includes("--fix") && r.sections.find((s) => s.name === "Stylesheet")?.problems.length) process.stdout.write("Edited the stylesheet by hand? `shadgentic check --fix` writes the edits to the contracts.\n")
   process.exit(r.ok ? 0 : 1)
 } else if (command === "adopt") {
   const project = resolve(positional[0] ?? ".")
@@ -182,7 +197,7 @@ if (command === "init") {
     } catch (e) {
       fail((e as Error).message)
     }
-    for (const u of found.unmapped) process.stdout.write(`Not a token change, not proposed: ${u.component}: ${u.line}\n`)
+    if (found.unmapped.length) process.stdout.write(`Not sent to Studio:\n${found.unmapped.map((u) => `  ${u.component}: ${u.why}\n`).join("")}`)
     const where = (e: { name: string; dark: boolean }) => `${e.name}${e.dark ? " (dark)" : ""}`
     for (const u of sheet.refused) process.stdout.write(`Stylesheet: ${where(u)}: ${u.now}: ${u.reason}\n`)
     // One numbered list: component class changes, then stylesheet edits.
@@ -236,6 +251,6 @@ if (command === "init") {
   if (!sent.ok) fail(`Not sent: ${sent.reason}`)
   process.stdout.write(`Sent for review: ${sent.url}\n`)
 } else {
-  process.stderr.write('usage: shadgentic init <directory> [--style radix-nova|base-nova] [--name <package name>] | add <component...> | check [directory] | adopt [directory] [--write] [--all] | login | propose [-m "<why>"] [--all | --only 1,3] [--dry-run] | propose --restore\n')
+  process.stderr.write('usage: shadgentic init <directory> [--style radix-nova|base-nova] [--name <package name>] | add <component...> | check [directory] [--fix] | adopt [directory] [--write] [--all] | login | propose [-m "<why>"] [--all | --only 1,3] [--dry-run] | propose --restore\n')
   process.exit(2)
 }

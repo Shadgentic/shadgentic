@@ -1,6 +1,6 @@
 export { applyProposal, slotKey, type ApplyResult } from "./apply.ts"
 export { literalFromCss, proposeFromCode, revertProposal, type CodeChangeRequest } from "./code.ts"
-export { cssText, governedStylesheet, verifyCss, writeGovernedCss, type CssEdit, type CssResult } from "./css.ts"
+export { cssText, governedStylesheet, redeclare, verifyCss, writeGovernedCss, type CssEdit, type CssResult } from "./css.ts"
 export { agreedAfter, canonicalLiteral, catchUp, detectFigmaChanges, fileIdentity, figmaUpdates, figmaValue, parseSnapshot, readiness, registeredIdentity, setUp, verifyFigmaUpdates, type FigmaDetectInput, type FigmaUpdate, type TokenSetFile } from "./figma.ts"
 export { breaksScaleRule, connectedToCode, connectedTokens, digestText, LIMITS, NOT_CONNECTED, plural, SCALE_ONLY, scaleRoots, takesValue, intentOf, INTENT_LIMITS, parseProposal, proposalId, withId, type Change, type Intent, type Json, type Proposal, type Surfaced, type SurfacedKind } from "./proposal.ts"
 export { canonicalResolvers, modelOf, reviewProposal, CANONICAL, COLOR_MODE, MODES, type Review, type ReviewedChange } from "./review.ts"

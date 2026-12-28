@@ -1,7 +1,7 @@
 // @shadgentic/cli: company repositories (M6). The `shadgentic` command is src/cli.ts.
 
 export { adopt, classResolver, mergeComponent, type AdoptData, type AdoptOptions, type AdoptResult, type ComponentResult, type TokenProposal } from "./adopt.ts"
-export { check, type CheckResult } from "./check.ts"
+export { check, fix, type CheckResult, type FixResult } from "./check.ts"
 export { CONFIG_FILE, DEFAULT_CONFIG, parseConfig, readConfig, type Config } from "@shadgentic/sync"
 export { addArgs, APP_PATHS, appFiles, componentsJson, STYLES, type Style } from "./app.ts"
 export { init, initFiles, KEPT_IF_PRESENT, setupFiles, type InitOptions } from "./init.ts"

@@ -69,6 +69,41 @@ describe("the readable layer for the canonical choice", () => {
     expect(verifyCss(out.css, binding, r.applied!, all)).toEqual([])
   })
 
+  it("lets a component follow a step of Tailwind's own scale (rounded-full, a palette colour), and its declaration follows that step's variable", () => {
+    const p = proposeFromCode({
+      tokenSets: tokenSetsOf(flipped),
+      requests: [
+        { token: "sg.token.sg-component.button.radius", alias: "sg.token.base.radius.full" },
+        { token: "sg.token.sg-component.button.default.background", alias: "sg.token.base.color.blue.600" },
+      ],
+      commit: "0".repeat(40),
+      author: "test",
+      connected: connectedTokens(flipped),
+    })
+    if (!p.ok) throw new Error(p.errors.join("\n"))
+    const r = reviewProposal(flipped, p.proposal)
+    expect([r.ok, r.validation]).toEqual([true, []])
+    const out = writeGovernedCss(sheet.css, binding, flipped, r.applied!)
+    expect(out.surfaced).toEqual([])
+    expect(out.edits.map((e) => [e.name, e.after])).toEqual(
+      expect.arrayContaining([
+        ["--sg-button-radius", "var(--base-radius-full)"],
+        ["--sg-button-default-background", "var(--base-color-blue-600)"],
+      ]),
+    )
+    const all = new Set((binding.tokens as Obj[]).map((m) => m.token as string))
+    expect(verifyCss(out.css, binding, r.applied!, all)).toEqual([])
+    // In Figma, the readable variables follow the primitives.
+    const types = new Map(tokenSetsOf(flipped).flatMap((f) => (JSON.parse(f.content).tokens as Obj[]).map((t) => [t.id as string, t.type as string])))
+    expect(figmaUpdates(p.proposal, json(flipped, "bindings/figma/shadgentic-library.json"), file.collections, types)).toEqual({
+      updates: [
+        { token: "sg.token.sg-component.button.radius", collection: "Shadgentic – Components", name: "button/radius", mode: "Value", value: { alias: { collection: "Primitives", name: "radius/full" } } },
+        { token: "sg.token.sg-component.button.default.background", collection: "Shadgentic – Components", name: "button/default/background", mode: "Value", value: { alias: { collection: "Primitives", name: "color/blue/600" } } },
+      ],
+      surfaced: [],
+    })
+  })
+
   const figmaBinding = json(flipped, "bindings/figma/shadgentic-library.json")
   const file = readableSnapshot(spec.baselineSnapshot, flipped)
   const detect = (snapshot: typeof file, documents = flipped) =>

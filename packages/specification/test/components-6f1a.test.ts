@@ -59,10 +59,10 @@ describe("shared evaluator extensions (Step 6f-1a)", () => {
 })
 
 describe("Message", () => {
-  it("matches every compared value over both alignments and every combination of the avatar, header and footer; the avatar's full radius stays unverified", async () => {
+  it("matches every compared value over both alignments and every combination of the avatar, header and footer; the avatar's full radius included", async () => {
     const r = messageCodeReport(loadCodeInputs(root, "message"), await loadMessageCode(repo))
     expect([r.coverage.assignments, r.coverage.comparisons]).toEqual([64, 704])
-    expect(counts(r)).toEqual({ "part.avatar radius unverified": 32 })
+    expect(counts(r)).toEqual({})
   })
 
   it("drops the header's and footer's inset only beside a ghost Bubble; MessageGroup stacks messages 8 px apart", async () => {
@@ -89,14 +89,11 @@ describe("Bubble", () => {
   it("compares every variant, alignment and reactions placement; differences are only the recorded ones", async () => {
     const r = bubbleCodeReport(loadCodeInputs(root, "bubble"), await loadBubbleCode(repo))
     expect([r.coverage.assignments, r.coverage.comparisons]).toEqual([448, 6720])
-    expect(counts(r)).toEqual({
-      // The ghost variant's rounded-none is a unitless 0 (as for Tabs).
-      "part.content radius unverified": 64,
-      "part.reactions radius unverified": 224,
-    })
+    // The ghost variant's rounded-none and the reactions' full radius read the design system's radius tokens.
+    expect(counts(r)).toEqual({})
     // Muted, outline and ghost content inherit the conversation's text color (the contract's inherit keyword).
     // DSC-138 resolved: the destructive fill's token aliases the alpha destructive tokens the code mixes.
-    expect(r.value).toEqual({ inheritance: 192, "match-by-value": 6240, unverified: 288 })
+    expect(r.value).toEqual({ inheritance: 192, "match-by-value": 6528 })
   })
 
   it("draws the ghost variant without surface or padding, and the dark destructive fill at 20 %", async () => {

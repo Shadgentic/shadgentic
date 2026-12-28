@@ -87,9 +87,9 @@ describe("code parity", () => {
     expect([of("right", "ltr").left, of("right", "rtl").left, of("left", "rtl").right, of("bottom", "ltr").top, of("top", "ltr").bottom]).toEqual([one, one, one, one, one])
   })
 
-  it("drawer: only the handle bar's full radius is unverified; the bar follows the swipe axis", async () => {
+  it("drawer: everything matches, the handle bar's full radius included; the bar follows the swipe axis", async () => {
     const code = await loadDrawerCode(repo)
-    expect(distinct(drawerCodeReport(loadComponentInputs(root, "drawer"), code))).toEqual(["part.handle-bar radius unverified"])
+    expect(distinct(drawerCodeReport(loadComponentInputs(root, "drawer"), code))).toEqual([])
     const v = drawerScenarios(code).values as Obj[]
     const bar = (d: string) => v.find((x) => x.scenario === "border and handle by direction" && x.direction === d && x.dir === "ltr")!.bar
     expect([bar("down"), bar("left")]).toEqual([['{"kind":"length","px":96}', '{"kind":"length","px":4}'], ['{"kind":"length","px":4}', '{"kind":"length","px":96}']])

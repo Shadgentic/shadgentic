@@ -25,6 +25,8 @@ export interface Scale {
   unit?: "%"
   /** A class of the scale and the CSS property it sets, to check that the class reads our variable. */
   probe: { class: string; property: string }
+  /** Only these steps: the others already have a Tailwind name another token owns (shadcn's rounded-lg follows the radius setting). */
+  only?: readonly string[]
 }
 
 export const SCALES: readonly Scale[] = [
@@ -37,6 +39,9 @@ export const SCALES: readonly Scale[] = [
   { family: "sg.token.base.border-width", variable: "--base-border-width-*", theme: "--border-width-*", probe: { class: "border-*", property: "border-width" } },
   { family: "sg.token.base.opacity", variable: "--base-opacity-*", theme: "--opacity-*", unit: "%", probe: { class: "opacity-*", property: "opacity" } },
   { family: "sg.token.base.ring-width", variable: "--base-ring-width-*", theme: "--ring-width-*", probe: { class: "ring-*", property: "--tw-ring-shadow" } },
+  { family: "sg.token.base.radius", variable: "--base-radius-*", theme: "--radius-*", only: ["none", "xs", "full"], probe: { class: "rounded-*", property: "border-radius" } },
+  // Tailwind's palette (bg-blue-600): a class swap to a palette colour is a change to a scale token, and the value comes from the design system.
+  { family: "sg.token.base.color", variable: "--base-color-*", theme: "--color-*", probe: { class: "bg-*", property: "background-color" } },
 ]
 
 /** Tailwind theme namespace and utility prefix for each bound style property (component tokens). */
@@ -68,9 +73,10 @@ export const UTILITY: Record<string, { ns: string; prefix: string }> = {
 }
 
 /** The scale a token belongs to, if any. */
-export const scaleOf = (token: string) => SCALES.find((s) => token.startsWith(`${s.family}.`))
+export const scaleOf = (token: string) => SCALES.find((s) => token.startsWith(`${s.family}.`) && (!s.only || s.only.includes(stepOf(s, token))))
 
-const stepOf = (scale: Scale, token: string) => token.slice(scale.family.length + 1)
+// A nested step is one name in CSS: sg.token.base.color.blue.600 → blue-600.
+const stepOf = (scale: Scale, token: string) => token.slice(scale.family.length + 1).replaceAll(".", "-")
 /** The step as a class writes it: token step 1-5 is the class 1.5. */
 export const classStep = (scale: Scale, token: string) => stepOf(scale, token).replace(/^(\d+)-(\d+)$/, "$1.$2")
 /** The token a ratio scale's token is read against: sg.token.base.line-height.sm → sg.token.base.font-size.sm. */

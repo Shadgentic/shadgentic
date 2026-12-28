@@ -388,7 +388,8 @@ describe("undo", () => {
     expect(change.changes).toHaveLength(1)
     const r1 = reviewProposal(spec.documents, change)
     const css1 = writeGovernedCss(css, spec.codeBinding, spec.documents, r1.applied!)
-    expect(css1.edits.map((e) => `${e.selector} ${e.name}`)).toEqual([":root --chart-1", ".dark --chart-1"])
+    // The palette colour's own variable, and chart-1, which holds a copy of its value.
+    expect(css1.edits.map((e) => `${e.selector} ${e.name}`)).toEqual([":root --chart-1", ".dark --chart-1", ":root --base-color-neutral-300"])
     const after = r1.applied!
     const undo = revertProposal({ proposal: change, tokenSets: tokenSetsOf(after), commit: COMMIT, author: "test" })
     if (!undo.ok) throw new Error(undo.errors.join("\n"))

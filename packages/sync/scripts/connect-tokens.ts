@@ -20,7 +20,7 @@ import { fileURLToPath } from "node:url"
 import { CANONICAL, COLOR_MODE, MODES, canonicalResolvers, modelOf, readSpecification, tokenSetsOf } from "../src/index.ts"
 import { compareValues, resolveConfiguration } from "@shadgentic/tokens"
 import { cssText, governedStylesheet } from "../src/css.ts"
-import { SCALES, UTILITY, perToken, scaleVariable, themeLine } from "../src/tailwind-adapter.ts"
+import { SCALES, UTILITY, perToken, scaleOf, scaleVariable, themeLine } from "../src/tailwind-adapter.ts"
 
 // Contract JSON is open data, validated upstream.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -137,7 +137,7 @@ if (args[0] === "--scales") {
   const binding = JSON.parse(readFileSync(BINDING, "utf8")) as Obj
   const tokens = tokenSetsOf(spec.documents).flatMap((f) => (JSON.parse(f.content).tokens as Obj[]).map((t) => t.id as string)).sort()
   const known = new Set(tokens)
-  const all = SCALES.flatMap((scale) => tokens.filter((id) => id.startsWith(`${scale.family}.`)).map((token) => ({ scale, token })))
+  const all = SCALES.flatMap((scale) => tokens.filter((id) => scaleOf(id) === scale).map((token) => ({ scale, token })))
   // A ratio needs its per token; a step without one keeps Tailwind's own value and is listed, never guessed.
   const unpaired = all.filter(({ scale, token }) => scale.per && !known.has(perToken(scale, token)!))
   if (unpaired.length) process.stdout.write(`not connected (no ${unpaired.map(({ scale, token }) => perToken(scale, token)).join(", ")})\n`)

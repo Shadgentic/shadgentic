@@ -111,9 +111,10 @@ describe("Button Group", () => {
     expect(s.filter((v) => v.scenario === "group of groups").map((v) => v.gap)).toEqual([8, 8])
     const r = buttonGroupCodeReport(loadComponentInputs(root, "button-group"), code)
     // Text between items has every corner 0 (rounded-l-none and rounded-r-none), as Chromium draws it
-    // (OI-014); a unitless 0 is unverified, as elsewhere. Before, the shorthand's 10px was read.
-    expect(r.value).toEqual({ "match-by-value": 288, unverified: 32 })
-    expect(r.issues.filter((i: Obj) => i.value !== "match-by-value").map((i: Obj) => [i.part, i.property, i.value, i.assignments])).toEqual([["part.text", "radius", "unverified", 32]])
+    // (OI-014). rounded-none reads the design system's none radius, so the 0 is now measured against the
+    // contract's 10px instead of left unverified. Before, the shorthand's 10px was read.
+    expect(r.value).toEqual({ "match-by-value": 288, mismatch: 32 })
+    expect(r.issues.filter((i: Obj) => i.value !== "match-by-value").map((i: Obj) => [i.part, i.property, i.value, i.assignments])).toEqual([["part.text", "radius", "mismatch", 32]])
     expect(buttonGroupFigmaReport(loadComponentInputs(root, "button-group")).coverage.comparisons).toBeGreaterThan(0)
   }, 120_000)
 })

@@ -40,17 +40,26 @@ export default function CliPage() {
         <CopyableCode code="npx shadgentic add dialog tabs" language="bash" />
       </ArticleSection>
       <ArticleSection title="check">
-        <p>Reports, in plain words, whether three things agree:</p>
+        <p>Reports, in plain words, whether two things agree:</p>
         <ul>
           <li>the contracts are valid;</li>
           <li>
             the stylesheet declares every token with its value, and every line Tailwind needs to read it, so no class silently falls back to
-            Tailwind&apos;s defaults;
+            Tailwind&apos;s defaults.
           </li>
-          <li>the recorded Figma state matches the contracts.</li>
         </ul>
-        <p>It exits with an error when they don&apos;t, so CI fails the pull request.</p>
+        <p>
+          It exits with an error when they don&apos;t, so CI fails the pull request. When Figma hasn&apos;t caught up with the contracts yet, it
+          says so as a warning, not an error: connect Studio and use Bring up to date in the Figma plugin to bring Figma along.
+        </p>
         <CopyableCode code="npx shadgentic check [directory]" language="bash" />
+        <p>
+          Changed a value in <code>styles/shadgentic.css</code> by hand? <code>--fix</code> writes your edits into the contracts first, the
+          same edits <code>propose</code> finds, so the design system and the stylesheet agree again and Figma can follow later. It lists what it
+          wrote. An edit it can&apos;t take (a value that isn&apos;t on the scale) stays in the stylesheet, listed with the reason; and if the
+          result wouldn&apos;t be valid, it writes nothing.
+        </p>
+        <CopyableCode code="npx shadgentic check --fix" language="bash" />
       </ArticleSection>
       <ArticleSection title="adopt">
         <p>
@@ -94,7 +103,11 @@ export default function CliPage() {
             a value you changed in <code>styles/shadgentic.css</code> becomes that token&apos;s new value, and <code>var(--other)</code> makes it
             follow another token. Only scale tokens (sizes, spacing, colours) have values of their own: any other is listed as not a scale value;
           </li>
-          <li>anything else you changed (new classes, markup) is listed as not proposable, never sent.</li>
+          <li>
+            Tailwind&apos;s own scale classes work too: <code>rounded-full</code>, <code>bg-blue-600</code> or <code>text-lg</code> in place of a
+            token class follows that step of the design system&apos;s scale;
+          </li>
+          <li>anything else you changed (new classes, markup, a value in brackets like <code>rounded-[7px]</code>) is listed with the reason, never sent.</li>
         </ul>
         <p>
           Pick the changes to send (or <code>--all</code>), and say why with <code>-m</code>, or when it asks. Send related changes together, one purpose per

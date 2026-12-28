@@ -7,7 +7,7 @@ import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
 import { compileClasses } from "@shadgentic/specification/tailwind"
-import { governedStylesheet, probeClass, readSpecification, SCALES, scaleVariable, tokenSetsOf, verifyCss, verifyTheme, writeGovernedCss } from "../src/index.ts"
+import { governedStylesheet, probeClass, readSpecification, SCALES, scaleOf, scaleVariable, tokenSetsOf, verifyCss, verifyTheme, writeGovernedCss } from "../src/index.ts"
 
 const repo = fileURLToPath(new URL("../../..", import.meta.url))
 const site = join(repo, "apps/website")
@@ -18,7 +18,7 @@ const mapped = new Map((spec.codeBinding.tokens as { token: string; transform: {
 
 describe("Tailwind adapter", () => {
   for (const scale of SCALES) {
-    const scaled = tokens.filter((id) => id.startsWith(`${scale.family}.`))
+    const scaled = tokens.filter((id) => scaleOf(id) === scale)
 
     it(`maps every ${scale.family} token to our variable, with its canonical value`, () => {
       expect(scaled.length).toBeGreaterThan(0)

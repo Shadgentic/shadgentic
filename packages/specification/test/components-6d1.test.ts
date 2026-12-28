@@ -70,7 +70,7 @@ describe("code parity", () => {
     expect(s.filter((x) => x.scenario === "disabled trigger").map((x) => x.opacityPercent)).toEqual([null, 50])
   })
 
-  it("tabs: mismatches are right-to-left icon padding and the dark focused active border; the line radius is a unitless 0", async () => {
+  it("tabs: mismatches are right-to-left icon padding and the dark focused active border; the line radius is verified", async () => {
     const r = tabsCodeReport(loadComponentInputs(root, "tabs"), await loadTabsCode(repo))
     const mismatches = r.issues.filter((i) => i.value === "mismatch")
     for (const i of mismatches) {
@@ -80,7 +80,8 @@ describe("code parity", () => {
         for (const e of i.examples) expect(e).toContain("/rtl/")
       }
     }
-    expect(r.issues.filter((i) => i.value === "unverified").map((i) => [i.part, i.property])).toEqual([["part.list", "radius"]])
+    // The line radius (rounded-none) reads the design system's none radius, so it is verified.
+    expect(r.issues.filter((i) => i.value === "unverified").map((i) => [i.part, i.property])).toEqual([])
     expect((tabsScenarios(await loadTabsCode(repo)).values as Obj[]).find((x) => x.scenario === "orientation forwarded to Base UI")).toBeTruthy()
   })
 

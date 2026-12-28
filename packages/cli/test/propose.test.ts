@@ -45,7 +45,25 @@ describe("one component", () => {
     const yours = theirs.replace("rounded-button-radius border-button-border-width", "rounded-lg tracking-wide border-button-border-width")
     const c = changesOf("button", theirs, yours, r)
     expect(c.proposals.map((p) => [p.token, p.to])).toEqual([["sg.token.component.button.radius", "sg.token.radius.lg"]])
-    expect(c.unmapped).toEqual([{ component: "button", line: "(nothing) → tracking-wide" }])
+    expect(c.unmapped).toEqual([{ component: "button", line: "(nothing) → tracking-wide", why: expect.stringContaining("tracking-wide isn't a design system token") }])
+  })
+
+  it("turns Tailwind's own scale classes into token changes: rounded-full, a palette colour", () => {
+    const theirs = data.styles["base-nova"]!.button!.shadgentic
+    const yours = theirs.replace("rounded-button-radius border-button-border-width", "rounded-full border-button-border-width").replace("bg-button-default-bg text-button-default-fg", "bg-blue-600 text-button-default-fg")
+    const c = changesOf("button", theirs, yours, r)
+    expect(c.unmapped).toEqual([])
+    expect(c.proposals.map((p) => [p.token, p.to])).toEqual([
+      ["sg.token.component.button.radius", "sg.token.base.radius.full"],
+      ["sg.token.component.button.default.bg", "sg.token.base.color.blue.600"],
+    ])
+  })
+
+  it("says why an arbitrary value can't become a token", () => {
+    const theirs = data.styles["base-nova"]!.button!.shadgentic
+    const c = changesOf("button", theirs, theirs.replace("rounded-button-radius border-button-border-width", "rounded-[7px] border-button-border-width"), r)
+    expect(c.proposals).toEqual([])
+    expect(c.unmapped.map((u) => u.why)).toEqual([expect.stringContaining("rounded-[7px] isn't on the design system's scale")])
   })
 })
 
@@ -72,16 +90,17 @@ describe("a project", { timeout: 120_000 }, () => {
     const intent = { title: "Rounder cards", why: "Softer look for the new brand." }
     const r = proposalFor(project, found.proposals.map((p) => ({ token: p.token, alias: p.to })), intent)
     if (!r.ok) throw new Error(r.errors.join("; "))
-    expect(r).toMatchObject({ ok: true, proposal: { origin: { kind: "code", author: "Ada" }, intent, changes: [{ token: "sg.token.component.card.radius" }] } })
+    // shadcn's Card radius follows the readable card/radius in a company's design system: the change goes there.
+    expect(r).toMatchObject({ ok: true, proposal: { origin: { kind: "code", author: "Ada" }, intent, changes: [{ token: "sg.token.sg-component.card.radius", after: { alias: "sg.token.radius.lg" } }] } })
     // Proposing doesn't touch the project's files.
     expect(readFileSync(join(ui, "card.tsx"), "utf8")).toContain("rounded-lg")
 
     // Restoring waits until the token follows the proposed value, then puts its class back.
     expect(restore(project, data)).toMatchObject({ restored: [], waiting: [{ token: "sg.token.component.card.radius" }] })
-    const tokens = join(project, "design-system/contracts/tokens/style.json")
-    const set = JSON.parse(readFileSync(tokens, "utf8")) as { tokens: { id: string; values: { value: { alias?: string } }[] }[] }
-    for (const v of set.tokens.find((t) => t.id === "sg.token.component.card.radius")!.values) v.value = { alias: "sg.token.radius.lg" }
-    writeFileSync(tokens, JSON.stringify(set))
+    // Merged.
+    const applied = applyProposal(tokenSetsOf(readSpecification(join(project, "design-system")).documents), r.proposal)
+    if (!applied.ok) throw new Error([...applied.stale, ...applied.conflicts].join("; "))
+    for (const f of applied.files) writeFileSync(join(project, "design-system", f.path), f.content)
     expect(restore(project, data)).toMatchObject({ restored: [{ token: "sg.token.component.card.radius" }], waiting: [] })
     expect(readFileSync(join(ui, "card.tsx"), "utf8")).toBe(data.styles["base-nova"]!.card!.shadgentic)
     expect(componentChanges(project, data).proposals).toEqual([])

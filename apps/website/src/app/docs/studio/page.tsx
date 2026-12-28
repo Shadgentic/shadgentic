@@ -11,6 +11,20 @@ export default function StudioPage() {
       description="Studio is where a team changes its design system: a change proposed from Figma or from code is reviewed once, and both sides follow."
     >
       <p className="rounded-lg border p-4 text-sm text-muted-foreground">Studio is in private beta. A free hosted beta at your-company.shadgentic.com is coming.</p>
+      <ArticleSection title="Before you start">
+        <ul>
+          <li>
+            <strong>A GitHub repository</strong> for your design system&apos;s code: one you already have, or a new one. A new repository needs a
+            first commit, so create it with a README. Studio sets it up through a pull request you merge.
+          </li>
+          <li>
+            <strong>A copy of the Shadgentic library in Figma</strong>, from the Figma Community, renamed for your design system.
+          </li>
+          <li>
+            <strong>The Shadgentic plugin</strong> in Figma, to connect that file to Studio.
+          </li>
+        </ul>
+      </ArticleSection>
       <ArticleSection title="How a change travels">
         <ul>
           <li>

@@ -279,22 +279,44 @@ export const tokenWords = (token: string) => {
 /** Where the saved sign-in sends to: hosted Studio for hosted access (sgp_…), else Studio on this computer. */
 export const studioFor = (code: string) => process.env.SHADGENTIC_STUDIO ?? (code.startsWith("sgp_") ? "https://studio.shadgentic.com" : "http://127.0.0.1:4317")
 
-/** Sends a proposal to Studio; the address of the request, or why not. */
-export async function send(proposal: Proposal, code: string): Promise<{ ok: true; url: string } | { ok: false; reason: string }> {
+const signInAgain = async (res: Response) => {
+  const error = String(((await res.json().catch(() => ({}))) as { error?: unknown }).error ?? "")
+  return `${/expired/.test(error) ? "Your sign-in has expired." : "Studio didn't accept your sign-in: it was stopped, or its design system was deleted."} Run \`shadgentic login\` to sign in again.`
+}
+
+/**
+ * Sends a proposal to Studio; the address of the request, or why not. With `branch` (pushed, holding the
+ * change), Studio opens the pull request from it and says which; `check`: why Studio couldn't add its check.
+ */
+export async function send(proposal: Proposal, code: string, branch?: { name: string; head: string }): Promise<{ ok: true; url: string; pullRequest?: { url: string; number: number }; check?: string } | { ok: false; reason: string }> {
   const studio = studioFor(code)
   let res: Response
   try {
-    res = await fetch(`${studio}/api/proposals`, { method: "POST", headers: { authorization: `Bearer ${code}`, "content-type": "application/json" }, body: JSON.stringify(proposal) })
+    res = await fetch(`${studio}/api/proposals`, { method: "POST", headers: { authorization: `Bearer ${code}`, "content-type": "application/json" }, body: JSON.stringify(branch ? { proposal, branch } : proposal) })
   } catch {
     return { ok: false, reason: `Can't reach Studio at ${studio}.` }
   }
-  if (res.status === 401) {
-    const error = String(((await res.json().catch(() => ({}))) as { error?: unknown }).error ?? "")
-    return { ok: false, reason: `${/expired/.test(error) ? "Your sign-in has expired." : "Studio didn't accept your sign-in: it was stopped, or its design system was deleted."} Run \`shadgentic login\` to sign in again.` }
-  }
-  const body = (await res.json().catch(() => ({}))) as { ok?: boolean; id?: string; url?: string; errors?: string[]; error?: string }
+  if (res.status === 401) return { ok: false, reason: await signInAgain(res) }
+  const body = (await res.json().catch(() => ({}))) as { ok?: boolean; id?: string; url?: string; errors?: string[]; error?: string; pullRequest?: { url: string; number: number }; check?: string }
   if (!body.ok || !body.id) return { ok: false, reason: body.errors?.join("; ") ?? body.error ?? `Studio answered ${res.status}.` }
-  return { ok: true, url: body.url ?? `${studio}/proposals/${body.id.slice(7)}` }
+  return { ok: true, url: body.url ?? `${studio}/proposals/${body.id.slice(7)}`, ...(body.pullRequest ? { pullRequest: body.pullRequest } : {}), ...(body.check ? { check: body.check } : {}) }
+}
+
+/** Where a request is in Studio (it asks GitHub first, so a merge shows); `gone`: Studio won't say, and asking again won't help. */
+export type RequestStatus = { state: string; approvedBy?: string; rejectedBy?: string; reason?: string; merged?: boolean; pullRequest?: { url: string; number: number }; check?: string }
+export async function requestStatus(id: string, code: string): Promise<{ ok: true; status: RequestStatus } | { ok: false; reason: string; gone?: true }> {
+  const studio = studioFor(code)
+  let res: Response
+  try {
+    res = await fetch(`${studio}/api/proposals?id=${id.replace(/^sha256:/, "")}`, { headers: { authorization: `Bearer ${code}` } })
+  } catch {
+    return { ok: false, reason: `Can't reach Studio at ${studio}.` }
+  }
+  if (res.status === 401) return { ok: false, reason: await signInAgain(res), gone: true }
+  const body = (await res.json().catch(() => ({}))) as RequestStatus & { error?: string }
+  if (res.status === 404 || res.status === 403) return { ok: false, reason: body.error ?? `Studio answered ${res.status}.`, gone: true }
+  if (!res.ok || typeof body.state !== "string") return { ok: false, reason: body.error ?? `Studio answered ${res.status}.` }
+  return { ok: true, status: body }
 }
 
 /** The access `shadgentic login` saved, readable only by this user (SHADGENTIC_CODE overrides it). */
@@ -313,9 +335,10 @@ export function saveCode(code: string) {
   chmodSync(credentials(), 0o600)
 }
 
-/** Opens a page of the Studio being signed in to, in the default browser; the page is printed too, in case it can't. */
-function openPage(url: string, studio: string) {
-  if (new URL(url).origin !== new URL(studio).origin) return
+/** Opens a page of the Studio being signed in to (or a pull request on GitHub), in the default browser; the page is printed too, in case it can't. */
+export function openPage(url: string, studio: string) {
+  const u = new URL(url)
+  if (u.origin !== new URL(studio).origin && !(u.origin === "https://github.com" && /^\/[\w.-]+\/[\w.-]+\/pull\/\d+$/.test(u.pathname))) return
   const [cmd, args] = process.platform === "darwin" ? ["open", [url]] : process.platform === "win32" ? ["rundll32", ["url.dll,FileProtocolHandler", url]] : ["xdg-open", [url]]
   execFile(cmd as string, args as string[], () => {})
 }

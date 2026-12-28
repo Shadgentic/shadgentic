@@ -139,12 +139,21 @@ describe("a project", { timeout: 120_000 }, () => {
 
     // From the command line: one numbered list, sent as one proposal; without a terminal the reason must be given.
     const cli = (...a: string[]) => spawnSync(process.execPath, [new URL("../src/cli.ts", import.meta.url).pathname, "propose", "--dir", project, ...a], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] })
-    const noReason = cli("--all", "--dry-run")
+    const noReason = cli("--all")
     expect([noReason.status, noReason.stderr]).toEqual([1, expect.stringContaining("Say why you propose it")])
-    const dry = cli("--all", "--dry-run", "-m", "Brand refresh.")
+    // A dry run asks nothing and says in words what would happen: the edit off the scale stops it.
+    const dry = cli("--dry-run")
     expect(dry.stdout).toMatch(/^1\. stylesheet: --sg-card-radius: .*\n2\. stylesheet: --base-font-size-lg: .*\n/m)
     expect(dry.stdout).toContain("Stylesheet: --sg-button-size-sm-radius: 0.75rem: not a scale value, not proposed")
-    expect(JSON.parse(dry.stdout.slice(dry.stdout.indexOf("{"))).changes.map((c: { token: string }) => c.token).sort()).toEqual(["sg.token.base.font-size.lg", "sg.token.sg-component.card.radius"])
+    expect(dry.stdout).toContain('Dry run: nothing was committed, pushed or sent.\nWould propose "Stylesheet: ')
+    expect(dry.stdout).toContain("Couldn't propose it from here: styles/shadgentic.css has edits besides the ones you're proposing.")
+    expect(dry.stdout).not.toContain("{")
+    writeFileSync(sheet, edited.replace("--sg-button-size-sm-radius: 0.75rem;", "--sg-button-size-sm-radius: 0.5rem;"))
+    const clean = cli("--dry-run", "--only", "2")
+    expect([clean.status, clean.stdout]).toEqual([1, expect.stringContaining("Couldn't propose it from here: styles/shadgentic.css has edits besides")])
+    const both = cli("--dry-run")
+    expect(both.status).toBe(0)
+    expect(both.stdout).toMatch(/On a new branch, shadgentic\/stylesheet-[a-z-]+, changing:\n  design-system\/contracts\/.*\n(  .*\n)*  styles\/shadgentic.css\n  design-system\/evidence\/figma\/agreed-values.json\n$/)
 
 
     // Sent and merged: the contracts now generate the edited values, so they aren't found again. (The

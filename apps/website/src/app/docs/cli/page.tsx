@@ -110,16 +110,58 @@ export default function CliPage() {
           <li>anything else you changed (new classes, markup, a value in brackets like <code>rounded-[7px]</code>) is listed with the reason, never sent.</li>
         </ul>
         <p>
-          Pick the changes to send (or <code>--all</code>), and say why with <code>-m</code>, or when it asks. Send related changes together, one purpose per
-          proposal. <code>-t</code> sets the title; <code>--dry-run</code> shows the proposal without sending it. To propose a token value directly,
-          use <code>--token</code> with <code>--value</code> or <code>--alias</code>.
+          Pick the changes to send: press Enter for all of them, or type their numbers (in a script, <code>--all</code> or{" "}
+          <code>--only 1,3</code>). Say why with <code>-m</code>, or when it asks. Send related changes together, one purpose per proposal.{" "}
+          <code>-t</code> sets the title. <code>--dry-run</code> says what it would propose and which files the pull request would change, and
+          changes nothing. To propose a token value directly, use <code>--token</code> with <code>--value</code> or <code>--alias</code>.
         </p>
         <CopyableCode code={`npx shadgentic propose -m "Softer cards for the new brand"`} language="bash" />
         <CopyableCode code={`npx shadgentic propose --token component.card.radius --alias radius.lg -m "Softer cards"`} language="bash" />
+        <p>Your change becomes your own pull request:</p>
+        <ol>
+          <li>
+            <code>propose</code> writes the change in its final form: your component goes back to its token class, and the token now follows your
+            value in the contracts and the stylesheet. Your app looks the same.
+          </li>
+          <li>
+            It commits only those files on a new branch (<code>shadgentic/card-radius</code>) and pushes it with your own git. Studio opens the pull
+            request from that branch, so the CLI needs no GitHub access of its own.
+          </li>
+          <li>Press Enter to open the pull request. The terminal waits for the design approval in Studio and for the merge, and says when each happens.</li>
+          <li>Once it&apos;s merged, you&apos;re back on main with your change pulled, along with anything else merged meanwhile. The branch is deleted.</li>
+        </ol>
+        <CopyableCode
+          code={`$ npx shadgentic propose
+1. card: component.card.radius follows base.radius.full (rounded-card-radius → rounded-full)
+Why? Pill shaped cards
+Pushed shadgentic/card-radius and opened pull request #3.
+Press Enter to open the pull request…
+Waiting for design approval and merge… (Ctrl+C to stop waiting)
+✓ Approved in Studio by Mat
+✓ Merged
+Back on main, pulled 3 commits: your Card radius change and 2 others.`}
+          language="bash"
+        />
         <p>
-          Once an approved proposal is merged, its token follows your value, so the value class is no longer needed.{" "}
-          <code>--restore</code> puts the token class back (<code>rounded-lg</code> becomes <code>rounded-card-radius</code> again). A change still in
-          review, or declined, is listed and left as it is. A stylesheet edit needs nothing: the merged pull request rewrites the stylesheet.
+          Nothing of yours is lost. Your other uncommitted changes stay as they are. <code>propose</code> doesn&apos;t start when the pull request
+          would carry something else: commits you haven&apos;t pushed, new commits on main you haven&apos;t pulled, uncommitted edits in{" "}
+          <code>design-system/</code>, or stylesheet edits you aren&apos;t proposing. It says which, and what to do. If git can&apos;t switch back or
+          pull cleanly, it stops and says what to do.
+        </p>
+        <p>
+          Your commit hooks run as usual. If one refuses the commit, or changes the files Shadgentic wrote (a formatter), nothing is pushed and
+          you&apos;re back where you started. Studio checks those files byte for byte, so leave <code>design-system/</code> and{" "}
+          <code>styles/shadgentic.css</code> out of your formatter (for Prettier, list them in <code>.prettierignore</code>).
+        </p>
+        <p>
+          Stopped waiting (Ctrl+C, a closed terminal, or a script with no terminal)? <code>--finish</code> waits again and finishes. Any later{" "}
+          <code>propose</code> or <code>check</code> also finishes a merged one by itself. If the change isn&apos;t approved, the terminal says so,
+          offers to delete the branch, and puts you back where you started with your edit as it was.
+        </p>
+        <CopyableCode code="npx shadgentic propose --finish" language="bash" />
+        <p>
+          A proposal sent with an earlier version of the CLI left your value class in place. Once it&apos;s merged, <code>--restore</code> puts the
+          token class back (<code>rounded-lg</code> becomes <code>rounded-card-radius</code> again).
         </p>
         <CopyableCode code="npx shadgentic propose --restore" language="bash" />
       </ArticleSection>

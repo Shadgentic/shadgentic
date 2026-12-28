@@ -88,7 +88,7 @@ npx shadgentic add dialog      # add components from the Shadgentic registry
 npx shadgentic check           # contracts, stylesheet and recorded Figma state agree
 npx shadgentic adopt --write   # move a shadcn/ui project's components onto Shadgentic, keeping your changes
 npx shadgentic login           # sign in to Studio in your browser
-npx shadgentic propose         # propose your component and stylesheet changes as token changes, for review in Studio
+npx shadgentic propose         # propose your component and stylesheet changes as token changes: your own pull request, reviewed in Studio
 \`\`\`
 
 Documentation: https://shadgentic.com/docs/cli. Needs Node.js 20 or later and git.

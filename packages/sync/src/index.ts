@@ -1,4 +1,5 @@
 export { applyProposal, slotKey, type ApplyResult } from "./apply.ts"
+export { changeFiles, type ChangeFiles } from "./change.ts"
 export { literalFromCss, proposeFromCode, revertProposal, type CodeChangeRequest } from "./code.ts"
 export { cssText, governedStylesheet, redeclare, verifyCss, writeGovernedCss, type CssEdit, type CssResult } from "./css.ts"
 export { agreedAfter, canonicalLiteral, catchUp, detectFigmaChanges, fileIdentity, figmaUpdates, figmaValue, parseSnapshot, readiness, registeredIdentity, setUp, verifyFigmaUpdates, type FigmaDetectInput, type FigmaUpdate, type TokenSetFile } from "./figma.ts"

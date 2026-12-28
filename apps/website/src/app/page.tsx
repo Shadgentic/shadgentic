@@ -139,7 +139,7 @@ function Sources() {
           {i === 1 && (
             <Terminal
               title="~/unvrsl-app"
-              entries={[{ command: 'npx shadgentic propose -m "Taller buttons for touch"', out: ["1. Button: height default follows spacing 11 (h-11)", "Propose which? all, or numbers like 1,3 [all]: all", "Sent for review: studio.shadgentic.com/proposals/4f2a"], check: true }]}
+              entries={[{ command: 'npx shadgentic propose -m "Taller buttons for touch"', out: ["1. Button: height default follows spacing 11 (h-11)", "Pushed shadgentic/button-height and opened pull request #12.", "Waiting for design approval and merge…"], check: true }]}
             />
           )}
           {i === 2 && <Shot name="studio-mobile" alt="Shadgentic Studio's inbox, with a request waiting for review." width={350} height={360} className="w-full" />}
@@ -216,7 +216,7 @@ function OnePlace() {
 
 const COMMANDS = [
   ["shadgentic adopt", "Bring an existing shadcn/ui app over. Value tweaks become token proposals, other changes are merged, conflicts wait for review. Base UI and Radix."],
-  ["shadgentic propose", "Change a component’s classes, then propose them. Class swaps become token changes for Studio, and Figma gets them too once approved."],
+  ["shadgentic propose", "Change a component’s classes, then propose them. Class swaps become token changes in your own pull request, reviewed in Studio, and Figma gets them too once approved."],
   ["shadgentic check", "Verify that contracts, the stylesheet and the recorded Figma state agree. Run it in CI."],
 ]
 
@@ -229,8 +229,7 @@ function FromCode() {
           className="md:w-160 md:shrink-0"
           entries={[
             { command: "npx shadgentic adopt", out: ["Kept your customizations, conflicts marked for review"], check: true },
-            { command: 'npx shadgentic propose -m "Rounder cards"', out: ["1. Card: radius follows radius 2xl (rounded-2xl)", "Sent for review: studio.shadgentic.com/proposals/7c1e"], check: true },
-            { command: "npx shadgentic propose --restore", out: ["Token classes back after the merge"], check: true },
+            { command: 'npx shadgentic propose -m "Rounder cards"', out: ["1. Card: radius follows radius 2xl (rounded-2xl)", "Pushed shadgentic/card-radius and opened pull request #7.", "✓ Approved in Studio by Mat", "✓ Merged", "Back on main, pulled 1 commit: your Card radius change."], check: true },
             { command: "npx shadgentic check", out: ["Contracts, stylesheet and Figma agree"], check: true },
           ]}
         />

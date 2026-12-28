@@ -100,5 +100,24 @@ describe("the readable layer for the canonical choice", () => {
     const back = figmaUpdates(p, figmaBinding, file.collections, types)
     expect(back).toEqual({ updates: [{ token: "sg.token.sg-semantic.color.action.primary", collection: "Shadgentic – Semantic", name: "color/action/primary", mode: "Light", value: danger }], surfaced: [] })
   })
+
+  it("re-points a component's variable at another readable token, and its declaration follows the new variable", () => {
+    // A designer makes the Alert description follow the default text colour instead of the muted one.
+    const changed = JSON.parse(JSON.stringify(file)) as typeof file
+    const description = at(changed, "Shadgentic – Components", "alert/description/color")
+    expect(description.values.Value).toEqual({ alias: { collection: "Shadgentic – Semantic", name: "color/text/muted" } })
+    description.values.Value = { alias: { collection: "Shadgentic – Semantic", name: "color/text/default" } }
+    const p = detect(changed)
+    expect([p.surfaced, p.changes.length]).toEqual([[], 1])
+    const r = reviewProposal(flipped, p)
+    expect([r.ok, r.validation]).toEqual([true, []])
+    const before = declared("--sg-alert-description-color")
+    expect(before).toBe("var(--sg-color-text-muted)")
+    const out = writeGovernedCss(sheet.css, binding, flipped, r.applied!)
+    expect(out.surfaced).toEqual([])
+    expect(out.edits.map((e) => [e.selector, e.name, e.before, e.after])).toEqual([":root", ".dark"].map((block) => [block, "--sg-alert-description-color", before, "var(--sg-color-text-default)"]))
+    const all = new Set((binding.tokens as Obj[]).map((m) => m.token as string))
+    expect(verifyCss(out.css, binding, r.applied!, all)).toEqual([])
+  })
 })
 

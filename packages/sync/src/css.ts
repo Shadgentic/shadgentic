@@ -114,9 +114,17 @@ function blockRange(css: string, selector: string): { start: number; end: number
   return { start, end: start + m[2]!.length }
 }
 
+/** The stylesheet with one custom property's value in one block replaced. */
+function redeclare(css: string, selector: string, name: string, text: string): string {
+  const range = blockRange(css, selector)!
+  const decl = new RegExp(`(\\n\\s*${name.replace(/[-]/g, "\\-")}\\s*:\\s*)([^;]+)(;)`)
+  return css.slice(0, range.start) + css.slice(range.start, range.end).replace(decl, (_, a: string, _v: string, b: string) => `${a}${text}${b}`) + css.slice(range.end)
+}
+
 export function writeGovernedCss(css: string, codeBinding: Obj, before: readonly InputDocument[], after: readonly InputDocument[]): CssResult {
   const r = { before: canonicalResolvers(modelOf(before)), after: canonicalResolvers(modelOf(after)) }
   const follows = followers(modelOf(after), codeBinding)
+  const followed = followers(modelOf(before), codeBinding)
   const edits: CssEdit[] = []
   const surfaced: string[] = []
   let out = css
@@ -150,6 +158,14 @@ export function writeGovernedCss(css: string, codeBinding: Obj, before: readonly
       // Still following the variable it is declared as: the target's own declaration carries the change.
       const target = follows(m, mode)
       if (target && declared === `var(${target})`) continue
+      // Re-pointed at another token that has its own variable (a designer making a component follow a
+      // different readable colour): the declaration follows the new variable instead of the old one.
+      const previous = followed(m, mode)
+      if (target && previous && declared === `var(${previous})`) {
+        out = redeclare(out, selector, name, `var(${target})`)
+        edits.push({ selector, name, token: m.token, before: declared, after: `var(${target})` })
+        continue
+      }
       const vars = new Map([...customProperties(out, BLOCK.light), ...(mode === "dark" ? customProperties(out, BLOCK.dark) : [])])
       const current = parseCssValue(declared, new Map())
       if (!current.ok || /var\(|calc\(/.test(declared)) {
@@ -166,11 +182,7 @@ export function writeGovernedCss(css: string, codeBinding: Obj, before: readonly
         surfaced.push(`${name} (${mode}): the new value of ${m.token} has no exact CSS form here`)
         continue
       }
-      const range = blockRange(out, selector)!
-      const body = out.slice(range.start, range.end)
-      const decl = new RegExp(`(\\n\\s*${name.replace(/[-]/g, "\\-")}\\s*:\\s*)([^;]+)(;)`)
-      const replaced = body.replace(decl, (_, a: string, _v: string, b: string) => `${a}${text}${b}`)
-      out = out.slice(0, range.start) + replaced + out.slice(range.end)
+      out = redeclare(out, selector, name, text)
       edits.push({ selector, name, token: m.token, before: declared, after: text })
     }
   }

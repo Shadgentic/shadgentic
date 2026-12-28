@@ -51,3 +51,4 @@ repository, and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 The code in this repository is MIT licensed: see [LICENSE](LICENSE). The Shadgentic Figma kit is
 published under CC BY 4.0 on the Figma Community. Third-party software keeps its own licence: see
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [LICENSES/](LICENSES/).
+

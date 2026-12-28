@@ -1,15 +1,15 @@
 // shadgentic propose: a team's class changes to Shadgentic's components become token changes, with a
 // reason, ready for Studio; anything else is listed, never sent.
 
-import { execFileSync } from "node:child_process"
+import { execFileSync, spawnSync } from "node:child_process"
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
-import { readSpecification } from "@shadgentic/sync"
+import { applyProposal, readSpecification, tokenSetsOf } from "@shadgentic/sync"
 import { beforeAll, describe, expect, it } from "vitest"
 import { adoptData } from "../scripts/adopt-data.ts"
 import { classResolver, init, makeTemplate, type AdoptData } from "../src/index.ts"
-import { changesOf, componentChanges, proposalFor, restore, studioFor } from "../src/propose.ts"
+import { changesOf, componentChanges, proposalFor, restore, studioFor, stylesheetChanges } from "../src/propose.ts"
 
 const reference = new URL("../../specification", import.meta.url).pathname
 const spec = readSpecification(reference)
@@ -85,6 +85,61 @@ describe("a project", { timeout: 120_000 }, () => {
     expect(restore(project, data)).toMatchObject({ restored: [{ token: "sg.token.component.card.radius" }], waiting: [] })
     expect(readFileSync(join(ui, "card.tsx"), "utf8")).toBe(data.styles["base-nova"]!.card!.shadgentic)
     expect(componentChanges(project, data).proposals).toEqual([])
+  })
+
+  it("finds hand edits to the stylesheet, refuses values off the scale, and doesn't find them again once merged", () => {
+    const template = mkdtempSync(join(tmpdir(), "sg-template-"))
+    makeTemplate(reference, template)
+    const project = join(mkdtempSync(join(tmpdir(), "sg-propose-")), "app")
+    init({ template, target: project, name: "app", cliVersion: "0.1.0" })
+    const git = (...a: string[]) => execFileSync("git", ["-C", project, ...a], { stdio: "pipe" })
+    git("init", "-q")
+    git("config", "user.name", "Ada")
+    git("config", "user.email", "a@a")
+    git("add", ".")
+    git("commit", "-qm", "init")
+    expect(stylesheetChanges(project)).toEqual({ proposals: [], refused: [] })
+
+    const sheet = join(project, "styles/shadgentic.css")
+    const css = readFileSync(sheet, "utf8")
+    const edited = css
+      // A scale value: proposed as the token's new value.
+      .replace("--base-font-size-lg: 1.125rem;", "--base-font-size-lg: 1.25rem;")
+      // Another token's variable: proposed as following that token.
+      .replace("--sg-card-radius: var(--radius-xl);", "--sg-card-radius: var(--radius-lg);")
+      // A component's own value: only a scale token has one.
+      .replace("--sg-button-size-sm-radius: 0.5rem;", "--sg-button-size-sm-radius: 0.75rem;")
+    expect(edited).not.toBe(css)
+    writeFileSync(sheet, edited)
+    const found = stylesheetChanges(project)
+    expect(found.proposals.map((p) => [p.name, p.token, p.value ?? p.alias])).toEqual([
+      ["--sg-card-radius", "sg.token.sg-component.card.radius", "sg.token.radius.lg"],
+      ["--base-font-size-lg", "sg.token.base.font-size.lg", "1.25rem"],
+    ].sort((a, b) => css.indexOf(`${a[0]}:`) - css.indexOf(`${b[0]}:`)))
+    expect(found.refused).toEqual([{ name: "--sg-button-size-sm-radius", dark: false, now: "0.75rem", reason: "not a scale value, not proposed" }])
+
+    // From the command line: one numbered list, sent as one proposal; without a terminal the reason must be given.
+    const cli = (...a: string[]) => spawnSync(process.execPath, [new URL("../src/cli.ts", import.meta.url).pathname, "propose", "--dir", project, ...a], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] })
+    const noReason = cli("--all", "--dry-run")
+    expect([noReason.status, noReason.stderr]).toEqual([1, expect.stringContaining("Say why you propose it")])
+    const dry = cli("--all", "--dry-run", "-m", "Brand refresh.")
+    expect(dry.stdout).toMatch(/^1\. stylesheet: --sg-card-radius: .*\n2\. stylesheet: --base-font-size-lg: .*\n/m)
+    expect(dry.stdout).toContain("Stylesheet: --sg-button-size-sm-radius: 0.75rem: not a scale value, not proposed")
+    expect(JSON.parse(dry.stdout.slice(dry.stdout.indexOf("{"))).changes.map((c: { token: string }) => c.token).sort()).toEqual(["sg.token.base.font-size.lg", "sg.token.sg-component.card.radius"])
+
+
+    // Sent and merged: the contracts now generate the edited values, so they aren't found again. (The
+    // merged pull request also rewrites the stylesheet, line heights that follow the font size included.)
+    const r = proposalFor(project, found.proposals.map((p) => ({ token: p.token, ...(p.alias ? { alias: p.alias } : { value: p.value }), dark: p.dark })), { title: "Type and cards", why: "Brand refresh." })
+    if (!r.ok) throw new Error(r.errors.join("; "))
+    const spec = readSpecification(join(project, "design-system"))
+    const applied = applyProposal(tokenSetsOf(spec.documents), r.proposal)
+    if (!applied.ok) throw new Error([...applied.stale, ...applied.conflicts].join("; "))
+    for (const f of applied.files) writeFileSync(join(project, "design-system", f.path), f.content)
+    const after = stylesheetChanges(project)
+    expect(after.proposals).toEqual([])
+    expect(after.refused.map((u) => u.name)).not.toContain("--base-font-size-lg")
+    expect(after.refused.map((u) => u.name)).not.toContain("--sg-card-radius")
   })
 
   it("sends hosted sign-ins to hosted Studio, others to Studio on this computer", () => {

@@ -45,10 +45,10 @@ if (!v.ok || v.changes.length !== 1) throw new Error("review failed: " + v.valid
   } catch (e) {
     failures.push(`consumer use failed: ${String((e as { stderr?: Buffer }).stderr ?? e).split("\n").slice(0, 3).join(" ")}`)
   }
-  // The command a company runs: create a repository, then check it.
+  // The command a company runs: create a repository (the design system alone: no Next.js app, offline), then check it.
   try {
     const cli = join(modules, "@shadgentic/cli/dist/cli.js")
-    execFileSync("node", [cli, "init", "acme"], { cwd: dir, stdio: ["ignore", "ignore", "pipe"] })
+    execFileSync("node", [cli, "init", "acme", "--no-app"], { cwd: dir, stdio: ["ignore", "ignore", "pipe"] })
     execFileSync("node", [cli, "check", "acme"], { cwd: dir, stdio: ["ignore", "ignore", "pipe"] })
   } catch (e) {
     failures.push(`shadgentic init/check failed: ${String((e as { stderr?: Buffer }).stderr ?? e).split("\n").slice(0, 3).join(" ")}`)

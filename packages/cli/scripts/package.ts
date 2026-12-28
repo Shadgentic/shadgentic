@@ -82,11 +82,13 @@ writeFileSync(
 The command line for [Shadgentic](https://shadgentic.com): a design system kept in sync between Figma and code.
 
 \`\`\`bash
-npx shadgentic init            # add Shadgentic to this project (or a new one)
+npx shadgentic init my-app     # create a Next.js app with Shadgentic and a starter page
+npx shadgentic init .          # add Shadgentic to the app in this folder
+npx shadgentic add dialog      # add components from the Shadgentic registry
 npx shadgentic check           # contracts, stylesheet and recorded Figma state agree
 npx shadgentic adopt --write   # move a shadcn/ui project's components onto Shadgentic, keeping your changes
 npx shadgentic login           # sign in to Studio in your browser
-npx shadgentic propose -m "Why"  # propose your component changes as token changes, for review in Studio
+npx shadgentic propose         # propose your component and stylesheet changes as token changes, for review in Studio
 \`\`\`
 
 Documentation: https://shadgentic.com/docs/cli. Needs Node.js 20 or later and git.

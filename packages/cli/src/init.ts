@@ -2,13 +2,15 @@
 // specification from the template (for the company's choice, with the readable layer holding its values), a governed stylesheet generated from it, the configuration and a CI
 // workflow running `shadgentic check`, and refuses when any of them already exists. A package manifest
 // that installs the CLI (the public `shadgentic` package) and .gitignore are written only where the
-// directory has none: an existing app keeps its own.
+// directory has none: an existing app keeps its own. In an app, also what its components need
+// (app.ts): components.json with the registry, `cn`, packages, and the stylesheet imported.
 
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { dirname, join, relative } from "node:path"
 import { sha256Hex } from "@shadgentic/contracts"
 import { CONFIG_FILE, DEFAULT_CONFIG, governedStylesheet, readableSnapshot, readSpecification, withReadableLayer } from "@shadgentic/sync"
+import { appFiles, type Style } from "./app.ts"
 import { AGREED, copyTemplate, SNAPSHOT } from "./template.ts"
 
 export interface InitOptions {
@@ -19,6 +21,8 @@ export interface InitOptions {
   name: string
   /** The CLI version the repository installs. */
   cliVersion: string
+  /** For an app without components.json: the primitives its components use. */
+  style?: Style
 }
 
 /** The CLI's package on npm. */
@@ -84,19 +88,27 @@ export function initFiles(o: Omit<InitOptions, "target">): { path: string; conte
 /** Files an existing repository keeps as they are: its own package manifest and .gitignore. */
 export const KEPT_IF_PRESENT = ["package.json", ".gitignore"]
 
-export function init(o: InitOptions): { written: string[]; kept: string[] } {
+/**
+ * Every file setting the repository at `root` up writes, as `init` and Studio's setup pull request write
+ * them: the init files (its own package manifest and .gitignore kept), then what an app needs, with
+ * notes for what's left to do by hand.
+ */
+export function setupFiles(root: string, o: Omit<InitOptions, "target">): { files: { path: string; content: string }[]; kept: string[]; notes: string[] } {
+  const kept = KEPT_IF_PRESENT.filter((p) => existsSync(join(root, p)))
+  const app = appFiles(root, o)
+  const ownFiles = initFiles(o).filter((f) => !kept.includes(f.path))
+  return { files: [...ownFiles, ...app.files], kept: kept.filter((p) => !app.files.some((f) => f.path === p)), notes: app.notes }
+}
+
+export function init(o: InitOptions): { written: string[]; kept: string[]; notes: string[] } {
   const owned = [DEFAULT_CONFIG.specification, DEFAULT_CONFIG.stylesheet, CONFIG_FILE, WORKFLOW_FILE].filter((p) => existsSync(join(o.target, p)))
   if (owned.length) throw new Error(`${o.target} already has ${owned.join(", ")}; init never overwrites them`)
+  const { files, kept, notes } = setupFiles(o.target, o)
   const written: string[] = [`${DEFAULT_CONFIG.specification}/`]
-  const kept: string[] = []
-  for (const f of initFiles(o)) {
-    if (KEPT_IF_PRESENT.includes(f.path) && existsSync(join(o.target, f.path))) {
-      kept.push(f.path)
-      continue
-    }
+  for (const f of files) {
     mkdirSync(dirname(join(o.target, f.path)), { recursive: true })
     writeFileSync(join(o.target, f.path), f.content)
     if (!f.path.startsWith(`${DEFAULT_CONFIG.specification}/`)) written.push(f.path)
   }
-  return { written, kept }
+  return { written, kept, notes }
 }

@@ -1,7 +1,6 @@
-// Getting started: set up a project for Shadgentic, then add components one by one from the registry.
-// The new-app steps are the ones the registry was verified with (a new Next.js app, `shadgentic
-// init`, the stylesheet, `npx shadcn add`). The existing-project steps are not yet verified against a
-// real app (TODOS.md); step 4 is `shadgentic adopt`.
+// Getting started: a new app from one command (`shadgentic init my-app`: Next.js, the design system,
+// starter components and page), or Shadgentic added to an existing app (`shadgentic init .`); then
+// components one by one with `shadgentic add`.
 
 import type { Metadata } from "next"
 import Link from "next/link"
@@ -11,32 +10,6 @@ import { CopyableCode } from "@/components/docs/code"
 import { Badge } from "@/components/ui/badge"
 
 export const metadata: Metadata = { title: "Getting started · Shadgentic" }
-
-const CSS = `@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
-@import "../../styles/shadgentic.css";
-
-@custom-variant dark (&:is(.dark *));
-
-@layer base {
-  * { @apply border-border outline-ring/50; }
-  body { @apply bg-background text-foreground; }
-}`
-
-const COMPONENTS_JSON = `{
-  "$schema": "https://ui.shadcn.com/schema.json",
-  "style": "base-nova",
-  "rsc": true,
-  "tsx": true,
-  "tailwind": { "config": "", "css": "src/app/globals.css", "baseColor": "neutral", "cssVariables": true, "prefix": "" },
-  "iconLibrary": "lucide",
-  "aliases": { "components": "@/components", "utils": "@/lib/utils", "ui": "@/components/ui", "lib": "@/lib", "hooks": "@/hooks" },
-  "registries": { "@shadgentic": "https://shadgentic.com/r/{style}/{name}.json" }
-}`
-
-const EXISTING_IMPORT = `@import "tailwindcss";
-@import "../../styles/shadgentic.css";`
 
 function Step({ n, title, children }: { n: number; title: string; children: ReactNode }) {
   return (
@@ -62,36 +35,22 @@ export default function InstallationPage() {
             need them.
           </p>
         </header>
-        <Step n={1} title="Create an app">
+        <Step n={1} title="Create your app">
           <p>
-            A Next.js app with Tailwind CSS. Adding Shadgentic to an app that already uses shadcn/ui? See{" "}
+            One command creates a Next.js app with Shadgentic set up. It installs everything, adds the first components (button, card, badge,
+            input, label and separator) and replaces Next.js&apos;s home page with a starter page built from them. Adding Shadgentic to an app you
+            already have? See{" "}
             <a href="#existing-project" className="underline underline-offset-4">
               Existing project
             </a>
             .
           </p>
-          <CopyableCode code="npx create-next-app@latest my-app --ts --tailwind --app --src-dir" language="bash" />
-        </Step>
-        <Step n={2} title="Add the design system">
+          <CopyableCode code={"npx shadgentic@latest init my-app\ncd my-app\nnpm run dev"} language="bash" />
           <p>
-            Run in the app&apos;s folder. It adds the specification (<code>design-system/</code>), the stylesheet with every token (
-            <code>styles/shadgentic.css</code>), its configuration and a CI check. It never overwrites a file the app already has.
+            Its components use Radix. For Base UI, add <code>--style base-nova</code>. Shadgentic serves its components for both.
           </p>
-          <CopyableCode code="npx shadgentic init ." language="bash" />
         </Step>
-        <Step n={3} title="Connect the stylesheet">
-          <p>Replace the contents of <code>src/app/globals.css</code> with this, then install the two packages it imports.</p>
-          <CopyableCode code={CSS} language="css" />
-          <CopyableCode code="npm install tw-animate-css shadcn" language="bash" />
-        </Step>
-        <Step n={4} title="Point the shadcn CLI at Shadgentic">
-          <p>
-            Create <code>components.json</code> in the app&apos;s folder. <code>style</code> picks the primitives: <code>base-nova</code> for Base UI,
-            or <code>radix-nova</code> for Radix. The registry serves Shadgentic&apos;s components for either.
-          </p>
-          <CopyableCode code={COMPONENTS_JSON} language="json" />
-        </Step>
-        <Step n={5} title="Add components">
+        <Step n={2} title="Add components">
           <p>
             Add each component your screens use. Its dependencies come with it. Each component page lists its command; the{" "}
             <Link href="/docs/components" className="underline underline-offset-4">
@@ -99,9 +58,18 @@ export default function InstallationPage() {
             </Link>{" "}
             page lists them all.
           </p>
-          <CopyableCode code="npx shadcn@latest add @shadgentic/button @shadgentic/dialog" language="bash" />
+          <CopyableCode code="npx shadgentic add dialog tabs" language="bash" />
         </Step>
-        <Step n={6} title="Check">
+        <Step n={3} title="Connect it in Studio">
+          <p>
+            Push the app to a new GitHub repository, then connect it in{" "}
+            <Link href="/docs/studio" className="underline underline-offset-4">
+              Studio
+            </Link>
+            . From then on, a change made in Figma or in code is reviewed in Studio and reaches both.
+          </p>
+        </Step>
+        <Step n={4} title="Check">
           <p>Verifies that the contracts, the stylesheet and the recorded Figma state agree. CI runs it on every pull request.</p>
           <CopyableCode code="npx shadgentic check" language="bash" />
         </Step>
@@ -109,30 +77,29 @@ export default function InstallationPage() {
           <div className="flex flex-col gap-2">
             <h2 className="text-2xl font-normal tracking-tight">Existing project</h2>
             <p className="text-muted-foreground">
-              An app that already uses shadcn/ui and Tailwind CSS v4, on Base UI (<code>base-nova</code>) or Radix (<code>radix-nova</code>). Your
-              customized components keep their changes.
+              An app with Tailwind CSS v4, with or without shadcn/ui. If it uses shadcn/ui, Shadgentic serves its components on Base UI (
+              <code>base-nova</code>) or Radix (<code>radix-nova</code>), and your customized components keep their changes.
             </p>
           </div>
           <Step n={1} title="Add the design system">
-            <p>Run in the app&apos;s folder. It adds its own files and leaves the app&apos;s untouched.</p>
-            <CopyableCode code="npx shadgentic init ." language="bash" />
-          </Step>
-          <Step n={2} title="Connect the stylesheet">
-            <p>In your global CSS file, import the Shadgentic stylesheet right after Tailwind (adjust the path to where the file is):</p>
-            <CopyableCode code={EXISTING_IMPORT} language="css" />
             <p>
-              Then delete what <code>shadcn init</code> wrote there and Shadgentic now provides: the <code>:root</code> and <code>.dark</code> blocks
-              of colour and radius values, and the <code>--color-*</code> and <code>--radius-*</code> lines in <code>@theme inline</code>. Left in
-              place, they would override the tokens. Keep your fonts and any styles of your own.
+              Run in the app&apos;s folder, then install. It adds the specification, the stylesheet with every token and a CI check. It points the
+              shadcn CLI at Shadgentic in <code>components.json</code> (adding the registry to yours, if you have one), adds the packages the
+              stylesheet needs to <code>package.json</code>, and imports the stylesheet into your global CSS. It only adds to your files.
+            </p>
+            <CopyableCode code={"npx shadgentic@latest init .\nnpm install"} language="bash" />
+          </Step>
+          <Step n={2} title="Tidy your global CSS">
+            <p>
+              If your app came from <code>shadcn init</code>, delete what it wrote in your global CSS file and Shadgentic now provides: the{" "}
+              <code>:root</code> and <code>.dark</code> blocks of colour and radius values, and the <code>--color-*</code> and{" "}
+              <code>--radius-*</code> lines in <code>@theme inline</code>. Left in place, they would override the tokens. Keep your fonts and any
+              styles of your own. <code>init</code> tells you when this is needed.
             </p>
           </Step>
-          <Step n={3} title="Add the registry">
-            <p>
-              In your existing <code>components.json</code>, add the <code>@shadgentic</code> registry (inside <code>registries</code> if the file
-              already has one). Leave <code>{"{style}"}</code> and <code>{"{name}"}</code> as they are: the CLI fills in your project&apos;s style and each
-              component&apos;s name, so a Radix project gets Shadgentic&apos;s Radix components.
-            </p>
-            <CopyableCode code={`"registries": { "@shadgentic": "https://shadgentic.com/r/{style}/{name}.json" }`} language="json" />
+          <Step n={3} title="Add components">
+            <p>Add the components your screens use, as in a new app.</p>
+            <CopyableCode code="npx shadgentic add button dialog" language="bash" />
           </Step>
           <Step n={4} title="Adopt your components">
             <p>

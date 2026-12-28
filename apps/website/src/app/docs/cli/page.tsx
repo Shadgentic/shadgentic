@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 
 import { ArticleSection, DocsArticle } from "@/components/docs/article"
 import { CopyableCode } from "@/components/docs/code"
@@ -10,19 +9,35 @@ export default function CliPage() {
   return (
     <DocsArticle
       title="CLI"
-      description="Two command-line tools: shadgentic sets up and checks your design system, and the shadcn CLI adds components from the Shadgentic registry."
+      description="shadgentic creates or sets up your app, adds components from the Shadgentic registry (through the shadcn CLI), checks your design system and proposes changes from code."
     >
       <ArticleSection title="init">
         <p>
-          Adds Shadgentic to a project: a new one, or an existing app. It writes the specification (<code>design-system/</code>), the stylesheet with
-          every token and the lines that connect it to Tailwind (<code>styles/shadgentic.css</code>), its configuration (
-          <code>shadgentic.config.json</code>) and a CI workflow that runs <code>shadgentic check</code>.
+          In a new or empty folder, it creates a Next.js app (TypeScript, Tailwind CSS, the App Router, <code>src/</code>) with Shadgentic set up,
+          installs it, adds the button, card, badge, input, label and separator components, and replaces the home page with a starter page built
+          from them. It commits the result as &quot;Set up Shadgentic&quot;.
         </p>
         <p>
-          It never overwrites a file: it stops if any of those already exists, and it keeps the app&apos;s own <code>package.json</code> and{" "}
-          <code>.gitignore</code>. It needs Node.js 20 or later and git.
+          In an existing app, it adds Shadgentic where it is: the specification (<code>design-system/</code>), the stylesheet with every token (
+          <code>styles/shadgentic.css</code>), its configuration (<code>shadgentic.config.json</code>) and a CI workflow that runs{" "}
+          <code>shadgentic check</code>. It also points the shadcn CLI at Shadgentic&apos;s components in <code>components.json</code> (adding
+          the registry to yours, if you have one), adds a <code>cn</code> helper and the packages the stylesheet needs, and imports the stylesheet
+          into your global CSS.
         </p>
-        <CopyableCode code="npx shadgentic init [directory] [--name <package name>]" language="bash" />
+        <p>
+          It never overwrites a file you wrote: it stops if Shadgentic&apos;s own files already exist, and only adds to yours. <code>--style</code>{" "}
+          picks the primitives for a new <code>components.json</code>: <code>radix-nova</code> (Radix, the default) or <code>base-nova</code>{" "}
+          (Base UI). <code>--no-app</code> sets up the design system alone, without an app. It needs Node.js 20 or later and git.
+        </p>
+        <CopyableCode code="npx shadgentic@latest init my-app [--style radix-nova|base-nova]" language="bash" />
+      </ArticleSection>
+      <ArticleSection title="add">
+        <p>
+          Adds Shadgentic components to your app with the shadcn CLI, so it holds only the components its screens use. Each one brings the
+          components and packages it depends on. Names work with or without <code>@shadgentic/</code>. If <code>components.json</code> doesn&apos;t
+          point at Shadgentic yet, it adds the registry first.
+        </p>
+        <CopyableCode code="npx shadgentic add dialog tabs" language="bash" />
       </ArticleSection>
       <ArticleSection title="check">
         <p>Reports, in plain words, whether three things agree:</p>
@@ -68,17 +83,21 @@ export default function CliPage() {
       <ArticleSection title="propose">
         <p>
           Proposes a design-system change from code, with a reason, for review in Studio. It compares your components with the Shadgentic
-          versions they came from:
+          versions they came from, and your stylesheet with what the contracts say:
         </p>
         <ul>
           <li>
             a token class you replaced with a value class (<code>rounded-card-radius</code> with <code>rounded-lg</code>) becomes a token change:
             Card&apos;s radius follows radius lg, so the change reaches Figma too;
           </li>
+          <li>
+            a value you changed in <code>styles/shadgentic.css</code> becomes that token&apos;s new value, and <code>var(--other)</code> makes it
+            follow another token. Only scale tokens (sizes, spacing, colours) have values of their own: any other is listed as not a scale value;
+          </li>
           <li>anything else you changed (new classes, markup) is listed as not proposable, never sent.</li>
         </ul>
         <p>
-          Pick the changes to send (or <code>--all</code>), and say why with <code>-m</code>. Send related changes together, one purpose per
+          Pick the changes to send (or <code>--all</code>), and say why with <code>-m</code>, or when it asks. Send related changes together, one purpose per
           proposal. <code>-t</code> sets the title; <code>--dry-run</code> shows the proposal without sending it. To propose a token value directly,
           use <code>--token</code> with <code>--value</code> or <code>--alias</code>.
         </p>
@@ -87,20 +106,9 @@ export default function CliPage() {
         <p>
           Once an approved proposal is merged, its token follows your value, so the value class is no longer needed.{" "}
           <code>--restore</code> puts the token class back (<code>rounded-lg</code> becomes <code>rounded-card-radius</code> again). A change still in
-          review, or declined, is listed and left as it is.
+          review, or declined, is listed and left as it is. A stylesheet edit needs nothing: the merged pull request rewrites the stylesheet.
         </p>
         <CopyableCode code="npx shadgentic propose --restore" language="bash" />
-      </ArticleSection>
-      <ArticleSection title="add (shadcn CLI)">
-        <p>
-          Components come from the Shadgentic registry through the shadcn CLI, so each project holds only the components its screens use. Each one
-          brings the components and packages it depends on. Set the registry up once in <code>components.json</code> (see{" "}
-          <Link href="/docs/installation" className="underline underline-offset-4">
-            Installation
-          </Link>
-          ), then:
-        </p>
-        <CopyableCode code="npx shadcn@latest add @shadgentic/button @shadgentic/dialog" language="bash" />
       </ArticleSection>
     </DocsArticle>
   )

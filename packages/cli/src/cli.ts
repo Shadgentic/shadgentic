@@ -1,21 +1,28 @@
 #!/usr/bin/env node
 // shadgentic: the command for company repositories (M6).
-//   shadgentic init <directory> [--name <package name>]   create a repository from the Shadgentic design system, or add it to an existing app
+//   shadgentic init <directory> [--style radix-nova|base-nova] [--name <package name>]
+//                                                          a new or empty folder: create a Next.js app with Shadgentic and a starter page;
+//                                                          an existing app or repository: add Shadgentic to it
+//                                                          --no-app: only the design system, in a new folder too
+//   shadgentic add <component...>                          add Shadgentic components (button, @shadgentic/card) with the shadcn CLI
 //   shadgentic check [directory]                           verify contracts, stylesheet and recorded Figma state
 //   shadgentic adopt [directory] [--write] [--all]         move a shadcn/ui project's components onto Shadgentic, keeping its changes
 //   shadgentic login                                       sign in to Studio in your browser
-//   shadgentic propose -m "<why>" [-t "<title>"] [--all | --only 1,3] [--dry-run]
-//                                                          propose your components' class changes as token changes, with a reason
+//   shadgentic propose [-m "<why>"] [-t "<title>"] [--all | --only 1,3] [--dry-run]
+//                                                          propose your components' class changes and stylesheet edits as token
+//                                                          changes, with a reason (asked for when -m is left out in a terminal)
 //   shadgentic propose --token <token> (--value <css> | --alias <token>) -m "<why>" [-t "<title>"] [--dry-run]
 //   shadgentic propose --restore                         after approved proposals merge, put the token classes back
 
-import { existsSync, mkdtempSync, readFileSync } from "node:fs"
+import { spawnSync } from "node:child_process"
+import { existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { basename, join, resolve } from "node:path"
 import { createInterface } from "node:readline/promises"
 import { intentOf, type CodeChangeRequest } from "@shadgentic/sync"
 import { adopt, type AdoptData } from "./adopt.ts"
-import { componentChanges, proposalFor, restore, savedCode, send, signIn } from "./propose.ts"
+import { addArgs, componentsJson, STARTER, STARTER_PAGE, STYLES, type Style } from "./app.ts"
+import { componentChanges, proposalFor, restore, savedCode, send, signIn, stylesheetChanges } from "./propose.ts"
 import { check } from "./check.ts"
 import { init } from "./init.ts"
 import { makeTemplate } from "./template.ts"
@@ -37,32 +44,60 @@ async function adoptData(): Promise<AdoptData> {
   if (import.meta.url.endsWith(".ts") && existsSync(script)) return ((await import(script)) as { adoptData(): Promise<AdoptData> }).adoptData()
   return JSON.parse(readFileSync(resolve(here, "adopt-data.json"), "utf8")) as AdoptData
 }
+/** Runs a command with its output shown; false when it fails. */
+const run = (cmd: string, args: string[], cwd: string) => spawnSync(cmd, args, { cwd, stdio: "inherit", shell: process.platform === "win32" }).status === 0
+/** One answer typed in the terminal. */
+async function ask(question: string): Promise<string> {
+  const rl = createInterface({ input: process.stdin, output: process.stdout })
+  const answer = (await rl.question(question)).trim()
+  rl.close()
+  return answer
+}
 const tokenId = (t: string) => (t.startsWith("sg.token.") ? t : `sg.token.${t}`)
 
 if (command === "init") {
   const target = positional[0]
   if (!target) {
-    process.stderr.write("usage: shadgentic init <directory> [--name <package name>]\n")
+    process.stderr.write("usage: shadgentic init <directory> [--style radix-nova|base-nova] [--name <package name>] [--no-app]\n")
     process.exit(2)
   }
+  const style = (opt("--style") ?? "radix-nova") as Style
+  if (!STYLES.includes(style)) fail(`--style is radix-nova (Radix) or base-nova (Base UI), not "${style}".`)
   // Run from a source checkout (the .ts file itself), the template is built from the specification beside
   // it on every run: the built template/ is a gitignored output that silently falls behind the contracts.
   const source = resolve(here, "../specification")
   const fromSource = import.meta.url.endsWith(".ts") && existsSync(join(source, "contracts"))
   const template = fromSource ? join(mkdtempSync(join(tmpdir(), "shadgentic-template-")), "template") : resolve(here, "template")
   if (fromSource) makeTemplate(source, template)
-  if (!existsSync(template)) {
-    process.stderr.write("This installation has no template (build the package first).\n")
-    process.exit(1)
+  if (!existsSync(template)) fail("This installation has no template (build the package first).")
+  const dir = resolve(target)
+  // A new or empty folder becomes a Next.js app first (unless --no-app: the design system alone); anything else is set up where it is.
+  const fresh = !rest.includes("--no-app") && (!existsSync(dir) || readdirSync(dir).length === 0)
+  if (fresh) {
+    process.stdout.write(`Creating a Next.js app in ${target}…\n`)
+    if (!run("npx", ["--yes", "create-next-app@latest", dir, "--ts", "--tailwind", "--eslint", "--app", "--src-dir", "--import-alias", "@/*", "--use-npm", "--yes"], process.cwd())) fail("create-next-app didn't finish; nothing else was done.")
   }
+  let out: ReturnType<typeof init>
   try {
-    const out = init({ template, target: resolve(target), name: opt("--name") ?? basename(resolve(target)).toLowerCase(), cliVersion: version })
-    const kept = out.kept.length ? `Kept the existing ${out.kept.join(", ")}: add "shadgentic" to your devDependencies.\n` : ""
-    process.stdout.write(`Wrote into ${target}:\n${out.written.map((p) => `  ${p}\n`).join("")}${kept}Next: install (npm install), then run \`npx shadgentic check\`.\n`)
+    out = init({ template, target: dir, name: opt("--name") ?? basename(dir).toLowerCase(), cliVersion: version, style })
   } catch (e) {
-    process.stderr.write(`${(e as Error).message}\n`)
-    process.exit(1)
+    fail((e as Error).message)
   }
+  const kept = out.kept.includes("package.json") ? `Kept the existing package.json: add "shadgentic" to your devDependencies.\n` : ""
+  process.stdout.write(`Wrote into ${target}:\n${out.written.map((p) => `  ${p}\n`).join("")}${kept}${out.notes.map((n) => `${n}\n`).join("")}`)
+  if (!fresh) {
+    process.stdout.write("Next: install (npm install), then add components (`npx shadgentic add button`) and run `npx shadgentic check`.\n")
+    process.exit(0)
+  }
+  if (!run("npm", ["install"], dir)) fail("npm install didn't finish. Run it in the app, then `npx shadgentic add " + STARTER.join(" ") + "`.")
+  if (!run("npx", addArgs(STARTER, { yes: true }), dir)) fail(`Adding the starter components didn't finish. Run \`npx shadgentic add ${STARTER.join(" ")}\` in the app.`)
+  writeFileSync(join(dir, "src/app/page.tsx"), STARTER_PAGE)
+  // The browser tab and search snippet say the app's name, not create-next-app's placeholder.
+  const layout = join(dir, "src/app/layout.tsx")
+  if (existsSync(layout)) writeFileSync(layout, readFileSync(layout, "utf8").replace('"Create Next App"', JSON.stringify(basename(dir))).replace('"Generated by create next app"', '"Built with Shadgentic"'))
+  // create-next-app made the repository and its first commit; this is the second.
+  const committed = run("git", ["add", "-A"], dir) && run("git", ["commit", "-q", "-m", "Set up Shadgentic"], dir)
+  process.stdout.write(`\nYour app is ready${committed ? "" : " (not committed: commit it yourself)"}. Start it:\n  cd ${target}\n  npm run dev\nThen add components as your screens need them: npx shadgentic add dialog\n`)
 } else if (command === "check") {
   const r = check(resolve(positional[0] ?? "."))
   for (const s of r.sections) {
@@ -91,6 +126,21 @@ if (command === "init") {
     process.stderr.write(`${(e as Error).message}\n`)
     process.exit(1)
   }
+} else if (command === "add") {
+  const project = resolve(opt("--dir") ?? ".")
+  let args: string[]
+  try {
+    args = addArgs(positional)
+  } catch (e) {
+    fail((e as Error).message)
+  }
+  // The registry first, as init writes it: without it the shadcn CLI doesn't know @shadgentic.
+  const components = componentsJson(project)
+  if (components) {
+    writeFileSync(join(project, components.path), components.content)
+    process.stdout.write("Pointed components.json at Shadgentic's components.\n")
+  }
+  process.exit(run("npx", args, project) ? 0 : 1)
 } else if (command === "login") {
   const r = await signIn((text) => process.stdout.write(text))
   if (!r.ok) fail(`Not signed in: ${r.reason} Run \`shadgentic login\` to try again.`)
@@ -109,8 +159,9 @@ if (command === "init") {
   if (!r.restored.length && !r.waiting.length) process.stdout.write("Nothing to restore: your components use their token classes.\n")
 } else if (command === "propose") {
   const project = resolve(opt("--dir") ?? ".")
-  const why = opt("-m") ?? opt("--message")
-  if (!why) fail('Say why you propose it: shadgentic propose -m "Rounder buttons for the new brand"')
+  let why = opt("-m") ?? opt("--message")
+  // Without -m the reason is asked for, after what's found is shown; a script must give it.
+  if (!why && !process.stdin.isTTY) fail('Say why you propose it: shadgentic propose -m "Rounder buttons for the new brand"')
   let requests: (CodeChangeRequest & { dark?: boolean })[]
   let title: string
   const token = opt("--token")
@@ -121,35 +172,54 @@ if (command === "init") {
     requests = [{ token: tokenId(token), ...(value ? { value } : { alias: tokenId(alias ?? "") }) }]
     title = `${token.replace(/^sg\.token\./, "")}: ${value ?? `follows ${alias}`}`
   } else {
-    const data = await adoptData()
-    let found: ReturnType<typeof componentChanges>
+    const name = (t: string) => t.replace(/^sg\.token\./, "")
+    let found: ReturnType<typeof componentChanges> = { proposals: [], unmapped: [] }
+    let sheet: ReturnType<typeof stylesheetChanges>
     try {
-      found = componentChanges(project, data)
+      sheet = stylesheetChanges(project)
+      // A project without components.json has no components to compare, only its stylesheet.
+      if (existsSync(join(project, "components.json"))) found = componentChanges(project, await adoptData())
     } catch (e) {
       fail((e as Error).message)
     }
     for (const u of found.unmapped) process.stdout.write(`Not a token change, not proposed: ${u.component}: ${u.line}\n`)
-    const list = found.proposals
+    const where = (e: { name: string; dark: boolean }) => `${e.name}${e.dark ? " (dark)" : ""}`
+    for (const u of sheet.refused) process.stdout.write(`Stylesheet: ${where(u)}: ${u.now}: ${u.reason}\n`)
+    // One numbered list: component class changes, then stylesheet edits.
+    type Item = { line: string; request: CodeChangeRequest & { dark?: boolean }; part: [string, string] }
+    const words = (x: string) => x.charAt(0).toUpperCase() + x.slice(1).replace(/-/g, " ")
+    const list: Item[] = [
+      ...found.proposals.map((p) => {
+        const dark = p.because.startsWith("dark:")
+        return { line: `${p.component}: ${name(p.token)} follows ${name(p.to)} (${p.because})`, request: { token: p.token, alias: p.to, dark }, part: [words(p.component), p.token.split(".").slice(4).join(" ")] as [string, string] }
+      }),
+      ...sheet.proposals.map((e) => ({
+        line: `stylesheet: ${where(e)}: ${e.alias ? `${name(e.token)} follows ${name(e.alias)}` : `${name(e.token)} is ${e.value}`} (${e.was} → ${e.now})`,
+        request: { token: e.token, ...(e.alias ? { alias: e.alias } : { value: e.value }), dark: e.dark },
+        part: ["Stylesheet", name(e.token)] as [string, string],
+      })),
+    ]
     if (!list.length) {
-      process.stdout.write("No token changes in your components: they match Shadgentic's, apart from what's listed above.\n")
+      process.stdout.write("No token changes in your components or stylesheet: they match Shadgentic's, apart from what's listed above.\n")
       process.exit(0)
     }
-    list.forEach((p, i) => process.stdout.write(`${i + 1}. ${p.component}: ${p.token.replace(/^sg\.token\./, "")} follows ${p.to.replace(/^sg\.token\./, "")} (${p.because})\n`))
+    list.forEach((p, i) => process.stdout.write(`${i + 1}. ${p.line}\n`))
     let answer = rest.includes("--all") ? "all" : opt("--only")
     if (answer === undefined) {
       if (!process.stdin.isTTY) fail("Choose what to propose: --all, or --only with the numbers above (e.g. --only 1,3).")
-      const rl = createInterface({ input: process.stdin, output: process.stdout })
-      answer = (await rl.question("Propose which? all, or numbers like 1,3 [all]: ")).trim() || "all"
-      rl.close()
+      answer = (await ask("Propose which? all, or numbers like 1,3 [all]: ")) || "all"
     }
     const picked = answer === "all" ? list : answer.split(",").map((n) => list[Number(n.trim()) - 1])
     if (!picked.length || picked.some((p) => !p)) fail(`Pick numbers from 1 to ${list.length}.`)
-    const chosen = picked as typeof list
-    // A change under a dark: variant is the token's dark-mode value.
-    requests = [...new Map(chosen.map((p) => [`${p.token}|${p.because.startsWith("dark:")}`, { token: p.token, alias: p.to, dark: p.because.startsWith("dark:") }])).values()]
-    // "Card: radius, bg" — the components and what changes, when no -t is given.
-    const words = (x: string) => x.charAt(0).toUpperCase() + x.slice(1).replace(/-/g, " ")
-    title = [...new Set(chosen.map((p) => p.component))].map((c) => `${words(c)}: ${[...new Set(chosen.filter((p) => p.component === c).map((p) => p.token.split(".").slice(4).join(" ")))].join(", ")}`).join("; ")
+    const chosen = picked as Item[]
+    // A change under a dark: variant (or in .dark) is the token's dark-mode value; one request per token and mode.
+    requests = [...new Map(chosen.map((p) => [`${p.request.token}|${!!p.request.dark}`, p.request])).values()]
+    // "Card: radius, bg" — what changes, when no -t is given.
+    title = [...new Set(chosen.map((p) => p.part[0]))].map((c) => `${c}: ${[...new Set(chosen.filter((p) => p.part[0] === c).map((p) => p.part[1]))].join(", ")}`).join("; ")
+  }
+  if (!why) {
+    why = await ask("Why do you propose it? ")
+    if (!(opt("-t") ?? opt("--title"))) title = (await ask(`Title [${title}]: `)) || title
   }
   const intent = intentOf({ title: opt("-t") ?? opt("--title") ?? title, why })
   if (!intent.ok) fail(intent.reason)
@@ -166,6 +236,6 @@ if (command === "init") {
   if (!sent.ok) fail(`Not sent: ${sent.reason}`)
   process.stdout.write(`Sent for review: ${sent.url}\n`)
 } else {
-  process.stderr.write('usage: shadgentic init <directory> [--name <package name>] | check [directory] | adopt [directory] [--write] [--all] | login | propose -m "<why>" [--all | --only 1,3] | propose --restore\n')
+  process.stderr.write('usage: shadgentic init <directory> [--style radix-nova|base-nova] [--name <package name>] | add <component...> | check [directory] | adopt [directory] [--write] [--all] | login | propose [-m "<why>"] [--all | --only 1,3] [--dry-run] | propose --restore\n')
   process.exit(2)
 }

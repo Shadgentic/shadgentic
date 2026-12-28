@@ -2,14 +2,16 @@
 // project's components: each component is compared with the Shadgentic version it was added from; a
 // value class that replaced a component token class (h-button-height-default to h-11) becomes "the
 // Button height token follows spacing 11", so the change reaches Figma too. Anything else that changed
-// is listed as not proposable, never sent silently. Or directly: a token and its new value.
+// is listed as not proposable, never sent silently. From the governed stylesheet: a declaration edited
+// by hand becomes a change to its token (a value, or `var(--other)` to follow another token). Or
+// directly: a token and its new value.
 
 import { execFile, spawnSync } from "node:child_process"
-import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { homedir, tmpdir } from "node:os"
 import { basename, dirname, join } from "node:path"
-import { CANONICAL, COLOR_MODE, connectedTokens, modelOf, MODES, proposeFromCode, readConfig, readSpecification, tokenSetsOf, type CodeChangeRequest, type Intent, type Proposal } from "@shadgentic/sync"
-import { resolveConfiguration } from "@shadgentic/tokens"
+import { CANONICAL, COLOR_MODE, connectedTokens, governedStylesheet, literalFromCss, modelOf, MODES, proposeFromCode, readConfig, readSpecification, scaleRoots, takesValue, tokenSetsOf, type CodeChangeRequest, type Intent, type Proposal } from "@shadgentic/sync"
+import { compareValues, customProperties, parseCssValue, resolveConfiguration } from "@shadgentic/tokens"
 import { classes, minus, projectOf, type AdoptData, type TokenProposal } from "./adopt.ts"
 
 export interface ComponentChanges {
@@ -82,6 +84,88 @@ export function componentChanges(project: string, data: AdoptData): ComponentCha
     all.unmapped.push(...c.unmapped)
   }
   return all
+}
+
+export interface StylesheetEdit {
+  /** The declared variable, and whether in the .dark block. */
+  name: string
+  dark: boolean
+  token: string
+  /** What the contracts declare, and what the stylesheet says now. */
+  was: string
+  now: string
+  /** The change: a CSS value, or the token a `var(--other)` follows. */
+  value?: string
+  alias?: string
+}
+export interface StylesheetChanges {
+  proposals: StylesheetEdit[]
+  /** Edits that can't become a token change, with why. */
+  refused: { name: string; dark: boolean; now: string; reason: string }[]
+}
+
+/**
+ * Hand edits to the governed stylesheet: its :root and .dark declarations that no longer say what the
+ * contracts generate. Once the change is approved and merged, the contracts generate the edited value,
+ * so the edit isn't found again.
+ */
+export function stylesheetChanges(project: string): StylesheetChanges {
+  const config = readConfig(project)
+  if (!config.ok) throw new Error(`Run \`shadgentic init .\` first: ${config.error}`)
+  const out: StylesheetChanges = { proposals: [], refused: [] }
+  const file = join(project, config.config.stylesheet)
+  if (!existsSync(file)) return out
+  const css = readFileSync(file, "utf8")
+  const spec = readSpecification(join(project, config.config.specification))
+  const expected = governedStylesheet(spec.codeBinding, spec.documents).css
+  type Mapping = { token: string; transform: { name: string; params: { name: string; unit?: string } } }
+  const mappings = ((spec.codeBinding.tokens ?? []) as Mapping[]).filter((m) => m.transform?.name === "css-variable" || m.transform?.name === "css-ratio")
+  const mappingOf = new Map(mappings.map((m) => [m.transform.params.name, m]))
+  type Token = { id: string; tier?: string; type: string; value?: unknown; values?: { value: unknown }[] }
+  const tokens = new Map(tokenSetsOf(spec.documents).flatMap((f) => (JSON.parse(f.content).tokens as Token[]).map((t) => [t.id, t] as const)))
+  const roots = scaleRoots(tokens.values())
+  // Equal as written, or as values (0.5rem and 8px are one value).
+  const same = (a: string, b: string) => {
+    if (a === b) return true
+    const [x, y] = [parseCssValue(a), parseCssValue(b)]
+    return x.ok && y.ok && compareValues(x.value, y.value).status === "match"
+  }
+  const light = customProperties(expected, ":root")
+  for (const [selector, dark] of [[":root", false], [".dark", true]] as const) {
+    const was = customProperties(expected, selector)
+    for (const [name, now] of customProperties(css, selector)) {
+      // A variable the same in both modes is declared only in :root.
+      const before = was.get(name) ?? (dark ? light.get(name) : undefined)
+      if (before === undefined || same(before, now)) continue
+      const m = mappingOf.get(name)
+      const refuse = (reason: string) => out.refused.push({ name, dark, now, reason })
+      const token = m && tokens.get(m.token)
+      if (!m || !token) {
+        refuse("not a token")
+        continue
+      }
+      const follows = /^var\((--[a-z0-9-]+)\)$/.exec(now)?.[1]
+      if (follows) {
+        const target = mappingOf.get(follows)
+        if (!target || target.transform.name !== "css-variable" || target.transform.params.unit) refuse(`${follows} is not a token it can follow`)
+        else out.proposals.push({ name, dark, token: m.token, was: before, now, alias: target.token })
+        continue
+      }
+      if (m.transform.name === "css-ratio") {
+        refuse("a ratio of another token: change that token, or this one in Figma")
+        continue
+      }
+      if (!takesValue(token, roots)) {
+        refuse("not a scale value, not proposed")
+        continue
+      }
+      const current = (token.value ?? token.values?.[0]?.value ?? {}) as Parameters<typeof literalFromCss>[2]
+      const literal = literalFromCss(now, token.type, current)
+      if (!literal.ok) refuse(literal.error)
+      else out.proposals.push({ name, dark, token: m.token, was: before, now, value: now })
+    }
+  }
+  return out
 }
 
 /** What each token follows in the project's design system: its canonical configuration, light or dark mode. */

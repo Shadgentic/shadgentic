@@ -170,11 +170,11 @@ export default function Ecosystem() {
           bare
           title="Set up and stay in sync from code."
           lead="shadgentic sets up your design system and checks that contracts, stylesheet and Figma agree. Developers propose changes with one command."
-          points={["init creates a repository from the design system", "adopt brings an existing shadcn/ui app over", "propose sends token changes to Studio", "check runs in CI on every pull request"]}
+          points={["init creates a Next.js app with your design system", "adopt brings an existing shadcn/ui app over", "propose sends token changes to Studio", "check runs in CI on every pull request"]}
           visual={
             <TerminalVisual
               entries={[
-                { command: "npx shadgentic init my-design-system", out: ["Contracts, stylesheet and CI check written"], check: true },
+                { command: "npx shadgentic init my-app", out: ["Next.js app ready, with your design system and starter page"], check: true },
                 { command: 'npx shadgentic propose -m "Rounder cards"', out: ["1. Card: radius follows radius 2xl (rounded-2xl)", "Sent for review: studio.shadgentic.com/proposals/7c1e"], check: true },
                 { command: "npx shadgentic check", out: ["Contracts, stylesheet and Figma agree"], check: true },
               ]}

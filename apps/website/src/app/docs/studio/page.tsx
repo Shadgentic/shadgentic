@@ -14,8 +14,9 @@ export default function StudioPage() {
       <ArticleSection title="Before you start">
         <ul>
           <li>
-            <strong>A GitHub repository</strong> for your design system&apos;s code: one you already have, or a new one. A new repository needs a
-            first commit, so create it with a README. Studio sets it up through a pull request you merge.
+            <strong>A GitHub repository</strong> for your app: one you already have, or a new one. To start from nothing, create the app with{" "}
+            <code>npx shadgentic@latest init my-app</code> and push it to a new repository. An empty repository needs a first commit, so create it
+            with a README. Studio sets up a repository that doesn&apos;t have Shadgentic yet through a pull request you merge.
           </li>
           <li>
             <strong>A copy of the Shadgentic library in Figma</strong>, from the Figma Community, renamed for your design system.

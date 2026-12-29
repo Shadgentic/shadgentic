@@ -127,6 +127,18 @@ describe("the readable layer for the canonical choice", () => {
     expect(at(file, "Mode", "color/surface/page").values.Light).not.toEqual(at(file, "Mode", "color/surface/page").values.Dark)
   })
 
+  it("writes a readable colour before shadcn's colour points at it, so Figma never sees a loop", () => {
+    // In a copy of the library the readable colour follows shadcn's; the company file flips that.
+    const copy = JSON.parse(JSON.stringify(file)) as typeof file
+    const loop = { alias: { collection: "Mode", name: "background" } }
+    at(copy, "Mode", "color/surface/page").values = { Light: loop, Dark: loop }
+    at(copy, "Mode", "background").values = { Light: { color: { components: [1, 1, 1], alpha: 1 } }, Dark: { color: { components: [0, 0, 0], alpha: 1 } } }
+    const { updates } = catchUp(copy, file)
+    const first = (name: string) => updates.findIndex((u) => u.collection === "Mode" && u.name === name)
+    expect(first("color/surface/page")).toBeGreaterThanOrEqual(0)
+    expect(first("color/surface/page")).toBeLessThan(first("background"))
+  })
+
   it("removes the Semantic collection a 1.5 copy has, and leaves empty label collections alone", () => {
     const extra = (name: string, modes: string[]) => ({ ...file.collections[0]!, name, modes, defaultMode: modes[0] })
     const copy = { ...file, collections: [...file.collections, extra("Shadgentic – Semantic", ["Light", "Dark"]), extra("——— Raw values ———", ["—"])] }

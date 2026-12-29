@@ -312,16 +312,43 @@ export function catchUp(snapshot: Snapshot, baseline: Snapshot): { create: { col
   const wanted = new Set(baseline.variables.map((v) => key(v.collection, v.name)))
   const own = new Set(baseline.collections.map((c) => c.name))
   const remove = snapshot.variables.filter((v) => own.has(v.collection) && !wanted.has(key(v.collection, v.name))).map((v) => ({ collection: v.collection, name: v.name }))
-  return { create, updates, remove }
+  return { create, updates: targetsFirst(updates), remove }
 }
+
+/**
+ * Updates ordered so a variable's new value is written before the values that point at it. Figma
+ * refuses an alias that closes a loop with a value not yet rewritten: in a copy of the library,
+ * color/surface/page points at background, so background can point at color/surface/page only once
+ * color/surface/page holds its own value. The plugin keeps this order within its own (older plugins too).
+ */
+function targetsFirst(updates: Omit<FigmaUpdate, "token">[]) {
+  const byVariable = new Map<string, Omit<FigmaUpdate, "token">[]>()
+  for (const u of updates) byVariable.set(key(u.collection, u.name), [...(byVariable.get(key(u.collection, u.name)) ?? []), u])
+  const ordered: Omit<FigmaUpdate, "token">[] = []
+  const placed = new Set<string>()
+  const visiting = new Set<string>()
+  const place = (k: string) => {
+    if (placed.has(k) || visiting.has(k)) return
+    visiting.add(k)
+    for (const u of byVariable.get(k)!) {
+      const target = u.value && typeof u.value === "object" && "alias" in u.value ? u.value.alias : undefined
+      if (target && byVariable.has(key(target.collection, target.name))) place(key(target.collection, target.name))
+    }
+    placed.add(k)
+    ordered.push(...byVariable.get(k)!)
+  }
+  for (const k of byVariable.keys()) place(k)
+  return ordered
+}
+
+/** Collections earlier releases of the library had, which Shadgentic removes from a company's file (1.5's Shadgentic – Semantic: its colours moved into Mode in 1.6). */
+export const RETIRED_COLLECTIONS = ["Shadgentic – Semantic"] as const
 
 /**
  * What turns a copy of the library into a company file (the readable layer, one column per option):
  * the collections it lacks, to create with their modes, and the columns the recorded state no longer
  * has, to remove. Undefined when that isn't enough, because a kept column is missing or out of order.
  */
-/** Collections earlier releases of the library had, which Shadgentic removes from a company's file (1.5's Shadgentic – Semantic: its colours moved into Mode in 1.6). */
-export const RETIRED_COLLECTIONS = ["Shadgentic – Semantic"] as const
 
 export function setUp(snapshot: Snapshot, baseline: Snapshot): { collections: { name: string; modes: string[] }[]; removeModes: { collection: string; modes: string[] }[]; removeCollections: string[] } | undefined {
   const have = new Map(snapshot.collections.map((c) => [c.name, c.modes]))

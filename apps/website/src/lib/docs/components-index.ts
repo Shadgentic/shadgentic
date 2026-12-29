@@ -18,6 +18,8 @@ Every documentation page, for AI agents: https://shadgentic.com/llms.txt
 Components: https://shadgentic.com/docs/components`
 
 /** The components index's prompt: its Markdown, then how Shadgentic works. */
+/** The prompt a documentation page's copy buttons give: its Markdown version (the page's address plus .md), then what Shadgentic is. */
+export const pagePrompt = (href: string, title: string) => `I'm looking at the Shadgentic documentation for ${title}: ${SITE}${href}.md\nHelp me use it. Be ready to explain it, give examples, or help debug.\n\n${PROMPT}`
 export const INDEX_PROMPT = `I'm looking at the Shadgentic components: ${SITE}/docs/components.md\nHelp me choose and use them. Be ready to explain them, give examples, or help debug.\n\n${PROMPT}`
 
 const section = (title: string) => DOCS_NAV.find((s) => s.title === title)?.items ?? []

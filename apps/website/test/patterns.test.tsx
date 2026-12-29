@@ -9,6 +9,7 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { checkPatternRoute } from "@/components/docs/pattern-route"
 import { documentedPatterns } from "@/content/patterns"
+import { patternSummaries } from "@/content/patterns/summaries"
 import { patternExamples } from "@/examples/patterns"
 import { demos as sourcesDemos } from "@/examples/patterns/ai-sources/demos"
 import SourcesBasic from "@/examples/patterns/ai-sources/basic"
@@ -25,6 +26,10 @@ describe("pattern routes", () => {
     const routes = readdirSync(join(website, "src/app/docs/patterns"), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)
     expect(routes.sort()).toEqual(Object.keys(documentedPatterns).sort())
     for (const [slug, e] of Object.entries(documentedPatterns)) expect(patternIdOf(e.path), slug).toBe(json(`contracts/patterns/${e.path.join("/")}.json`).id)
+  })
+
+  it("each have a plain summary for the top of the page", () => {
+    expect(Object.keys(patternSummaries).sort()).toEqual(Object.keys(documentedPatterns).sort())
   })
 
   it("fail closed on an undocumented slug or demos that do not match the examples", () => {

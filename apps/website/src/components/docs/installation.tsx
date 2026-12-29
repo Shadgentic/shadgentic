@@ -21,7 +21,7 @@ export const addCommand: Record<Manager, string> = { pnpm: "pnpm dlx shadcn@late
 export const installCommand: Record<Manager, string> = { pnpm: "pnpm add", npm: "npm install", yarn: "yarn add", bun: "bun add" }
 
 /** One command per package manager, a tab each. */
-function ManagerTabs({ command, args }: { command: Record<Manager, string>; args: string }) {
+export function ManagerTabs({ command, args }: { command: Record<Manager, string>; args: string }) {
   return (
     <Tabs defaultValue="pnpm" className="flex flex-col gap-2">
       <TabsList variant="line">
@@ -99,6 +99,23 @@ function Install({ slug, style }: { slug: string; style: Style }) {
         </p>
       </TabsContent>
     </Tabs>
+  )
+}
+
+/** The registry items among these component slugs: what `shadcn add` fetches for a composition. */
+export function composedItems(slugs: readonly string[]): string[] {
+  const names = new Set(registryItems(/* turbopackIgnore: true */ process.cwd(), "base-nova").map((i) => i.name))
+  return slugs.filter((s) => names.has(s))
+}
+
+/** How a project adds a composition (a pattern or an AI Element): the components it composes, in one command. */
+export function ComposedInstallationSection({ slugs }: { slugs: readonly string[] }) {
+  const items = composedItems(slugs)
+  if (!items.length) return null
+  return (
+    <DocSection id="installation" title="Installation" description="Add the components it composes to a project set up as in Installation, then copy an example above and adapt it. The CLI adds the Base UI or the Radix UI version, following the style in components.json.">
+      <ManagerTabs command={addCommand} args={items.map((s) => `${NAMESPACE}/${s}`).join(" ")} />
+    </DocSection>
   )
 }
 

@@ -7,9 +7,12 @@ const nextConfig: NextConfig = {
   transpilePackages: ["@shadgentic/explorer", "@shadgentic/tokens"],
   partialPrefetching: true,
   // The components page moved into the documentation.
-  // Each component page as Markdown, at its own address plus .md.
+  // Each component, pattern and AI Element page as Markdown, at its own address plus .md.
   async rewrites() {
-    return [{ source: "/docs/components/:slug.md", destination: "/md/components/:slug" }]
+    return [
+      { source: "/docs/components/:slug.md", destination: "/md/components/:slug" },
+      { source: "/docs/patterns/:slug.md", destination: "/md/patterns/:slug" },
+    ]
   },
   async redirects() {
     return [{ source: "/components", destination: "/docs/components", permanent: true }]

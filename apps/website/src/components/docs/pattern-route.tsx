@@ -26,7 +26,7 @@ export function patternRoute(slug: string, demos: Readonly<Record<string, Compon
     Page: async function PatternDocs() {
       const docs = await loadDocs()
       return (
-        <PatternDocPage id={patternIdOf(entry.path)} title={entry.title} docs={docs} Guidance={entry.Guidance} examples={patternExamples[slug] ?? {}} demos={demos} />
+        <PatternDocPage slug={slug} id={patternIdOf(entry.path)} title={entry.title} ai={entry.path[0] === "ai"} docs={docs} Guidance={entry.Guidance} examples={patternExamples[slug] ?? {}} demos={demos} />
       )
     },
   }

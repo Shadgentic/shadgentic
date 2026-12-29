@@ -121,6 +121,7 @@ const LEGAL = [
   { title: "Privacy policy", href: "/privacy" },
   { title: "Terms and conditions", href: "/terms" },
   { title: "Cookies policy", href: "/cookies" },
+  { title: "Security", href: "/security" },
 ]
 
 export function SiteFooter() {

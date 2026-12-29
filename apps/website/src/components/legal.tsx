@@ -15,14 +15,15 @@ export const OPERATOR = {
 
 export const UPDATED = "27 December 2026"
 
-export function LegalPage({ title, lead, children }: { title: string; lead: string; children: ReactNode }) {
+// A page whose text changes on its own schedule passes its own date; the policies share UPDATED.
+export function LegalPage({ title, lead, updated = UPDATED, children }: { title: string; lead: string; updated?: string; children: ReactNode }) {
   return (
     <>
       <SiteHeader />
       <main className="flex-1">
         <article className="mx-auto flex w-full max-w-200 flex-col gap-12 px-5 pt-16 pb-24 md:px-8 md:pt-28 md:pb-40">
           <header className="flex flex-col items-start gap-6">
-            <Badge variant="outline">Last updated {UPDATED}</Badge>
+            <Badge variant="outline">Last updated {updated}</Badge>
             <h1 className="text-5xl font-normal tracking-display md:text-display-md">{title}</h1>
             <p className="text-xl text-muted-foreground">{lead}</p>
           </header>

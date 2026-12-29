@@ -241,6 +241,9 @@ describe("following the request in Studio", { timeout: 120_000 }, () => {
   beforeAll(async () => {
     server = createServer((req, res) => {
       res.setHeader("content-type", "application/json")
+      // One connection per answer: a kept-alive socket the server closes after its idle timeout (5 s)
+      // can be reused by the next fetch in a slow test and fail it, which is the test's timing, not the CLI.
+      res.setHeader("connection", "close")
       res.end(JSON.stringify(answers.shift() ?? { error: "no answer" }))
     })
     await new Promise<void>((r) => server.listen(0, "127.0.0.1", r))

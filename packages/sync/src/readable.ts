@@ -1,5 +1,5 @@
 // The readable layer for one choice (a company's specification). In the reference specification each
-// readable token (Shadgentic – Semantic and Shadgentic – Components) follows the shadcn token it
+// readable token (the color/… variables in Mode, and Shadgentic – Components) follows the shadcn token it
 // names, because the reference holds every option and a token holds one value per option. A company
 // has one choice, so there the direction flips, as in its Figma file: the readable token holds the
 // chosen value, and shadcn's token follows it. Values are unchanged in every configuration. Pure.
@@ -17,8 +17,13 @@ const READABLE = /^sg\.token\.sg-(semantic|component)\.(.+)$/
 export const readableName = (id: string) => READABLE.exec(id)?.[2]
 /** The CSS variable a readable token is declared as in a company's stylesheet. */
 export const readableVariable = (id: string) => `--sg-${readableName(id)!.replaceAll(".", "-")}`
-/** The Figma collections of the readable layer: semantic colours have light and dark, component tokens one value. */
-export const READABLE_COLLECTIONS = { semantic: { name: "Shadgentic – Semantic", modes: ["Light", "Dark"] }, component: { name: "Shadgentic – Components", modes: ["Value"] } } as const
+/**
+ * The Figma collections of the readable layer: semantic colours live in Mode, beside shadcn's colours,
+ * and component tokens in their own collection with one value. A Figma alias reads the mode of the
+ * collection it points to, so semantic colours in a collection with its own Light and Dark would need
+ * a second switch; in Mode, the one switch changes every colour. Their names (color/…) are new there.
+ */
+export const READABLE_COLLECTIONS = { semantic: { name: "Mode", modes: ["Light", "Dark"] }, component: { name: "Shadgentic – Components", modes: ["Value"] } } as const
 /** The Figma variable a readable token is in a company's file. */
 export const readableFigmaVariable = (id: string) => ({ collection: READABLE_COLLECTIONS[READABLE.exec(id)![1] as "semantic" | "component"].name, name: readableName(id)!.replaceAll(".", "/") })
 
@@ -83,7 +88,8 @@ export function withReadableLayer(documents: readonly InputDocument[], configura
     })
     const modes = (b.doc.modes ?? []) as Obj[]
     const colorMode = modes.find((m) => m.axis === COLOR_MODE)
-    const semanticModes = colorMode ? [{ ...colorMode, collection: READABLE_COLLECTIONS.semantic.name }] : []
+    // Semantic colours share the colour-mode collection; elsewhere they would take its modes too.
+    const semanticModes = colorMode && colorMode.collection !== READABLE_COLLECTIONS.semantic.name ? [{ ...colorMode, collection: READABLE_COLLECTIONS.semantic.name }] : []
     return { path: b.path, doc: { ...b.doc, modes: [...modes, ...semanticModes], variables: [...added, ...((b.doc.variables ?? []) as Obj[])] } }
   })
   const binding = parse(SPECIFICATION_FILES.codeBinding).map((b) => {
@@ -146,11 +152,15 @@ export function readableSnapshot(snapshot: Snapshot, documents: readonly InputDo
     const semantic = target.collection === READABLE_COLLECTIONS.semantic.name
     const entries = Object.entries(v.values)
     if (!semantic && entries.length !== 1) throw new Error(`${v.collection}/${v.name} keeps ${entries.length} values; a component token takes one`)
+    if (snapshot.variables.some((x) => x.collection === target.collection && x.name === target.name)) throw new Error(`${target.collection}/${target.name} already exists in the recorded state`)
     const { private: _, ...rest } = v
     // A new variable has no Figma ids until the plugin creates it (the template carries none either).
     added.push({ ...rest, ...target, hiddenFromPublishing: false, values: semantic ? Object.fromEntries(entries.map(([m, x]) => [m, relink(x)])) : { Value: relink(entries[0]![1]) } } as SnapshotVariable)
     v.values = Object.fromEntries(entries.map(([m]) => [m, { alias: target }]))
   }
-  const readableCollections = Object.values(READABLE_COLLECTIONS).map((x) => ({ name: x.name, modes: [...x.modes], defaultMode: x.modes[0] }) as SnapshotCollection)
+  // Mode is already there; only the collections the official file doesn't have are added.
+  const readableCollections = Object.values(READABLE_COLLECTIONS)
+    .filter((x) => !collections.some((col) => col.name === x.name))
+    .map((x) => ({ name: x.name, modes: [...x.modes], defaultMode: x.modes[0] }) as SnapshotCollection)
   return { ...snapshot, collections: [...collections, ...readableCollections], variables: [...variables, ...added] }
 }

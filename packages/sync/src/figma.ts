@@ -320,7 +320,10 @@ export function catchUp(snapshot: Snapshot, baseline: Snapshot): { create: { col
  * the collections it lacks, to create with their modes, and the columns the recorded state no longer
  * has, to remove. Undefined when that isn't enough, because a kept column is missing or out of order.
  */
-export function setUp(snapshot: Snapshot, baseline: Snapshot): { collections: { name: string; modes: string[] }[]; removeModes: { collection: string; modes: string[] }[] } | undefined {
+/** Collections earlier releases of the library had, which Shadgentic removes from a company's file (1.5's Shadgentic – Semantic: its colours moved into Mode in 1.6). */
+export const RETIRED_COLLECTIONS = ["Shadgentic – Semantic"] as const
+
+export function setUp(snapshot: Snapshot, baseline: Snapshot): { collections: { name: string; modes: string[] }[]; removeModes: { collection: string; modes: string[] }[]; removeCollections: string[] } | undefined {
   const have = new Map(snapshot.collections.map((c) => [c.name, c.modes]))
   const collections: { name: string; modes: string[] }[] = []
   const removeModes: { collection: string; modes: string[] }[] = []
@@ -334,7 +337,9 @@ export function setUp(snapshot: Snapshot, baseline: Snapshot): { collections: { 
     const extra = modes.filter((m) => !want.modes.includes(m))
     if (extra.length) removeModes.push({ collection: want.name, modes: extra })
   }
-  return { collections, removeModes }
+  // A collection an earlier release had and the company's file no longer does goes, once nothing points at it.
+  const removeCollections = RETIRED_COLLECTIONS.filter((name) => have.has(name) && !baseline.collections.some((c) => c.name === name))
+  return { collections, removeModes, removeCollections }
 }
 
 export function readiness(snapshot: Snapshot, baseline: Snapshot): string[] {

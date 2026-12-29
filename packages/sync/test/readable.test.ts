@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
 import { serializeResolved } from "@shadgentic/tokens"
 import { runValidation } from "@shadgentic/validation"
-import { canonicalResolvers, connectedTokens, detectFigmaChanges, figmaUpdates, governedStylesheet, modelOf, proposeFromCode, readableSnapshot, readSpecification, reviewProposal, tokenSetsOf, verifyCss, withReadableLayer, writeGovernedCss } from "../src/index.ts"
+import { canonicalResolvers, catchUp, connectedTokens, detectFigmaChanges, figmaUpdates, readiness, setUp, governedStylesheet, modelOf, proposeFromCode, readableSnapshot, readSpecification, reviewProposal, tokenSetsOf, verifyCss, withReadableLayer, writeGovernedCss } from "../src/index.ts"
 
 type Obj = Record<string, any>
 const repo = fileURLToPath(new URL("../../..", import.meta.url))
@@ -114,17 +114,34 @@ describe("the readable layer for the canonical choice", () => {
     expect(file.collections.find((c) => c.name === "Style")!.modes).toEqual(["Nova"])
     expect(file.collections.find((c) => c.name === "Mode")!.modes).toEqual(["Light", "Dark"])
     expect(at(file, "Style", "button/default/bg").values).toEqual({ Nova: { alias: { collection: "Shadgentic – Components", name: "button/default/background" } } })
-    expect(at(file, "Shadgentic – Components", "button/default/background").values).toEqual({ Value: { alias: { collection: "Shadgentic – Semantic", name: "color/action/primary" } } })
-    expect(Object.keys(at(file, "Shadgentic – Semantic", "color/action/primary").values)).toEqual(["Light", "Dark"])
-    expect(at(file, "Mode", "primary").values.Light).toEqual({ alias: { collection: "Shadgentic – Semantic", name: "color/action/primary" } })
+    expect(at(file, "Shadgentic – Components", "button/default/background").values).toEqual({ Value: { alias: { collection: "Mode", name: "color/action/primary" } } })
+    expect(Object.keys(at(file, "Mode", "color/action/primary").values)).toEqual(["Light", "Dark"])
+    expect(at(file, "Mode", "primary").values.Light).toEqual({ alias: { collection: "Mode", name: "color/action/primary" } })
     const p = detect(file)
     expect([p.changes, p.surfaced]).toEqual([[], []])
   })
 
+  it("keeps semantic colours in Mode, so its one Light/Dark switch changes them", () => {
+    expect(file.collections.map((c) => c.name).filter((n) => n.startsWith("Shadgentic"))).toEqual(["Shadgentic – Components"])
+    expect(at(file, "Mode", "background").values).toEqual({ Light: { alias: { collection: "Mode", name: "color/surface/page" } }, Dark: { alias: { collection: "Mode", name: "color/surface/page" } } })
+    expect(at(file, "Mode", "color/surface/page").values.Light).not.toEqual(at(file, "Mode", "color/surface/page").values.Dark)
+  })
+
+  it("removes the Semantic collection a 1.5 copy has, and leaves empty label collections alone", () => {
+    const extra = (name: string, modes: string[]) => ({ ...file.collections[0]!, name, modes, defaultMode: modes[0] })
+    const copy = { ...file, collections: [...file.collections, extra("Shadgentic – Semantic", ["Light", "Dark"]), extra("——— Raw values ———", ["—"])] }
+    expect(setUp(copy, file)).toEqual({ collections: [], removeModes: [], removeCollections: ["Shadgentic – Semantic"] })
+    expect(setUp(file, file)).toEqual({ collections: [], removeModes: [], removeCollections: [] })
+    expect(readiness(copy, file)).toEqual([])
+    expect(catchUp(copy, file)).toEqual({ create: [], updates: [], remove: [] })
+    const p = detect(copy)
+    expect([p.changes, p.surfaced]).toEqual([[], []])
+  })
+
   it("carries a Figma change to a readable variable into the readable token, and a code change back to Figma", () => {
-    const danger = at(file, "Shadgentic – Semantic", "color/feedback/danger").values.Light!
+    const danger = at(file, "Mode", "color/feedback/danger").values.Light!
     const changed = JSON.parse(JSON.stringify(file)) as typeof file
-    at(changed, "Shadgentic – Semantic", "color/action/primary").values.Light = danger
+    at(changed, "Mode", "color/action/primary").values.Light = danger
     const p = detect(changed)
     expect(p.surfaced).toEqual([])
     expect(p.changes.map((c) => [c.token, c.select])).toEqual([["sg.token.sg-semantic.color.action.primary", LIGHT]])
@@ -133,15 +150,15 @@ describe("the readable layer for the canonical choice", () => {
     // The same change made in code is written to the same Figma variable.
     const types = new Map(tokenSetsOf(flipped).flatMap((f) => (JSON.parse(f.content).tokens as Obj[]).map((t) => [t.id as string, t.type as string])))
     const back = figmaUpdates(p, figmaBinding, file.collections, types)
-    expect(back).toEqual({ updates: [{ token: "sg.token.sg-semantic.color.action.primary", collection: "Shadgentic – Semantic", name: "color/action/primary", mode: "Light", value: danger }], surfaced: [] })
+    expect(back).toEqual({ updates: [{ token: "sg.token.sg-semantic.color.action.primary", collection: "Mode", name: "color/action/primary", mode: "Light", value: danger }], surfaced: [] })
   })
 
   it("re-points a component's variable at another readable token, and its declaration follows the new variable", () => {
     // A designer makes the Alert description follow the default text colour instead of the muted one.
     const changed = JSON.parse(JSON.stringify(file)) as typeof file
     const description = at(changed, "Shadgentic – Components", "alert/description/color")
-    expect(description.values.Value).toEqual({ alias: { collection: "Shadgentic – Semantic", name: "color/text/muted" } })
-    description.values.Value = { alias: { collection: "Shadgentic – Semantic", name: "color/text/default" } }
+    expect(description.values.Value).toEqual({ alias: { collection: "Mode", name: "color/text/muted" } })
+    description.values.Value = { alias: { collection: "Mode", name: "color/text/default" } }
     const p = detect(changed)
     expect([p.surfaced, p.changes.length]).toEqual([[], 1])
     const r = reviewProposal(flipped, p)

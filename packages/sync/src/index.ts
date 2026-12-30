@@ -9,3 +9,4 @@ export { readSpecification, SPECIFICATION_FILES, tokenSetsOf, type Specification
 export { CONFIG_FILE, DEFAULT_CONFIG, isGovernedPath, layoutOf, parseConfig, readConfig, REFERENCE_LAYOUT, type Config, type Layout } from "./config.ts"
 export { SCALES, UTILITY, classStep, perToken, probeClass, scaleOf, scaleVariable, themeLine, themeLines, verifyTheme, type Scale } from "./tailwind-adapter.ts"
 export { READABLE_COLLECTIONS, READABLE_SETS, readableFigmaVariable, readableName, readableSnapshot, readableVariable, withReadableLayer } from "./readable.ts"
+export type { NewStep } from "./addition.ts"

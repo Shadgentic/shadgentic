@@ -47,6 +47,19 @@ describe("a new token from Figma", () => {
   it("approved: the token, its Figma and CSS variables, its class and the recorded Figma state; then the file is in sync", async () => {
     const r = changeFiles(spec, css, LAYOUT, proposal)
     if (!r.ok) throw new Error(r.problems.join("\n"))
+    // The request shows the steps around it by size, and where it lands.
+    const [c] = r.review.changes
+    expect({ ...c!.scale, steps: c!.scale!.steps.map((x) => [x.token.split(".").at(-1), x.value]) }).toEqual({
+      steps: [
+        ["3xl", { type: "dimension", value: 36, unit: "px" }],
+        ["4xl", { type: "dimension", value: 40, unit: "px" }],
+        ["5xl", { type: "dimension", value: 44, unit: "px" }],
+      ],
+      figma: "Primitives / line-height/5xl",
+      variable: "--base-line-height-5xl",
+      className: "text-5xl",
+      ratio: true,
+    })
     const paths = r.files.map((f) => f.path)
     expect(paths).toEqual(["design-system/bindings/code/website.json", "design-system/bindings/figma/shadgentic-library.json", "design-system/contracts/tokens/primitives.json", "styles/shadgentic.css", "design-system/evidence/figma/agreed-values.json"])
     const after = merged(r.files)

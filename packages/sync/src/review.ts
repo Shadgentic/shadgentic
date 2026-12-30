@@ -5,8 +5,9 @@
 
 import { buildModel, consumersFrom, createResolver, impactOf, resolveConfiguration, serializeResolved, type TokenModel } from "@shadgentic/tokens"
 import { runValidation, type InputDocument } from "@shadgentic/validation"
-import { addBindings } from "./addition.ts"
+import { addBindings, isNew, newStepContext, type NewStep } from "./addition.ts"
 import { applyProposal, slotKey } from "./apply.ts"
+import { SPECIFICATION_FILES } from "./specification.ts"
 import { breaksScaleRule, connectedToCode, connectedTokens, NOT_CONNECTED, SCALE_ONLY, scaleRoots, type Json, type Proposal, type Surfaced } from "./proposal.ts"
 
 type Obj = Record<string, any>
@@ -21,6 +22,8 @@ export interface ReviewedChange {
   before: Json
   after: Json
   resolved: Record<keyof typeof MODES, { before: Json; after: Json }>
+  /** A new token: its scale's steps around it and the variables it gets. */
+  scale?: NewStep
 }
 
 export interface Review {
@@ -80,6 +83,9 @@ export function reviewProposal(documents: readonly InputDocument[], proposal: Pr
     const x = r?.resolve(id)
     return x?.status === "resolved" ? (serializeResolved(x.value) as Json) : null
   }
+  // Read only for a request that adds tokens: the binding is megabytes.
+  const figmaDoc = proposal.changes.some(isNew) ? after.find((d) => d.path === SPECIFICATION_FILES.figmaBinding) : undefined
+  const figmaBinding = figmaDoc ? (JSON.parse(figmaDoc.content) as Obj) : {}
   const changes: ReviewedChange[] = proposal.changes.map((c) => ({
     slot: slotKey(c),
     token: c.token,
@@ -90,6 +96,7 @@ export function reviewProposal(documents: readonly InputDocument[], proposal: Pr
       light: { before: value(resolvers.before.light, c.token), after: value(resolvers.after.light, c.token) },
       dark: { before: value(resolvers.before.dark, c.token), after: value(resolvers.after.dark, c.token) },
     },
+    ...(isNew(c) ? { scale: newStepContext(c.token, tokenById.keys(), figmaBinding, (id) => value(resolvers.after.light, id)) } : {}),
   }))
 
   const model = modelOf(after)

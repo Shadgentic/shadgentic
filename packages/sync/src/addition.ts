@@ -5,9 +5,9 @@
 
 import type { SnapshotVariable } from "@shadgentic/tokens"
 import type { InputDocument } from "@shadgentic/validation"
-import type { Change } from "./proposal.ts"
+import type { Change, Json } from "./proposal.ts"
 import { SPECIFICATION_FILES } from "./specification.ts"
-import { perToken, scaleOf, scaleVariable } from "./tailwind-adapter.ts"
+import { perToken, probeClass, scaleOf, scaleVariable } from "./tailwind-adapter.ts"
 
 type Obj = Record<string, any>
 const SEGMENT = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -45,6 +45,41 @@ export function figmaVariableOf(id: string, figmaBinding: Obj): { collection: st
   const scale = scaleOf(id)
   const b = scale && bases(figmaBinding).find((x) => x.family === scale.family)
   return b ? { collection: b.collection, name: `${b.base}${pathOf(b.family, id)}`, sibling: b.sibling } : undefined
+}
+
+/** What a request shows about a new step, so a reviewer sees whether it fits its scale and where it lands. */
+export interface NewStep {
+  /** The steps around it, by size (a colour by its step number), at most two on each side, itself included. */
+  steps: { token: string; value: Json }[]
+  /** Its Figma variable: Primitives / line-height/5xl. */
+  figma?: string
+  /** Its CSS variable (--base-line-height-5xl) and a class that reads it (text-5xl). */
+  variable: string
+  className: string
+  /** Read as the line height of its text size, which the class sets too. */
+  ratio: boolean
+}
+
+/** `tokens`: every token id after the change; `valueOf`: a token's resolved value. */
+export function newStepContext(id: string, tokens: Iterable<string>, figmaBinding: Obj, valueOf: (id: string) => Json): NewStep | undefined {
+  const scale = scaleOf(id)
+  if (!scale) return undefined
+  const parent = id.slice(0, id.lastIndexOf("."))
+  const size = (t: string) => {
+    const v = valueOf(t) as Obj | null
+    const n = v?.type === "dimension" ? (v.unit === "rem" ? v.value * 16 : v.value) : v?.type === "number" ? v.number : Number.parseFloat(t.slice(parent.length + 1).replace("-", "."))
+    return Number.isFinite(n) ? (n as number) : 0
+  }
+  const steps = [...tokens].filter((t) => t.slice(0, t.lastIndexOf(".")) === parent && scaleOf(t) === scale).sort((a, b) => size(a) - size(b))
+  const at = steps.indexOf(id)
+  const v = figmaVariableOf(id, figmaBinding)
+  return {
+    steps: steps.slice(Math.max(0, at - 2), at + 3).map((token) => ({ token, value: valueOf(token) })),
+    ...(v ? { figma: `${v.collection} / ${v.name}` } : {}),
+    variable: scaleVariable(scale, id),
+    className: probeClass(scale, id),
+    ratio: Boolean(scale.per),
+  }
 }
 
 /** The new step a Figma variable the binding doesn't know would be (Primitives/line-height/5xl → sg.token.base.line-height.5xl). */

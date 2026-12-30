@@ -23,9 +23,9 @@ export function changeFiles(spec: Specification, css: string, layout: Layout, pr
   if (!review.ok) return { ok: false, reason: "invalid", problems: review.validation, review }
   const after = review.applied!
   const doc = (path: string) => JSON.parse(after.find((d) => d.path === path)!.content)
-  // A new token brings its CSS variable and Figma variable in the bindings.
-  const [codeBinding, figmaBinding] = [doc(SPECIFICATION_FILES.codeBinding), doc(SPECIFICATION_FILES.figmaBinding)]
-  const out = stylesheetAfter(css, spec.codeBinding, spec.documents, after, codeBinding)
+  // A new token brings its Figma variable in the binding (and its CSS variable, which stylesheetAfter reads).
+  const figmaBinding = doc(SPECIFICATION_FILES.figmaBinding)
+  const out = stylesheetAfter(css, spec.codeBinding, spec.documents, after)
   if (out.surfaced.length) return { ok: false, reason: "styles", problems: out.surfaced, review }
   const types = new Map(tokenSetsOf(after).flatMap((f) => (JSON.parse(f.content).tokens as { id: string; type: string }[]).map((t) => [t.id, t.type])))
   // The recorded Figma state agrees with the contracts in the same commit; Figma itself catches up later (the plugin).

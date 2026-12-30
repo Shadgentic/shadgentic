@@ -4,7 +4,7 @@
 
 import { applyProposal } from "./apply.ts"
 import type { Layout } from "./config.ts"
-import { writeGovernedCss, type CssResult } from "./css.ts"
+import { stylesheetAfter, type CssResult } from "./css.ts"
 import { agreedAfter, figmaUpdates } from "./figma.ts"
 import type { Proposal } from "./proposal.ts"
 import { reviewProposal, type Review } from "./review.ts"
@@ -22,7 +22,7 @@ export function changeFiles(spec: Specification, css: string, layout: Layout, pr
   if (!review.ok) return { ok: false, reason: "invalid", problems: review.validation, review }
   const applied = applyProposal(tokenSetsOf(spec.documents), proposal)
   if (!applied.ok) return { ok: false, reason: "conflict", problems: [...applied.stale, ...applied.conflicts], review }
-  const out = writeGovernedCss(css, spec.codeBinding, spec.documents, review.applied!)
+  const out = stylesheetAfter(css, spec.codeBinding, spec.documents, review.applied!)
   if (out.surfaced.length) return { ok: false, reason: "styles", problems: out.surfaced, review }
   const types = new Map(tokenSetsOf(spec.documents).flatMap((f) => (JSON.parse(f.content).tokens as { id: string; type: string }[]).map((t) => [t.id, t.type])))
   // The recorded Figma state agrees with the contracts in the same commit; Figma itself catches up later (the plugin).

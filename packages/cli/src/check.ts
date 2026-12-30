@@ -9,7 +9,7 @@
 
 import { readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
-import { connectedTokens, detectFigmaChanges, readConfig, readSpecification, redeclare, reviewProposal, tokenSetsOf, verifyCss, verifyTheme, writeGovernedCss } from "@shadgentic/sync"
+import { connectedTokens, detectFigmaChanges, readConfig, readSpecification, redeclare, reviewProposal, tokenSetsOf, stylesheetAfter, verifyCss, verifyTheme } from "@shadgentic/sync"
 import { runValidation } from "@shadgentic/validation"
 import { changeFor, stylesheetChanges, tokenWords } from "./propose.ts"
 
@@ -86,7 +86,7 @@ export function fix(root: string): FixResult {
   const file = join(root, config.config.stylesheet)
   // The edited declarations go back to what the contracts generate, so the stylesheet rewrite starts in parity.
   const start = found.proposals.reduce((text, e) => redeclare(text, e.dark ? ".dark" : ":root", e.name, e.was), readFileSync(file, "utf8"))
-  const css = writeGovernedCss(start, spec.codeBinding, spec.documents, r.applied)
+  const css = stylesheetAfter(start, spec.codeBinding, spec.documents, r.applied)
   if (css.surfaced.length) return { written: [], refused, errors: css.surfaced }
   const before = new Map(spec.documents.map((d) => [d.path, d.content]))
   for (const d of r.applied) if (before.get(d.path) !== d.content) writeFileSync(join(specRoot, d.path), d.content)

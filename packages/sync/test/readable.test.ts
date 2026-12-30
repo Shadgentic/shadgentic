@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
 import { serializeResolved } from "@shadgentic/tokens"
 import { runValidation } from "@shadgentic/validation"
-import { canonicalResolvers, catchUp, connectedTokens, detectFigmaChanges, figmaUpdates, readiness, setUp, governedStylesheet, modelOf, proposeFromCode, readableSnapshot, readSpecification, reviewProposal, tokenSetsOf, verifyCss, withReadableLayer, writeGovernedCss } from "../src/index.ts"
+import { canonicalResolvers, catchUp, stylesheetAfter, connectedTokens, detectFigmaChanges, figmaUpdates, readiness, setUp, governedStylesheet, modelOf, proposeFromCode, readableSnapshot, readSpecification, reviewProposal, tokenSetsOf, verifyCss, withReadableLayer, writeGovernedCss } from "../src/index.ts"
 
 type Obj = Record<string, any>
 const repo = fileURLToPath(new URL("../../..", import.meta.url))
@@ -65,6 +65,38 @@ describe("the readable layer for the canonical choice", () => {
     // Its own declaration, and readable values computed from it (a hover mix); shadcn's follow without an edit.
     expect(out.edits.map((e) => e.name)).toContain("--sg-color-action-primary")
     for (const e of out.edits) expect([e.selector, e.name.startsWith("--sg-")]).toEqual([":root", true])
+    const all = new Set((binding.tokens as Obj[]).map((m) => m.token as string))
+    expect(verifyCss(out.css, binding, r.applied!, all)).toEqual([])
+  })
+
+  it("generates a generated stylesheet again after a change, exactly as init, check and propose expect it", () => {
+    // Neutrals with a bit of blue: values mixed from them (a hover) were written in another rounding than the generator's.
+    const L: Record<string, number> = { "50": 0.985, "100": 0.97, "200": 0.922, "300": 0.87, "400": 0.708, "500": 0.556, "600": 0.439, "700": 0.371, "800": 0.269, "900": 0.205, "950": 0.145 }
+    const requests = Object.entries(L).map(([k, l]) => ({ token: `sg.token.base.color.neutral.${k}`, value: `oklch(${l} 0.003 247.8)` }))
+    const p = proposeFromCode({ tokenSets: tokenSetsOf(flipped), requests, commit: "0".repeat(40), author: "test", connected: connectedTokens(flipped) })
+    if (!p.ok) throw new Error(p.errors.join("\n"))
+    const r = reviewProposal(flipped, p.proposal)
+    const out = stylesheetAfter(sheet.css, binding, flipped, r.applied!)
+    expect(out.surfaced).toEqual([])
+    expect(out.css).toBe(governedStylesheet(binding, r.applied!).css)
+    expect(out.edits.map((e) => e.name)).toContain("--sg-button-secondary-background-hover")
+    // A stylesheet Shadgentic didn't generate is still edited declaration by declaration.
+    const own = `/* ours */\n${sheet.css}`
+    expect(stylesheetAfter(own, binding, flipped, r.applied!).css).toBe(`/* ours */\n${writeGovernedCss(sheet.css, binding, flipped, r.applied!).css}`)
+    // So is one with a hand edit out of parity, which generating it again would lose.
+    const edited = sheet.css.replace(/(--sg-card-ring: )[^;]+;/, "$1#ff0000;")
+    expect(stylesheetAfter(edited, binding, flipped, r.applied!).css).toContain("--sg-card-ring: #ff0000;")
+  })
+
+  it("gives a value that now differs in dark its own .dark declaration", () => {
+    // The dialog overlay, one value in both modes, follows the page background at 80%, which differs in dark.
+    const p = proposeFromCode({ tokenSets: tokenSetsOf(flipped), requests: [{ token: "sg.token.sg-component.dialog.overlay.color", alias: "sg.token.semantic.alpha.background.80" }], commit: "0".repeat(40), author: "test", connected: connectedTokens(flipped) })
+    if (!p.ok) throw new Error(p.errors.join("\n"))
+    const r = reviewProposal(flipped, p.proposal)
+    expect(writeGovernedCss(sheet.css, binding, flipped, r.applied!).surfaced.join()).toContain("needs its own .dark declaration")
+    const out = stylesheetAfter(sheet.css, binding, flipped, r.applied!)
+    expect(out.surfaced).toEqual([])
+    expect(out.edits.filter((e) => e.name === "--sg-dialog-overlay-color").map((e) => e.selector).sort()).toEqual([".dark", ":root"])
     const all = new Set((binding.tokens as Obj[]).map((m) => m.token as string))
     expect(verifyCss(out.css, binding, r.applied!, all)).toEqual([])
   })

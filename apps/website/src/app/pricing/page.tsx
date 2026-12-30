@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = {
   title: "Pricing · Shadgentic",
-  description: "Shadgentic Studio is free during the Public Beta. Paid plans for individuals, teams and organizations after it.",
+  description: "Shadgentic Studio is free during the Public Beta. After it, priced by design system, and only approvers pay.",
 }
 
 const column = "mx-auto w-full max-w-316 px-5 md:px-8"
@@ -42,7 +42,7 @@ export default function Pricing() {
           </p>
           <div className="flex w-full flex-col gap-3 md:w-auto md:flex-row md:flex-wrap md:justify-center">
             <Link href={START} className={cn(buttonVariants({ size: "lg" }))}>Get started for free</Link>
-            <Link href="#compare" className={cn(buttonVariants({ variant: "outline", size: "lg" }))}>Compare plans</Link>
+            <Link href="#plans" className={cn(buttonVariants({ variant: "outline", size: "lg" }))}>See plans</Link>
           </div>
         </section>
 
@@ -54,7 +54,7 @@ export default function Pricing() {
             <div className="flex flex-col gap-1.5">
               <h2 className="text-lg font-semibold">Everything is free during Beta.</h2>
               <p className="text-sm text-muted-foreground">
-                Use Shadgentic Studio without a subscription or credit card. Every released feature is available during our Public Beta, whatever the plan; features marked Upcoming aren’t released yet. The prices below apply after our commercial launch, when Studio needs a paid plan, and you’ll be notified before any change to your access.
+                Use Shadgentic Studio without a subscription or credit card. Every released feature is available during our Public Beta; features marked Upcoming aren’t released yet. After the Beta, a design system starts with a 14-day free trial and then needs a paid plan, and you’ll be notified before any change to your access.
               </p>
             </div>
           </div>

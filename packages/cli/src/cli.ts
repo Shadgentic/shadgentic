@@ -29,6 +29,7 @@ import { branchName, commitChange, finalForm, follow, preflight, putBack, readPe
 import { componentChanges, openPage, proposalFor, restore, savedCode, send, signIn, studioFor, stylesheetChanges, type StylesheetEdit } from "./propose.ts"
 import { check, fix } from "./check.ts"
 import { init } from "./init.ts"
+import { spin, stopSpinning } from "./spinner.ts"
 import { makeTemplate } from "./template.ts"
 
 const here = new URL("..", import.meta.url).pathname
@@ -38,6 +39,7 @@ const opt = (name: string) => (rest.includes(name) ? rest[rest.indexOf(name) + 1
 // Flags start with "-" (-m, --all); a flag's value follows it.
 const positional = rest.filter((a, i) => !a.startsWith("-") && !(i > 0 && rest[i - 1]!.startsWith("-")))
 function fail(message: string): never {
+  stopSpinning()
   process.stderr.write(`${message}\n`)
   process.exit(1)
 }
@@ -59,9 +61,39 @@ async function ask(question: string): Promise<string> {
 }
 const tokenId = (t: string) => (t.startsWith("sg.token.") ? t : `sg.token.${t}`)
 const say = (text: string) => process.stdout.write(text)
+/** say and ask that stop the spinner (turning with `text`) while they write, then turn it again. */
+function turning(text: string) {
+  let s = spin(text)
+  return {
+    say: (t: string) => {
+      s.stop()
+      say(t)
+      s = spin(text)
+    },
+    ask: async (q: string) => {
+      s.stop()
+      const answer = await ask(q)
+      s = spin(text)
+      return answer
+    },
+    stop: () => s.stop(),
+  }
+}
+/** Follows a proposal with the spinner turning, and stops it after. */
+async function following(text: string, project: string, p: Pending, code: string, once: boolean, withAsk = false) {
+  const io = turning(text)
+  try {
+    return await follow(project, p, code, { say: io.say, ...(withAsk ? { ask: io.ask } : {}) }, once)
+  } finally {
+    io.stop()
+  }
+}
+const EARLIER = "Checking your earlier proposal in Studio…"
+const WAITING = "Waiting for the approval in Studio and the merge in GitHub…"
 /** Ctrl+C while waiting only stops the waiting: the proposal goes on in Studio and GitHub. */
 const stopWaiting = () =>
   process.once("SIGINT", () => {
+    stopSpinning()
     say("\nStopped waiting. Your pull request stays open; once it's merged, `npx shadgentic propose --finish` (or any propose or check) takes you back and pulls.\n")
     process.exit(130)
   })
@@ -114,7 +146,7 @@ if (command === "init") {
   // A proposal of yours that merged meanwhile: back to the branch you started from, pulled, before checking.
   const waiting = readPending(dir)
   const code = waiting && savedCode()
-  if (waiting && code) await follow(dir, waiting, code, { say }, true)
+  if (waiting && code) await following(EARLIER, dir, waiting, code, true)
   if (rest.includes("--fix")) {
     let f: ReturnType<typeof fix>
     try {
@@ -127,7 +159,9 @@ if (command === "init") {
     else process.stdout.write("No stylesheet edits to write.\n")
     if (f.refused.length) process.stdout.write(`Left in the stylesheet, not written:\n${f.refused.map((r) => `    ${r}\n`).join("")}`)
   }
+  const turn = spin("Checking your design system…")
   const r = check(dir)
+  turn.stop()
   for (const s of r.sections) {
     process.stdout.write(`${s.problems.length ? "✗" : "✓"} ${s.name}${s.problems.length ? `: ${s.problems.length} problem(s)` : ""}\n`)
     for (const p of s.problems.slice(0, 20)) process.stdout.write(`    ${p}\n`)
@@ -138,9 +172,11 @@ if (command === "init") {
 } else if (command === "adopt") {
   const project = resolve(positional[0] ?? ".")
   const write = rest.includes("--write")
+  const turn = spin(write ? "Moving your components onto Shadgentic's…" : "Comparing your components with Shadgentic's…")
   try {
     const data = await adoptData()
     const r = adopt(project, data, { write, all: rest.includes("--all") })
+    turn.stop()
     const by = (s: string) => r.components.filter((c) => c.status === s)
     const line = (label: string, list: { name: string; conflicts?: number }[], detail = "") => list.length && process.stdout.write(`${label} (${list.length}): ${list.map((c) => c.name + (c.conflicts ? ` (${c.conflicts})` : "")).join(", ")}${detail}\n`)
     line("Replaced, unchanged in your project", by("replaced"))
@@ -153,6 +189,7 @@ if (command === "init") {
     if (r.dependencies.length) process.stdout.write(`Install: npm install ${r.dependencies.join(" ")}\n`)
     process.stdout.write(write ? `Written. Review with \`git diff\`${r.proposals.length ? "; proposals in shadgentic-adopt.json" : ""}, then run \`npx shadgentic check\`.\n` : "Nothing written. Run again with --write to apply (needs a clean git working tree).\n")
   } catch (e) {
+    turn.stop()
     process.stderr.write(`${(e as Error).message}\n`)
     process.exit(1)
   }
@@ -172,7 +209,9 @@ if (command === "init") {
   }
   process.exit(run("npx", args, project) ? 0 : 1)
 } else if (command === "login") {
-  const r = await signIn((text) => process.stdout.write(text))
+  const io = turning("Signing in to Studio…")
+  const r = await signIn(io.say)
+  io.stop()
   if (!r.ok) fail(`Not signed in: ${r.reason} Run \`shadgentic login\` to try again.`)
   process.stdout.write(`Signed in. Proposals go to ${r.studio}.\n`)
 } else if (command === "propose" && rest.includes("--restore")) {
@@ -198,7 +237,7 @@ if (command === "init") {
   if (!code) fail("Sign in to Studio first: shadgentic login")
   process.stdout.write(`Waiting for design approval and merge of ${p.label}${p.pullRequest ? ` (pull request #${p.pullRequest.number})` : ""}… (Ctrl+C to stop waiting)\n`)
   stopWaiting()
-  const r = await follow(project, p, code, { say, ...(process.stdin.isTTY ? { ask } : {}) })
+  const r = await following(WAITING, project, p, code, false, !!process.stdin.isTTY)
   process.exit(r === "stopped" ? 1 : 0)
 } else if (command === "propose") {
   const project = resolve(opt("--dir") ?? ".")
@@ -209,7 +248,7 @@ if (command === "init") {
   // A proposal still waiting is finished first (its merge brings the developer back to main).
   if (!dry && readPending(project)) {
     const code = savedCode()
-    if (code) await follow(project, readPending(project)!, code, { say }, true)
+    if (code) await following(EARLIER, project, readPending(project)!, code, true)
   }
   let requests: (CodeChangeRequest & { dark?: boolean })[]
   let title: string
@@ -227,6 +266,7 @@ if (command === "init") {
     const name = (t: string) => t.replace(/^sg\.token\./, "")
     let found: ReturnType<typeof componentChanges> = { proposals: [], unmapped: [] }
     let sheet: ReturnType<typeof stylesheetChanges>
+    const turn = spin("Comparing your components and stylesheet with Shadgentic's…")
     try {
       sheet = stylesheetChanges(project)
       // A project without components.json has no components to compare, only its stylesheet.
@@ -234,6 +274,7 @@ if (command === "init") {
     } catch (e) {
       fail((e as Error).message)
     }
+    turn.stop()
     if (found.unmapped.length) process.stdout.write(`Not sent to Studio:\n${found.unmapped.map((u) => `  ${u.component}: ${u.why}\n`).join("")}`)
     const where = (e: { name: string; dark: boolean }) => `${e.name}${e.dark ? " (dark)" : ""}`
     for (const u of sheet.refused) process.stdout.write(`Stylesheet: ${where(u)}: ${u.now}: ${u.reason}\n`)
@@ -281,10 +322,12 @@ if (command === "init") {
   if (!why && !dry) why = await ask("Why? ")
   const intent = intentOf({ title: opt("-t") ?? opt("--title") ?? title, why: why || "Dry run" })
   if (!intent.ok) fail(intent.reason)
+  const preparing = spin("Preparing the change…")
   const r = proposalFor(project, requests, intent.intent)
   if (!r.ok) fail(r.errors.join("\n"))
   const proposal = r.proposal
   const final = finalForm(project, proposal, edits)
+  preparing.stop()
   const label = intent.intent.title.replace(/[:;,]/g, "").replace(/\s+/g, " ")
   if (dry) {
     process.stdout.write(`\nDry run: nothing was committed, pushed or sent.\nWould propose "${intent.intent.title}":\n${lines.map((l) => `  ${l}\n`).join("")}`)
@@ -295,11 +338,16 @@ if (command === "init") {
   const code = savedCode()
   if (!code) fail("Sign in to Studio first: shadgentic login")
   const branch = branchName(project, intent.intent.title, proposal.id)
-  const committed = commitChange(project, { branch, files: final.files, message: `tokens: ${intent.intent.title}\n\n${intent.intent.why}`, ...(existsSync(join(project, "components.json")) ? { data: await adoptData() } : {}) })
+  const data = existsSync(join(project, "components.json")) ? await adoptData() : undefined
+  const pushing = spin(`Committing and pushing ${branch}…`)
+  const committed = commitChange(project, { branch, files: final.files, message: `tokens: ${intent.intent.title}\n\n${intent.intent.why}`, ...(data ? { data } : {}) })
+  pushing.stop()
   if (!committed.ok) fail(`${committed.reason}\nNothing was pushed or proposed; your edit is as it was.`)
   const pending: Pending = { start: committed.start, branch, id: proposal.id, label, originals: committed.originals, left: committed.left }
   savePending(project, pending)
+  const sending = spin("Sending to Studio…")
   const sent = await send(proposal, code, { name: branch, head: committed.head })
+  sending.stop()
   if (!sent.ok || !sent.pullRequest) {
     const back = putBack(project, pending, true)
     fail(`Not sent: ${sent.ok ? "Studio didn't open a pull request (it may be older than this CLI)." : sent.reason}\n${back.ok ? "Nothing was pushed or proposed; your edit is as it was." : back.reason}`)
@@ -316,7 +364,7 @@ if (command === "init") {
   openPage(sent.pullRequest.url, studioFor(code))
   process.stdout.write("Waiting for design approval and merge… (Ctrl+C to stop waiting)\n")
   stopWaiting()
-  const followed = await follow(project, pending, code, { say, ask })
+  const followed = await following(WAITING, project, pending, code, false, true)
   process.exit(followed === "stopped" ? 1 : 0)
 } else {
   process.stderr.write('usage: shadgentic init <directory> [--style radix-nova|base-nova] [--name <package name>] | add <component...> | check [directory] [--fix] | adopt [directory] [--write] [--all] | login | propose [-m "<why>"] [--all | --only 1,3] [--dry-run] | propose --finish | propose --restore\n')

@@ -9,7 +9,7 @@ import { applyProposal, readSpecification, tokenSetsOf } from "@shadgentic/sync"
 import { beforeAll, describe, expect, it } from "vitest"
 import { adoptData } from "../scripts/adopt-data.ts"
 import { classResolver, init, makeTemplate, type AdoptData } from "../src/index.ts"
-import { changesOf, componentChanges, proposalFor, restore, studioFor, stylesheetChanges } from "../src/propose.ts"
+import { changesOf, componentChanges, proposalFor, restore, studioFor, stylesheetChanges, variantOf } from "../src/propose.ts"
 
 const reference = new URL("../../specification", import.meta.url).pathname
 const spec = readSpecification(reference)
@@ -57,6 +57,22 @@ describe("one component", () => {
       ["sg.token.component.button.radius", "sg.token.base.radius.full"],
       ["sg.token.component.button.default.bg", "sg.token.base.color.blue.600"],
     ])
+  })
+
+  it("says what to do when a token class is added to one variant instead of replacing the component's own", () => {
+    const theirs = data.styles["base-nova"]!.button!.shadgentic
+    const toDefault = changesOf("button", theirs, theirs.replace("bg-button-default-bg text-button-default-fg hover", "rounded-full bg-button-default-bg text-button-default-fg hover"), r)
+    expect(toDefault.proposals).toEqual([])
+    expect(toDefault.unmapped.map((u) => u.why)).toEqual(["rounded-full was added to the default variant only. Button has one radius token for every variant, so this can't become a token change. To change every button, replace rounded-button-radius in the base classes."])
+    const beside = changesOf("button", theirs, theirs.replace("rounded-button-radius border-button-border-width", "rounded-button-radius rounded-full border-button-border-width"), r)
+    expect(beside.unmapped.map((u) => u.why)).toEqual(["rounded-full was added next to rounded-button-radius, the component's own token class for the same thing, so there's no token to change. To change the token, replace rounded-button-radius with rounded-full."])
+  })
+
+  it("knows which cva variant a line sets", () => {
+    const text = ['const v = cva(', '  "base rounded-button-radius",', "  {", "    variants: {", "      size: {", '        sm: "h-8",', '        "icon-xs":', '          "size-6",', "      },", "    },", "  }", ")"].join("\n")
+    expect(variantOf(text, '        sm: "h-8",')).toEqual({ group: "size", name: "sm" })
+    expect(variantOf(text, '          "size-6",')).toEqual({ group: "size", name: "icon-xs" })
+    expect(variantOf(text, '  "base rounded-button-radius",')).toBeUndefined()
   })
 
   it("says why an arbitrary value can't become a token", () => {

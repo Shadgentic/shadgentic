@@ -44,13 +44,56 @@ function changedLines(theirs: string, yours: string): [string, string][] {
   }
 }
 
+const indent = (line: string) => /^\s*/.exec(line)![0].length
+
+/** The cva variant a line of a component sets (variant default, size sm), or undefined for the base classes and anything else. */
+export function variantOf(text: string, line: string): { group: string; name: string } | undefined {
+  const lines = text.split("\n")
+  const i = lines.indexOf(line)
+  if (i < 0) return undefined
+  // `default: "…"`, or `"icon-xs":` with its classes on the next line.
+  const at = /^\s*["']?[\w-]+["']?:\s*["'`]/.test(lines[i]!) ? i : /^\s*["']?[\w-]+["']?:\s*$/.test(lines[i - 1] ?? "") ? i - 1 : -1
+  if (at < 0) return undefined
+  const parent = (from: number) => {
+    for (let j = from - 1; j >= 0; j--) if (lines[j]!.trim() && indent(lines[j]!) < indent(lines[from]!)) return j
+    return -1
+  }
+  const g = parent(at)
+  const group = g >= 0 ? /^\s*([\w-]+):\s*\{\s*$/.exec(lines[g]!)?.[1] : undefined
+  const v = g >= 0 ? parent(g) : -1
+  if (!group || v < 0 || !/^\s*variants:\s*\{\s*$/.test(lines[v]!)) return undefined
+  return { group, name: /^\s*["']?([\w-]+)/.exec(lines[at]!)![1]! }
+}
+
+/** Where a change sits (the component, its file as the project has it, the changed line), for saying why a class added there can't become a token change. */
+interface Where {
+  component: string
+  text: string
+  line: string
+}
+
+/** A token class added next to the component's own instead of replacing it: what happened, and what to do instead. */
+function addedNextToOwn(cls: string, where: Where, r: Resolver): string | undefined {
+  const key = r.key(cls)
+  const own = (c: string) => key !== undefined && r.key(c) === key && !!r.token(c)?.startsWith(`sg.token.component.${where.component}.`)
+  const beside = classes(where.line).find((c) => c !== cls && own(c))
+  if (beside) return `${cls} was added next to ${beside}, the component's own token class for the same thing, so there's no token to change. To change the token, replace ${beside} with ${cls}.`
+  const variant = variantOf(where.text, where.line)
+  const base = variant ? where.text.split("\n").find((l) => classes(l).some(own) && !variantOf(where.text, l)) : undefined
+  const token = base ? classes(base).find(own) : undefined
+  if (!variant || !token) return undefined
+  const name = where.component.replace(/-/g, " ")
+  const property = r.token(token)!.split(".").at(-1)!.replace(/-/g, " ")
+  return `${cls} was added to the ${variant.name} ${variant.group} only. ${name[0]!.toUpperCase()}${name.slice(1)} has one ${property} token for every ${variant.group}, so this can't become a token change. To change every ${name}, replace ${token} in the base classes.`
+}
+
 /** Why classes left over from a swap can't become a token change, for the first one that can't. */
-function whyNot(left: string[], removed: string[], r: Resolver): string {
+function whyNot(left: string[], removed: string[], r: Resolver, where: Where): string {
   const arbitrary = left.find((c) => c.includes("["))
   if (arbitrary) return `${arbitrary} isn't on the design system's scale, so it can't become a token. Use a scale class instead (rounded-lg, not rounded-[7px]).`
   const free = left.find((c) => !r.token(c))
   if (free) return `${free} isn't a design system token (layout, or a property components don't take from tokens), so it stays a code change.`
-  if (left.length) return `${left[0]} is a token class, but it doesn't replace one of the component's own token classes, so there's no token to change.`
+  if (left.length) return addedNextToOwn(left[0]!, where, r) ?? `${left[0]} is a token class, but it doesn't replace one of the component's own token classes, so there's no token to change.`
   return `${removed[0]} was removed: the component no longer reads that token, so it stays a code change.`
 }
 
@@ -73,7 +116,7 @@ export function changesOf(component: string, theirs: string, yours: string, r: R
       out.proposals.push({ component, token: r.token(was)!, to, because: `${was} → ${a}`, line: y })
     }
     // What isn't a token class swap is listed: the classes left over, or the line itself (markup, text).
-    if (left.length || removed.length) out.unmapped.push({ component, line: `${removed.join(" ") || "(nothing)"} → ${left.join(" ") || "(removed)"}`, why: whyNot(left, removed, r) })
+    if (left.length || removed.length) out.unmapped.push({ component, line: `${removed.join(" ") || "(nothing)"} → ${left.join(" ") || "(removed)"}`, why: whyNot(left, removed, r, { component, text: yours, line: y }) })
     else if (!added.length) out.unmapped.push({ component, line: y.trim().slice(0, 160) || t.trim().slice(0, 160), why: "markup or text changed, not a class, so it stays a code change." })
   }
   return out

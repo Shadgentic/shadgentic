@@ -8,6 +8,8 @@
 //   shadgentic check [directory] [--fix]                   verify contracts and stylesheet (--fix first writes stylesheet edits to the contracts); warns when Figma is behind
 //   shadgentic adopt [directory] [--write] [--all]         move a shadcn/ui project's components onto Shadgentic, keeping its changes
 //   shadgentic login                                       sign in to Studio in your browser
+//   shadgentic status [--all]                              your latest requests in Studio and where each is (rejected: the reviewer's
+//                                                          message); --all: everyone's
 //   shadgentic propose [-m "<why>"] [-t "<title>"] [--all | --only 1,3] [--dry-run]
 //                                                          propose your components' class changes and stylesheet edits as token
 //                                                          changes, with a reason (asked for when -m is left out in a terminal):
@@ -31,6 +33,7 @@ import { componentChanges, openPage, proposalFor, restore, savedCode, send, sign
 import { check, fix } from "./check.ts"
 import { init } from "./init.ts"
 import { spin, stopSpinning } from "./spinner.ts"
+import { announceRejections, listRequests, statusText } from "./status.ts"
 import { makeTemplate } from "./template.ts"
 
 const here = new URL("..", import.meta.url).pathname
@@ -148,6 +151,9 @@ if (command === "init") {
   const waiting = readPending(dir)
   const code = waiting && savedCode()
   if (waiting && code) await following(EARLIER, dir, waiting, code, true)
+  // A request of yours rejected since you last looked: said once.
+  const signedIn = savedCode()
+  if (signedIn) await announceRejections(signedIn, (t) => process.stdout.write(t))
   if (rest.includes("--fix")) {
     let f: ReturnType<typeof fix>
     try {
@@ -215,6 +221,15 @@ if (command === "init") {
   io.stop()
   if (!r.ok) fail(`Not signed in: ${r.reason} Run \`shadgentic login\` to try again.`)
   process.stdout.write(`Signed in. Proposals go to ${r.studio}.\n`)
+} else if (command === "status") {
+  const code = savedCode()
+  if (!code) fail("Sign in to Studio first: shadgentic login")
+  const all = rest.includes("--all")
+  const turn = spin("Asking Studio…")
+  const list = await listRequests(code, all)
+  turn.stop()
+  if (!list.ok) fail(list.reason)
+  process.stdout.write(statusText(list, all))
 } else if (command === "propose" && rest.includes("--restore")) {
   const project = resolve(opt("--dir") ?? ".")
   let r: ReturnType<typeof restore>
@@ -251,6 +266,9 @@ if (command === "init") {
     const code = savedCode()
     if (code) await following(EARLIER, project, readPending(project)!, code, true)
   }
+  // A request of yours rejected since you last looked: said once.
+  const signedIn = savedCode()
+  if (signedIn && !dry) await announceRejections(signedIn, (t) => process.stdout.write(t))
   let requests: (CodeChangeRequest & { dark?: boolean })[]
   let title: string
   let lines: string[]
@@ -375,6 +393,6 @@ if (command === "init") {
   const followed = await following(WAITING, project, pending, code, false, true)
   process.exit(followed === "stopped" ? 1 : 0)
 } else {
-  process.stderr.write('usage: shadgentic init <directory> [--style radix-nova|base-nova] [--name <package name>] | add <component...> | check [directory] [--fix] | adopt [directory] [--write] [--all] | login | propose [-m "<why>"] [--all | propose --new-token <token> --value <css> -m "<why>" | --only 1,3] [--dry-run] | propose --finish | propose --restore\n')
+  process.stderr.write('usage: shadgentic init <directory> [--style radix-nova|base-nova] [--name <package name>] | add <component...> | check [directory] [--fix] | adopt [directory] [--write] [--all] | login | status [--all] | propose [-m "<why>"] [--all | --only 1,3] [--dry-run] | propose --token <token> (--value <css> | --alias <token>) -m "<why>" | propose --new-token <token> --value <css> -m "<why>" | propose --finish | propose --restore\n')
   process.exit(2)
 }

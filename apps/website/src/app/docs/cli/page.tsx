@@ -163,8 +163,8 @@ Back on main, pulled 3 commits: your Card radius change and 2 others.`}
         </p>
         <p>
           Stopped waiting (Ctrl+C, a closed terminal, or a script with no terminal)? <code>--finish</code> waits again and finishes. Any later{" "}
-          <code>propose</code> or <code>check</code> also finishes a merged one by itself. If the change isn&apos;t approved, the terminal says so,
-          offers to delete the branch, and puts you back where you started with your edit as it was.
+          <code>propose</code> or <code>check</code> also finishes a merged one by itself. If it&apos;s rejected, the terminal shows the reviewer&apos;s
+          message, offers to delete the branch, and puts you back where you started with your edit as it was.
         </p>
         <CopyableCode code="npx shadgentic propose --finish" language="bash" />
         <p>
@@ -172,6 +172,28 @@ Back on main, pulled 3 commits: your Card radius change and 2 others.`}
           token class back (<code>rounded-lg</code> becomes <code>rounded-card-radius</code> again).
         </p>
         <CopyableCode code="npx shadgentic propose --restore" language="bash" />
+      </ArticleSection>
+      <ArticleSection title="status">
+        <p>
+          Your latest requests in Studio and where each one is: waiting for review, approved, merged, rejected or out of date. A rejected request
+          shows the reviewer&apos;s message. <code>--all</code> shows everyone&apos;s requests. When a request of yours is rejected,{" "}
+          <code>propose</code> and <code>check</code> also say so once.
+        </p>
+        <CopyableCode code="npx shadgentic status" language="bash" />
+        <CopyableCode
+          code={`$ npx shadgentic status
+Your requests in Acme Design System
+
+✗ Rejected by Mat · Dec 30, 2026
+  Tighter display text (line height 5xl) · from code
+  “We checked the draft: there isn't enough reason to change that token.”
+  https://acme.shadgentic.com/proposals/3f2a91…
+
+✓ Merged · approved by Mat on Dec 30, 2026
+  Softer cards (card radius) · from Figma
+  https://acme.shadgentic.com/proposals/8c41d0…`}
+          language="bash"
+        />
       </ArticleSection>
     </DocsArticle>
   )

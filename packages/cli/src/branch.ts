@@ -12,6 +12,7 @@ import { isAbsolute, join, relative } from "node:path"
 import { changeFiles, layoutOf, readSpecification, redeclare, type Proposal } from "@shadgentic/sync"
 import { projectOf, type AdoptData } from "./adopt.ts"
 import { componentChanges, requestStatus, restore, type StylesheetEdit } from "./propose.ts"
+import { markAnnounced } from "./status.ts"
 
 /** A proposal on its way: what `propose --finish` needs to put the developer back. */
 export interface Pending {
@@ -264,8 +265,11 @@ export async function follow(project: string, p: Pending, code: string, io: { sa
         return f.ok ? "finished" : "stopped"
       }
       if (s.state === "rejected" || s.state === "stale") {
-        const by = s.rejectedBy && s.rejectedBy !== "github" ? ` by ${s.rejectedBy}` : ""
-        io.say(`✗ ${s.state === "rejected" ? `Not approved in Studio${by}` : "No longer up to date in Studio"}${s.reason ? `: ${s.reason}` : ""}\n`)
+        const person = s.rejectedBy && s.rejectedBy !== "github"
+        const by = person ? ` by ${s.rejectedBy}` : ""
+        io.say(`✗ ${s.state === "rejected" ? `Rejected in Studio${by}` : "No longer up to date in Studio"}${s.reason ? `: ${person ? `“${s.reason}”` : s.reason}` : ""}\n`)
+        // Said here, so the next propose or check doesn't say it again.
+        if (s.state === "rejected") markAnnounced(code, [p.id])
         if (once) {
           io.say("Run `npx shadgentic propose --finish` to put your edit back.\n")
           return "stopped"

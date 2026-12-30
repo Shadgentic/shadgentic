@@ -7,11 +7,12 @@ import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileS
 import { createServer, type Server } from "node:http"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
-import { afterAll, beforeAll, describe, expect, it } from "vitest"
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest"
 import { adoptData } from "../scripts/adopt-data.ts"
 import { branchName, commitChange, finalForm, finish, follow, preflight, pulledLine, putBack, readPending, savePending, type Pending } from "../src/branch.ts"
 import { check, init, makeTemplate, type AdoptData } from "../src/index.ts"
 import { componentChanges, proposalFor, stylesheetChanges } from "../src/propose.ts"
+import { announceRejections, statusText, unannounced, type RequestItem } from "../src/status.ts"
 
 const reference = new URL("../../specification", import.meta.url).pathname
 let data: AdoptData
@@ -249,10 +250,13 @@ describe("following the request in Studio", { timeout: 120_000 }, () => {
     await new Promise<void>((r) => server.listen(0, "127.0.0.1", r))
     const address = server.address() as { port: number }
     process.env.SHADGENTIC_STUDIO = `http://127.0.0.1:${address.port}`
+    // The rejections already shown are remembered in the home directory: a throwaway one here.
+    vi.stubEnv("HOME", mkdtempSync(join(tmpdir(), "sg-home-")))
   })
   afterAll(() => {
     server.close()
     delete process.env.SHADGENTIC_STUDIO
+    vi.unstubAllEnvs()
   })
 
   it("says when it's approved and merged, then goes back and pulls", async () => {
@@ -268,13 +272,13 @@ describe("following the request in Studio", { timeout: 120_000 }, () => {
   it("not approved: offers to delete the branch and puts the edit back", async () => {
     const s = setup()
     const { pending } = propose(s)
-    answers = [{ state: "rejected", rejectedBy: "Mat", merged: false }]
+    answers = [{ state: "rejected", rejectedBy: "Mat", reason: "Cards stay square.", merged: false }]
     let out = ""
     const asked: string[] = []
     const r = await follow(s.project, pending, "code", { say: (t) => (out += t), ask: async (q) => (asked.push(q), "") })
     expect(r).toBe("finished")
     expect(asked).toEqual(["Delete the branch shadgentic/card-radius, here and on GitHub? [Y/n] "])
-    expect(out).toBe("✗ Not approved in Studio by Mat\nBack on main with your edit as it was.\n")
+    expect(out).toBe("✗ Rejected in Studio by Mat: “Cards stay square.”\nBack on main with your edit as it was.\n")
     expect(readFileSync(s.card, "utf8")).toContain("rounded-full bg-card-bg")
     expect(run(s.origin, "branch", "--list", "shadgentic/*")).toBe("")
 
@@ -283,5 +287,84 @@ describe("following the request in Studio", { timeout: 120_000 }, () => {
     answers = [{ state: "submitted", merged: false }]
     expect(await follow(s.project, next.pending, "code", { say: () => {} }, true)).toBe("waiting")
     expect(s.git("symbolic-ref", "--short", "HEAD")).toBe(next.pending.branch)
+  })
+})
+
+describe("your requests in Studio", () => {
+  const at = "2026-12-30T12:00:00.000Z"
+  const item = (over: Partial<RequestItem>): RequestItem => ({ id: "a".repeat(64), url: "https://acme.shadgentic.com/proposals/aaa", title: "Tighter display text", tokens: "line height 5xl", from: "code", sentBy: "dana", sentAt: at, state: "submitted", ...over })
+
+  it("says where each request is, with the reviewer's message when rejected", () => {
+    const text = statusText(
+      {
+        designSystem: "Acme",
+        requests: [
+          item({ state: "rejected", rejected: { by: "Mat", at, reason: "There isn't enough reason to change that token." } }),
+          item({ title: "Softer cards", tokens: "card radius", from: "figma", state: "committed", approved: { by: "Mat", at }, merged: at }),
+          item({ title: "line height 5xl", state: "approved", approved: { by: "Mat", at } }),
+          item({ state: "submitted" }),
+          item({ state: "stale", outdated: { at, reason: "Someone changed these tokens first" } }),
+          item({ state: "rejected", rejected: { by: "github", at, reason: "the pull request was closed without merging" } }),
+        ],
+      },
+      false,
+    )
+    expect(text).toBe(
+      [
+        "Your requests in Acme",
+        "",
+        "✗ Rejected by Mat · Dec 30, 2026",
+        "  Tighter display text (line height 5xl) · from code",
+        "  “There isn't enough reason to change that token.”",
+        "  https://acme.shadgentic.com/proposals/aaa",
+        "",
+        "✓ Merged · approved by Mat on Dec 30, 2026",
+        "  Softer cards (card radius) · from Figma",
+        "  https://acme.shadgentic.com/proposals/aaa",
+        "",
+        "✓ Approved by Mat on Dec 30, 2026 · waiting for the merge in GitHub",
+        "  line height 5xl · from code",
+        "  https://acme.shadgentic.com/proposals/aaa",
+        "",
+        "… Waiting for review · sent Dec 30, 2026",
+        "  Tighter display text (line height 5xl) · from code",
+        "  https://acme.shadgentic.com/proposals/aaa",
+        "",
+        "! Out of date · Dec 30, 2026",
+        "  Tighter display text (line height 5xl) · from code",
+        "  Someone changed these tokens first",
+        "  https://acme.shadgentic.com/proposals/aaa",
+        "",
+        "✗ Closed in GitHub without merging · Dec 30, 2026",
+        "  Tighter display text (line height 5xl) · from code",
+        "  https://acme.shadgentic.com/proposals/aaa",
+        "",
+      ].join("\n"),
+    )
+    expect(statusText({ requests: [item({})] }, true)).toContain("· from code, by dana")
+    expect(statusText({ requests: [] }, false)).toBe("No requests of yours yet. Everyone's: npx shadgentic status --all\n")
+  })
+
+  it("tells you once about a rejection since, from Studio", async () => {
+    const recent = new Date(Date.now() - 86400_000).toISOString()
+    const fresh = item({ id: "b".repeat(64), state: "rejected", rejected: { by: "Mat", at: recent, reason: "Not now." } })
+    expect(unannounced([fresh, item({ id: "c".repeat(64), state: "rejected", rejected: { by: "Mat", at: "2026-01-01T00:00:00Z" } })], [], Date.parse(recent) + 1000)).toEqual([fresh])
+    expect(unannounced([fresh], ["b".repeat(64)])).toEqual([])
+    vi.stubEnv("HOME", mkdtempSync(join(tmpdir(), "sg-home-")))
+    const server = createServer((_req, res) => res.end(JSON.stringify({ requests: [fresh] })))
+    await new Promise<void>((r) => server.listen(0, "127.0.0.1", r))
+    vi.stubEnv("SHADGENTIC_STUDIO", `http://127.0.0.1:${(server.address() as { port: number }).port}`)
+    try {
+      let out = ""
+      await announceRejections("code", (t) => (out += t))
+      expect(out).toContain("✗ Rejected by Mat")
+      expect(out).toContain("“Not now.”")
+      out = ""
+      await announceRejections("code", (t) => (out += t))
+      expect(out).toBe("")
+    } finally {
+      server.close()
+      vi.unstubAllEnvs()
+    }
   })
 })

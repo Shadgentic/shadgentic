@@ -43,6 +43,11 @@ export default function StudioPage() {
             <strong>Apply</strong>: the plugin applies the approved values to your Figma file, so both sides end in the same state.
           </li>
         </ul>
+        <p>
+          A reviewer who rejects a request says why. The person who sent it reads that message on the request&apos;s page, by email, in the
+          Figma plugin and in the terminal (<code>npx shadgentic status</code>). In Figma, Check for changes lists the rejected values unticked,
+          with the message and a button that puts the approved value back.
+        </p>
       </ArticleSection>
       <ArticleSection title="Changes from code">
         <p>

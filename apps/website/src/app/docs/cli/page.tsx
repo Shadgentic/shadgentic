@@ -117,6 +117,14 @@ export default function CliPage() {
         </p>
         <CopyableCode code={`npx shadgentic propose -m "Softer cards for the new brand"`} language="bash" />
         <CopyableCode code={`npx shadgentic propose --token component.card.radius --alias radius.lg -m "Softer cards"`} language="bash" />
+        <p>
+          To add a token, use <code>--new-token</code> with its value. A new token is a new step of a scale that has Tailwind classes, named like
+          the steps it already has: a spacing step, a font size, a line height or a palette colour. Once it&apos;s approved and merged, it gets its
+          CSS variable and class (a line height comes with its text size: <code>text-5xl</code>), and the Figma plugin creates its variable in your
+          main library. A designer can add one from Figma too: a new variable named like its scale&apos;s other steps
+          (<code>line-height/5xl</code> beside <code>line-height/4xl</code>) is sent as a new token.
+        </p>
+        <CopyableCode code={`npx shadgentic propose --new-token base.line-height.5xl --value 2.75rem -m "Tighter display text"`} language="bash" />
         <p>Your change becomes your own pull request:</p>
         <ol>
           <li>

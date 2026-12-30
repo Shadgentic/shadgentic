@@ -2,7 +2,8 @@
 // the agreed Figma values. One writer for Studio's own pull request and for a developer's branch
 // (`shadgentic propose`), so Studio can check that a branch holds exactly what it would have written.
 
-import { applyProposal } from "./apply.ts"
+import { withAgreedValues } from "@shadgentic/tokens"
+import { newVariables } from "./addition.ts"
 import type { Layout } from "./config.ts"
 import { stylesheetAfter, type CssResult } from "./css.ts"
 import { agreedAfter, figmaUpdates } from "./figma.ts"
@@ -20,15 +21,25 @@ export function changeFiles(spec: Specification, css: string, layout: Layout, pr
   const review = reviewProposal(spec.documents, proposal)
   if (review.stale.length || review.conflicts.length) return { ok: false, reason: "stale", problems: [...review.stale, ...review.conflicts], review }
   if (!review.ok) return { ok: false, reason: "invalid", problems: review.validation, review }
-  const applied = applyProposal(tokenSetsOf(spec.documents), proposal)
-  if (!applied.ok) return { ok: false, reason: "conflict", problems: [...applied.stale, ...applied.conflicts], review }
-  const out = stylesheetAfter(css, spec.codeBinding, spec.documents, review.applied!)
+  const after = review.applied!
+  const doc = (path: string) => JSON.parse(after.find((d) => d.path === path)!.content)
+  // A new token brings its CSS variable and Figma variable in the bindings.
+  const [codeBinding, figmaBinding] = [doc(SPECIFICATION_FILES.codeBinding), doc(SPECIFICATION_FILES.figmaBinding)]
+  const out = stylesheetAfter(css, spec.codeBinding, spec.documents, after, codeBinding)
   if (out.surfaced.length) return { ok: false, reason: "styles", problems: out.surfaced, review }
-  const types = new Map(tokenSetsOf(spec.documents).flatMap((f) => (JSON.parse(f.content).tokens as { id: string; type: string }[]).map((t) => [t.id, t.type])))
+  const types = new Map(tokenSetsOf(after).flatMap((f) => (JSON.parse(f.content).tokens as { id: string; type: string }[]).map((t) => [t.id, t.type])))
   // The recorded Figma state agrees with the contracts in the same commit; Figma itself catches up later (the plugin).
-  const agreed = agreedAfter(spec.agreedValues, spec.captured, figmaUpdates(proposal, spec.figmaBinding, spec.baselineSnapshot.collections, types).updates)
+  const created = { variables: newVariables(proposal.changes, figmaBinding, spec.baselineSnapshot.variables), evidence: proposal.id.slice("sha256:".length) }
+  const agreed = agreedAfter(spec.agreedValues, spec.captured, figmaUpdates(proposal, figmaBinding, spec.baselineSnapshot.collections, types).updates, created)
+  // Fail closed: a recorded state that doesn't hold would break every request of this design system.
+  try {
+    withAgreedValues(spec.captured.snapshot, spec.captured.sha256, agreed)
+  } catch (e) {
+    return { ok: false, reason: "conflict", problems: [`the Figma state can't record this change: ${(e as Error).message}`], review }
+  }
+  const before = new Map(spec.documents.map((d) => [d.path, d.content]))
   const files = [
-    ...applied.files.map((f) => ({ path: `${layout.specification}/${f.path}`, content: f.content })),
+    ...after.filter((d) => before.get(d.path) !== d.content).map((d) => ({ path: `${layout.specification}/${d.path}`, content: d.content })),
     ...(out.edits.length ? [{ path: layout.stylesheet, content: out.css }] : []),
     { path: `${layout.specification}/${SPECIFICATION_FILES.agreedValues}`, content: `${JSON.stringify(agreed, null, 2)}\n` },
   ]

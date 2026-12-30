@@ -14,6 +14,7 @@ export interface Change {
   tokenSet: string
   /** Axis selection of the slot; absent for an unaxed token. */
   select?: Record<string, string>
+  /** null: the change adds the token (a new step of a scale, addition.ts). */
   before: Json
   after: Json
   /** Where the change was observed (Figma origin only). */
@@ -167,7 +168,8 @@ export function parseProposal(input: unknown, raw?: string): { ok: true; proposa
       if (typeof c.tokenSet !== "string" || !PATH.test(c.tokenSet)) errors.push(`changes[${i}].tokenSet is not a token-set path`)
       else if (isObj(baseline) && isObj(baseline.tokenSets) && !(c.tokenSet in baseline.tokenSets)) errors.push(`changes[${i}].tokenSet has no baseline digest`)
       if (c.select !== undefined && (!isObj(c.select) || Object.values(c.select).some((v) => typeof v !== "string"))) errors.push(`changes[${i}].select must map axes to values`)
-      if (!isObj(c.before) || !isObj(c.after)) errors.push(`changes[${i}] must have before and after definitions`)
+      // A null before adds the token (addition.ts).
+      if ((c.before !== null && !isObj(c.before)) || !isObj(c.after)) errors.push(`changes[${i}] must have before and after definitions`)
     })
   const surfaced = input.surfaced
   if (!Array.isArray(surfaced) || surfaced.length > LIMITS.surfaced) errors.push(`surfaced must be an array of at most ${LIMITS.surfaced}`)

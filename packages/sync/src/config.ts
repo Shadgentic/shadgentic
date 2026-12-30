@@ -62,12 +62,19 @@ export function layoutOf(root: string): Layout {
 /**
  * The only files Studio may write in a repository (governed output): token sets, the agreed Figma
  * values and the governed stylesheet; for a library registration also the Figma binding and the
- * recorded capture. Repository-relative, forward slashes.
+ * recorded capture; for a change that adds tokens also the Figma and code bindings. Repository-relative,
+ * forward slashes.
  */
-export function isGovernedPath(layout: Layout, path: string, options: { registration?: boolean } = {}): boolean {
+export function isGovernedPath(layout: Layout, path: string, options: { registration?: boolean; addsTokens?: boolean } = {}): boolean {
   const spec = layout.specification.split("\\").join("/").replace(/\/$/, "")
   const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
   const name = "[a-z0-9-]+\\.json"
-  const files = [`contracts/tokens/${name}`, "evidence/figma/agreed-values\\.json", ...(options.registration ? [`bindings/figma/${name}`, "evidence/figma/variables\\.snapshot\\.json"] : [])]
+  const files = [
+    `contracts/tokens/${name}`,
+    "evidence/figma/agreed-values\\.json",
+    ...(options.registration ? [`bindings/figma/${name}`, "evidence/figma/variables\\.snapshot\\.json"] : []),
+    // A change that adds tokens (addition.ts) also maps them in the two bindings, and only those.
+    ...(options.addsTokens ? ["bindings/figma/shadgentic-library\\.json", "bindings/code/website\\.json"] : []),
+  ]
   return path === layout.stylesheet.split("\\").join("/") || new RegExp(`^${escape(spec)}/(${files.join("|")})$`).test(path)
 }

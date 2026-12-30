@@ -1,7 +1,9 @@
 // Applying a proposal to the canonical token sets (M2). Fail-closed: a token set that changed
 // since the proposal's baseline makes the proposal stale, and a slot whose definition is not the
-// one the change replaces is a conflict. Nothing is overwritten silently.
+// one the change replaces is a conflict. Nothing is overwritten silently. A change with no `before`
+// adds its token (addition.ts).
 
+import { addToken, isNew } from "./addition.ts"
 import type { Change, Proposal } from "./proposal.ts"
 import { digestText } from "./proposal.ts"
 import type { TokenSetFile } from "./figma.ts"
@@ -38,6 +40,11 @@ export function applyProposal(tokenSets: readonly TokenSetFile[], proposal: Prop
     if (!f) continue
     const doc = docs.get(c.tokenSet) ?? JSON.parse(f.content)
     docs.set(c.tokenSet, doc)
+    if (isNew(c)) {
+      const problem = addToken(doc, c)
+      if (problem) conflicts.push(`${slotKey(c)}: ${problem}`)
+      continue
+    }
     const token = (doc.tokens as Obj[]).find((t) => t.id === c.token)
     if (!token) {
       conflicts.push(`${slotKey(c)}: no such token in ${c.tokenSet}`)

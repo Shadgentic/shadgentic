@@ -6,6 +6,8 @@
 // changed since then is surfaced.
 
 import type { AgreedValues, Snapshot, SnapshotValue, SnapshotVariable } from "@shadgentic/tokens"
+import { newStepOf } from "./addition.ts"
+import { scaleOf } from "./tailwind-adapter.ts"
 import { breaksScaleRule, connectedToCode, digestText, NOT_CONNECTED, plural, SCALE_ONLY, scaleRoots, withId, type Change, type Json, type Proposal, type Surfaced } from "./proposal.ts"
 
 type Obj = Record<string, any>
@@ -56,7 +58,8 @@ export function fileIdentity(snapshot: Snapshot, binding: Obj): { ok: true } | {
   const fileKey = (snapshot.source as Obj)?.private?.fileKey
   if (!fileKey || fileKey !== binding.library?.private?.fileKey) return { ok: false, reason: "the snapshot's file is not the file of the Figma library binding" }
   const keys = new Map(snapshot.variables.map((v) => [key(v.collection, v.name), (v as Obj).private?.key as string | undefined]))
-  const wrong = (binding.variables as Obj[]).filter((b) => keys.has(key(b.collection, b.name)) && keys.get(key(b.collection, b.name)) !== b.private?.key)
+  // A variable added since registration (a new token) has no recorded key until it is registered again.
+  const wrong = (binding.variables as Obj[]).filter((b) => b.private?.key && keys.has(key(b.collection, b.name)) && keys.get(key(b.collection, b.name)) !== b.private.key)
   return wrong.length ? { ok: false, reason: `${plural(wrong.length, "bound variable")} ${wrong.length === 1 ? "has" : "have"} a different library key (first: ${wrong[0]!.collection}/${wrong[0]!.name})` } : { ok: true }
 }
 
@@ -87,7 +90,18 @@ export function detectFigmaChanges(input: FigmaDetectInput): Proposal {
     const mapping = byVariable.get(id)
     const old = before.get(id)
     if (!mapping) {
-      surfaced.push({ kind: "new-variable", figma: { collection: v.collection, name: v.name }, detail: "Not in the Figma library binding; adding tokens is not supported." })
+      // A new step of a scale (Primitives/line-height/5xl beside line-height/4xl): the change adds its token.
+      const id = newStepOf(v.collection, v.name, binding)
+      const scale = id ? scaleOf(id) : undefined
+      const family = scale && [...tokens.values()].find((x) => x.token.id.startsWith(`${scale.family}.`))
+      const values = family ? Object.entries(v.values).map(([mode, raw]) => ({ mode, after: canonicalLiteral(raw, family.token.type) })) : []
+      if (!id || !family || values.length !== 1 || !values[0]!.after) {
+        const why = !id ? "Only a new step of a scale (a spacing step, a font size, a line height, a palette colour…), named like its other steps, can be added as a token." : values.length !== 1 ? "A new step has one value." : `A new step of this scale is a ${family ? family.token.type : "known"} value, not a reference.`
+        surfaced.push({ kind: "new-variable", figma: { collection: v.collection, name: v.name }, detail: why })
+        continue
+      }
+      changes.push({ token: id, tokenSet: family.path, before: null, after: values[0]!.after!, figma: { collection: v.collection, name: v.name, mode: values[0]!.mode } })
+      touched.add(family.path)
       continue
     }
     const entry = tokens.get(mapping.token)
@@ -225,16 +239,25 @@ export function figmaUpdates(proposal: Proposal, binding: Obj, collections: read
  * The agreed values after an approved proposal: each update recorded, and dropped again where it
  * equals the captured value (an undo leaves the file as it was). Sorted, so the text is stable.
  */
-export function agreedAfter(agreed: AgreedValues, captured: { snapshot: Snapshot; sha256: string }, updates: readonly FigmaUpdate[]): AgreedValues {
+export function agreedAfter(agreed: AgreedValues, captured: { snapshot: Snapshot; sha256: string }, updates: readonly FigmaUpdate[], created?: { variables: readonly SnapshotVariable[]; evidence: string }): AgreedValues {
   const capturedVars = new Map([...captured.snapshot.variables, ...(agreed.added?.variables ?? [])].map((v) => [key(v.collection, v.name), v]))
   const values = new Map(agreed.values.map((a) => [`${key(a.collection, a.name)}\u0000${a.mode}`, a]))
+  // A new token's variable joins the added ones, its values from the updates (withAgreedValues checks every mode has one).
+  const fresh = (created?.variables ?? []).filter((v) => !capturedVars.has(key(v.collection, v.name))).map((v) => ({ ...v, values: { ...v.values } }))
+  const freshOf = new Map(fresh.map((v) => [key(v.collection, v.name), v]))
   for (const u of updates) {
+    const made = freshOf.get(key(u.collection, u.name))
+    if (made) {
+      made.values[u.mode] = u.value
+      continue
+    }
     const k = `${key(u.collection, u.name)}\u0000${u.mode}`
     if (same(capturedVars.get(key(u.collection, u.name))?.values[u.mode], u.value)) values.delete(k)
     else values.set(k, { collection: u.collection, name: u.name, mode: u.mode, value: u.value })
   }
   const sorted = [...values].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([, v]) => v)
-  return { agreedVersion: 1, snapshotSha256: captured.sha256, values: sorted, ...(agreed.added ? { added: agreed.added } : {}), ...(agreed.columns ? { columns: agreed.columns } : {}) }
+  const added = fresh.length ? { rawExportSha256: agreed.added?.rawExportSha256 ?? created!.evidence, variables: [...(agreed.added?.variables ?? []), ...fresh] } : agreed.added
+  return { agreedVersion: 1, snapshotSha256: captured.sha256, values: sorted, ...(added ? { added } : {}), ...(agreed.columns ? { columns: agreed.columns } : {}) }
 }
 
 /** Whether a fresh snapshot shows every update exactly. */

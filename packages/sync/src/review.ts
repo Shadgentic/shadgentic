@@ -5,6 +5,7 @@
 
 import { buildModel, consumersFrom, createResolver, impactOf, resolveConfiguration, serializeResolved, type TokenModel } from "@shadgentic/tokens"
 import { runValidation, type InputDocument } from "@shadgentic/validation"
+import { addBindings } from "./addition.ts"
 import { applyProposal, slotKey } from "./apply.ts"
 import { breaksScaleRule, connectedToCode, connectedTokens, NOT_CONNECTED, SCALE_ONLY, scaleRoots, type Json, type Proposal, type Surfaced } from "./proposal.ts"
 
@@ -56,12 +57,18 @@ export function reviewProposal(documents: readonly InputDocument[], proposal: Pr
   const applied = applyProposal(documents.filter((d) => d.path.startsWith("contracts/tokens/")), proposal)
   if (!applied.ok) return { ok: false, stale: applied.stale, conflicts: applied.conflicts, validation: [], changes: [], impact: empty, surfaced: proposal.surfaced }
   const replaced = new Map(applied.files.map((f) => [f.path, f.content]))
-  const after = documents.map((d) => (replaced.has(d.path) ? { path: d.path, content: replaced.get(d.path)! } : d))
+  // New tokens get their Figma and CSS variables in the bindings.
+  const bound = addBindings(
+    documents.map((d) => (replaced.has(d.path) ? { path: d.path, content: replaced.get(d.path)! } : d)),
+    proposal.changes,
+  )
+  const after = bound.documents
   const run = runValidation([...after])
-  const tokenById = new Map(parse(documents, "contracts/tokens/").flatMap((d) => (d.tokens as Obj[]).map((t) => [t.id as string, t] as const)))
-  const roots = scaleRoots(tokenById.values())
+  const tokenById = new Map(parse(after, "contracts/tokens/").flatMap((d) => (d.tokens as Obj[]).map((t) => [t.id as string, t] as const)))
+  const roots = scaleRoots(parse(documents, "contracts/tokens/").flatMap((d) => d.tokens as Obj[]))
   const connected = connectedTokens(documents)
   const validation = [
+    ...bound.problems,
     ...run.report.diagnostics.filter((d) => d.severity === "error").map((d) => `${d.code} ${d.path}#${d.pointer} ${d.message}`),
     // Proposals from outside (a file, an older Studio) can still name one: never approvable.
     ...[...new Set(proposal.changes.map((c) => c.token))].filter((id) => !connectedToCode(tokenById.get(id) ?? {}, connected)).map((id) => `${id}: ${NOT_CONNECTED}`),

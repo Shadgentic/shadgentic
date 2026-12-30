@@ -14,6 +14,7 @@
 //                                                          your own pull request (a shadgentic/ branch pushed with your git), then
 //                                                          waits for the design approval and the merge, and goes back to main, pulled
 //   shadgentic propose --token <token> (--value <css> | --alias <token>) -m "<why>" [-t "<title>"] [--dry-run]
+//   shadgentic propose --new-token <token> --value <css> -m "<why>" [-t "<title>"] [--dry-run]
 //   shadgentic propose --finish                          waits for a proposal you stopped waiting for, then goes back and pulls
 //   shadgentic propose --restore                         after proposals sent by an earlier CLI merge, put the token classes back
 
@@ -255,7 +256,14 @@ if (command === "init") {
   let lines: string[]
   let edits: StylesheetEdit[] = []
   const token = opt("--token")
-  if (token) {
+  const added = opt("--new-token")
+  if (added) {
+    const value = opt("--value")
+    if (!value) fail("Give the new token its value: --value <css>, for example --value 2.75rem.")
+    requests = [{ token: tokenId(added), value: value!, new: true }]
+    title = `${added.replace(/^sg\.token\./, "")}: new token, ${value}`
+    lines = [title]
+  } else if (token) {
     const value = opt("--value")
     const alias = opt("--alias")
     if (!value === !alias) fail("Give the token either --value <css> or --alias <token>.")
@@ -367,6 +375,6 @@ if (command === "init") {
   const followed = await following(WAITING, project, pending, code, false, true)
   process.exit(followed === "stopped" ? 1 : 0)
 } else {
-  process.stderr.write('usage: shadgentic init <directory> [--style radix-nova|base-nova] [--name <package name>] | add <component...> | check [directory] [--fix] | adopt [directory] [--write] [--all] | login | propose [-m "<why>"] [--all | --only 1,3] [--dry-run] | propose --finish | propose --restore\n')
+  process.stderr.write('usage: shadgentic init <directory> [--style radix-nova|base-nova] [--name <package name>] | add <component...> | check [directory] [--fix] | adopt [directory] [--write] [--all] | login | propose [-m "<why>"] [--all | propose --new-token <token> --value <css> -m "<why>" | --only 1,3] [--dry-run] | propose --finish | propose --restore\n')
   process.exit(2)
 }

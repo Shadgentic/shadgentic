@@ -6,7 +6,9 @@
 
 import { parseCssValue } from "@shadgentic/tokens"
 import { convert } from "@shadgentic/tokens"
+import { newStepProblem } from "./addition.ts"
 import { slotKey } from "./apply.ts"
+import { scaleOf } from "./tailwind-adapter.ts"
 import type { TokenSetFile } from "./figma.ts"
 import { connectedToCode, digestText, NOT_CONNECTED, SCALE_ONLY, scaleRoots, takesValue, withId, type Change, type Json, type Intent, type Proposal } from "./proposal.ts"
 
@@ -22,6 +24,8 @@ export interface CodeChangeRequest {
   alias?: string
   /** Required to give a slot that follows another token its own value: never implied. */
   detach?: boolean
+  /** Adds the token, a new step of a scale (addition.ts), with `value`: never implied, so a typo can't add one. */
+  new?: boolean
 }
 
 /** A hex color as designers write it (#rgb, #rgba, #rrggbb, #rrggbbaa), as an sRGB color value. */
@@ -52,6 +56,7 @@ export function literalFromCss(value: string, type: string, current: Obj): { ok:
     if (unit !== "px") return { ok: false, error: `the slot's unit is ${unit}; only px literals are supported` }
     return { ok: true, literal: { literal: { dimension: { value: f(px), unit: "px" } } } }
   }
+  if (type === "number" && v.type === "number") return { ok: true, literal: { literal: { number: f(v.number) } } }
   return { ok: false, error: `a ${v.type} value cannot change a ${type} token` }
 }
 
@@ -69,8 +74,28 @@ export function proposeFromCode(input: { tokenSets: readonly TokenSetFile[]; req
       errors.push(`${label}: give either a value or a token to follow`)
       continue
     }
+    if (req.new) {
+      if (found) errors.push(`${label}: the token exists already`)
+      const problem = found ? undefined : newStepProblem(req.token)
+      if (problem) errors.push(`${label}: ${problem}`)
+      if (found || problem) continue
+      if (req.select || req.alias !== undefined) {
+        errors.push(`${label}: a new step takes a value of its own, in one definition`)
+        continue
+      }
+      const family = scaleOf(req.token)!.family
+      const sibling = [...all.values()].find((x) => (x.token.id as string).startsWith(`${family}.`))
+      const lit = sibling ? literalFromCss(req.value!, sibling.token.type, sibling.token.value ?? {}) : { ok: false as const, error: "no step of its scale exists" }
+      if (!lit.ok) {
+        errors.push(`${label}: ${lit.error}`)
+        continue
+      }
+      changes.push({ token: req.token, tokenSet: sibling!.path, before: null, after: lit.literal })
+      touched.add(sibling!.path)
+      continue
+    }
     if (!found) {
-      errors.push(`${label}: no such token`)
+      errors.push(`${label}: no such token (to add it as a new step of its scale: --new-token)`)
       continue
     }
     const { token, path } = found
@@ -130,6 +155,8 @@ export function proposeFromCode(input: { tokenSets: readonly TokenSetFile[]; req
  */
 export function revertProposal(input: { proposal: Proposal; tokenSets: readonly TokenSetFile[]; commit: string; author: string }): { ok: true; proposal: Proposal } | { ok: false; errors: string[] } {
   const errors: string[] = []
+  // shortcut: removing tokens isn't supported yet, so a change that added one can't be undone here; build it with token removal.
+  if (input.proposal.changes.some((c) => c.before === null)) return { ok: false, errors: ["this change added a token, and removing tokens isn't supported yet"] }
   const tokens = new Map(input.tokenSets.flatMap((f) => (JSON.parse(f.content).tokens as Obj[]).map((t) => [t.id as string, t] as const)))
   const changes: Change[] = input.proposal.changes.map((c) => {
     const t = tokens.get(c.token)

@@ -7,3 +7,5 @@ export { addArgs, APP_PATHS, appFiles, componentsJson, STYLES, type Style } from
 export { init, initFiles, KEPT_IF_PRESENT, setupFiles, type InitOptions } from "./init.ts"
 export { copyTemplate, makeTemplate, withoutLibraryIdentity } from "./template.ts"
 export { onlyTokenClasses } from "./propose.ts"
+export { PLUGIN_FILES, PLUGIN_FOLDER } from "./plugin.ts"
+export { unzip, zip } from "./zip.ts"

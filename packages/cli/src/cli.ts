@@ -8,6 +8,8 @@
 //   shadgentic check [directory] [--fix]                   verify contracts and stylesheet (--fix first writes stylesheet edits to the contracts); warns when Figma is behind
 //   shadgentic adopt [directory] [--write] [--all]         move a shadcn/ui project's components onto Shadgentic, keeping its changes
 //   shadgentic login                                       sign in to Studio in your browser
+//   shadgentic plugin [folder]                             get the Figma plugin from Studio into a folder (default ~/Shadgentic/Figma plugin),
+//                                                          to import in Figma until it is on Figma Community; again: updates it
 //   shadgentic status [--all]                              your latest requests in Studio and where each is (rejected: the reviewer's
 //                                                          message); --all: everyone's
 //   shadgentic propose [-m "<why>"] [-t "<title>"] [--all | --only 1,3] [--dry-run]
@@ -33,6 +35,7 @@ import { componentChanges, openPage, proposalFor, restore, savedCode, send, sign
 import { check, fix } from "./check.ts"
 import { init } from "./init.ts"
 import { spin, stopSpinning } from "./spinner.ts"
+import { defaultPluginFolder, downloadPlugin, pluginSteps } from "./plugin.ts"
 import { announceRejections, listRequests, statusText } from "./status.ts"
 import { makeTemplate } from "./template.ts"
 
@@ -221,6 +224,15 @@ if (command === "init") {
   io.stop()
   if (!r.ok) fail(`Not signed in: ${r.reason} Run \`shadgentic login\` to try again.`)
   process.stdout.write(`Signed in. Proposals go to ${r.studio}.\n`)
+} else if (command === "plugin") {
+  const folder = resolve(positional[0] ?? defaultPluginFolder())
+  // Signed in: the plugin from that Studio; else the hosted one (or SHADGENTIC_STUDIO).
+  const code = savedCode()
+  const turn = spin("Downloading the Figma plugin…")
+  const got = await downloadPlugin(code ? studioFor(code) : (process.env.SHADGENTIC_STUDIO ?? "https://studio.shadgentic.com"), folder)
+  turn.stop()
+  if (!got.ok) fail(got.reason)
+  process.stdout.write(pluginSteps(folder, got.version))
 } else if (command === "status") {
   const code = savedCode()
   if (!code) fail("Sign in to Studio first: shadgentic login")
@@ -393,6 +405,6 @@ if (command === "init") {
   const followed = await following(WAITING, project, pending, code, false, true)
   process.exit(followed === "stopped" ? 1 : 0)
 } else {
-  process.stderr.write('usage: shadgentic init <directory> [--style radix-nova|base-nova] [--name <package name>] | add <component...> | check [directory] [--fix] | adopt [directory] [--write] [--all] | login | status [--all] | propose [-m "<why>"] [--all | --only 1,3] [--dry-run] | propose --token <token> (--value <css> | --alias <token>) -m "<why>" | propose --new-token <token> --value <css> -m "<why>" | propose --finish | propose --restore\n')
+  process.stderr.write('usage: shadgentic init <directory> [--style radix-nova|base-nova] [--name <package name>] | add <component...> | check [directory] [--fix] | adopt [directory] [--write] [--all] | login | plugin [folder] | status [--all] | propose [-m "<why>"] [--all | --only 1,3] [--dry-run] | propose --token <token> (--value <css> | --alias <token>) -m "<why>" | propose --new-token <token> --value <css> -m "<why>" | propose --finish | propose --restore\n')
   process.exit(2)
 }

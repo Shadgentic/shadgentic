@@ -177,6 +177,15 @@ Back on main, pulled 3 commits: your Card radius change and 2 others.`}
         </p>
         <CopyableCode code="npx shadgentic propose --restore" language="bash" />
       </ArticleSection>
+      <ArticleSection title="plugin">
+        <p>
+          Gets the Figma plugin from Studio into a folder, until the plugin is on Figma Community. The first time, import it in the Figma desktop
+          app: Plugins, then Development, then <strong>Import plugin from manifest…</strong>, and pick <code>manifest.json</code> in that folder.
+          Run it again to update: Figma uses the new version the next time you open the plugin. Without a folder it uses{" "}
+          <code>~/Shadgentic/Figma plugin</code>. Designers can download the same plugin from Studio (Settings, Figma plugin).
+        </p>
+        <CopyableCode code="npx shadgentic plugin [folder]" language="bash" />
+      </ArticleSection>
       <ArticleSection title="status">
         <p>
           Your latest requests in Studio and where each one is: waiting for review, approved, merged, rejected or out of date. A rejected request

@@ -123,6 +123,14 @@ export function redeclare(css: string, selector: string, name: string, text: str
   return css.slice(0, range.start) + css.slice(range.start, range.end).replace(decl, (_, a: string, _v: string, b: string) => `${a}${text}${b}`) + css.slice(range.end)
 }
 
+/** The stylesheet with a declaration added at the end of one block, indented like the others there. */
+function declare(css: string, selector: string, name: string, text: string): string {
+  const range = blockRange(css, selector)!
+  const body = css.slice(range.start, range.end)
+  const indent = /\n([ \t]+)--/.exec(body)?.[1] ?? "  "
+  return `${css.slice(0, range.start)}${body.replace(/\s*$/, "")}\n${indent}${name}: ${text};\n${css.slice(range.end)}`
+}
+
 export function writeGovernedCss(css: string, codeBinding: Obj, before: readonly InputDocument[], after: readonly InputDocument[]): CssResult {
   const r = { before: canonicalResolvers(modelOf(before)), after: canonicalResolvers(modelOf(after)) }
   const follows = followers(modelOf(after), codeBinding)
@@ -149,7 +157,18 @@ export function writeGovernedCss(css: string, codeBinding: Obj, before: readonly
       const selector = mode === "dark" && !customProperties(out, BLOCK.dark).has(name) ? BLOCK.light : BLOCK[mode]
       if (selector !== BLOCK[mode]) {
         const light = r.after.light?.resolve(m.token)
-        if (light?.status !== "resolved" || !sameDeclared(m, light.value, r.after.light, now.value, r.after.dark)) surfaced.push(`${name} (dark): needs its own .dark declaration, which the stylesheet does not have`)
+        if (light?.status === "resolved" && sameDeclared(m, light.value, r.after.light, now.value, r.after.dark)) continue
+        // The value now differs in dark: .dark gains its own declaration, written as :root writes it.
+        const target = follows(m, "dark")
+        const root = customProperties(out, BLOCK.light).get(name)
+        const vars = new Map([...customProperties(out, BLOCK.light), ...customProperties(out, BLOCK.dark)])
+        const text = target ? `var(${target})` : root !== undefined && !/var\(|calc\(/.test(root) ? exactText(m, now.value, r.after.dark, root, vars) : undefined
+        if (!text || !blockRange(out, BLOCK.dark)) {
+          surfaced.push(`${name} (dark): needs its own .dark declaration, which the stylesheet does not have`)
+          continue
+        }
+        out = declare(out, BLOCK.dark, name, text)
+        edits.push({ selector: BLOCK.dark, name, token: m.token, before: "", after: text })
         continue
       }
       const declared = customProperties(out, selector).get(name)

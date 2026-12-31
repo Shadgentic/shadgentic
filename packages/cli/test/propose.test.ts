@@ -9,7 +9,7 @@ import { applyProposal, readSpecification, tokenSetsOf } from "@shadgentic/sync"
 import { beforeAll, describe, expect, it } from "vitest"
 import { adoptData } from "../scripts/adopt-data.ts"
 import { classResolver, init, makeTemplate, type AdoptData } from "../src/index.ts"
-import { changesOf, componentChanges, proposalFor, restore, studioFor, stylesheetChanges, variantOf } from "../src/propose.ts"
+import { changesOf, componentChanges, lineClasses, proposalFor, restore, studioFor, stylesheetChanges, variantOf } from "../src/propose.ts"
 
 const reference = new URL("../../specification", import.meta.url).pathname
 const spec = readSpecification(reference)
@@ -80,6 +80,19 @@ describe("one component", () => {
     const c = changesOf("button", theirs, theirs.replace("rounded-button-radius border-button-border-width", "rounded-[7px] border-button-border-width"), r)
     expect(c.proposals).toEqual([])
     expect(c.unmapped.map((u) => u.why)).toEqual([expect.stringContaining("rounded-[7px] isn't on the design system's scale")])
+    // Parentheses and commas inside the brackets belong to the class (found on a real project).
+    const fn = changesOf("button", theirs, theirs.replace("rounded-button-radius border-button-border-width", "rounded-button-radius max-md:pb-[max(env(safe-area-inset-bottom),1rem)] border-button-border-width"), r)
+    expect(fn.unmapped.map((u) => u.why)).toEqual([expect.stringMatching(/^max-md:pb-\[max\(env\(safe-area-inset-bottom\),1rem\)\] isn't on the design system's scale/)])
+  })
+
+  it("reads classes from a line's strings only: a comment or text is a markup or text change", () => {
+    expect(lineClasses(`  "[&_svg:not([class*='size-'])]:size-4 rounded-lg", // the icon's size`)).toEqual(["[&_svg:not([class*='size-'])]:size-4", "rounded-lg"])
+    expect(lineClasses(`{/* a "quoted" note */} <span className="sr-only">Close</span>`)).toEqual(["sr-only"])
+    const theirs = data.styles["base-nova"]!.button!.shadgentic
+    const line = theirs.split("\n").find((l) => l.includes("rounded-button-radius"))!
+    const why = (yours: string) => changesOf("button", theirs, yours, r).unmapped.map((u) => u.why)
+    expect(why(theirs.replace(line, `${line} // don't round these`))).toEqual(["markup or text changed, not a class, so it stays a code change."])
+    expect(why(theirs.replace(line, `// Buttons follow the brand's radius.\n${line}`))).toEqual(["markup or text changed, not a class, so it stays a code change."])
   })
 })
 
@@ -152,6 +165,10 @@ describe("a project", { timeout: 120_000 }, () => {
       ["--base-font-size-lg", "sg.token.base.font-size.lg", "1.25rem"],
     ].sort((a, b) => css.indexOf(`${a[0]}:`) - css.indexOf(`${b[0]}:`)))
     expect(found.refused).toEqual([{ name: "--sg-button-size-sm-radius", dark: false, now: "0.75rem", reason: "not a scale value, not proposed" }])
+    // A colour with transparency says which tokens it can follow instead.
+    writeFileSync(sheet, edited.replace(/(--sg-dialog-overlay-color: )[^;]+;/, "$1oklch(1 0 0 / 0.8);"))
+    expect(stylesheetChanges(project).refused.find((x) => x.name === "--sg-dialog-overlay-color")?.reason).toBe("not a scale value, not proposed. A colour with transparency follows an alpha token, the colour at that opacity: npx shadgentic propose --token sg.token.sg-component.dialog.overlay.color --alias sg.token.semantic.alpha.background.80")
+    writeFileSync(sheet, edited)
 
     // From the command line: one numbered list, sent as one proposal; without a terminal the reason must be given.
     const cli = (...a: string[]) => spawnSync(process.execPath, [new URL("../src/cli.ts", import.meta.url).pathname, "propose", "--dir", project, ...a], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] })

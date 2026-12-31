@@ -12,7 +12,7 @@ import { homedir, tmpdir } from "node:os"
 import { basename, dirname, join } from "node:path"
 import { CANONICAL, COLOR_MODE, connectedTokens, governedStylesheet, literalFromCss, modelOf, MODES, proposeFromCode, readConfig, readSpecification, scaleRoots, takesValue, tokenSetsOf, type CodeChangeRequest, type Intent, type Proposal } from "@shadgentic/sync"
 import { compareValues, customProperties, parseCssValue, resolveConfiguration } from "@shadgentic/tokens"
-import { classes, minus, projectOf, type AdoptData, type TokenProposal } from "./adopt.ts"
+import { classes, classResolver, minus, projectOf, type AdoptData, type TokenProposal } from "./adopt.ts"
 
 export interface ComponentChanges {
   /** Class swaps that are token changes. */
@@ -65,6 +65,15 @@ export function variantOf(text: string, line: string): { group: string; name: st
   return { group, name: /^\s*["']?([\w-]+)/.exec(lines[at]!)![1]! }
 }
 
+/**
+ * The classes on a line of a component: the words in its strings, comments left out. A comment or the
+ * text between tags has none, so changing it is a markup or text change, never "isn't a token".
+ */
+export function lineClasses(line: string): string[] {
+  const code = line.replace(/\{?\/\*.*?\*\/\}?/g, " ").replace(/(^|[\s,;)}\]])\/\/.*$/, "$1")
+  return [...code.matchAll(/(["'`])((?:(?!\1).)*)\1/g)].flatMap((m) => classes(m[2]!))
+}
+
 /** Where a change sits (the component, its file as the project has it, the changed line), for saying why a class added there can't become a token change. */
 interface Where {
   component: string
@@ -76,11 +85,11 @@ interface Where {
 function addedNextToOwn(cls: string, where: Where, r: Resolver): string | undefined {
   const key = r.key(cls)
   const own = (c: string) => key !== undefined && r.key(c) === key && !!r.token(c)?.startsWith(`sg.token.component.${where.component}.`)
-  const beside = classes(where.line).find((c) => c !== cls && own(c))
+  const beside = lineClasses(where.line).find((c) => c !== cls && own(c))
   if (beside) return `${cls} was added next to ${beside}, the component's own token class for the same thing, so there's no token to change. To change the token, replace ${beside} with ${cls}.`
   const variant = variantOf(where.text, where.line)
-  const base = variant ? where.text.split("\n").find((l) => classes(l).some(own) && !variantOf(where.text, l)) : undefined
-  const token = base ? classes(base).find(own) : undefined
+  const base = variant ? where.text.split("\n").find((l) => lineClasses(l).some(own) && !variantOf(where.text, l)) : undefined
+  const token = base ? lineClasses(base).find(own) : undefined
   if (!variant || !token) return undefined
   const name = where.component.replace(/-/g, " ")
   const property = r.token(token)!.split(".").at(-1)!.replace(/-/g, " ")
@@ -101,8 +110,8 @@ function whyNot(left: string[], removed: string[], r: Resolver, where: Where): s
 export function changesOf(component: string, theirs: string, yours: string, r: Resolver): ComponentChanges {
   const out: ComponentChanges = { proposals: [], unmapped: [] }
   for (const [t, y] of changedLines(theirs, yours)) {
-    const removed = minus(classes(t), classes(y))
-    const added = minus(classes(y), classes(t))
+    const removed = minus(lineClasses(t), lineClasses(y))
+    const added = minus(lineClasses(y), lineClasses(t))
     const left: string[] = []
     for (const a of added) {
       const key = r.key(a)
@@ -209,7 +218,9 @@ export function stylesheetChanges(project: string): StylesheetChanges {
         continue
       }
       if (!takesValue(token, roots)) {
-        refuse("not a scale value, not proposed")
+        // A colour with transparency (oklch(1 0 0 / 0.8)) is one of the alpha tokens: the page background at 80%.
+        const alpha = token.type === "color" && /\/\s*[\d.]+%?\s*\)\s*$/.test(now)
+        refuse(alpha ? `not a scale value, not proposed. A colour with transparency follows an alpha token, the colour at that opacity: npx shadgentic propose --token ${m.token} --alias sg.token.semantic.alpha.background.80` : "not a scale value, not proposed")
         continue
       }
       const current = (token.value ?? token.values?.[0]?.value ?? {}) as Parameters<typeof literalFromCss>[2]
@@ -274,15 +285,54 @@ export function restore(project: string, data: AdoptData): { restored: TokenProp
         out.waiting.push(p)
         continue
       }
-      const line = now.get(p.line!) ?? p.line!
-      const back = swapClass(line, cls, was)
-      text = text.replace(line, back)
-      now.set(p.line!, back)
       out.restored.push(p)
     }
-    writeFileSync(file, text)
+    writeFileSync(file, swapBack(text, out.restored.filter((p) => p.component === component)))
   }
   return out
+}
+
+/** `text` with each proposal's value class put back on its token class, on the line it changed; a line `text` doesn't have is left. */
+export function swapBack(text: string, proposals: readonly TokenProposal[]): string {
+  const now = new Map<string, string>()
+  for (const p of proposals) {
+    const [was, cls] = p.because.split(" → ") as [string, string]
+    const line = now.get(p.line!) ?? p.line!
+    const back = swapClass(line, cls, was)
+    text = text.replace(line, back)
+    now.set(p.line!, back)
+  }
+  return text
+}
+
+/**
+ * Why `after` isn't `before` with some classes put back on the token class of one of `tokens` (none: it
+ * is). Studio's check on a component the developer had committed with a value class, which `propose`
+ * puts back on its token class in the same pull request.
+ */
+export function onlyTokenClasses(project: string, before: string, after: string, tokens: readonly string[]): string | undefined {
+  const { spec, readableOf } = designSystem(project)
+  const r = classResolver(spec.codeBinding, spec.documents)
+  const changed = (cls: string) => {
+    const t = r.token(cls)
+    return !!t && (tokens.includes(t) || tokens.includes(readableOf(t, false)) || tokens.includes(readableOf(t, true)))
+  }
+  const [a, b] = [before.split("\n"), after.split("\n")]
+  if (a.length !== b.length) return "it adds or removes lines"
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] === b[i]) continue
+    const removed = minus(lineClasses(a[i]!), lineClasses(b[i]!))
+    const added = minus(lineClasses(b[i]!), lineClasses(a[i]!))
+    let line = a[i]!
+    for (const cls of added) {
+      const was = removed.find((x) => r.key(x) !== undefined && r.key(x) === r.key(cls))
+      if (!was || !changed(cls)) return `line ${i + 1} changes more than a class going back to its token class`
+      removed.splice(removed.indexOf(was), 1)
+      line = swapClass(line, was, cls)
+    }
+    if (removed.length || line !== b[i]) return `line ${i + 1} changes more than a class going back to its token class`
+  }
+  return undefined
 }
 
 /**

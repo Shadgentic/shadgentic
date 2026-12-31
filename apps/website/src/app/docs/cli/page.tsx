@@ -81,6 +81,10 @@ export default function CliPage() {
           Base UI (<code>base-nova</code>) or Radix (<code>radix-nova</code>), whose components stay on Radix.
         </p>
         <CopyableCode code="npx shadgentic adopt [directory] [--write] [--all]" language="bash" />
+        <p>
+          <code>adopt</code> is for components that started as shadcn/ui&apos;s own files. A component you added from Shadgentic and then edited
+          is already Shadgentic&apos;s: <code>propose</code> finds your edits and sends the token changes among them for review.
+        </p>
       </ArticleSection>
       <ArticleSection title="login">
         <p>

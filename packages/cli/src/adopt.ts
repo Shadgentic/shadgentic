@@ -73,7 +73,26 @@ export function classResolver(codeBinding: Obj, documents: Parameters<typeof the
 }
 
 type Resolver = ReturnType<typeof classResolver>
-export const classes = (text: string) => text.match(/[^\s"'`{}(),]+/g) ?? []
+/** The class-like words of a text. An arbitrary value stays one class, brackets and all: max-md:pb-[max(env(safe-area-inset-bottom),1rem)], [&_svg:not([class*='size-'])]:size-4. */
+export function classes(text: string): string[] {
+  const out: string[] = []
+  let word = ""
+  let depth = 0
+  for (const ch of text) {
+    // Tailwind classes have no whitespace, so whitespace always ends one (an unclosed "[" included).
+    if (/\s/.test(ch) || (depth === 0 && /["'`{}(),]/.test(ch))) {
+      if (word) out.push(word)
+      word = ""
+      depth = 0
+      continue
+    }
+    if (ch === "[") depth++
+    else if (ch === "]" && depth > 0) depth--
+    word += ch
+  }
+  if (word) out.push(word)
+  return out
+}
 export const minus = (a: string[], b: string[]) => {
   const rest = [...b]
   return a.filter((x) => {

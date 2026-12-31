@@ -6,3 +6,4 @@ export { CONFIG_FILE, DEFAULT_CONFIG, parseConfig, readConfig, type Config } fro
 export { addArgs, APP_PATHS, appFiles, componentsJson, STYLES, type Style } from "./app.ts"
 export { init, initFiles, KEPT_IF_PRESENT, setupFiles, type InitOptions } from "./init.ts"
 export { copyTemplate, makeTemplate, withoutLibraryIdentity } from "./template.ts"
+export { onlyTokenClasses } from "./propose.ts"

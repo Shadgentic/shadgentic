@@ -11,7 +11,7 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { isAbsolute, join, relative } from "node:path"
 import { changeFiles, layoutOf, readSpecification, redeclare, type Proposal } from "@shadgentic/sync"
 import { projectOf, type AdoptData } from "./adopt.ts"
-import { componentChanges, requestStatus, restore, type StylesheetEdit } from "./propose.ts"
+import { componentChanges, requestStatus, restore, swapBack, type StylesheetEdit } from "./propose.ts"
 import { markAnnounced } from "./status.ts"
 
 /** A proposal on its way: what `propose --finish` needs to put the developer back. */
@@ -104,13 +104,17 @@ export function branchName(project: string, title: string, id: string) {
 
 /**
  * Commits the change in its final form on `branch` and pushes it: the files Studio would write, and the
- * components back on their token classes. On any failure the developer is back where they started, with
- * their edit; nothing else in their working tree is touched.
+ * components back on their token classes. A value class already committed on the start branch goes back
+ * on its token class in the same commit (else main keeps overriding the token after the merge). On any
+ * failure the developer is back where they started, with their edit; nothing else in their working tree
+ * is touched.
  */
 export function commitChange(project: string, o: { branch: string; files: { path: string; content: string }[]; message: string; data?: AdoptData }): { ok: true; head: string; originals: Record<string, string>; left: Record<string, string>; start: string } | { ok: false; reason: string } {
   const start = git(project, "symbolic-ref", "--short", "HEAD").out
   const read = (path: string) => (existsSync(join(project, path)) ? readFileSync(join(project, path), "utf8") : null)
   const paths = o.files.map((f) => f.path)
+  /** Components committed with a value class: as committed, back on the token class (their other uncommitted edits stay out), and as the working tree has them. */
+  const finals: { path: string; content: string; working: string }[] = []
   // Everything this writes, as it was: put back on failure.
   const before = new Map<string, string | null>(paths.map((p) => [p, read(p)]))
   const originals: Record<string, string> = {}
@@ -142,9 +146,21 @@ export function commitChange(project: string, o: { branch: string; files: { path
   // The components go back on their token classes, which now follow the new values.
   if (o.data) {
     try {
-      restore(project, o.data)
+      const { restored } = restore(project, o.data)
+      const { dir } = projectOf(project, o.data, "propose")
+      for (const component of new Set(restored.map((p) => p.component))) {
+        const path = relative(project, join(dir.ui, `${component}.tsx`)).split("\\").join("/")
+        const committed = spawnSync("git", ["show", `HEAD:${path}`], { cwd: project, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 })
+        if (committed.status !== 0) continue
+        const content = swapBack(committed.stdout, restored.filter((p) => p.component === component))
+        if (content !== committed.stdout) finals.push({ path, content, working: read(path)! })
+      }
     } catch (e) {
       return back(`Couldn't put the components back on their token classes: ${(e as Error).message}`)
+    }
+    for (const f of finals) {
+      writeFileSync(join(project, f.path), f.content)
+      paths.push(f.path)
     }
   }
   const add = git(project, "add", "--", ...paths)
@@ -159,7 +175,7 @@ export function commitChange(project: string, o: { branch: string; files: { path
   const head = git(project, "rev-parse", "HEAD").out
   // Studio checks these files byte for byte: what was committed must be exactly what was written, and nothing else.
   const extra = git(project, "diff", "--name-only", `${start}`, "HEAD").out.split("\n").filter((p) => p && !paths.includes(p))
-  const changed = o.files.filter((f) => spawnSync("git", ["show", `HEAD:${f.path}`], { cwd: project, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }).stdout !== f.content).map((f) => f.path)
+  const changed = [...o.files, ...finals].filter((f) => spawnSync("git", ["show", `HEAD:${f.path}`], { cwd: project, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }).stdout !== f.content).map((f) => f.path)
   if (changed.length || extra.length) {
     const layout = layoutOf(project)
     const who = hooksOf(project) ? `Your commit ${hooksOf(project)}` : "Something in your git setup (a commit hook or a .gitattributes filter)"
@@ -171,6 +187,7 @@ export function commitChange(project: string, o: { branch: string; files: { path
       ].join("\n"),
     )
   }
+  for (const f of finals) writeFileSync(join(project, f.path), f.working)
   const push = git(project, "push", "--quiet", "-u", "origin", o.branch)
   if (!push.ok) return back(`Couldn't push ${o.branch}: ${push.err}`)
   const left = Object.fromEntries(Object.keys(originals).map((p) => [p, read(p) ?? ""]))

@@ -320,7 +320,7 @@ if (command === "init") {
       })),
     ]
     if (!list.length) {
-      process.stdout.write("No token changes in your components or stylesheet: they match Shadgentic's, apart from what's listed above.\n")
+      process.stdout.write(`No token changes in your components or stylesheet: they match Shadgentic's${found.unmapped.length || sheet.refused.length ? ", apart from what's listed above" : ""}.\n`)
       process.exit(0)
     }
     list.forEach((p, i) => process.stdout.write(`${i + 1}. ${p.line}\n`))

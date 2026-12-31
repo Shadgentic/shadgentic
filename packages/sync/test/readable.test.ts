@@ -93,12 +93,22 @@ describe("the readable layer for the canonical choice", () => {
     const p = proposeFromCode({ tokenSets: tokenSetsOf(flipped), requests: [{ token: "sg.token.sg-component.dialog.overlay.color", alias: "sg.token.semantic.alpha.background.80" }], commit: "0".repeat(40), author: "test", connected: connectedTokens(flipped) })
     if (!p.ok) throw new Error(p.errors.join("\n"))
     const r = reviewProposal(flipped, p.proposal)
-    expect(writeGovernedCss(sheet.css, binding, flipped, r.applied!).surfaced.join()).toContain("needs its own .dark declaration")
-    const out = stylesheetAfter(sheet.css, binding, flipped, r.applied!)
-    expect(out.surfaced).toEqual([])
-    expect(out.edits.filter((e) => e.name === "--sg-dialog-overlay-color").map((e) => e.selector).sort()).toEqual([".dark", ":root"])
     const all = new Set((binding.tokens as Obj[]).map((m) => m.token as string))
-    expect(verifyCss(out.css, binding, r.applied!, all)).toEqual([])
+    // Generated again, and written declaration by declaration into a stylesheet with lines of its own: .dark gains the declaration.
+    for (const css of [sheet.css, `/* ours */\n${sheet.css}`]) {
+      const out = stylesheetAfter(css, binding, flipped, r.applied!)
+      expect(out.surfaced).toEqual([])
+      expect(out.edits.filter((e) => e.name === "--sg-dialog-overlay-color").map((e) => e.selector).sort()).toEqual([".dark", ":root"])
+      expect(verifyCss(out.css, binding, r.applied!, all)).toEqual([])
+    }
+    const written = writeGovernedCss(sheet.css, binding, flipped, r.applied!)
+    expect(written.edits.find((e) => e.selector === ".dark" && e.name === "--sg-dialog-overlay-color")).toMatchObject({ before: "" })
+    // In Figma the Components collection has one column: the variable follows the Mode variable, which differs in dark.
+    const types = new Map(tokenSetsOf(flipped).flatMap((f) => (JSON.parse(f.content).tokens as Obj[]).map((t) => [t.id as string, t.type as string])))
+    expect(figmaUpdates(p.proposal, figmaBinding, file.collections, types)).toEqual({
+      updates: [{ token: "sg.token.sg-component.dialog.overlay.color", collection: "Shadgentic – Components", name: "dialog/overlay/color", mode: "Value", value: { alias: { collection: "Mode", name: "alpha/background/80" } } }],
+      surfaced: [],
+    })
   })
 
   it("lets a component follow a step of Tailwind's own scale (rounded-full, a palette colour), and its declaration follows that step's variable", () => {

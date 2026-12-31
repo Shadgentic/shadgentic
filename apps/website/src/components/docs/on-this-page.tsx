@@ -34,7 +34,7 @@ export function OnThisPage({ items }: { items: readonly (readonly [id: string, l
   }, [items])
   return (
     // Not stuck, the bar sits where it did (its pt-12 is offset by -mt-12, so it starts where the header ends); stuck under the 68 px header, its links are at 116 px.
-    <nav aria-label="On this page" className="sticky top-17 z-30 -mt-12 -mb-6 flex gap-x-4 overflow-x-auto border-b bg-background pt-12 pb-3 text-sm whitespace-nowrap">
+    <nav aria-label="On this page" className="no-scrollbar sticky top-17 z-30 -mt-12 -mb-6 flex gap-x-4 overflow-x-auto border-b bg-background pt-12 pb-3 text-sm whitespace-nowrap">
       {items.map(([id, label]) => (
         <a
           key={id}

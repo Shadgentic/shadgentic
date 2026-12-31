@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import {
   ArrowRightIcon,
+  DownloadIcon,
   LanguagesIcon,
   LayersIcon,
   MoonIcon,
@@ -11,10 +12,12 @@ import {
 } from "lucide-react"
 import type { ComponentType, ReactNode } from "react"
 
+import { HeroSteps } from "@/components/home/hero-steps"
 import { Terminal } from "@/components/home/terminal"
-import { DownloadButton, SiteFooter, SiteHeader } from "@/components/site"
+import { SiteFooter, SiteHeader } from "@/components/site"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
+import { FIGMA_FILE_URL, PLUGIN_DOWNLOAD_URL, STUDIO_URL } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 // Measurements follow the Homepage redesign page of the Shadgentic Website Figma file (1440 px frame):
@@ -45,7 +48,7 @@ export default function Home() {
         <OnePlace />
         <FromCode />
         <Library />
-        <Cta />
+        <GetStarted />
       </main>
       <SiteFooter />
     </>
@@ -55,7 +58,9 @@ export default function Home() {
 function Ctas({ className }: { className?: string }) {
   return (
     <div className={cn("flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center", className)}>
-      <DownloadButton />
+      <Link href="#get-started" className={cn(buttonVariants({ size: "lg" }))}>
+        Get started free
+      </Link>
       <Link href="/docs/components" className={cn(buttonVariants({ variant: "outline", size: "lg" }))}>
         Explore components
         <ArrowRightIcon data-icon="inline-end" />
@@ -70,10 +75,16 @@ function Heading({ children, className }: { children: ReactNode; className?: str
 
 const br = <br className="hidden md:block" />
 
+const STEPS = [
+  { title: "Designers propose from Figma", text: "Change variables as you always do. The plugin sends the ones you pick to Studio, with a reason." },
+  { title: "Developers propose from code", text: "Change a component’s classes and run shadgentic propose. Only token changes are sent." },
+  { title: "Studio keeps both in sync", text: "One review. Once it’s merged, the code updates and Figma follows." },
+]
+
 function Hero() {
   return (
     <section className={cn(column, "flex flex-col pt-8 md:pt-10")}>
-      <Badge variant="outline" className="self-start md:self-center">Figma library available now · Studio coming soon</Badge>
+      <Badge variant="outline" className="self-start md:self-center">Public Beta · Free while we test</Badge>
       <div className="flex flex-col gap-10 pt-12 md:flex-row md:items-end md:justify-between md:pt-24">
         <div className="flex max-w-155 flex-col gap-5 md:gap-8">
           <h1 className="text-display-hero-sm tracking-tighter md:text-display-hero">
@@ -86,11 +97,7 @@ function Hero() {
           </p>
           <Ctas />
         </div>
-        <ul className="hidden flex-col gap-2 pb-2 text-sm text-muted-foreground md:flex">
-          <li>Designers propose from Figma</li>
-          <li>Developers propose from code</li>
-          <li>Studio keeps both in sync</li>
-        </ul>
+        <HeroSteps steps={STEPS} className="hidden pb-2 md:block" />
       </div>
     </section>
   )
@@ -277,12 +284,84 @@ function Library() {
   )
 }
 
-function Cta() {
+const outline = cn(buttonVariants({ variant: "outline" }))
+const textLink = "text-sm underline underline-offset-4"
+
+/** The three steps to start testing: the Figma file, the plugin, Studio. Each has its link. */
+const START: { title: string; beta?: boolean; text: string; action: ReactNode; more?: ReactNode }[] = [
+  {
+    title: "Get the Figma library",
+    text: "Duplicate the free Shadgentic file from Figma Community. It becomes your design system’s library.",
+    action: (
+      <a href={FIGMA_FILE_URL} className={outline}>
+        Get the Figma file
+        <ArrowRightIcon data-icon="inline-end" />
+      </a>
+    ),
+  },
+  {
+    title: "Add the Figma plugin",
+    beta: true,
+    text: "Download the plugin and import it in the Figma desktop app. It sends the variable changes you pick for review.",
+    action: (
+      <a href={PLUGIN_DOWNLOAD_URL} className={outline}>
+        <DownloadIcon data-icon="inline-start" />
+        Download the plugin
+      </a>
+    ),
+    more: (
+      <Link href="/docs/figma-plugin" className={textLink}>
+        How to add it
+      </Link>
+    ),
+  },
+  {
+    title: "Open Studio",
+    text: "Sign in, connect your GitHub repository and your Figma file, and review your first change.",
+    action: (
+      <a href={STUDIO_URL} className={outline}>
+        Open Studio
+        <ArrowRightIcon data-icon="inline-end" />
+      </a>
+    ),
+    more: (
+      <Link href="/docs/installation" className={textLink}>
+        Installation guide
+      </Link>
+    ),
+  },
+]
+
+function GetStarted() {
   return (
-    <section className={cn(column, "flex flex-col items-center gap-5 py-30 text-center md:gap-6 md:py-50")}>
-      <h2 className="text-display-sm font-normal tracking-tighter text-balance md:text-display-cta">Start with Figma today.</h2>
-      <p className="text-xl text-muted-foreground">Download the free library and design with shadcn/ui in Figma. Studio and the plugin follow.</p>
-      <Ctas className="w-full md:w-auto md:justify-center" />
+    <section id="get-started" className={cn(column, "flex scroll-mt-17 flex-col gap-8 py-30 md:gap-14 md:py-50")}>
+      <div className="flex flex-col items-center gap-5 text-center md:gap-6">
+        <h2 className="text-display-sm font-normal tracking-tighter text-balance md:text-display-cta">Start testing today.</h2>
+        <p className="text-xl text-muted-foreground">Shadgentic is in Public Beta. Everything is free while we test it together.</p>
+      </div>
+      <ol className="grid gap-4 md:grid-cols-3 md:gap-5">
+        {START.map((s, i) => (
+          <li key={s.title} className="flex flex-col gap-3 rounded-panel border p-6">
+            <span className="flex size-8 items-center justify-center rounded-full bg-muted text-sm font-medium">{i + 1}</span>
+            <h3 className="flex items-center gap-2 text-lg font-semibold">
+              {s.title}
+              {s.beta && <Badge variant="secondary">Beta</Badge>}
+            </h3>
+            <p className="text-sm text-muted-foreground">{s.text}</p>
+            <div className="mt-auto flex flex-wrap items-center gap-4 pt-3">
+              {s.action}
+              {s.more}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p className="text-center text-sm text-muted-foreground">
+        Developers start from code with <code className="font-mono">npx shadgentic@latest init my-app</code>, or bring an existing shadcn/ui app
+        over with <code className="font-mono">npx shadgentic adopt</code>.{" "}
+        <Link href="/docs/cli" className="underline underline-offset-4">
+          The CLI
+        </Link>
+      </p>
     </section>
   )
 }

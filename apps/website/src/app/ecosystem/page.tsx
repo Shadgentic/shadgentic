@@ -33,11 +33,11 @@ export const metadata: Metadata = {
 
 const column = "mx-auto w-full max-w-316 px-5 md:px-8"
 type Icon = ComponentType<{ className?: string }>
-type Status = "available" | "soon" | "llms"
+type Status = "available" | "beta" | "llms"
 
 function StatusBadge({ status }: { status: Status }) {
   if (status === "available") return <Badge>Available</Badge>
-  if (status === "soon") return <Badge variant="secondary">Coming soon</Badge>
+  if (status === "beta") return <Badge variant="secondary">Beta</Badge>
   return <Badge variant="outline">llms.txt</Badge>
 }
 
@@ -51,9 +51,9 @@ function IconBox({ icon: Icon, className }: { icon: Icon; className?: string }) 
 
 const PRODUCTS: { id: string; icon: Icon; status: Status; title: string; text: string }[] = [
   { id: "figma-library", icon: FigmaIcon, status: "available", title: "Figma library", text: "shadcn/ui in Figma, built from the code." },
-  { id: "figma-plugin", icon: PlugIcon, status: "soon", title: "Figma plugin", text: "Send variable changes for review." },
-  { id: "studio", icon: LayoutDashboardIcon, status: "soon", title: "Studio", text: "Review a change once. Both sides follow." },
-  { id: "cli", icon: CodeIcon, status: "soon", title: "CLI", text: "Set up, adopt, check and propose." },
+  { id: "figma-plugin", icon: PlugIcon, status: "beta", title: "Figma plugin", text: "Send variable changes for review." },
+  { id: "studio", icon: LayoutDashboardIcon, status: "beta", title: "Studio", text: "Review a change once. Both sides follow." },
+  { id: "cli", icon: CodeIcon, status: "available", title: "CLI", text: "Set up, adopt, check and propose." },
   { id: "ai-agents", icon: SparklesIcon, status: "llms", title: "AI agents", text: "Contracts an agent can read and check." },
 ]
 
@@ -148,7 +148,7 @@ export default function Ecosystem() {
         />
         <Feature
           id="figma-plugin"
-          status="soon"
+          status="beta"
           reverse
           title="Propose changes from Figma."
           lead="Change token values in your file’s variables, review them in the plugin and send the ones you want, with a reason. Nothing changes in code until a reviewer approves."
@@ -157,7 +157,7 @@ export default function Ecosystem() {
         />
         <Feature
           id="studio"
-          status="soon"
+          status="beta"
           title="Review once. Both sides follow."
           lead="Studio is where a team changes its design system. A change proposed from Figma or from code is reviewed once, then the code is updated and Figma follows."
           points={["One inbox for proposals from Figma and code", "Approve a whole change or only part of it", "Every token and component, and where it’s used", "Roles and an audit log for every approval"]}
@@ -165,7 +165,7 @@ export default function Ecosystem() {
         />
         <Feature
           id="cli"
-          status="soon"
+          status="available"
           reverse
           bare
           title="Set up and stay in sync from code."

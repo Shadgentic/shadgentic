@@ -10,7 +10,13 @@ export default function StudioPage() {
       title="Studio"
       description="Studio is where a team changes its design system: a change proposed from Figma or from code is reviewed once, and both sides follow."
     >
-      <p className="rounded-lg border p-4 text-sm text-muted-foreground">Studio is in private beta. A free hosted beta at your-company.shadgentic.com is coming.</p>
+      <p className="rounded-lg border p-4 text-sm text-muted-foreground">
+        Studio is in Public Beta and free while we test it. Sign in at{" "}
+        <a href="https://studio.shadgentic.com" className="underline underline-offset-4">
+          studio.shadgentic.com
+        </a>
+        .
+      </p>
       <ArticleSection title="Before you start">
         <ul>
           <li>
@@ -75,9 +81,8 @@ export default function StudioPage() {
       </ArticleSection>
       <ArticleSection title="Teams">
         <p>
-          In the hosted Studio, Owner, Admin, Reviewer, Contributor and Viewer roles will decide who can propose, review and approve, with an audit
-          log of approvals and role changes. It will connect to your repository through a GitHub App you install, and never hold personal
-          credentials.
+          In the hosted Studio, Owner, Admin, Reviewer, Contributor and Viewer roles decide who can propose, review and approve, with an audit log
+          of approvals and role changes. It connects to your repository through a GitHub App you install, and never holds personal credentials.
         </p>
       </ArticleSection>
     </DocsArticle>

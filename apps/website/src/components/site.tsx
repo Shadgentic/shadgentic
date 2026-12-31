@@ -168,8 +168,10 @@ export function DocsShell({ children }: { children: ReactNode }) {
     <>
       <SiteHeader />
       <div className={cn(container, "flex flex-1 gap-12")}>
-        <aside className="sticky top-17 hidden max-h-svh w-56 shrink-0 self-start overflow-y-auto pt-12 pb-24 md:block">
-          <DocsNav sections={DOCS_NAV} />
+        {/* As tall as the window below the header, with no scrollbar; the list fades out at the bottom. */}
+        <aside className="no-scrollbar sticky top-17 hidden docs-sidebar w-56 shrink-0 self-start overflow-y-auto pt-12 md:block">
+          <DocsNav sections={DOCS_NAV} className="pb-24" />
+          <div aria-hidden className="pointer-events-none sticky bottom-0 -mt-16 h-16 bg-linear-to-t from-background" />
         </aside>
         <main className="min-w-0 flex-1">{children}</main>
       </div>

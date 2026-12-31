@@ -54,7 +54,7 @@ export default function Pricing() {
             <div className="flex flex-col gap-1.5">
               <h2 className="text-lg font-semibold">Everything is free during Beta.</h2>
               <p className="text-sm text-muted-foreground">
-                Use Shadgentic Studio without a subscription or credit card. Every released feature is available during our Public Beta; features marked Upcoming aren’t released yet. After the Beta, a design system starts with a 14-day free trial and then needs a paid plan, and you’ll be notified before any change to your access.
+                Use Shadgentic Studio without a subscription or credit card. Every released feature is available during our Public Beta; features marked Upcoming aren’t released yet. After the Beta, Solo stays free; a team’s design system starts with a 14-day free trial and then needs a paid plan, and you’ll be notified before any change to your access.
               </p>
             </div>
           </div>
@@ -69,7 +69,7 @@ export default function Pricing() {
               We charge for the intelligence and management of your design system, never for owning it. Your contracts, components, patterns and themes stay yours on every plan.
             </p>
           </div>
-          <div className="grid items-start gap-4 md:grid-cols-3 md:gap-5">
+          <div className="grid gap-4 md:grid-cols-3 md:gap-5">
             {FOUNDATION.map(({ icon: Icon, title, text }) => (
               <div key={title} className="flex flex-col gap-3 rounded-panel border p-6">
                 <span className="flex size-10 items-center justify-center rounded-lg bg-muted">

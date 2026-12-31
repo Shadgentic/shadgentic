@@ -25,6 +25,7 @@ export const DOCS_NAV: NavSection[] = [
     items: [
       { title: "Introduction", href: "/docs" },
       { title: "Installation", href: "/docs/installation" },
+      { title: "Figma plugin", href: "/docs/figma-plugin" },
       { title: "CLI", href: "/docs/cli" },
       { title: "Theming", href: "/docs/theming" },
       { title: "Tokens", href: "/docs/tokens" },

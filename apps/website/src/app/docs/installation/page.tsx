@@ -261,9 +261,11 @@ export default function InstallationPage() {
           <Step n={9} title="Register your Figma file">
             <ol className={steps}>
               <li>
-                Get the Shadgentic plugin. Until it&apos;s on Figma Community, download it from Studio (its first page has the button; later it&apos;s in Settings, under Figma plugin) and
-                unzip it, or run <code>npx shadgentic plugin</code>. In the Figma desktop app, choose Plugins, then Development, then{" "}
-                <strong>Import plugin from manifest…</strong>, and pick <code>manifest.json</code> in the Shadgentic folder.
+                Add the Shadgentic plugin to the Figma desktop app: download it and import its <code>manifest.json</code>, as{" "}
+                <Link href="/docs/figma-plugin" className="underline underline-offset-4">
+                  Figma plugin
+                </Link>{" "}
+                explains.
               </li>
               <li>
                 Make a fresh copy of the{" "}

@@ -46,8 +46,11 @@ export default function FigmaPage() {
           <Link href="/docs/studio" className={link}>
             Studio
           </Link>
-          , and values approved there are applied to your file. Library updates, when shadcn/ui changes, will arrive the same way. The plugin is in
-          private beta.
+          , and values approved there are applied to your file. Library updates, when shadcn/ui changes, will arrive the same way. To add it, see{" "}
+          <Link href="/docs/figma-plugin" className={link}>
+            Figma plugin
+          </Link>
+          .
         </p>
       </ArticleSection>
     </DocsArticle>

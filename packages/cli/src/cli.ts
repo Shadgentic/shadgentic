@@ -10,6 +10,8 @@
 //   shadgentic login                                       sign in to Studio in your browser
 //   shadgentic plugin [folder]                             get the Figma plugin from Studio into a folder (default ~/Shadgentic/Figma plugin),
 //                                                          to import in Figma until it is on Figma Community; again: updates it
+//   shadgentic skills [folder]                             write Shadgentic's skills for AI agents into the project (default .claude/skills);
+//                                                          again: updates them
 //   shadgentic status [--all]                              your latest requests in Studio and where each is (rejected: the reviewer's
 //                                                          message); --all: everyone's
 //   shadgentic propose [-m "<why>"] [-t "<title>"] [--all | --only 1,3] [--dry-run]
@@ -36,6 +38,7 @@ import { check, fix } from "./check.ts"
 import { init } from "./init.ts"
 import { spin, stopSpinning } from "./spinner.ts"
 import { defaultPluginFolder, downloadPlugin, pluginSteps } from "./plugin.ts"
+import { SKILLS_FOLDER, skillsText, writeSkills } from "./skills.ts"
 import { announceRejections, listRequests, statusText } from "./status.ts"
 import { makeTemplate } from "./template.ts"
 
@@ -233,6 +236,9 @@ if (command === "init") {
   turn.stop()
   if (!got.ok) fail(got.reason)
   process.stdout.write(pluginSteps(folder, got.version))
+} else if (command === "skills") {
+  const folder = positional[0] ?? SKILLS_FOLDER
+  process.stdout.write(skillsText(folder, writeSkills(resolve(here, "skills"), resolve(folder))))
 } else if (command === "status") {
   const code = savedCode()
   if (!code) fail("Sign in to Studio first: shadgentic login")
@@ -405,6 +411,6 @@ if (command === "init") {
   const followed = await following(WAITING, project, pending, code, false, true)
   process.exit(followed === "stopped" ? 1 : 0)
 } else {
-  process.stderr.write('usage: shadgentic init <directory> [--style radix-nova|base-nova] [--name <package name>] | add <component...> | check [directory] [--fix] | adopt [directory] [--write] [--all] | login | plugin [folder] | status [--all] | propose [-m "<why>"] [--all | --only 1,3] [--dry-run] | propose --token <token> (--value <css> | --alias <token>) -m "<why>" | propose --new-token <token> --value <css> -m "<why>" | propose --finish | propose --restore\n')
+  process.stderr.write('usage: shadgentic init <directory> [--style radix-nova|base-nova] [--name <package name>] | add <component...> | check [directory] [--fix] | adopt [directory] [--write] [--all] | login | plugin [folder] | skills [folder] | status [--all] | propose [-m "<why>"] [--all | --only 1,3] [--dry-run] | propose --token <token> (--value <css> | --alias <token>) -m "<why>" | propose --new-token <token> --value <css> -m "<why>" | propose --finish | propose --restore\n')
   process.exit(2)
 }

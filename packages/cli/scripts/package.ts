@@ -1,5 +1,5 @@
 // Builds the public npm package `shadgentic` into publish/ (untracked): the CLI bundled into one file
-// with the internal packages it uses, the template, the component data, a README, the licence and the
+// with the internal packages it uses, the template, the component data, the skills for AI agents, a README, the licence and the
 // notices for the third-party material it carries. The workspace package stays @shadgentic/cli.
 //
 //   node scripts/package.ts        then: cd publish && npm publish --access public
@@ -35,6 +35,7 @@ const bundle = await build({
 makeTemplate(join(repo, "packages/specification"), join(out, "template"))
 writeFileSync(join(out, "adopt-data.json"), `${JSON.stringify(await adoptData())}\n`)
 cpSync(join(repo, "LICENSES/MIT.txt"), join(out, "LICENSE"))
+cpSync(join(here, "skills"), join(out, "skills"), { recursive: true })
 
 // Third-party packages in the bundle, from esbuild's inputs, with their licence files.
 const packages = new Map<string, string>()
@@ -89,6 +90,7 @@ npx shadgentic check           # contracts, stylesheet and recorded Figma state 
 npx shadgentic adopt --write   # move a shadcn/ui project's components onto Shadgentic, keeping your changes
 npx shadgentic login           # sign in to Studio in your browser
 npx shadgentic propose         # propose your component and stylesheet changes as token changes: your own pull request, reviewed in Studio
+npx shadgentic skills          # write Shadgentic's skills for AI agents into the project (.claude/skills)
 \`\`\`
 
 Documentation: https://shadgentic.com/docs/cli. Needs Node.js 20 or later and git.
@@ -106,7 +108,7 @@ writeFileSync(
       homepage: "https://shadgentic.com",
       type: "module",
       bin: { shadgentic: "dist/cli.js" },
-      files: ["dist", "template", "adopt-data.json", "LICENSE", "THIRD_PARTY_NOTICES.md", "README.md"],
+      files: ["dist", "template", "skills", "adopt-data.json", "LICENSE", "THIRD_PARTY_NOTICES.md", "README.md"],
       engines: { node: ">=20" },
       keywords: ["design-system", "figma", "shadcn", "tokens", "tailwind"],
     },

@@ -40,6 +40,40 @@ export default function LlmsPage() {
         </p>
         <CopyableCode code={PROMPT} language="text" />
       </ArticleSection>
+      <ArticleSection title="Skills">
+        <p>
+          Skills teach an agent how to work in a Shadgentic project. Write them into yours with one command; Claude Code reads them from{" "}
+          <code>.claude/skills</code>, and other agents from the folder you give (<code>.agents/skills</code> for Codex,{" "}
+          <code>.github/skills</code> for GitHub Copilot).
+        </p>
+        <CopyableCode code="npx shadgentic skills" language="bash" />
+        <ul>
+          <li>
+            <strong>shadgentic</strong>: where the contracts and the stylesheet are, the commands, and the rules: every value from a token,
+            design changes proposed, never edited in.
+          </li>
+          <li>
+            <strong>shadgentic-components</strong>: building screens from the components: reading their contracts, composing their parts, dark
+            mode, right to left and accessibility.
+          </li>
+          <li>
+            <strong>shadgentic-tokens</strong>: changing the design: the token layers, and preparing a change for review with{" "}
+            <code>shadgentic propose</code>.
+          </li>
+          <li>
+            <strong>design-system-practice</strong>: how the design system is organized and governed: layers, roles, how a change travels,
+            contributing, releasing and deprecating.
+          </li>
+          <li>
+            <strong>shadgentic-figma</strong>: designing in Figma with the Shadgentic library through a Figma MCP server, and sending changes
+            through the plugin&apos;s review.
+          </li>
+        </ul>
+        <p>
+          The skills are MIT licensed, like the CLI. Running the command again after updating the CLI updates them and leaves your own skills
+          alone.
+        </p>
+      </ArticleSection>
       <ArticleSection title="Guardrails">
         <p>
           Components take their values from tokens, never from raw values, and <code>shadgentic check</code> fails a pull request whose stylesheet

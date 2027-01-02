@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 
 import { ArticleSection, DocsArticle } from "@/components/docs/article"
 import { CopyableCode } from "@/components/docs/code"
@@ -185,6 +186,20 @@ Back on main, pulled 3 commits: your Card radius change and 2 others.`}
           <code>~/Shadgentic/Figma plugin</code>. Designers can download the same plugin from Studio (Settings, Figma plugin).
         </p>
         <CopyableCode code="npx shadgentic plugin [folder]" language="bash" />
+      </ArticleSection>
+      <ArticleSection title="skills">
+        <p>
+          Writes Shadgentic&apos;s skills for AI agents into your project, so an agent working in it follows the design system: it builds from
+          the components, takes every value from a token, and prepares design changes for review instead of editing them in. Claude Code reads{" "}
+          <code>.claude/skills</code>, the default. Other agents read their own folder: <code>.agents/skills</code> for Codex,{" "}
+          <code>.github/skills</code> for GitHub Copilot. Run it again after updating the CLI: it replaces Shadgentic&apos;s skill files and
+          leaves your own skills alone. More in{" "}
+          <Link href="/docs/llms" className="underline underline-offset-4">
+            AI and LLMs
+          </Link>
+          .
+        </p>
+        <CopyableCode code="npx shadgentic skills [folder]" language="bash" />
       </ArticleSection>
       <ArticleSection title="status">
         <p>

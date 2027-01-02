@@ -3,14 +3,24 @@ import Link from "next/link"
 
 import { ArticleSection, DocsArticle } from "@/components/docs/article"
 import { CopyableCode } from "@/components/docs/code"
+import { Badge } from "@/components/ui/badge"
+import { CLI_NPM_URL, latestCliVersion } from "@/lib/cli-version"
 
 export const metadata: Metadata = { title: "CLI · Shadgentic" }
 
-export default function CliPage() {
+export default async function CliPage() {
+  const version = await latestCliVersion()
   return (
     <DocsArticle
       title="CLI"
       description="shadgentic creates or sets up your app, adds components from the Shadgentic registry (through the shadcn CLI), checks your design system and proposes changes from code."
+      actions={
+        version && (
+          <Badge variant="outline" render={<a href={CLI_NPM_URL} />}>
+            Latest version {version}
+          </Badge>
+        )
+      }
     >
       <ArticleSection title="init">
         <p>
@@ -222,6 +232,19 @@ Your requests in Acme Design System
   https://acme.shadgentic.com/proposals/8c41d0…`}
           language="bash"
         />
+      </ArticleSection>
+      <ArticleSection title="Updating">
+        <p>
+          {version ? (
+            <>
+              The latest version is <strong>{version}</strong>.{" "}
+            </>
+          ) : null}
+          <code>npx shadgentic@latest</code> always runs the latest version. A repository set up with <code>init</code> installs the CLI as a
+          development dependency and runs a fixed version in its CI workflow: update both, with the command below and the version in{" "}
+          <code>.github/workflows/shadgentic.yml</code>. Run <code>npx shadgentic skills</code> again afterwards to update the skills.
+        </p>
+        <CopyableCode code="npm install --save-dev shadgentic@latest" language="bash" />
       </ArticleSection>
     </DocsArticle>
   )

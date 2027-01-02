@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 
 import { ArticleSection, DocsArticle } from "@/components/docs/article"
 
@@ -83,6 +84,16 @@ export default function StudioPage() {
         <p>
           In the hosted Studio, Owner, Admin, Reviewer, Contributor and Viewer roles decide who can propose, review and approve, with an audit log
           of approvals and role changes. It connects to your repository through a GitHub App you install, and never holds personal credentials.
+        </p>
+      </ArticleSection>
+      <ArticleSection title="AI assistants">
+        <p>
+          Claude and other AI assistants can read your design system in Studio through its MCP server: what waits for review, requests and their
+          reviews, tokens and components. They read as the person who allowed them and can&apos;t change anything. See{" "}
+          <Link href="/docs/llms" className="underline underline-offset-4">
+            AI and LLMs
+          </Link>{" "}
+          to connect one.
         </p>
       </ArticleSection>
     </DocsArticle>

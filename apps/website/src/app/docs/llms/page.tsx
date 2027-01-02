@@ -74,6 +74,31 @@ export default function LlmsPage() {
           alone.
         </p>
       </ArticleSection>
+      <ArticleSection title="Studio MCP server">
+        <p>
+          Connect your AI assistant to Studio and ask it how your design system stands: what is waiting for review and for how long, why a request
+          was rejected, what a token&apos;s value is and what uses it, how a component is bound to tokens. It reads as you and can&apos;t change
+          anything: changes still go through Figma or <code>shadgentic propose</code>, reviewed in Studio.
+        </p>
+        <CopyableCode code="https://studio.shadgentic.com/mcp" language="bash" />
+        <ul>
+          <li>
+            <strong>Claude</strong> (claude.ai and the Claude apps): add a custom connector with this address, then sign in to Studio and allow
+            it for your design system.
+          </li>
+          <li>
+            <strong>Claude Code</strong>: add it with the command below, then run <code>/mcp</code> in Claude Code to sign in.
+          </li>
+          <li>
+            <strong>Other assistants</strong> that support remote MCP servers with sign-in: add a server with this address.
+          </li>
+        </ul>
+        <CopyableCode code="claude mcp add --transport http shadgentic https://studio.shadgentic.com/mcp" language="bash" />
+        <p>
+          Its tools: <code>design_system_status</code>, <code>list_requests</code>, <code>get_request</code>, <code>get_token</code> and{" "}
+          <code>get_component</code>. Each assistant you allow shows in Studio, in Settings, with your other sign-ins: stop it there at any time.
+        </p>
+      </ArticleSection>
       <ArticleSection title="Guardrails">
         <p>
           Components take their values from tokens, never from raw values, and <code>shadgentic check</code> fails a pull request whose stylesheet
